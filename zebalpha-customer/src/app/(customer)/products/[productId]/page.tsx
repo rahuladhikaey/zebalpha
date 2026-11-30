@@ -10,6 +10,7 @@ import { Header } from "@/components/Header";
 import ProductDetailTemplate from "./ProductDetailTemplate";
 import SimilarProductsCarousel from "@/components/catalog/SimilarProductsCarousel";
 import { RecentlyViewedSection } from "@/components/recommendations/RecentlyViewedSection";
+import { PdpMoreForYouFeed } from "@/components/recommendations/PdpMoreForYouFeed";
 import { getSimilarProducts, detectProductFamily } from "@/lib/similarProducts";
 import { computeRatingBreakdown, type PublicReview } from "@/lib/productRatings";
 import { ProductNotFoundSignal } from "@/components/ProductDetailsLoadingScreen";
@@ -415,6 +416,9 @@ export default async function ProductDetailPage({ params, searchParams }: PagePr
         <div className="mt-8">
           <RecentlyViewedSection excludeProductId={String(product.id)} />
         </div>
+
+        {/* Flipkart-Style Never-Ending Bottom Discovery Loop ("More products for you" + "Bought Together") */}
+        <PdpMoreForYouFeed seedProductId={String(product.id)} />
 
         {/* Customer Help & Dynamic FAQs (Clean E-Commerce Standard) */}
         <div className="mt-12 space-y-8 pb-16">

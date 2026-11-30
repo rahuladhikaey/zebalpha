@@ -60,6 +60,7 @@ export interface ExperienceHomeSectionItem {
   widget_type:
     | "HERO_CAROUSEL"
     | "TRUST_BADGE_STRIP"
+    | "STILL_LOOKING_RAIL"
     | "MARQUEE_TICKER"
     | "CURATED_COLLECTIONS"
     | "PROMO_DROP_CAROUSEL"
@@ -67,6 +68,7 @@ export interface ExperienceHomeSectionItem {
     | "FESTIVE_16_SLOT_GRID"
     | "CUSTOM_STUDIO_EDITORIAL"
     | "SELLER_BRAND_SPOTLIGHT"
+    | "SUGGESTED_FOR_YOU_GRID"
     | "FEATURED_PRODUCT_FEED"
     | "RECENTLY_VIEWED";
   title: string;

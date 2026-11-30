@@ -31,11 +31,20 @@ export type ProductPackage = {
   isBestSeller?: boolean;
 };
 
+export type SmartBadgeType =
+  | "Bestseller"
+  | "In Demand"
+  | "Lowest Price"
+  | "New Arrival"
+  | "Bought Together"
+  | "Hot Deal";
+
 export type Product = {
   id: number | string;
   name: string;
   price: number;
   mrp?: number;
+  discount_percentage?: number;
   description: string;
   image_url: string;
   images?: string[];
@@ -56,6 +65,8 @@ export type Product = {
   packages?: ProductPackage[];
   rating?: number;
   review_count?: number;
+  smart_badge?: SmartBadgeType | string;
+  badge_label?: string;
   seller_id?: string;
   seller_name?: string;
   business_name?: string;
@@ -162,6 +173,7 @@ export interface PromotionalCampaign {
 export type SduiWidgetType =
   | "HERO_CAROUSEL"
   | "TRUST_BADGE_STRIP"
+  | "STILL_LOOKING_RAIL"
   | "MARQUEE_TICKER"
   | "CURATED_COLLECTIONS"
   | "PROMO_DROP_CAROUSEL"
@@ -169,6 +181,7 @@ export type SduiWidgetType =
   | "FESTIVE_16_SLOT_GRID"
   | "CUSTOM_STUDIO_EDITORIAL"
   | "SELLER_BRAND_SPOTLIGHT"
+  | "SUGGESTED_FOR_YOU_GRID"
   | "FEATURED_PRODUCT_FEED"
   | "RECENTLY_VIEWED";
 

@@ -12,13 +12,17 @@ import {
   RecommendationSurface,
   RecommendedProductCard,
   SellerStatusRecord,
+  StillLookingCluster,
+  buildCatalogBadgeContext,
+  buildStillLookingClusters,
   formatRecommendedProduct,
   isProductEligibleForRecommendation,
+  rankPersonalizedFeed,
   scoreAndRankRecommendations,
 } from "@/lib/recommendationScoring";
 
 const CATALOG_FIELDS =
-  "id, seller_id, category_id, name, slug, price, mrp, image_url, images, brand, stock, stock_count, low_stock_limit, is_active, status, is_approved, approval_status, is_premium, is_new_drop, collection, target_drop_date, tier, created_at";
+  "id, seller_id, category_id, name, price, mrp, image_url, images, brand, stock, low_stock_limit, is_active, status, is_approved, approval_status, created_at, specifications";
 
 const VALID_EVENT_TYPES = new Set<RecommendationEventType>([
   "product_viewed",
@@ -37,6 +41,9 @@ const VALID_SURFACES = new Set<RecommendationSurface>([
   "similar_products",
   "trending",
   "recommended_page",
+  "still_looking_rail",
+  "personalized_feed",
+  "pdp_more_for_you",
 ]);
 
 export const SESSION_ID_REGEX = /^[a-zA-Z0-9_\-\.]{8,128}$/;
@@ -66,58 +73,113 @@ function isMissingRelationError(err: unknown): boolean {
   return code === "42P01" || msg.includes("does not exist") || msg.includes("relation");
 }
 
+interface CachedCatalogCategory {
+  id: string;
+  name: string;
+  slug?: string | null;
+}
+
 interface CachedCatalogSnapshot {
   products: Product[];
+  categories: CachedCatalogCategory[];
   reviews: Record<string, ProductReviewSummary>;
   popularity: Record<string, PopularitySignal>;
+  coPurchases: Record<string, Record<string, number>>;
+}
+
+function slimSnapshotProduct(raw: Product, catNameMap: Map<string, string>): Product {
+  const specs = (raw.specifications || {}) as Record<string, unknown>;
+  const slimSpecs: Record<string, unknown> = {};
+  for (const key of [
+    "subcategory",
+    "sub_category",
+    "product_type",
+    "category",
+    "mainCategory",
+    "collection",
+    "tier",
+    "fabric",
+    "material",
+    "fit",
+    "fit_type",
+    "pattern",
+    "tags",
+  ]) {
+    if (specs[key] !== undefined && specs[key] !== null && String(specs[key]).trim() !== "") {
+      slimSpecs[key] = specs[key];
+    }
+  }
+  if (specs.size_chart) slimSpecs.size_chart = true;
+
+  const trimmedImages = Array.isArray(raw.images) ? raw.images.filter(Boolean).slice(0, 3) : [];
+  const collectionVal =
+    raw.collection || (typeof specs.collection === "string" ? specs.collection : undefined);
+
+  return {
+    ...raw,
+    images: trimmedImages,
+    collection: collectionVal,
+    specifications: Object.keys(slimSpecs).length > 0 ? slimSpecs : undefined,
+    category_name: raw.category_id
+      ? catNameMap.get(String(raw.category_id)) || raw.category_name
+      : raw.category_name,
+  };
 }
 
 /**
- * Loads the eligible catalog snapshot + real review ratings + real popularity metrics.
- * Cached across Web + Android API instances for 120 seconds.
+ * Loads the eligible catalog snapshot + real review ratings + real popularity + order co-occurrence pairs.
+ * Cached across Web + Android API instances in Upstash Redis for 15 minutes (900s).
  */
 async function getCatalogSnapshot(): Promise<{
   products: Product[];
+  categories: CachedCatalogCategory[];
   reviewMap: Map<string, ProductReviewSummary>;
   popularityMap: Map<string, PopularitySignal>;
+  coPurchaseMap: Map<string, Record<string, number>>;
 }> {
-  const snapshot = await getCachedOrFetch<CachedCatalogSnapshot>(
-    "rec:catalog-snapshot:v1",
-    async () => {
-      const since30d = new Date(Date.now() - 30 * 86_400_000).toISOString();
+  let snapshot: CachedCatalogSnapshot;
+  try {
+    snapshot = await getCachedOrFetch<CachedCatalogSnapshot>(
+      "rec:catalog-snapshot:v3",
+      async () => {
+        const since30d = new Date(Date.now() - 30 * 86_400_000).toISOString();
 
-      const [prodRes, sellerRes, catRes, revRes, ordersRes, eventsRes] = await Promise.all([
-        supabaseServer
-          .from("products")
-          .select(CATALOG_FIELDS)
-          .or("is_active.is.null,is_active.eq.true")
-          .order("created_at", { ascending: false })
-          .limit(80),
-        supabaseServer
-          .from("sellers")
-          .select("id, status, account_status, is_suspended, is_deleted")
-          .limit(200),
-        supabaseServer
-          .from("categories")
-          .select("id, name, slug")
-          .limit(100),
-        supabaseServer
-          .from("reviews")
-          .select("product_id, rating, is_approved")
-          .eq("is_approved", true)
-          .limit(500),
-        supabaseServer
-          .from("orders")
-          .select("items, product_details, order_status")
-          .gte("created_at", since30d)
-          .limit(60),
-        supabaseServer
-          .from("customer_product_events")
-          .select("product_id, event_type")
-          .gte("created_at", since30d)
-          .in("event_type", ["product_viewed", "cart_added", "wishlist_added", "product_purchased", "recommendation_clicked"])
-          .limit(300),
-      ]);
+        const [prodRes, sellerRes, catRes, revRes, ordersRes, eventsRes] = await Promise.all([
+          supabaseServer
+            .from("products")
+            .select(CATALOG_FIELDS)
+            .or("is_active.is.null,is_active.eq.true")
+            .order("created_at", { ascending: false })
+            .limit(250),
+          supabaseServer
+            .from("sellers")
+            .select("id, status, account_status, is_suspended, is_deleted")
+            .limit(250),
+          supabaseServer
+            .from("categories")
+            .select("id, name, slug")
+            .limit(120),
+          supabaseServer
+            .from("reviews")
+            .select("product_id, rating, is_approved")
+            .eq("is_approved", true)
+            .limit(600),
+          supabaseServer
+            .from("orders")
+            .select("items, product_details, order_status")
+            .gte("created_at", since30d)
+            .limit(120),
+          supabaseServer
+            .from("customer_product_events")
+            .select("product_id, event_type")
+            .gte("created_at", since30d)
+            .in("event_type", ["product_viewed", "cart_added", "wishlist_added", "product_purchased", "recommendation_clicked"])
+            .limit(500),
+        ]);
+
+        if (prodRes.error) {
+          throw new Error(`Catalog snapshot query failed: ${prodRes.error.message}`);
+        }
 
       const sellerMap = new Map<string, SellerStatusRecord>();
       if (Array.isArray(sellerRes.data)) {
@@ -127,18 +189,19 @@ async function getCatalogSnapshot(): Promise<{
       }
 
       const catNameMap = new Map<string, string>();
+      const categories: CachedCatalogCategory[] = [];
       if (Array.isArray(catRes.data)) {
-        for (const c of catRes.data as Array<{ id: string; name?: string | null }>) {
-          if (c.id && c.name) catNameMap.set(String(c.id), String(c.name));
+        for (const c of catRes.data as Array<{ id: string; name?: string | null; slug?: string | null }>) {
+          if (c.id && c.name) {
+            catNameMap.set(String(c.id), String(c.name));
+            categories.push({ id: String(c.id), name: String(c.name), slug: c.slug || null });
+          }
         }
       }
 
       const rawProducts = Array.isArray(prodRes.data) ? (prodRes.data as unknown as Product[]) : [];
       const eligibleProducts = rawProducts
-        .map((p) => ({
-          ...p,
-          category_name: p.category_id ? catNameMap.get(String(p.category_id)) || p.category_name : p.category_name,
-        }))
+        .map((p) => slimSnapshotProduct(p, catNameMap))
         .filter((p) => isProductEligibleForRecommendation(p, sellerMap));
 
       // Aggregate real approved reviews
@@ -162,8 +225,10 @@ async function getCatalogSnapshot(): Promise<{
         };
       }
 
-      // Aggregate real order volume & interaction signals
+      // Aggregate real order volume, co-purchased pairs & interaction signals
       const popAcc = new Map<string, PopularitySignal>();
+      const coPurchases: Record<string, Record<string, number>> = {};
+
       const bumpPop = (pid: string, ordersDelta: number, eventsDelta: number) => {
         if (!pid) return;
         const curr = popAcc.get(pid) || { orderCount: 0, eventScore: 0 };
@@ -179,10 +244,32 @@ async function getCatalogSnapshot(): Promise<{
           if (String(ord.order_status || "").toLowerCase() === "cancelled") continue;
           const lineItems = Array.isArray(ord.items) && ord.items.length > 0 ? ord.items : ord.product_details;
           if (!Array.isArray(lineItems)) continue;
+
+          const distinctOrderPids: string[] = [];
           for (const it of lineItems) {
             const pid = it?.product_id || it?.id;
             const qty = Math.max(1, Number(it?.quantity || 1));
-            if (pid) bumpPop(String(pid), qty, 0);
+            if (pid) {
+              const pidStr = String(pid);
+              bumpPop(pidStr, qty, 0);
+              if (!distinctOrderPids.includes(pidStr)) {
+                distinctOrderPids.push(pidStr);
+              }
+            }
+          }
+
+          // Record multi-item order co-occurrences ("Bought Together")
+          if (distinctOrderPids.length >= 2) {
+            for (let i = 0; i < distinctOrderPids.length; i++) {
+              for (let j = i + 1; j < distinctOrderPids.length; j++) {
+                const a = distinctOrderPids[i];
+                const b = distinctOrderPids[j];
+                if (!coPurchases[a]) coPurchases[a] = {};
+                if (!coPurchases[b]) coPurchases[b] = {};
+                coPurchases[a][b] = (coPurchases[a][b] || 0) + 1;
+                coPurchases[b][a] = (coPurchases[b][a] || 0) + 1;
+              }
+            }
           }
         }
       }
@@ -209,17 +296,31 @@ async function getCatalogSnapshot(): Promise<{
 
       return {
         products: eligibleProducts,
+        categories,
         reviews,
         popularity,
+        coPurchases,
       };
     },
     900 // 15 mins TTL in Upstash Redis (drastically cuts Supabase egress)
-  );
+    );
+  } catch (err) {
+    console.warn("[RecEngine Catalog Snapshot Bypassed Cache On Error]:", (err as Error)?.message || err);
+    return {
+      products: [],
+      categories: [],
+      reviewMap: new Map(),
+      popularityMap: new Map(),
+      coPurchaseMap: new Map(),
+    };
+  }
 
   return {
-    products: snapshot.products,
-    reviewMap: new Map(Object.entries(snapshot.reviews)),
-    popularityMap: new Map(Object.entries(snapshot.popularity)),
+    products: snapshot.products || [],
+    categories: snapshot.categories || [],
+    reviewMap: new Map(Object.entries(snapshot.reviews || {})),
+    popularityMap: new Map(Object.entries(snapshot.popularity || {})),
+    coPurchaseMap: new Map(Object.entries(snapshot.coPurchases || {})),
   };
 }
 
@@ -547,6 +648,7 @@ export async function getRecentlyViewedProducts(params: {
     }
 
     const catalogById = new Map(products.map((p) => [String(p.id), p]));
+    const badgeContext = buildCatalogBadgeContext(products, popularityMap);
     const orderedUnique: RecommendedProductCard[] = [];
     const seen = new Set<string>();
 
@@ -557,7 +659,14 @@ export async function getRecentlyViewedProducts(params: {
       if (!prod) continue;
       seen.add(pid);
       orderedUnique.push(
-        formatRecommendedProduct(prod, "browsing_affinity", 100 - orderedUnique.length, reviewMap, popularityMap)
+        formatRecommendedProduct(
+          prod,
+          "browsing_affinity",
+          100 - orderedUnique.length,
+          reviewMap,
+          popularityMap,
+          badgeContext
+        )
       );
     }
 
@@ -613,6 +722,7 @@ export async function getSimilarRecommendations(productId: string, limit = 12): 
     const similarRaw = await getSimilarProducts(targetProduct, Math.max(limit * 2, 16));
     const eligibleIds = new Set(products.map((p) => String(p.id)));
     const catalogById = new Map(products.map((p) => [String(p.id), p]));
+    const badgeContext = buildCatalogBadgeContext(products, popularityMap);
 
     const filtered: RecommendedProductCard[] = [];
     for (const item of similarRaw) {
@@ -625,7 +735,8 @@ export async function getSimilarRecommendations(productId: string, limit = 12): 
           "product_similarity",
           100 - filtered.length,
           reviewMap,
-          popularityMap
+          popularityMap,
+          badgeContext
         )
       );
       if (filtered.length >= limit) break;
@@ -637,10 +748,183 @@ export async function getSimilarRecommendations(productId: string, limit = 12): 
   }
 }
 
+export interface StillLookingResponse {
+  clusters: StillLookingCluster[];
+  personalized: boolean;
+}
+
+/**
+ * Generates Flipkart-style "Still looking for these?" unfinished-intent clusters
+ * for returning customers and anonymous visitors. Returns empty for cold-start visitors.
+ */
+export async function getStillLookingClusters(params: {
+  userId?: string | null;
+  sessionId?: string | null;
+  limit?: number;
+}): Promise<StillLookingResponse> {
+  const userId = sanitizeUuid(params.userId);
+  const sessionId = sanitizeSessionId(params.sessionId);
+  const limit = Math.max(1, Math.min(12, Number(params.limit) || 8));
+
+  if (!userId && !sessionId) {
+    return { clusters: [], personalized: false };
+  }
+
+  const actorKey = userId ? `u:${userId}` : `s:${sessionId}`;
+
+  return getCachedOrFetch<StillLookingResponse>(
+    `rec:still-looking:${actorKey}:l${limit}`,
+    async () => {
+      try {
+        const [{ products, categories }, actorSignals] = await Promise.all([
+          getCatalogSnapshot(),
+          loadActorSignals(userId, sessionId),
+        ]);
+
+        if (products.length === 0 || actorSignals.events.length === 0) {
+          return { clusters: [], personalized: false };
+        }
+
+        const clusters = buildStillLookingClusters({
+          catalog: products,
+          categories,
+          events: actorSignals.events,
+          limit,
+        });
+
+        return {
+          clusters,
+          personalized: clusters.length > 0,
+        };
+      } catch (err) {
+        console.error("[RecEngine getStillLookingClusters Error]:", err);
+        return { clusters: [], personalized: false };
+      }
+    },
+    30
+  );
+}
+
+/**
+ * Generates paginated Flipkart-grade interleaved feed (70% Affinity + 20% Trending + 10% Fresh)
+ * for both Home ("More products for you") and PDP ("More products for you" + "Bought Together").
+ */
+export async function getPersonalizedFeedPage(params: {
+  userId?: string | null;
+  sessionId?: string | null;
+  page?: number;
+  limit?: number;
+  brandFilter?: string | null;
+  seedProductId?: string | null;
+  excludeProductIds?: string[];
+}): Promise<PaginatedRecommendationsResponse> {
+  const userId = sanitizeUuid(params.userId);
+  const sessionId = sanitizeSessionId(params.sessionId);
+  const seedProductId = sanitizeUuid(params.seedProductId);
+  const page = Math.max(1, Math.min(25, Number(params.page) || 1));
+  const limit = Math.max(1, Math.min(40, Number(params.limit) || 20));
+  const brandFilter = typeof params.brandFilter === "string" ? params.brandFilter.trim() : "";
+
+  const actorKey = userId ? `u:${userId}` : sessionId ? `s:${sessionId}` : "anon";
+  const excludeKey = (params.excludeProductIds || []).slice(0, 8).join(",");
+  const cacheKey = `rec:feed:${actorKey}:p${page}:l${limit}:b${brandFilter.toLowerCase().slice(0, 24)}:seed${seedProductId || "none"}:ex${excludeKey}`;
+
+  return getCachedOrFetch<PaginatedRecommendationsResponse>(
+    cacheKey,
+    async () => {
+      try {
+        const [{ products, reviewMap, popularityMap, coPurchaseMap }, actorSignals] =
+          await Promise.all([
+            getCatalogSnapshot(),
+            loadActorSignals(userId, sessionId),
+          ]);
+
+        if (products.length === 0) {
+          return {
+            items: [],
+            total: 0,
+            page,
+            limit,
+            hasMore: false,
+            strategy: "trending_fallback",
+            personalized: false,
+          };
+        }
+
+        let seedProduct: Product | null = null;
+        if (seedProductId) {
+          seedProduct = products.find((p) => String(p.id) === seedProductId) || null;
+          if (!seedProduct) {
+            const { data } = await supabaseServer
+              .from("products")
+              .select(CATALOG_FIELDS)
+              .eq("id", seedProductId)
+              .maybeSingle();
+            if (data) seedProduct = data as unknown as Product;
+          }
+        }
+
+        const excludeSet = new Set(
+          (params.excludeProductIds || []).map((id) => String(id).trim()).filter(Boolean)
+        );
+        if (seedProductId) excludeSet.add(seedProductId);
+
+        const ranked = rankPersonalizedFeed({
+          catalog: products,
+          events: actorSignals.events,
+          purchasedProductIds: actorSignals.purchasedProductIds,
+          purchasedCategoryIds: actorSignals.purchasedCategoryIds,
+          wishlistProductIds: actorSignals.wishlistProductIds,
+          cartProductIds: actorSignals.cartProductIds,
+          reviewMap,
+          popularityMap,
+          coPurchaseMap,
+          seedProduct,
+          brandFilter: brandFilter || null,
+          excludeProductIds: excludeSet,
+        });
+
+        const offset = (page - 1) * limit;
+        const pageItems = ranked.items.slice(offset, offset + limit);
+
+        return {
+          items: pageItems,
+          total: ranked.totalEligible,
+          page,
+          limit,
+          hasMore: offset + pageItems.length < ranked.totalEligible,
+          strategy: seedProduct ? "co_purchased" : ranked.personalized ? "browsing_affinity" : "trending_fallback",
+          personalized: ranked.personalized,
+        };
+      } catch (err) {
+        console.error("[RecEngine getPersonalizedFeedPage Error]:", err);
+        return {
+          items: [],
+          total: 0,
+          page,
+          limit,
+          hasMore: false,
+          strategy: "trending_fallback",
+          personalized: false,
+        };
+      }
+    },
+    userId || sessionId ? 40 : 120
+  );
+}
+
 export async function invalidateActorRecommendationCache(userId?: string | null, sessionId?: string | null) {
   const tasks: Promise<void>[] = [];
-  if (userId) tasks.push(invalidateCachePattern(`rec:for-you:u:${userId}:*`));
-  if (sessionId) tasks.push(invalidateCachePattern(`rec:for-you:s:${sessionId}:*`));
+  if (userId) {
+    tasks.push(invalidateCachePattern(`rec:for-you:u:${userId}:*`));
+    tasks.push(invalidateCachePattern(`rec:still-looking:u:${userId}:*`));
+    tasks.push(invalidateCachePattern(`rec:feed:u:${userId}:*`));
+  }
+  if (sessionId) {
+    tasks.push(invalidateCachePattern(`rec:for-you:s:${sessionId}:*`));
+    tasks.push(invalidateCachePattern(`rec:still-looking:s:${sessionId}:*`));
+    tasks.push(invalidateCachePattern(`rec:feed:s:${sessionId}:*`));
+  }
   await Promise.allSettled(tasks);
 }
 

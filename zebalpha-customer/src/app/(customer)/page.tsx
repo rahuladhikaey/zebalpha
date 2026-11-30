@@ -18,6 +18,8 @@ import { OurProductsBanner } from "@/components/home/OurProductsBanner";
 import { Footer } from "@/components/Footer";
 import { InfiniteProductFeed } from "@/components/InfiniteProductFeed";
 import { RecentlyViewedSection } from "@/components/recommendations/RecentlyViewedSection";
+import { StillLookingRail } from "@/components/recommendations/StillLookingRail";
+import { SuggestedForYouGrid } from "@/components/recommendations/SuggestedForYouGrid";
 import {
   CollectionSkeleton,
   EditorialSkeleton,
@@ -200,8 +202,43 @@ export default async function HomePage(props: {
         }))
       : sduiLayout.widgets || [];
 
+  // Ensure legacy saved blueprints automatically include STILL_LOOKING_RAIL & SUGGESTED_FOR_YOU_GRID
+  // unless an admin explicitly configured them (e.g. toggled enabled: false).
+  const hasStillLookingWidget = rawWidgets.some((w) => w?.widget_type === "STILL_LOOKING_RAIL");
+  const hasSuggestedGridWidget = rawWidgets.some((w) => w?.widget_type === "SUGGESTED_FOR_YOU_GRID");
+
+  const augmentedWidgets: SduiWidgetConfig[] = [...rawWidgets];
+  if (!hasStillLookingWidget) {
+    const heroOrTrustOrder =
+      rawWidgets.find((w) => w?.widget_type === "TRUST_BADGE_STRIP")?.display_order ??
+      rawWidgets.find((w) => w?.widget_type === "HERO_CAROUSEL")?.display_order ??
+      1;
+    augmentedWidgets.push({
+      id: "auto-still-looking-rail",
+      widget_type: "STILL_LOOKING_RAIL",
+      title: "Still looking for these?",
+      enabled: true,
+      web_enabled: true,
+      app_enabled: true,
+      display_order: Number(heroOrTrustOrder) + 0.5,
+    });
+  }
+  if (!hasSuggestedGridWidget) {
+    const feedOrder =
+      rawWidgets.find((w) => w?.widget_type === "FEATURED_PRODUCT_FEED")?.display_order ?? 8;
+    augmentedWidgets.push({
+      id: "auto-suggested-for-you-grid",
+      widget_type: "SUGGESTED_FOR_YOU_GRID",
+      title: "Suggested For You",
+      enabled: true,
+      web_enabled: true,
+      app_enabled: true,
+      display_order: Number(feedOrder) - 0.5,
+    });
+  }
+
   // Filter & sort widgets according to SuperAdmin DEMS / SDUI Blueprint + platform targeting
-  const activeWidgets = rawWidgets
+  const activeWidgets = augmentedWidgets
     .filter((w) => {
       if (!w || !w.enabled) return false;
       if (serverIsNative && w.app_enabled === false) return false;
@@ -286,6 +323,13 @@ export default async function HomePage(props: {
                 />
               );
 
+            case "STILL_LOOKING_RAIL":
+              return (
+                <div key={widget.id} className="mx-auto w-full max-w-[1400px] px-3.5 md:px-8">
+                  <StillLookingRail title={widget.title || "Still looking for these?"} />
+                </div>
+              );
+
             case "MARQUEE_TICKER":
               if (sduiLayout.global_theme?.announcement_bar_enabled === false) return null;
               return (
@@ -348,6 +392,16 @@ export default async function HomePage(props: {
               return (
                 <div key={widget.id} className="mx-auto w-full max-w-[1400px] px-4 md:px-8">
                   <BrandSpotlightSection title={widget.title} subtitle={widget.subtitle} />
+                </div>
+              );
+
+            case "SUGGESTED_FOR_YOU_GRID":
+              return (
+                <div key={widget.id} className="mx-auto w-full max-w-[1400px] px-3.5 md:px-8">
+                  <SuggestedForYouGrid
+                    title={widget.title || "Suggested For You"}
+                    subtitle={widget.subtitle}
+                  />
                 </div>
               );
 

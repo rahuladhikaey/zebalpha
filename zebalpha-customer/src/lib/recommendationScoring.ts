@@ -1,6 +1,8 @@
-import { Product } from "@/lib/types";
+import { Product, SmartBadgeType } from "@/lib/types";
 import { getProductDisplayPricing } from "@/lib/productPricing";
 import { detectProductFamily } from "@/lib/similarProducts";
+
+export type { SmartBadgeType };
 
 export type RecommendationEventType =
   | "product_viewed"
@@ -19,7 +21,10 @@ export type RecommendationSurface =
   | "recently_viewed"
   | "similar_products"
   | "trending"
-  | "recommended_page";
+  | "recommended_page"
+  | "still_looking_rail"
+  | "personalized_feed"
+  | "pdp_more_for_you";
 
 export type RecommendationStrategy =
   | "search_intent"
@@ -28,6 +33,8 @@ export type RecommendationStrategy =
   | "category_affinity"
   | "wishlist_cart"
   | "product_similarity"
+  | "co_purchased"
+  | "fresh_arrival"
   | "trending_fallback";
 
 export interface SellerStatusRecord {
@@ -66,9 +73,27 @@ export interface RecommendedProductCard extends Product {
   review_count?: number;
   is_bestseller: boolean;
   badge_label?: string;
+  smart_badge?: SmartBadgeType;
   thumbnail_url: string;
   recommendation_strategy: RecommendationStrategy;
   recommendation_score: number;
+}
+
+export interface StillLookingCluster {
+  id: string;
+  title: string;
+  subtitle: string;
+  image_url: string;
+  href: string;
+  item_count: number;
+  score: number;
+}
+
+export interface CatalogBadgeContext {
+  bucketMinPrice: Map<string, number>;
+  bucketCounts: Map<string, number>;
+  inDemandEventThreshold: number;
+  nowMs: number;
 }
 
 export interface RecommendationRankingResult {
@@ -140,8 +165,14 @@ export function getAvailableStock(product: Product): number {
       return Math.max(totalPkgStock, Number(product.stock ?? 0));
     }
   }
-  const baseStock = product.stock ?? (product as Product & { stock_count?: number }).stock_count ?? 0;
-  return Number.isFinite(Number(baseStock)) ? Math.max(0, Number(baseStock)) : 0;
+  const rawBase = product.stock ?? (product as Product & { stock_count?: number }).stock_count;
+  // When slimmed catalog queries omit `packages` JSON and top-level `stock` is null/undefined,
+  // treat non-OUT_OF_STOCK active listings as available; explicit stock <= 0 remains excluded.
+  if (rawBase === null || rawBase === undefined) {
+    const statusUpper = String(product.status || "").trim().toUpperCase();
+    return statusUpper === "OUT_OF_STOCK" ? 0 : 1;
+  }
+  return Number.isFinite(Number(rawBase)) ? Math.max(0, Number(rawBase)) : 0;
 }
 
 /**
@@ -208,6 +239,112 @@ export function isProductEligibleForRecommendation(
   return true;
 }
 
+function resolveProductBucketKey(product: Product): string {
+  if (product.category_id) return `cat:${String(product.category_id)}`;
+  const fam = detectProductFamily(product).family;
+  return `fam:${fam}`;
+}
+
+export function buildCatalogBadgeContext(
+  catalog: Product[],
+  popularityMap?: Map<string, PopularitySignal>,
+  nowMs = Date.now()
+): CatalogBadgeContext {
+  const bucketMinPrice = new Map<string, number>();
+  const bucketCounts = new Map<string, number>();
+  const eventScores: number[] = [];
+
+  for (const prod of catalog) {
+    const pricing = getProductDisplayPricing(prod);
+    if (pricing.price > 0) {
+      const bucket = resolveProductBucketKey(prod);
+      bucketCounts.set(bucket, (bucketCounts.get(bucket) || 0) + 1);
+      const prevMin = bucketMinPrice.get(bucket);
+      if (prevMin === undefined || pricing.price < prevMin) {
+        bucketMinPrice.set(bucket, pricing.price);
+      }
+    }
+    const pop = popularityMap?.get(String(prod.id));
+    if (pop && pop.eventScore > 0) {
+      eventScores.push(pop.eventScore);
+    }
+  }
+
+  let inDemandEventThreshold = 4;
+  if (eventScores.length >= 4) {
+    const sorted = [...eventScores].sort((a, b) => a - b);
+    const p80 = sorted[Math.floor(sorted.length * 0.8)];
+    inDemandEventThreshold = Math.max(3, p80);
+  }
+
+  return {
+    bucketMinPrice,
+    bucketCounts,
+    inDemandEventThreshold,
+    nowMs,
+  };
+}
+
+/**
+ * Resolves a 100% honest, real-data Smart Badge for Flipkart-grade discovery cards.
+ */
+export function resolveProductSmartBadge(
+  product: Product,
+  options?: {
+    reviewSummary?: ProductReviewSummary;
+    popularity?: PopularitySignal;
+    badgeContext?: CatalogBadgeContext;
+    isBoughtTogether?: boolean;
+  }
+): SmartBadgeType | undefined {
+  if (options?.isBoughtTogether) {
+    return "Bought Together";
+  }
+
+  const pricing = getProductDisplayPricing(product);
+  const rev = options?.reviewSummary;
+  const pop = options?.popularity;
+  const ctx = options?.badgeContext;
+  const nowMs = ctx?.nowMs ?? Date.now();
+
+  const orderCount = pop?.orderCount ?? 0;
+  const eventScore = pop?.eventScore ?? 0;
+  const hasStrongReviews = Boolean(rev && rev.count >= 3 && rev.avg >= 4.2);
+
+  if (orderCount >= 2 || hasStrongReviews) {
+    return "Bestseller";
+  }
+
+  if (eventScore >= (ctx?.inDemandEventThreshold ?? 4)) {
+    return "In Demand";
+  }
+
+  if (ctx && pricing.price > 0) {
+    const bucket = resolveProductBucketKey(product);
+    const minPrice = ctx.bucketMinPrice.get(bucket);
+    const count = ctx.bucketCounts.get(bucket) || 0;
+    if (count >= 2 && minPrice !== undefined && pricing.price <= minPrice) {
+      return "Lowest Price";
+    }
+  }
+  if (pricing.hasDiscount && pricing.discountPercent >= 55) {
+    return "Lowest Price";
+  }
+
+  if (product.created_at) {
+    const createdMs = new Date(product.created_at).getTime();
+    if (Number.isFinite(createdMs) && nowMs - createdMs <= 14 * 86_400_000) {
+      return "New Arrival";
+    }
+  }
+
+  if (pricing.hasDiscount && pricing.discountPercent >= 40) {
+    return "Hot Deal";
+  }
+
+  return undefined;
+}
+
 /**
  * Formats an eligible Product into a strict storefront recommendation card payload.
  * Never fabricates MRP, discount percentages, ratings, or review counts.
@@ -217,7 +354,9 @@ export function formatRecommendedProduct(
   strategy: RecommendationStrategy,
   score: number,
   reviewMap?: Map<string, ProductReviewSummary>,
-  popularityMap?: Map<string, PopularitySignal>
+  popularityMap?: Map<string, PopularitySignal>,
+  badgeContext?: CatalogBadgeContext,
+  overrideBadge?: SmartBadgeType
 ): RecommendedProductCard {
   const pricing = getProductDisplayPricing(product);
   const reviewSummary = reviewMap?.get(String(product.id));
@@ -229,15 +368,16 @@ export function formatRecommendedProduct(
 
   const orderCount = popularity?.orderCount ?? 0;
   const isBestseller =
-    orderCount >= 3 ||
+    orderCount >= 2 ||
     Boolean(rating && reviewCount && rating >= 4.2 && reviewCount >= 3);
 
-  let badgeLabel: string | undefined;
-  if (isBestseller) {
-    badgeLabel = "Bestseller";
-  } else if (pricing.hasDiscount && pricing.discountPercent >= 40) {
-    badgeLabel = "Hot Deal";
-  }
+  const smartBadge =
+    overrideBadge ||
+    resolveProductSmartBadge(product, {
+      reviewSummary,
+      popularity,
+      badgeContext,
+    });
 
   return {
     ...product,
@@ -247,7 +387,8 @@ export function formatRecommendedProduct(
     rating,
     review_count: reviewCount,
     is_bestseller: isBestseller,
-    badge_label: badgeLabel,
+    badge_label: smartBadge,
+    smart_badge: smartBadge,
     thumbnail_url: resolveProductImage(product),
     recommendation_strategy: strategy,
     recommendation_score: Number(score.toFixed(2)),
@@ -487,6 +628,8 @@ export function scoreAndRankRecommendations(params: {
     category_affinity: 0,
     wishlist_cart: 0,
     product_similarity: 0,
+    co_purchased: 0,
+    fresh_arrival: 0,
     trending_fallback: 0,
   };
 
@@ -665,12 +808,600 @@ export function scoreAndRankRecommendations(params: {
     dominantStrategy = "trending_fallback";
   }
 
+  const badgeContext = buildCatalogBadgeContext(catalog, popularityMap, nowMs);
+
   return {
     items: scored.map((entry) =>
-      formatRecommendedProduct(entry.product, entry.strategy, entry.score, reviewMap, popularityMap)
+      formatRecommendedProduct(
+        entry.product,
+        entry.strategy,
+        entry.score,
+        reviewMap,
+        popularityMap,
+        badgeContext
+      )
     ),
     dominantStrategy,
     hasPersonalizationSignals,
     totalEligible: scored.length,
+  };
+}
+
+const FAMILY_DISPLAY_TITLES: Record<string, { title: string; querySlug: string }> = {
+  tshirts: { title: "T-Shirts & Polos", querySlug: "t-shirts" },
+  kurtis: { title: "Kurtis & Ethnic", querySlug: "kurtis" },
+  sarees: { title: "Sarees & Blouses", querySlug: "sarees" },
+  footwear: { title: "Footwear & Clogs", querySlug: "footwear" },
+  bags: { title: "Bags & Totes", querySlug: "bags" },
+};
+
+function toTitleCaseLabel(raw: string): string {
+  return raw
+    .trim()
+    .replace(/[_-]+/g, " ")
+    .replace(/\s+/g, " ")
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 3)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+    .join(" ");
+}
+
+/**
+ * Flipkart-style "Still looking for these?" Unfinished Intent Clustering Engine.
+ * Groups last 14 days of user/visitor browsing, search, wishlist, and cart signals into
+ * actionable category/sub-style resumption cards while suppressing recently purchased intents (48h).
+ */
+export function buildStillLookingClusters(params: {
+  catalog: Product[];
+  categories?: Array<{ id: string; name: string; slug?: string | null }>;
+  events: BehavioralEventRecord[];
+  limit?: number;
+  nowMs?: number;
+}): StillLookingCluster[] {
+  const { catalog, categories = [], events, limit = 8, nowMs = Date.now() } = params;
+  if (!catalog.length || !events.length) return [];
+
+  const cutoff14d = nowMs - 14 * 86_400_000;
+  const purchaseSuppressWindow = nowMs - 48 * 3_600_000;
+
+  const productById = new Map<string, Product>();
+  for (const p of catalog) {
+    productById.set(String(p.id), p);
+  }
+
+  const categoryById = new Map<string, { id: string; name: string; slug?: string | null }>();
+  for (const c of categories) {
+    if (c?.id && c?.name) {
+      categoryById.set(String(c.id), c);
+    }
+  }
+
+  const resolveSubStyleCluster = (prod: Product): { key: string; title: string; href: string } => {
+    const specs = (prod.specifications || {}) as Record<string, unknown>;
+    const rawSub =
+      (typeof specs.subcategory === "string" && specs.subcategory.trim()) ||
+      (typeof specs.sub_category === "string" && specs.sub_category.trim()) ||
+      (typeof specs.product_type === "string" && specs.product_type.trim()) ||
+      "";
+
+    const catEntry = prod.category_id ? categoryById.get(String(prod.category_id)) : undefined;
+    const catLabel = catEntry?.name || prod.category_name || prod.category || "";
+
+    if (rawSub && rawSub.length >= 3 && rawSub.length <= 32) {
+      const cleanSub = toTitleCaseLabel(rawSub);
+      return {
+        key: `sub:${cleanSub.toLowerCase()}`,
+        title: cleanSub,
+        href: `/products?search=${encodeURIComponent(cleanSub)}`,
+      };
+    }
+
+    if (catEntry) {
+      return {
+        key: `cat:${catEntry.id}`,
+        title: toTitleCaseLabel(catEntry.name),
+        href: `/products?category=${encodeURIComponent(catEntry.slug || catEntry.name)}`,
+      };
+    }
+
+    if (catLabel) {
+      const cleanCat = toTitleCaseLabel(catLabel);
+      return {
+        key: `catname:${cleanCat.toLowerCase()}`,
+        title: cleanCat,
+        href: `/products?category=${encodeURIComponent(cleanCat)}`,
+      };
+    }
+
+    const fam = detectProductFamily(prod).family;
+    const famMeta = FAMILY_DISPLAY_TITLES[fam];
+    if (famMeta) {
+      return {
+        key: `fam:${fam}`,
+        title: famMeta.title,
+        href: `/products?search=${encodeURIComponent(famMeta.querySlug)}`,
+      };
+    }
+
+    const fallbackWords = toTitleCaseLabel(prod.collection || prod.brand || prod.name);
+    return {
+      key: `prod:${String(prod.id)}`,
+      title: fallbackWords || "Picked Style",
+      href: `/products/${prod.id}`,
+    };
+  };
+
+  // 1. Identify clusters purchased in the last 48h to suppress nagging
+  const suppressedKeys = new Set<string>();
+  for (const ev of events) {
+    if (ev.event_type !== "product_purchased") continue;
+    const ts = new Date(ev.created_at).getTime();
+    if (!Number.isFinite(ts) || ts < purchaseSuppressWindow) continue;
+    if (ev.product_id) {
+      const p = productById.get(String(ev.product_id));
+      if (p) suppressedKeys.add(resolveSubStyleCluster(p).key);
+    }
+    if (ev.category_id) {
+      suppressedKeys.add(`cat:${String(ev.category_id)}`);
+    }
+  }
+
+  interface ClusterAccumulator {
+    key: string;
+    title: string;
+    href: string;
+    score: number;
+    bestImage: string;
+    bestImageWeight: number;
+    minPrice: number;
+    productIds: Set<string>;
+  }
+
+  const clusters = new Map<string, ClusterAccumulator>();
+
+  const INTENT_WEIGHTS: Record<string, number> = {
+    cart_added: 14,
+    wishlist_added: 10,
+    product_searched: 7,
+    product_viewed: 5,
+    recommendation_clicked: 4,
+    category_viewed: 3,
+  };
+
+  for (const ev of events) {
+    const baseW = INTENT_WEIGHTS[ev.event_type];
+    if (!baseW) continue;
+
+    const ts = new Date(ev.created_at).getTime();
+    if (Number.isFinite(ts) && ts < cutoff14d) continue;
+
+    const w = baseW * recencyWeight(ev.created_at, nowMs, 72);
+
+    // Case A: Search intent cluster
+    if (ev.event_type === "product_searched" && ev.search_query) {
+      const q = ev.search_query.trim().toLowerCase();
+      if (q.length < 2 || q.length > 40) continue;
+      const tokens = extractTokens(q);
+      if (tokens.length === 0) continue;
+
+      const matchingProducts = catalog.filter((p) => {
+        const hay = `${p.name} ${p.category_name || ""} ${p.brand || ""} ${p.collection || ""}`.toLowerCase();
+        return hay.includes(q) || tokens.every((t) => hay.includes(t));
+      });
+
+      if (matchingProducts.length === 0) continue;
+
+      const rep = matchingProducts[0];
+      const img = resolveProductImage(rep);
+      if (!img) continue;
+
+      const key = `search:${tokens.slice(0, 3).join("-")}`;
+      if (suppressedKeys.has(key)) continue;
+
+      let minP = Infinity;
+      for (const mp of matchingProducts) {
+        const pr = getProductDisplayPricing(mp).price;
+        if (pr > 0 && pr < minP) minP = pr;
+      }
+
+      const prev = clusters.get(key);
+      if (prev) {
+        prev.score += w;
+        if (w > prev.bestImageWeight) {
+          prev.bestImage = img;
+          prev.bestImageWeight = w;
+        }
+        if (minP < prev.minPrice) prev.minPrice = minP;
+      } else {
+        clusters.set(key, {
+          key,
+          title: toTitleCaseLabel(q),
+          href: `/products?search=${encodeURIComponent(q)}`,
+          score: w,
+          bestImage: img,
+          bestImageWeight: w,
+          minPrice: minP,
+          productIds: new Set(matchingProducts.slice(0, 8).map((m) => String(m.id))),
+        });
+      }
+      continue;
+    }
+
+    // Case B: Product view / wishlist / cart intent
+    if (ev.product_id) {
+      const prod = productById.get(String(ev.product_id));
+      if (!prod) continue;
+      const img = resolveProductImage(prod);
+      if (!img) continue;
+
+      const resolved = resolveSubStyleCluster(prod);
+      if (suppressedKeys.has(resolved.key)) continue;
+
+      const pr = getProductDisplayPricing(prod).price;
+      const prev = clusters.get(resolved.key);
+      if (prev) {
+        prev.score += w;
+        prev.productIds.add(String(prod.id));
+        if (w >= prev.bestImageWeight) {
+          prev.bestImage = img;
+          prev.bestImageWeight = w;
+        }
+        if (pr > 0 && pr < prev.minPrice) prev.minPrice = pr;
+      } else {
+        clusters.set(resolved.key, {
+          key: resolved.key,
+          title: resolved.title,
+          href: resolved.href,
+          score: w,
+          bestImage: img,
+          bestImageWeight: w,
+          minPrice: pr > 0 ? pr : Infinity,
+          productIds: new Set([String(prod.id)]),
+        });
+      }
+      continue;
+    }
+
+    // Case C: Category view intent
+    if (ev.category_id) {
+      const catId = String(ev.category_id);
+      const key = `cat:${catId}`;
+      if (suppressedKeys.has(key)) continue;
+
+      const catMeta = categoryById.get(catId);
+      const catProducts = catalog.filter((p) => String(p.category_id || "") === catId);
+      if (catProducts.length === 0) continue;
+
+      const rep = catProducts[0];
+      const img = resolveProductImage(rep);
+      if (!img) continue;
+
+      let minP = Infinity;
+      for (const cp of catProducts) {
+        const pr = getProductDisplayPricing(cp).price;
+        if (pr > 0 && pr < minP) minP = pr;
+      }
+
+      const label = toTitleCaseLabel(catMeta?.name || rep.category_name || "Collection");
+      const href = `/products?category=${encodeURIComponent(catMeta?.slug || catMeta?.name || label)}`;
+
+      const prev = clusters.get(key);
+      if (prev) {
+        prev.score += w;
+        if (minP < prev.minPrice) prev.minPrice = minP;
+      } else {
+        clusters.set(key, {
+          key,
+          title: label,
+          href,
+          score: w,
+          bestImage: img,
+          bestImageWeight: w,
+          minPrice: minP,
+          productIds: new Set(catProducts.slice(0, 6).map((c) => String(c.id))),
+        });
+      }
+    }
+  }
+
+  // Fallback expansion: if user viewed 2+ distinct products inside the SAME single cluster,
+  // surface those viewed products as quick-resume cards so returning shoppers see >= 2 cards
+  if (clusters.size === 1) {
+    const viewedSeen = new Set<string>();
+    for (const ev of events) {
+      if (!ev.product_id) continue;
+      const pid = String(ev.product_id);
+      if (viewedSeen.has(pid)) continue;
+      const prod = productById.get(pid);
+      if (!prod) continue;
+      const img = resolveProductImage(prod);
+      if (!img) continue;
+      viewedSeen.add(pid);
+      const pKey = `resume-prod:${pid}`;
+      const pr = getProductDisplayPricing(prod).price;
+      clusters.set(pKey, {
+        key: pKey,
+        title: toTitleCaseLabel(prod.name),
+        href: `/products/${prod.id}`,
+        score: 3 * recencyWeight(ev.created_at, nowMs, 72),
+        bestImage: img,
+        bestImageWeight: 3,
+        minPrice: pr > 0 ? pr : Infinity,
+        productIds: new Set([pid]),
+      });
+      if (clusters.size >= 4) break;
+    }
+  }
+
+  const sorted = Array.from(clusters.values())
+    .filter((c) => Boolean(c.bestImage && c.title))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, Math.max(1, Math.min(12, limit)));
+
+  return sorted.map((c) => ({
+    id: c.key,
+    title: c.title,
+    subtitle: Number.isFinite(c.minPrice) ? `From ₹${Math.round(c.minPrice).toLocaleString("en-IN")}` : "Continue browsing",
+    image_url: c.bestImage,
+    href: c.href,
+    item_count: Math.max(1, c.productIds.size),
+    score: Number(c.score.toFixed(2)),
+  }));
+}
+
+/**
+ * Flipkart-grade Interleaved Personalized Infinite Feed Ranker.
+ * Blends 70% Personal Affinity + 20% Trending/Bestsellers + 10% Fresh Arrivals,
+ * enforces anti-clumping seller/category diversity, and powers PDP "Bought Together" cross-sells.
+ */
+export function rankPersonalizedFeed(params: {
+  catalog: Product[];
+  events: BehavioralEventRecord[];
+  purchasedProductIds: Set<string>;
+  purchasedCategoryIds: Set<string>;
+  wishlistProductIds: Set<string>;
+  cartProductIds: Set<string>;
+  reviewMap?: Map<string, ProductReviewSummary>;
+  popularityMap?: Map<string, PopularitySignal>;
+  coPurchaseMap?: Map<string, Record<string, number>>;
+  seedProduct?: Product | null;
+  brandFilter?: string | null;
+  excludeProductIds?: Set<string>;
+  nowMs?: number;
+}): {
+  items: RecommendedProductCard[];
+  personalized: boolean;
+  totalEligible: number;
+} {
+  const {
+    catalog,
+    events,
+    purchasedProductIds,
+    purchasedCategoryIds,
+    wishlistProductIds,
+    cartProductIds,
+    reviewMap,
+    popularityMap,
+    coPurchaseMap,
+    seedProduct,
+    brandFilter,
+    excludeProductIds,
+    nowMs = Date.now(),
+  } = params;
+
+  const excludeSet = new Set<string>(excludeProductIds ? Array.from(excludeProductIds) : []);
+  if (seedProduct?.id) {
+    excludeSet.add(String(seedProduct.id));
+  }
+
+  const normalizedBrand = brandFilter ? brandFilter.trim().toLowerCase() : "";
+  const filteredCatalog = normalizedBrand
+    ? catalog.filter((p) => {
+        const b = (p.brand || "").trim().toLowerCase();
+        const col = (p.collection || "").trim().toLowerCase();
+        return b === normalizedBrand || b.includes(normalizedBrand) || col.includes(normalizedBrand);
+      })
+    : catalog;
+
+  if (filteredCatalog.length === 0) {
+    return { items: [], personalized: false, totalEligible: 0 };
+  }
+
+  const badgeContext = buildCatalogBadgeContext(filteredCatalog, popularityMap, nowMs);
+
+  const baseRanked = scoreAndRankRecommendations({
+    catalog: filteredCatalog,
+    events,
+    purchasedProductIds,
+    purchasedCategoryIds,
+    wishlistProductIds,
+    cartProductIds,
+    reviewMap,
+    popularityMap,
+    excludeProductIds: excludeSet,
+    nowMs,
+  });
+
+  if (baseRanked.items.length === 0) {
+    return { items: [], personalized: false, totalEligible: 0 };
+  }
+
+  const seedId = seedProduct?.id ? String(seedProduct.id) : "";
+  const seedFamily = seedProduct ? detectProductFamily(seedProduct).family : "general";
+  const seedCoMap = seedId && coPurchaseMap ? coPurchaseMap.get(seedId) || {} : {};
+  const seedComplementarySet = new Set(
+    seedFamily !== "general" && COMPLEMENTARY_FAMILIES[seedFamily]
+      ? COMPLEMENTARY_FAMILIES[seedFamily]
+      : []
+  );
+
+  interface FeedEntry {
+    card: RecommendedProductCard;
+    affinityScore: number;
+    trendingScore: number;
+    createdMs: number;
+    sellerKey: string;
+    familyKey: string;
+    isBoughtTogether: boolean;
+  }
+
+  let complementaryTaggedCount = 0;
+
+  const entries: FeedEntry[] = baseRanked.items.map((card) => {
+    const id = String(card.id);
+    const pop = popularityMap?.get(id);
+    const rev = reviewMap?.get(id);
+    const fam = detectProductFamily(card).family;
+    const createdMs = card.created_at ? new Date(card.created_at).getTime() : 0;
+
+    let crossSellBoost = 0;
+    let isBoughtTogether = false;
+
+    if (seedProduct) {
+      const coCount = Number(seedCoMap[id] || 0);
+      if (coCount > 0) {
+        crossSellBoost += Math.min(120, coCount * 48);
+        isBoughtTogether = true;
+      } else if (
+        fam !== "general" &&
+        fam !== seedFamily &&
+        seedComplementarySet.has(fam)
+      ) {
+        crossSellBoost += 28;
+        if (complementaryTaggedCount < 6) {
+          isBoughtTogether = true;
+          complementaryTaggedCount += 1;
+        }
+      } else if (
+        (seedProduct.category_id && String(card.category_id) === String(seedProduct.category_id)) ||
+        (fam !== "general" && fam === seedFamily)
+      ) {
+        crossSellBoost += 16;
+      }
+    }
+
+    const updatedStrategy: RecommendationStrategy = isBoughtTogether
+      ? "co_purchased"
+      : card.recommendation_strategy;
+
+    const smartBadge = resolveProductSmartBadge(card, {
+      reviewSummary: rev,
+      popularity: pop,
+      badgeContext,
+      isBoughtTogether,
+    });
+
+    const enrichedCard: RecommendedProductCard = {
+      ...card,
+      recommendation_strategy: updatedStrategy,
+      recommendation_score: Number((card.recommendation_score + crossSellBoost).toFixed(2)),
+      smart_badge: smartBadge,
+      badge_label: smartBadge,
+    };
+
+    const trendingScore =
+      (pop?.orderCount || 0) * 12 +
+      (pop?.eventScore || 0) * 0.9 +
+      (rev && rev.count > 0 ? rev.avg * 5 + Math.min(12, rev.count * 2) : 0) +
+      (card.discount_percentage ? card.discount_percentage * 0.15 : 0);
+
+    return {
+      card: enrichedCard,
+      affinityScore: card.recommendation_score + crossSellBoost,
+      trendingScore,
+      createdMs: Number.isFinite(createdMs) ? createdMs : 0,
+      sellerKey: String(card.seller_id || card.brand || "zebalpha").toLowerCase(),
+      familyKey: String(card.category_id || fam || "general"),
+      isBoughtTogether,
+    };
+  });
+
+  const affinityQueue = [...entries].sort((a, b) => b.affinityScore - a.affinityScore);
+  const trendingQueue = [...entries].sort((a, b) => b.trendingScore - a.trendingScore);
+  const freshQueue = [...entries].sort((a, b) => b.createdMs - a.createdMs);
+
+  const hasWarmSignals = baseRanked.hasPersonalizationSignals || Boolean(seedProduct);
+  // 70% Affinity : 20% Trending : 10% Fresh on warm profile; Trending + Fresh lead on cold start
+  const slotPattern: Array<"A" | "T" | "F"> = hasWarmSignals
+    ? ["A", "A", "A", "T", "A", "A", "F", "A", "T", "A"]
+    : ["T", "T", "F", "T", "A", "T", "F", "T", "A", "T"];
+
+  const pickedIds = new Set<string>();
+  const finalFeed: FeedEntry[] = [];
+  const cursors = { A: 0, T: 0, F: 0 };
+
+  const getQueue = (slot: "A" | "T" | "F") =>
+    slot === "A" ? affinityQueue : slot === "T" ? trendingQueue : freshQueue;
+
+  const violatesAntiClumping = (candidate: FeedEntry): boolean => {
+    const len = finalFeed.length;
+    if (len < 2) return false;
+    const prev1 = finalFeed[len - 1];
+    const prev2 = finalFeed[len - 2];
+
+    const sameSellerRun =
+      candidate.sellerKey &&
+      prev1.sellerKey === candidate.sellerKey &&
+      prev2.sellerKey === candidate.sellerKey;
+
+    const sameFamilyRun =
+      !seedProduct &&
+      candidate.familyKey &&
+      prev1.familyKey === candidate.familyKey &&
+      prev2.familyKey === candidate.familyKey;
+
+    return Boolean(sameSellerRun || sameFamilyRun);
+  };
+
+  const pullNextFromQueue = (slot: "A" | "T" | "F"): FeedEntry | null => {
+    const queue = getQueue(slot);
+    // Advance cursor past already-picked items
+    while (cursors[slot] < queue.length && pickedIds.has(String(queue[cursors[slot]].card.id))) {
+      cursors[slot] += 1;
+    }
+    if (cursors[slot] >= queue.length) return null;
+
+    // Look ahead up to 8 unpicked items to respect anti-clumping diversity
+    let fallbackIdx = -1;
+    let scanned = 0;
+    for (let i = cursors[slot]; i < queue.length && scanned < 8; i++) {
+      const cand = queue[i];
+      if (pickedIds.has(String(cand.card.id))) continue;
+      if (fallbackIdx === -1) fallbackIdx = i;
+      scanned += 1;
+      if (!violatesAntiClumping(cand)) {
+        pickedIds.add(String(cand.card.id));
+        return cand;
+      }
+    }
+
+    if (fallbackIdx !== -1) {
+      const chosen = queue[fallbackIdx];
+      pickedIds.add(String(chosen.card.id));
+      return chosen;
+    }
+    return null;
+  };
+
+  let patternIdx = 0;
+  while (finalFeed.length < entries.length) {
+    const desiredSlot = slotPattern[patternIdx % slotPattern.length];
+    patternIdx += 1;
+
+    const candidate =
+      pullNextFromQueue(desiredSlot) ||
+      pullNextFromQueue("A") ||
+      pullNextFromQueue("T") ||
+      pullNextFromQueue("F");
+
+    if (!candidate) break;
+    finalFeed.push(candidate);
+  }
+
+  return {
+    items: finalFeed.map((e) => e.card),
+    personalized: hasWarmSignals,
+    totalEligible: finalFeed.length,
   };
 }

@@ -2,7 +2,18 @@
 
 import React, { useState, useMemo } from "react";
 import { ProductPackage } from "@/lib/types";
-import { Ruler, X, AlertTriangle, ShieldCheck } from "lucide-react";
+import { Ruler, X, AlertTriangle, ShieldCheck, Check } from "lucide-react";
+import { useOfficialTheme } from "@/lib/platform";
+
+export interface ColorGroupSwatchMeta {
+  colorName: string;
+  colorHex?: string;
+  thumbnail?: string;
+  isAvailable?: boolean;
+  basePrice?: number;
+  baseMrp?: number;
+  gallery?: string[];
+}
 
 interface PackageSelectionProps {
   packages: ProductPackage[];
@@ -11,6 +22,8 @@ interface PackageSelectionProps {
   selectedVariant: ProductPackage | null;
   onColorChange: (color: string) => void;
   onSizeSelect: (size: string) => void;
+  colorGroups?: ColorGroupSwatchMeta[];
+  fallbackImage?: string | null;
   sizeChart?: {
     unit?: "inches" | "cm";
     columns?: string[];
@@ -59,6 +72,8 @@ export function PackageSelection({
   selectedVariant,
   onColorChange,
   onSizeSelect,
+  colorGroups = [],
+  fallbackImage = null,
   sizeChart,
   validationError,
   displayPrice,
@@ -67,6 +82,7 @@ export function PackageSelection({
   inCartVariants = [],
   isFootwear = false,
 }: PackageSelectionProps) {
+  const isNativeApp = useOfficialTheme();
   const [showChartModal, setShowChartModal] = useState(false);
   const [activeUnit, setActiveUnit] = useState<"inches" | "cm">(
     sizeChart?.unit === "cm" ? "cm" : "inches"
@@ -464,18 +480,39 @@ export function PackageSelection({
             </div>
           </div>
 
-          {/* Clean Ecommerce Horizontal Color Selector */}
-          <div className="flex items-center gap-3 overflow-x-auto pb-2 pt-1 no-scrollbar scroll-smooth">
+          {/* Flipkart-Style Portrait Photo-Thumbnail Color Swatch Strip */}
+          <div className="flex items-start gap-2.5 sm:gap-3 overflow-x-auto pb-2 pt-1 no-scrollbar scroll-smooth">
             {availableColors.map((col) => {
               const isSelected = selectedColor.toLowerCase() === col.toLowerCase();
               const colorPackages = colorMap.get(col) || [];
               const firstPkg = colorPackages[0];
-              const colorThumbnail = firstPkg?.image_url || firstPkg?.gallery?.[0];
-              const isAnyInStock = colorPackages.some(
-                (p) => p.stock === undefined || Number(p.stock) > 0
+              const groupMatch = colorGroups.find(
+                (g) => g.colorName.toLowerCase() === col.toLowerCase()
               );
+              const colorThumbnail =
+                groupMatch?.thumbnail ||
+                groupMatch?.gallery?.[0] ||
+                firstPkg?.image_url ||
+                firstPkg?.gallery?.[0] ||
+                (defaultColorName && col.toLowerCase() === defaultColorName.toLowerCase()
+                  ? fallbackImage || undefined
+                  : undefined) ||
+                fallbackImage ||
+                undefined;
+
+              const isAnyInStock =
+                groupMatch?.isAvailable !== undefined
+                  ? groupMatch.isAvailable
+                  : colorPackages.some(
+                      (p) => p.stock === undefined || Number(p.stock) > 0
+                    );
+
               const colorCartQty = (inCartVariants || [])
-                .filter((it: any) => (it.selected_color || it.color || "").toLowerCase().trim() === col.toLowerCase().trim())
+                .filter(
+                  (it: any) =>
+                    (it.selected_color || it.color || "").toLowerCase().trim() ===
+                    col.toLowerCase().trim()
+                )
                 .reduce((acc: number, it: any) => acc + (it.quantity || 1), 0);
 
               return (
@@ -484,58 +521,91 @@ export function PackageSelection({
                   type="button"
                   disabled={!isAnyInStock}
                   onClick={() => onColorChange(col)}
-                  className={`group flex items-center gap-2.5 px-3 py-2 rounded-2xl border transition-all duration-200 shrink-0 cursor-pointer ${
-                    isSelected
-                      ? "border-white bg-zinc-900 text-white shadow-xl ring-1 ring-white/60 -translate-y-0.5"
-                      : isAnyInStock
-                      ? "border-zinc-800 bg-zinc-950/80 text-zinc-300 hover:border-zinc-700 hover:text-white"
-                      : "border-zinc-900 bg-zinc-950/40 text-zinc-600 opacity-45 cursor-not-allowed"
+                  className={`group flex flex-col items-center w-[68px] sm:w-[76px] shrink-0 transition-all duration-200 ${
+                    isAnyInStock ? "cursor-pointer" : "cursor-not-allowed opacity-55"
                   }`}
                   title={isAnyInStock ? `Select ${col}` : `${col} is Out of Stock`}
                 >
-                  {/* Small Product Thumbnail */}
-                  <div className="relative w-10 h-12 rounded-xl overflow-hidden bg-zinc-900 border border-zinc-800 shrink-0 flex items-center justify-center">
+                  {/* Portrait Photo Frame (64x80 mobile / 72x88 desktop) */}
+                  <div
+                    className={`relative w-16 h-20 sm:w-[72px] sm:h-[88px] rounded-xl overflow-hidden border-2 transition-all duration-200 flex items-center justify-center ${
+                      isSelected
+                        ? isNativeApp
+                          ? "border-[#14120F] ring-2 ring-[#D4A017]/55 shadow-[0_6px_16px_rgba(20,18,15,0.16)] -translate-y-0.5 bg-[#FFFDF8]"
+                          : "border-white ring-2 ring-white/45 shadow-xl -translate-y-0.5 bg-zinc-900"
+                        : isAnyInStock
+                        ? isNativeApp
+                          ? "border-[#E4D3A5] bg-[#FAF4E4] hover:border-[#B8860B]"
+                          : "border-zinc-800 bg-zinc-950 hover:border-zinc-600"
+                        : "border-zinc-800/60 bg-zinc-950/50"
+                    }`}
+                  >
                     {colorThumbnail ? (
                       <img
                         src={colorThumbnail}
-                        alt={`${col} variant preview`}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                        alt={`${col} color variant`}
+                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
                         loading="lazy"
                       />
                     ) : (
                       <span
-                        className="w-5 h-5 rounded-full"
-                        style={{ backgroundColor: COLOR_HEX_MAP[col.toLowerCase()] || "#27272a" }}
+                        className="w-7 h-7 rounded-full border border-white/20 shadow-inner"
+                        style={{
+                          backgroundColor:
+                            groupMatch?.colorHex ||
+                            COLOR_HEX_MAP[col.toLowerCase()] ||
+                            "#27272a",
+                        }}
                       />
                     )}
+
+                    {/* Active Checkmark Badge */}
+                    {isSelected && isAnyInStock && (
+                      <span
+                        data-photo-overlay="true"
+                        className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#14120F] text-white ring-1 ring-white shadow-sm"
+                      >
+                        <Check size={10} strokeWidth={3} />
+                      </span>
+                    )}
+
+                    {/* Cart Count Pill */}
+                    {colorCartQty > 0 && isAnyInStock && (
+                      <span
+                        data-photo-overlay="true"
+                        className="absolute bottom-1 inset-x-1 rounded bg-emerald-600/95 py-0.5 text-center text-[8px] font-black text-white shadow-sm"
+                      >
+                        {colorCartQty} in cart
+                      </span>
+                    )}
+
+                    {/* Out of Stock Overlay */}
                     {!isAnyInStock && (
-                      <div className="absolute inset-0 bg-black/80 flex items-center justify-center">
-                        <span className="text-[7px] font-black uppercase text-rose-300">OOS</span>
+                      <div
+                        data-photo-overlay="true"
+                        className="absolute inset-0 bg-black/65 flex items-end justify-center pb-1.5"
+                      >
+                        <span className="rounded bg-rose-600/95 px-1.5 py-0.5 text-[7.5px] font-extrabold uppercase tracking-tight text-white">
+                          Out of stock
+                        </span>
                       </div>
                     )}
                   </div>
 
-                  {/* Color Name + Clean State */}
-                  <div className="flex flex-col text-left pr-1">
-                    <span
-                      className={`text-xs capitalize font-bold ${
-                        isSelected ? "text-white font-black" : "text-zinc-300"
-                      }`}
-                    >
-                      {col}
-                    </span>
-                    {!isAnyInStock ? (
-                      <span className="text-[9px] font-bold text-rose-400 uppercase tracking-tight">
-                        Out of Stock
-                      </span>
-                    ) : colorCartQty > 0 ? (
-                      <span className="text-[9px] font-bold text-emerald-400">
-                        {colorCartQty} in Cart
-                      </span>
-                    ) : isSelected ? (
-                      <span className="text-[9px] font-bold text-emerald-400">Selected</span>
-                    ) : null}
-                  </div>
+                  {/* Color Label Underneath Card */}
+                  <span
+                    className={`mt-1.5 w-full truncate text-center text-[11px] capitalize leading-tight ${
+                      isSelected
+                        ? isNativeApp
+                          ? "font-black text-[#14120F]"
+                          : "font-black text-white"
+                        : isNativeApp
+                        ? "font-semibold text-[#5C4E36]"
+                        : "font-semibold text-zinc-400 group-hover:text-zinc-200"
+                    }`}
+                  >
+                    {col}
+                  </span>
                 </button>
               );
             })}

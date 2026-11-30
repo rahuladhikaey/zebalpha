@@ -1,10 +1,14 @@
 "use client";
 
 import { checkIsNativeApp } from "@/lib/platform";
+import { supabase } from "@/lib/supabaseClient";
 import type {
   RecommendationEventType,
   RecommendationPlatform,
+  RecommendationStrategy,
   RecommendationSurface,
+  RecommendedProductCard,
+  StillLookingCluster,
 } from "@/lib/recommendationScoring";
 
 const VISITOR_STORAGE_KEY = "zebalpha_visitor_id";
@@ -203,5 +207,156 @@ export async function mergeAnonymousRecommendationSession(accessToken?: string |
     notifyRecommendationListeners("session_merged");
   } catch {
     // Non-blocking login sync
+  }
+}
+
+export async function buildRecommendationActorHeaders(): Promise<{
+  sessionId: string;
+  platform: RecommendationPlatform;
+  headers: Record<string, string>;
+}> {
+  const sessionId = getOrCreateRecommendationSessionId();
+  const platform = getRecommendationPlatform();
+  const headers: Record<string, string> = {
+    "x-zebalpha-platform": platform,
+  };
+  if (sessionId) {
+    headers["x-zebalpha-session-id"] = sessionId;
+  }
+  try {
+    const { data } = await supabase.auth.getSession();
+    const token = data?.session?.access_token;
+    if (token) {
+      headers.Authorization = `Bearer ${token}`;
+    }
+  } catch {
+    // Anonymous visitor
+  }
+  return { sessionId, platform, headers };
+}
+
+export async function fetchStillLookingClusters(limit = 8): Promise<{
+  clusters: StillLookingCluster[];
+  personalized: boolean;
+}> {
+  if (typeof window === "undefined") {
+    return { clusters: [], personalized: false };
+  }
+  try {
+    const { sessionId, platform, headers } = await buildRecommendationActorHeaders();
+    const qs = new URLSearchParams({
+      limit: String(limit),
+      platform,
+    });
+    if (sessionId) qs.set("sessionId", sessionId);
+
+    const res = await fetch(`/api/recommendations/still-looking?${qs.toString()}`, {
+      headers,
+      cache: "no-store",
+    });
+    if (!res.ok) return { clusters: [], personalized: false };
+    const json = await res.json();
+    return {
+      clusters: Array.isArray(json?.clusters) ? json.clusters : [],
+      personalized: Boolean(json?.personalized),
+    };
+  } catch {
+    return { clusters: [], personalized: false };
+  }
+}
+
+export async function fetchForYouRecommendations(params?: {
+  page?: number;
+  limit?: number;
+  excludeIds?: string[];
+}): Promise<{
+  items: RecommendedProductCard[];
+  total: number;
+  hasMore: boolean;
+  strategy: RecommendationStrategy;
+  personalized: boolean;
+}> {
+  if (typeof window === "undefined") {
+    return { items: [], total: 0, hasMore: false, strategy: "trending_fallback", personalized: false };
+  }
+  try {
+    const { sessionId, platform, headers } = await buildRecommendationActorHeaders();
+    const qs = new URLSearchParams({
+      page: String(params?.page ?? 1),
+      limit: String(params?.limit ?? 6),
+      platform,
+    });
+    if (sessionId) qs.set("sessionId", sessionId);
+    if (params?.excludeIds && params.excludeIds.length > 0) {
+      qs.set("exclude", params.excludeIds.slice(0, 12).join(","));
+    }
+
+    const res = await fetch(`/api/recommendations/for-you?${qs.toString()}`, {
+      headers,
+      cache: "no-store",
+    });
+    if (!res.ok) {
+      return { items: [], total: 0, hasMore: false, strategy: "trending_fallback", personalized: false };
+    }
+    const json = await res.json();
+    return {
+      items: Array.isArray(json?.items) ? json.items : [],
+      total: Number(json?.total || 0),
+      hasMore: Boolean(json?.hasMore),
+      strategy: json?.strategy || "trending_fallback",
+      personalized: Boolean(json?.personalized),
+    };
+  } catch {
+    return { items: [], total: 0, hasMore: false, strategy: "trending_fallback", personalized: false };
+  }
+}
+
+export async function fetchPersonalizedFeedPage(params?: {
+  page?: number;
+  limit?: number;
+  brandFilter?: string;
+  seedProductId?: string | number | null;
+  excludeIds?: string[];
+}): Promise<{
+  items: RecommendedProductCard[];
+  total: number;
+  hasMore: boolean;
+  personalized: boolean;
+}> {
+  if (typeof window === "undefined") {
+    return { items: [], total: 0, hasMore: false, personalized: false };
+  }
+  try {
+    const { sessionId, platform, headers } = await buildRecommendationActorHeaders();
+    const qs = new URLSearchParams({
+      page: String(params?.page ?? 1),
+      limit: String(params?.limit ?? 20),
+      platform,
+    });
+    if (sessionId) qs.set("sessionId", sessionId);
+    if (params?.brandFilter) qs.set("brand", params.brandFilter);
+    if (params?.seedProductId != null && String(params.seedProductId).trim()) {
+      qs.set("seedProductId", String(params.seedProductId).trim());
+    }
+    if (params?.excludeIds && params.excludeIds.length > 0) {
+      qs.set("exclude", params.excludeIds.slice(0, 12).join(","));
+    }
+
+    const res = await fetch(`/api/recommendations/feed?${qs.toString()}`, {
+      headers,
+      cache: "no-store",
+    });
+    if (!res.ok) {
+      return { items: [], total: 0, hasMore: false, personalized: false };
+    }
+    const json = await res.json();
+    return {
+      items: Array.isArray(json?.items) ? json.items : [],
+      total: Number(json?.total || 0),
+      hasMore: Boolean(json?.hasMore),
+      personalized: Boolean(json?.personalized),
+    };
+  } catch {
+    return { items: [], total: 0, hasMore: false, personalized: false };
   }
 }

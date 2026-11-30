@@ -14,6 +14,7 @@ import { useFirstOrderOffer } from "@/hooks/useFirstOrderOffer";
 import Link from "next/link";
 import ProductImageCarousel from "@/components/ProductImageCarousel";
 import { PackageSelection } from "@/components/PackageSelection";
+import { PdpStickyTopSummary } from "@/components/pdp/PdpStickyTopSummary";
 import { normalizeProductImages, isDeadLegacySupabaseImage } from "@/lib/productImageUtils";
 import { VirtualTryOnButton } from "@/components/vto/VirtualTryOnButton";
 
@@ -900,6 +901,17 @@ export default function ProductDetailTemplate({
 
   return (
     <div className="bg-black text-white relative">
+      <PdpStickyTopSummary
+        productName={product.name}
+        thumbnailUrl={primaryHeroImage}
+        selectedColor={selectedColor}
+        displayPrice={displayPrice}
+        displayMrp={displayMrp}
+        hasDiscount={Boolean(hasDiscount)}
+        discountPercent={discountPercent}
+        hasVariants={hasVariants}
+      />
+
       <RealVideoProofModal
         isOpen={videoProofOpen}
         onClose={() => setVideoProofOpen(false)}
@@ -1316,6 +1328,8 @@ export default function ProductDetailTemplate({
                 selectedVariant={selectedVariant}
                 onColorChange={handleColorChange}
                 onSizeSelect={handleSizeSelect}
+                colorGroups={colorGroups}
+                fallbackImage={primaryHeroImage}
                 defaultColorName={defaultColorName}
                 sizeChart={(product.specifications as any)?.size_chart}
                 validationError={validationError}
