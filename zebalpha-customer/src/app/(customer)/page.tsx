@@ -292,7 +292,7 @@ export default async function HomePage(props: {
           backgroundColor: activeDemsExperience?.themeTokens?.backgroundColor || "var(--dems-bg, #FFFFFF)",
           color: activeDemsExperience?.themeTokens?.primaryText || "var(--dems-text-primary, #111111)",
         }}
-        className="min-h-screen selection:bg-[#F5B922]/30 selection:text-[#111111] overflow-x-clip"
+        className="min-h-screen selection:bg-[#1A63F5]/30 selection:text-[#111111] overflow-x-clip"
       >
         {/* P0 IMMEDIATE: Header + Sticky Search & Category Navigation Bar */}
         <Header title="ZebAlpha" subtitle="CLOTHING FOR THE CULTURE ✦" />

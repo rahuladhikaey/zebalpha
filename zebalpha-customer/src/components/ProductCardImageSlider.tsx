@@ -32,7 +32,7 @@ export function ProductCardImageSlider({
   const t = experience.themeTokens;
   const isWhiteBadge =
     (t.discountBadgeColor || "").toUpperCase() === "#FFFFFF" ||
-    (t.discountBadgeColor || "").toUpperCase() === "#FFFDF8";
+    (t.discountBadgeColor || "").toUpperCase() === "#FFFFFF";
   // Normalize image list (remove empty/null strings and duplicates)
   const validImages = Array.from(
     new Set(images.filter((img) => img && typeof img === "string" && img.trim().length > 0))

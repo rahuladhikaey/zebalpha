@@ -25,10 +25,10 @@ type HeaderProps = {
 };
 
 const GOLD_ICON_BTN_CLASS =
-  "flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-b from-[#1c160d] to-[#0c0905] border border-amber-500/40 text-amber-400 hover:text-amber-300 hover:border-amber-400/70 active:scale-95 transition-all shadow-[0_4px_14px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(253,230,138,0.22)] cursor-pointer";
+  "flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-b from-[#1D4ED8] to-[#1D4ED8] border border-amber-500/40 text-amber-400 hover:text-amber-300 hover:border-amber-400/70 active:scale-95 transition-all shadow-[0_4px_14px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(253,230,138,0.22)] cursor-pointer";
 
 const GOLD_WEB_BTN_CLASS =
-  "relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-b from-[#1c160d] to-[#0c0905] border border-amber-500/40 text-amber-400 hover:text-amber-300 hover:border-amber-400/70 transition-all active:scale-95 cursor-pointer shadow-[0_4px_14px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(253,230,138,0.2)]";
+  "relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-b from-[#1D4ED8] to-[#1D4ED8] border border-amber-500/40 text-amber-400 hover:text-amber-300 hover:border-amber-400/70 transition-all active:scale-95 cursor-pointer shadow-[0_4px_14px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(253,230,138,0.2)]";
 
 const CREAM_GOLD_ICON_BTN_CLASS =
   "flex h-10 w-10 items-center justify-center rounded-2xl bg-white/95 border border-[#BAE0FF] text-[#0B1F3A] hover:border-[#38BDF8] hover:bg-white active:scale-95 transition-all shadow-[0_3px_10px_rgba(14,116,194,0.12),inset_0_1px_0_rgba(255,255,255,0.98)] cursor-pointer";
@@ -191,13 +191,13 @@ function HeaderBrandLogo({
       <div
         className={`relative rounded-full p-[2px] transition-all shrink-0 ${
           lightTheme
-            ? "bg-gradient-to-b from-[#FFF3C4] via-[#D4AF37] to-[#9A6B06] shadow-[0_3px_12px_rgba(180,130,20,0.28)]"
+            ? "bg-gradient-to-b from-[#E0F2FE] via-[#1A63F5] to-[#1D4ED8] shadow-[0_3px_12px_rgba(26,99,245,0.28)]"
             : "bg-gradient-to-b from-amber-200 via-amber-400 to-amber-700 shadow-[0_0_18px_rgba(245,158,11,0.45)] group-hover:shadow-[0_0_24px_rgba(251,191,36,0.65)]"
         } ${compact ? "h-9 w-9 sm:h-10 sm:w-10" : "h-10 w-10 md:h-11 md:w-11"}`}
       >
         <div
           className={`h-full w-full rounded-full overflow-hidden p-[1.5px] ${
-            lightTheme ? "bg-[#111111] ring-1 ring-[#FFE89C]" : "bg-black ring-1 ring-amber-300/60"
+            lightTheme ? "bg-[#111111] ring-1 ring-[#BAE6FD]" : "bg-black ring-1 ring-amber-300/60"
           }`}
         >
           <img
@@ -323,19 +323,19 @@ export function Header({
   const headerIconBtnStyle: React.CSSProperties | undefined = isFestivalOverride
     ? {
         backgroundImage: "none",
-        backgroundColor: t.secondaryButtonBg || t.surfaceColor || "#FFFDF7",
-        borderColor: t.borderColor || "#DFBC5E",
-        color: t.secondaryButtonText || t.primaryText || "#14120F",
+        backgroundColor: t.secondaryButtonBg || t.surfaceColor || "#FFFFFF",
+        borderColor: t.borderColor || "#BAE6FD",
+        color: t.secondaryButtonText || t.primaryText || "#0B1F3A",
       }
     : undefined;
   const headerIconTextStyle: React.CSSProperties | undefined = isFestivalOverride
-    ? { color: t.secondaryButtonText || t.primaryText || "#14120F" }
+    ? { color: t.secondaryButtonText || t.primaryText || "#0B1F3A" }
     : undefined;
   const headerBadgeStyle: React.CSSProperties | undefined = isFestivalOverride
     ? {
         backgroundImage: "none",
-        backgroundColor: t.accentColor || t.primaryButtonBg,
-        color: t.primaryButtonText || "#14120F",
+        backgroundColor: t.accentColor || t.primaryButtonBg || "#1A63F5",
+        color: t.primaryButtonText || "#FFFFFF",
       }
     : undefined;
   const isHome = pathname === "/";
@@ -356,7 +356,11 @@ export function Header({
         >
           <Heart className="h-[19px] w-[19px] stroke-[2.15] text-[#0B1F3A]" />
           {wishlistCount > 0 && (
-            <span className="absolute -top-1 -right-1 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-gradient-to-br from-[#FDE047] via-[#EAB308] to-[#B45309] px-1 text-[9px] font-black leading-none text-[#111111] ring-1 ring-white shadow-sm">
+            <span
+              data-photo-overlay="true"
+              style={{ color: "#FFFFFF" }}
+              className="absolute -top-1 -right-1 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-gradient-to-br from-[#2563EB] to-[#1A63F5] px-1 text-[9px] font-black leading-none text-white ring-1 ring-white shadow-sm"
+            >
               {wishlistCount > 99 ? "99+" : wishlistCount}
             </span>
           )}
@@ -366,7 +370,7 @@ export function Header({
           aria-label={`Super Coins (${superCoins})`}
           className="flex h-10 items-center justify-center gap-1 rounded-2xl bg-white/95 border border-[#BAE0FF] px-2.5 text-[#0B1F3A] hover:border-[#38BDF8] hover:bg-white active:scale-95 transition-all shadow-[0_3px_10px_rgba(14,116,194,0.12),inset_0_1px_0_rgba(255,255,255,0.98)] cursor-pointer shrink-0"
         >
-          <Coins className="h-[17px] w-[17px] stroke-[2.2] text-[#D97706] shrink-0" />
+          <Coins className="h-[17px] w-[17px] stroke-[2.2] text-[#1A63F5] shrink-0" />
           <span className="text-xs font-black tracking-tight text-[#0B1F3A] leading-none">
             {superCoins}
           </span>
@@ -378,7 +382,11 @@ export function Header({
         >
           <ShoppingCart className="h-[19px] w-[19px] stroke-[2.15] text-[#0B1F3A]" />
           {totalItems > 0 && (
-            <span className="absolute -top-1 -right-1 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-gradient-to-br from-[#FDE047] via-[#EAB308] to-[#B45309] px-1 text-[9px] font-black leading-none text-[#111111] ring-1 ring-white shadow-sm">
+            <span
+              data-photo-overlay="true"
+              style={{ color: "#FFFFFF" }}
+              className="absolute -top-1 -right-1 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-gradient-to-br from-[#2563EB] to-[#1A63F5] px-1 text-[9px] font-black leading-none text-white ring-1 ring-white shadow-sm"
+            >
               {totalItems > 99 ? "99+" : totalItems}
             </span>
           )}
@@ -589,8 +597,9 @@ export function Header({
               <Heart style={headerIconTextStyle} className="h-[18px] w-[18px] stroke-[2.15] text-[#14120F]" />
               {wishlistCount > 0 && (
                 <span
-                  style={headerBadgeStyle}
-                  className="absolute -top-1 -right-1 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-gradient-to-br from-[#FDE047] via-[#EAB308] to-[#B45309] px-1 text-[9px] font-black leading-none text-[#111111] ring-1 ring-[#FCF9F2] shadow-sm"
+                  data-photo-overlay="true"
+                  style={headerBadgeStyle || { color: "#FFFFFF" }}
+                  className="absolute -top-1 -right-1 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-gradient-to-br from-[#2563EB] to-[#1A63F5] px-1 text-[9px] font-black leading-none text-white ring-1 ring-white shadow-sm"
                 >
                   {wishlistCount > 99 ? "99+" : wishlistCount}
                 </span>
@@ -604,9 +613,13 @@ export function Header({
               className={`relative ${CREAM_GOLD_ICON_BTN_CLASS}`}
               aria-label="View Shopping Cart"
             >
-              <ShoppingBag style={headerIconTextStyle} className="h-[18px] w-[18px] stroke-[2.15] text-[#14120F]" />
+              <ShoppingBag style={headerIconTextStyle} className="h-[18px] w-[18px] stroke-[2.15] text-[#0B1F3A]" />
               {totalItems > 0 && (
-                <span className="absolute -top-1 -right-1 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-gradient-to-br from-[#FDE047] via-[#EAB308] to-[#B45309] px-1 text-[9px] font-black leading-none text-[#111111] ring-1 ring-[#FCF9F2] shadow-sm">
+                <span
+                  data-photo-overlay="true"
+                  style={{ color: "#FFFFFF" }}
+                  className="absolute -top-1 -right-1 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-gradient-to-br from-[#2563EB] to-[#1A63F5] px-1 text-[9px] font-black leading-none text-white ring-1 ring-white shadow-sm"
+                >
                   {totalItems > 99 ? "99+" : totalItems}
                 </span>
               )}

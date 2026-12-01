@@ -53,26 +53,26 @@ export function EditorialCard({
         draggable={false}
         className={`group relative flex flex-col w-[168px] sm:w-[205px] md:w-[235px] lg:w-[256px] rounded-2xl overflow-hidden transition-all duration-300 ${
           isNativeApp
-            ? "bg-[#FFFDF7] border border-[#E4C988] shadow-[0_8px_22px_rgba(160,115,20,0.14)] hover:border-[#C28D12]"
+            ? "bg-[#FFFFFF] border border-[#BAE6FD] shadow-[0_8px_22px_rgba(26,99,245,0.14)] hover:border-[#1A63F5]"
             : "bg-neutral-950 border border-white/10 shadow-2xl hover:border-amber-400/50"
         }`}
       >
         {/* Uniform 1:1 Artwork Showcase Stage — zero awkward cropping across square, portrait & tote artworks */}
         <div
           className={`relative w-full aspect-square overflow-hidden ${
-            isNativeApp ? "bg-[#F6EED9]" : "bg-neutral-900"
+            isNativeApp ? "bg-[#E0F2FE]" : "bg-neutral-900"
           }`}
         >
           {/* Loading Skeleton */}
           {!imageLoaded && (
             <div
               className={`absolute inset-0 z-20 animate-pulse flex items-center justify-center ${
-                isNativeApp ? "bg-[#FAF2DE]" : "bg-neutral-900"
+                isNativeApp ? "bg-[#EFF8FF]" : "bg-neutral-900"
               }`}
             >
               <span
                 className={`text-[9px] font-mono tracking-widest uppercase ${
-                  isNativeApp ? "text-[#9A6503]" : "text-neutral-600"
+                  isNativeApp ? "text-[#1A63F5]" : "text-neutral-600"
                 }`}
               >
                 CUSTOM STUDIO
@@ -125,7 +125,7 @@ export function EditorialCard({
         <div
           className={`px-2.5 py-2 sm:px-3 sm:py-2.5 h-[66px] sm:h-[74px] flex flex-col justify-center text-left border-t ${
             isNativeApp
-              ? "bg-[#FFFDF7] border-[#EFE2BE]"
+              ? "bg-[#FFFFFF] border-[#BAE6FD]"
               : "bg-neutral-950 border-white/10"
           }`}
         >
@@ -138,7 +138,7 @@ export function EditorialCard({
             return (
               <span
                 className={`text-[8px] sm:text-[9px] font-extrabold uppercase tracking-widest truncate ${
-                  isNativeApp ? "text-[#9A6503]" : "text-amber-400/90 group-hover:text-amber-300"
+                  isNativeApp ? "text-[#1A63F5]" : "text-amber-400/90 group-hover:text-amber-300"
                 }`}
               >
                 {displayCategory}
@@ -155,7 +155,7 @@ export function EditorialCard({
           </h3>
           <span
             className={`text-[9px] sm:text-[10px] font-bold pt-0.5 truncate ${
-              isNativeApp ? "text-[#B87D0B]" : "text-amber-300/90"
+              isNativeApp ? "text-[#475569]" : "text-amber-300/90"
             }`}
           >
             Tap to customize →

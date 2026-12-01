@@ -93,7 +93,7 @@ export function PdpStickyTopSummary({
       style={{ top: `${topOffset}px` }}
       className={`fixed inset-x-0 z-40 border-b backdrop-blur-xl transition-all duration-200 animate-in fade-in slide-in-from-top-1 ${
         isNativeApp
-          ? "bg-[#FFFDF8]/95 border-[#E5CFA0] text-[#14120F] shadow-[0_6px_18px_rgba(20,18,15,0.08)]"
+          ? "bg-[#FFFFFF]/95 border-[#BAE6FD] text-[#14120F] shadow-[0_6px_18px_rgba(20,18,15,0.08)]"
           : "bg-zinc-950/92 border-zinc-800 text-white shadow-[0_8px_24px_rgba(0,0,0,0.55)]"
       }`}
     >
@@ -110,7 +110,7 @@ export function PdpStickyTopSummary({
         <div className="flex items-center gap-2.5 min-w-0 flex-1">
           <div
             className={`relative h-10 w-8.5 shrink-0 overflow-hidden rounded-lg border ${
-              isNativeApp ? "border-[#E3CE9B] bg-[#FAF3E0]" : "border-zinc-800 bg-zinc-900"
+              isNativeApp ? "border-[#BAE6FD] bg-[#F0F9FF]" : "border-zinc-800 bg-zinc-900"
             }`}
           >
             <img
@@ -130,7 +130,7 @@ export function PdpStickyTopSummary({
             {selectedColor && selectedColor !== "Default" && selectedColor !== "Standard" && (
               <p
                 className={`truncate text-[10px] font-semibold capitalize ${
-                  isNativeApp ? "text-[#7A6848]" : "text-zinc-400"
+                  isNativeApp ? "text-[#475569]" : "text-zinc-400"
                 }`}
               >
                 Color: {selectedColor}
@@ -154,7 +154,7 @@ export function PdpStickyTopSummary({
           {hasDiscount && displayMrp && (
             <span
               className={`hidden xs:inline text-[11px] font-semibold line-through ${
-                isNativeApp ? "text-[#8A7D65]" : "text-zinc-500"
+                isNativeApp ? "text-[#475569]" : "text-zinc-500"
               }`}
             >
               ₹{displayMrp.toLocaleString("en-IN")}

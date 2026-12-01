@@ -57,7 +57,7 @@ export function FlashDealStripSection({
   const t = experience.themeTokens;
   const isLightBtnText =
     (t.primaryButtonText || "").toUpperCase() === "#FFFFFF" ||
-    (t.primaryButtonText || "").toUpperCase() === "#FFFDF8";
+    (t.primaryButtonText || "").toUpperCase() === "#FFFFFF";
   const [countdown, setCountdown] = useState(() => computeCountdown(endsAt));
 
   useEffect(() => {
@@ -106,12 +106,12 @@ export function FlashDealStripSection({
         }
         className={`overflow-hidden rounded-3xl border p-4 sm:p-6 shadow-xl ${
           isNativeApp
-            ? "border-[#E4C57A] bg-gradient-to-br from-[#FFFDF8] via-[#FFF6D6] to-[#FDE7A1]/65 shadow-[0_14px_34px_-12px_rgba(180,125,15,0.22)]"
-            : "border-amber-500/35 bg-gradient-to-br from-zinc-950 via-[#151006] to-zinc-950"
+            ? "border-[#93C5FD] bg-gradient-to-br from-[#FFFFFF] via-[#EFF6FF] to-[#BAE6FD]/65 shadow-[0_14px_34px_-12px_rgba(180,125,15,0.22)]"
+            : "border-amber-500/35 bg-gradient-to-br from-zinc-950 via-[#1D4ED8] to-zinc-950"
         }`}
       >
         {/* Top Header Row + Live Countdown Timer */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#EAD296]/70">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#BAE6FD]/70">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
               <span
@@ -127,8 +127,8 @@ export function FlashDealStripSection({
                   data-photo-overlay="true"
                   className="inline-flex items-center gap-1.5 rounded-full bg-[#14120F] px-3 py-1 text-[11px] font-black text-white shadow-sm"
                 >
-                  <Clock size={12} className="text-[#F5B922]" />
-                  <span className="text-[10px] uppercase tracking-wider text-[#FDE68A]">Ends in</span>
+                  <Clock size={12} className="text-[#1A63F5]" />
+                  <span className="text-[10px] uppercase tracking-wider text-[#BAE6FD]">Ends in</span>
                   <span className="font-mono tracking-tight text-white">
                     {countdown.hours}h : {countdown.mins}m : {countdown.secs}s
                   </span>
@@ -146,7 +146,7 @@ export function FlashDealStripSection({
             {subtitle && (
               <p
                 className={`text-xs font-medium ${
-                  isNativeApp ? "text-[#5C4E35]" : "text-zinc-300"
+                  isNativeApp ? "text-[#475569]" : "text-zinc-300"
                 }`}
               >
                 {subtitle}
@@ -168,7 +168,7 @@ export function FlashDealStripSection({
             }
             className={`inline-flex items-center gap-1.5 self-start sm:self-center rounded-full px-4 py-2 text-xs font-black uppercase tracking-wider transition-all active:scale-95 shrink-0 ${
               isNativeApp
-                ? "bg-gradient-to-r from-[#FCE38A] via-[#F5B922] to-[#D49014] text-[#14120F] border border-[#DFAA30] shadow-sm"
+                ? "bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white border border-[#1A63F5] shadow-sm"
                 : "bg-amber-400 text-black hover:bg-amber-300"
             }`}
           >
@@ -193,11 +193,11 @@ export function FlashDealStripSection({
                 href={`/products/${product.id}`}
                 className={`group relative flex w-[148px] sm:w-[176px] shrink-0 flex-col overflow-hidden rounded-2xl border p-2 transition-all duration-200 hover:-translate-y-0.5 ${
                   isNativeApp
-                    ? "border-[#EAD296] bg-white shadow-[0_6px_16px_rgba(166,124,28,0.12)] hover:border-[#C68A12]"
+                    ? "border-[#BAE6FD] bg-white shadow-[0_6px_16px_rgba(26,99,245,0.12)] hover:border-[#1A63F5]"
                     : "border-zinc-800 bg-zinc-900/90 hover:border-amber-400/50"
                 }`}
               >
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#FAF3E1]">
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#EFF8FF]">
                   <img
                     src={imgSrc}
                     alt={product.name}
@@ -217,7 +217,7 @@ export function FlashDealStripSection({
                 <div className="mt-2 flex flex-1 flex-col px-0.5">
                   <span
                     className={`text-[9px] font-black uppercase tracking-wider truncate ${
-                      isNativeApp ? "text-[#9A6503]" : "text-amber-400"
+                      isNativeApp ? "text-[#1A63F5]" : "text-amber-400"
                     }`}
                   >
                     {product.brand || "ZebAlpha"}
@@ -241,7 +241,7 @@ export function FlashDealStripSection({
                     {hasDiscount && mrp && (
                       <span
                         className={`text-[10px] font-semibold line-through ${
-                          isNativeApp ? "text-[#8A7A5E]" : "text-zinc-500"
+                          isNativeApp ? "text-[#475569]" : "text-zinc-500"
                         }`}
                       >
                         ₹{mrp.toLocaleString("en-IN")}

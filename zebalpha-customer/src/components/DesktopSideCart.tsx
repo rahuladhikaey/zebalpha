@@ -15,7 +15,7 @@ export default function DesktopSideCart() {
   const t = experience.themeTokens;
   const isLightBtnText =
     (t.primaryButtonText || "").toUpperCase() === "#FFFFFF" ||
-    (t.primaryButtonText || "").toUpperCase() === "#FFFDF8";
+    (t.primaryButtonText || "").toUpperCase() === "#FFFFFF";
   
   const [billingSettings, setBillingSettings] = useState({
     deliveryFee: 0,
@@ -93,53 +93,53 @@ export default function DesktopSideCart() {
   const amountToFreeDelivery = billingSettings.freeDeliveryThreshold > 0 ? Math.max(0, billingSettings.freeDeliveryThreshold - discountedSubtotal) : 0;
 
   return (
-    <aside className="hidden lg:flex w-96 xl:w-[400px] shrink-0 border-l border-[#E4C988] bg-[#FFFDF8] text-[#14120F] flex-col h-full sticky top-0 overflow-hidden shadow-[0_0_32px_rgba(166,124,28,0.1)]">
+    <aside className="hidden lg:flex w-96 xl:w-[400px] shrink-0 border-l border-[#BAE6FD] bg-[#FFFFFF] text-[#14120F] flex-col h-full sticky top-0 overflow-hidden shadow-[0_0_32px_rgba(26,99,245,0.1)]">
       {/* Header */}
-      <div className="bg-[#FAF2DC] px-6 py-5 border-b border-[#E4C988] shrink-0">
+      <div className="bg-[#F0F9FF] px-6 py-5 border-b border-[#BAE6FD] shrink-0">
         <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-full bg-[#FFFDF8] flex items-center justify-center text-[#9A6503] border border-[#DFBE6F] shadow-sm">
+          <div className="h-10 w-10 rounded-full bg-[#FFFFFF] flex items-center justify-center text-[#1A63F5] border border-[#93C5FD] shadow-sm">
             <ShoppingBag size={20} />
           </div>
           <div>
             <h2 className="text-lg font-black text-[#14120F] tracking-tight">Your Cart</h2>
-            <p className="text-xs font-bold text-[#6E624D]">{totalItems} {totalItems === 1 ? 'item' : 'items'}</p>
+            <p className="text-xs font-bold text-[#475569]">{totalItems} {totalItems === 1 ? 'item' : 'items'}</p>
           </div>
         </div>
       </div>
 
       {/* Scrollable Content */}
-      <div className="flex-1 overflow-y-auto no-scrollbar p-6 space-y-6 bg-[#FCF9F2]">
+      <div className="flex-1 overflow-y-auto no-scrollbar p-6 space-y-6 bg-[#FFFFFF]">
         
         {/* Delivery Estimate */}
-        <div className="bg-[#FFFDF8] rounded-2xl p-4 flex items-center gap-4 border border-[#E7CF94] shadow-sm">
-          <div className="h-10 w-10 rounded-xl bg-[#FAF2DC] border border-[#E4C988] flex items-center justify-center shrink-0 text-[#9A6503]">
-            <Zap size={20} className="text-[#9A6503]" />
+        <div className="bg-[#FFFFFF] rounded-2xl p-4 flex items-center gap-4 border border-[#BAE6FD] shadow-sm">
+          <div className="h-10 w-10 rounded-xl bg-[#F0F9FF] border border-[#BAE6FD] flex items-center justify-center shrink-0 text-[#1A63F5]">
+            <Zap size={20} className="text-[#1A63F5]" />
           </div>
           <div>
             <h3 className="text-sm font-black text-[#14120F] tracking-tight">Express Pan-India Shipping</h3>
-            <p className="text-[11px] font-bold text-[#6E624D] mt-0.5">Dispatched within 24-48 hours</p>
+            <p className="text-[11px] font-bold text-[#475569] mt-0.5">Dispatched within 24-48 hours</p>
           </div>
         </div>
 
         {/* Cart Items */}
-        <div className="bg-[#FFFDF8] rounded-3xl p-5 border border-[#E7CF94] shadow-sm">
+        <div className="bg-[#FFFFFF] rounded-3xl p-5 border border-[#BAE6FD] shadow-sm">
           <div className="space-y-5">
             {cart.map(item => (
               <div key={item.id} className="flex gap-4 items-center">
-                <div className="h-16 w-16 rounded-2xl bg-[#FAF2DC] border border-[#E4C988] overflow-hidden shrink-0">
+                <div className="h-16 w-16 rounded-2xl bg-[#F0F9FF] border border-[#BAE6FD] overflow-hidden shrink-0">
                   {item.images && item.images.length > 0 ? (
                     <img src={item.images[0]} alt={item.name} className="h-full w-full object-cover" />
                   ) : (
-                    <div className="h-full w-full flex items-center justify-center text-[#8A7754]">🛒</div>
+                    <div className="h-full w-full flex items-center justify-center text-[#475569]">🛒</div>
                   )}
                 </div>
                 
                 <div className="flex-1 min-w-0">
                   <h4 className="text-sm font-black text-[#14120F] truncate">{item.name}</h4>
-                  <p className="text-xs font-bold text-[#6E624D] mt-0.5">₹{item.price}</p>
+                  <p className="text-xs font-bold text-[#475569] mt-0.5">₹{item.price}</p>
                 </div>
 
-                <div className="flex items-center gap-2 bg-[#FAF2DC] px-2 py-1.5 rounded-xl border border-[#DFBE6F] shrink-0">
+                <div className="flex items-center gap-2 bg-[#F0F9FF] px-2 py-1.5 rounded-xl border border-[#93C5FD] shrink-0">
                   <button 
                     onClick={() => {
                       if (item.quantity > 1) {
@@ -148,14 +148,14 @@ export default function DesktopSideCart() {
                         removeFromCart(item.id);
                       }
                     }}
-                    className="h-6 w-6 rounded-lg bg-[#FFFDF8] border border-[#E4C988] flex items-center justify-center text-[#14120F] hover:bg-[#F3E2B3] transition-colors cursor-pointer"
+                    className="h-6 w-6 rounded-lg bg-[#FFFFFF] border border-[#BAE6FD] flex items-center justify-center text-[#14120F] hover:bg-[#BAE6FD] transition-colors cursor-pointer"
                   >
                     <Minus size={14} />
                   </button>
                   <span className="text-xs font-black w-4 text-center text-[#14120F]">{item.quantity}</span>
                   <button 
                     onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                    className="h-6 w-6 rounded-lg bg-[#FFFDF8] border border-[#E4C988] flex items-center justify-center text-[#14120F] hover:bg-[#F3E2B3] transition-colors cursor-pointer"
+                    className="h-6 w-6 rounded-lg bg-[#FFFFFF] border border-[#BAE6FD] flex items-center justify-center text-[#14120F] hover:bg-[#BAE6FD] transition-colors cursor-pointer"
                   >
                     <Plus size={14} />
                   </button>
@@ -166,13 +166,13 @@ export default function DesktopSideCart() {
         </div>
 
         {/* Billing Details */}
-        <div className="bg-[#FFFDF8] rounded-3xl p-5 border border-[#E7CF94] shadow-sm">
+        <div className="bg-[#FFFFFF] rounded-3xl p-5 border border-[#BAE6FD] shadow-sm">
           <h3 className="text-sm font-black text-[#14120F] tracking-tight mb-4">Bill Summary</h3>
           
           <div className="space-y-3">
             <div className="flex items-center justify-between text-sm">
-              <span className="font-bold text-[#6E624D]">Item Total</span>
-              <span className={`font-black ${offerApplied ? 'text-[#8C7B5B] line-through' : 'text-[#14120F]'}`}>₹{totalValue}</span>
+              <span className="font-bold text-[#475569]">Item Total</span>
+              <span className={`font-black ${offerApplied ? 'text-[#475569] line-through' : 'text-[#14120F]'}`}>₹{totalValue}</span>
             </div>
             
             {offerApplied && cartOffer && (
@@ -185,11 +185,11 @@ export default function DesktopSideCart() {
             )}
             
             <div className="flex items-center justify-between text-sm">
-              <span className="font-bold text-[#6E624D]">Delivery</span>
+              <span className="font-bold text-[#475569]">Delivery</span>
               <div className="flex items-center gap-2">
                 {deliveryCost === 0 ? (
                   <>
-                    <span className="text-[#8C7B5B] line-through font-bold text-xs">₹{billingSettings.deliveryFee}</span>
+                    <span className="text-[#475569] line-through font-bold text-xs">₹{billingSettings.deliveryFee}</span>
                     <span className="font-black text-emerald-700">FREE</span>
                   </>
                 ) : (
@@ -199,15 +199,15 @@ export default function DesktopSideCart() {
             </div>
             
             {amountToFreeDelivery > 0 && (
-              <div className="bg-[#FAF2DC] p-2.5 rounded-xl border border-[#E4C988]">
-                <p className="text-[10px] font-bold text-[#4A3E2A] leading-tight">
+              <div className="bg-[#F0F9FF] p-2.5 rounded-xl border border-[#BAE6FD]">
+                <p className="text-[10px] font-bold text-[#0B1F3A] leading-tight">
                   Add <span className="text-[#14120F] font-black">₹{amountToFreeDelivery}</span> more for <strong className="text-[#14120F]">Free Delivery</strong>
                 </p>
               </div>
             )}
 
             <div className="flex items-center justify-between text-sm">
-              <span className="font-bold text-[#6E624D]">Handling Fee</span>
+              <span className="font-bold text-[#475569]">Handling Fee</span>
               <div className="flex items-center gap-2">
                 {billingSettings.packagingFee === 0 ? (
                   <span className="font-black text-emerald-700">FREE</span>
@@ -218,7 +218,7 @@ export default function DesktopSideCart() {
             </div>
 
             <div className="flex items-center justify-between text-sm">
-              <span className="font-bold text-[#6E624D]">Tax</span>
+              <span className="font-bold text-[#475569]">Tax</span>
               <div className="flex items-center gap-2">
                 {billingSettings.tax === 0 ? (
                   <span className="font-black text-emerald-700">FREE</span>
@@ -228,7 +228,7 @@ export default function DesktopSideCart() {
               </div>
             </div>
 
-            <div className="pt-4 border-t border-[#EDE0BF] flex items-center justify-between">
+            <div className="pt-4 border-t border-[#BAE6FD] flex items-center justify-between">
               <span className="font-black text-[#14120F] text-base">To Pay</span>
               <span className="font-black text-[#14120F] text-xl">₹{grandTotal}</span>
             </div>
@@ -243,7 +243,7 @@ export default function DesktopSideCart() {
             ? { backgroundColor: t.surfaceColor, borderColor: t.borderColor }
             : undefined
         }
-        className="bg-[#FAF2DC] p-6 border-t border-[#E4C988] shrink-0"
+        className="bg-[#F0F9FF] p-6 border-t border-[#BAE6FD] shrink-0"
       >
         <button 
           onClick={() => router.push('/checkout')}
@@ -257,7 +257,7 @@ export default function DesktopSideCart() {
                 }
               : undefined
           }
-          className="w-full bg-gradient-to-r from-[#FCE89C] via-[#F2C34B] to-[#DDA216] hover:brightness-105 transition-all text-[#111111] border border-[#D49A18]/70 py-4 rounded-2xl font-black text-sm tracking-widest uppercase shadow-[0_6px_18px_rgba(202,138,4,0.28)] active:scale-[0.98] cursor-pointer"
+          className="w-full bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] hover:brightness-105 transition-all text-white border border-[#1A63F5]/70 py-4 rounded-2xl font-black text-sm tracking-widest uppercase shadow-[0_6px_18px_rgba(26,99,245,0.28)] active:scale-[0.98] cursor-pointer"
         >
           Checkout
         </button>

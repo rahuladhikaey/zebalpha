@@ -106,7 +106,7 @@ export default function RootLayout({
                   if (isNative) {
                     root.classList.remove("dark");
                     root.classList.add("is-android-app", "zebalpha-app-hydrating");
-                    root.style.backgroundColor = "#FCF9F2";
+                    root.style.backgroundColor = "#FFFFFF";
                     setTimeout(function() {
                       root.classList.remove("zebalpha-app-hydrating");
                     }, 2000);

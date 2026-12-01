@@ -357,26 +357,26 @@ export default function CustomizePage() {
 
   // Cohesive Theme Tokens (Warm Luxury Ivory + Champagne Gold on Android App; Obsidian + Metallic Gold on Web)
   const cardSurface = isNativeApp
-    ? "bg-white border border-[#E6CA82]/80 shadow-[0_8px_24px_rgba(166,124,28,0.08)]"
+    ? "bg-white border border-[#93C5FD]/80 shadow-[0_8px_24px_rgba(26,99,245,0.08)]"
     : "bg-zinc-900 border border-zinc-800/90 shadow-xl";
 
   const subSurface = isNativeApp
-    ? "bg-[#FFFBF0] border border-[#E6CA82]/70"
+    ? "bg-[#F0F9FF] border border-[#93C5FD]/70"
     : "bg-black/80 border border-zinc-800";
 
   const headingText = isNativeApp ? "text-[#14120F]" : "text-white";
-  const bodyMuted = isNativeApp ? "text-[#5C4E35]" : "text-zinc-400";
-  const accentText = isNativeApp ? "text-[#9A6503]" : "text-amber-300";
+  const bodyMuted = isNativeApp ? "text-[#475569]" : "text-zinc-400";
+  const accentText = isNativeApp ? "text-[#1A63F5]" : "text-amber-300";
   const priceText = isNativeApp ? "text-[#0F766E]" : "text-emerald-400";
   const inputSurface = isNativeApp
-    ? "bg-[#FFFDF8] border border-[#DEC278] text-[#14120F] placeholder:text-[#8A7856] focus:border-[#B88214]"
+    ? "bg-[#FFFFFF] border border-[#93C5FD] text-[#14120F] placeholder:text-[#475569] focus:border-[#1A63F5]"
     : "bg-black border border-zinc-800 text-white placeholder:text-zinc-600 focus:border-amber-400";
 
   return (
     <div
       className={`min-h-screen selection:bg-amber-400 selection:text-black ${
         isNativeApp
-          ? "bg-gradient-to-b from-[#FFFFFF] via-[#FFFDF6] to-[#FCF3D8] text-[#14120F]"
+          ? "bg-gradient-to-b from-[#FFFFFF] via-[#F0F9FF] to-[#E0F2FE] text-[#14120F]"
           : "bg-[#070708] text-white"
       }`}
     >
@@ -389,7 +389,7 @@ export default function CustomizePage() {
           <Link
             href="/"
             className={`inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold transition-colors cursor-pointer group whitespace-nowrap shrink-0 ${
-              isNativeApp ? "text-[#4A3C22] hover:text-[#9A6503]" : "text-zinc-400 hover:text-amber-300"
+              isNativeApp ? "text-[#0B1F3A] hover:text-[#1A63F5]" : "text-zinc-400 hover:text-amber-300"
             }`}
           >
             <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:-translate-x-1 transition-transform" />
@@ -399,7 +399,7 @@ export default function CustomizePage() {
           <div
             className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] sm:text-xs font-black uppercase tracking-wider whitespace-nowrap shrink-0 border ${
               isNativeApp
-                ? "bg-[#FFF6D6] border-[#DFB953] text-[#8A5800]"
+                ? "bg-[#EFF6FF] border-[#93C5FD] text-[#1D4ED8]"
                 : "bg-amber-400/15 border-amber-400/35 text-amber-300"
             }`}
           >
@@ -414,8 +414,8 @@ export default function CustomizePage() {
             <span
               className={
                 isNativeApp
-                  ? "bg-gradient-to-r from-[#8C5800] via-[#C98B0E] to-[#9A6503] bg-clip-text text-transparent"
-                  : "bg-gradient-to-r from-[#FEF08A] via-[#F5C542] to-[#D97706] bg-clip-text text-transparent"
+                  ? "bg-gradient-to-r from-[#1D4ED8] via-[#1A63F5] to-[#1A63F5] bg-clip-text text-transparent"
+                  : "bg-gradient-to-r from-[#BAE6FD] via-[#38BDF8] to-[#1A63F5] bg-clip-text text-transparent"
               }
             >
               Design Studio
@@ -434,7 +434,7 @@ export default function CustomizePage() {
               <div
                 className={`flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-bold border ${
                   isNativeApp
-                    ? "bg-[#FFF6D6] border-[#DFB953] text-[#7A4E00]"
+                    ? "bg-[#EFF6FF] border-[#93C5FD] text-[#0B1F3A]"
                     : "bg-amber-400/15 border-amber-400/35 text-amber-200"
                 }`}
               >
@@ -517,7 +517,7 @@ export default function CustomizePage() {
             <div className={`p-4 sm:p-5 rounded-2xl sm:rounded-3xl space-y-4 ${cardSurface}`}>
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="h-5 w-1 bg-gradient-to-b from-[#EAB308] to-[#9A6503] rounded-full shrink-0" />
+                  <span className="h-5 w-1 bg-gradient-to-b from-[#2563EB] to-[#1A63F5] rounded-full shrink-0" />
                   <h3 className={`text-xs sm:text-base font-black uppercase tracking-wider whitespace-nowrap truncate ${headingText}`}>
                     Step 1: Choose Artwork
                   </h3>
@@ -534,7 +534,7 @@ export default function CustomizePage() {
                   onClick={() => setDesignMode("vault")}
                   className={`py-2.5 rounded-xl text-[11px] sm:text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap ${
                     designMode === "vault"
-                      ? "bg-gradient-to-r from-[#FCE48C] via-[#F2BE38] to-[#D49212] text-[#14120F] shadow-md"
+                      ? "bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white shadow-md"
                       : `${bodyMuted} hover:opacity-100`
                   }`}
                 >
@@ -547,7 +547,7 @@ export default function CustomizePage() {
                   onClick={() => setDesignMode("upload")}
                   className={`py-2.5 rounded-xl text-[11px] sm:text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap ${
                     designMode === "upload"
-                      ? "bg-gradient-to-r from-[#FCE48C] via-[#F2BE38] to-[#D49212] text-[#14120F] shadow-md"
+                      ? "bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white shadow-md"
                       : `${bodyMuted} hover:opacity-100`
                   }`}
                 >
@@ -570,7 +570,7 @@ export default function CustomizePage() {
                   {uploadedPreviewUrl ? (
                     <div className={`p-3 rounded-2xl flex items-center justify-between gap-3 ${subSurface}`}>
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className={`w-12 h-12 rounded-xl overflow-hidden shrink-0 flex items-center justify-center p-1 border ${isNativeApp ? "bg-white border-[#E6CA82]" : "bg-zinc-900 border-zinc-700"}`}>
+                        <div className={`w-12 h-12 rounded-xl overflow-hidden shrink-0 flex items-center justify-center p-1 border ${isNativeApp ? "bg-white border-[#93C5FD]" : "bg-zinc-900 border-zinc-700"}`}>
                           <img
                             src={uploadedPreviewUrl}
                             alt="Uploaded artwork"
@@ -604,7 +604,7 @@ export default function CustomizePage() {
                       onClick={() => fileInputRef.current?.click()}
                       className={`border-2 border-dashed rounded-2xl p-6 text-center cursor-pointer transition-all group ${
                         isNativeApp
-                          ? "border-[#DEC278] hover:border-[#B88214] bg-[#FFFBF0]"
+                          ? "border-[#93C5FD] hover:border-[#1A63F5] bg-[#F0F9FF]"
                           : "border-zinc-700 hover:border-amber-400/80 bg-black/40 hover:bg-zinc-900/50"
                       }`}
                     >
@@ -632,9 +632,9 @@ export default function CustomizePage() {
                         onClick={() => setSelectedCategory(cat.id)}
                         className={`px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-wider whitespace-nowrap transition-all cursor-pointer border ${
                           selectedCategory === cat.id
-                            ? "bg-gradient-to-r from-[#FCE48C] via-[#F2BE38] to-[#D49212] text-[#14120F] border-[#C68A12] shadow-sm"
+                            ? "bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white border-[#1A63F5] shadow-sm"
                             : isNativeApp
-                            ? "bg-[#FFFBF0] text-[#4A3C22] border-[#E6CA82]/80 hover:border-[#C68A12]"
+                            ? "bg-[#F0F9FF] text-[#0B1F3A] border-[#93C5FD]/80 hover:border-[#1A63F5]"
                             : "bg-zinc-900 text-zinc-300 border-zinc-800 hover:text-white"
                         }`}
                       >
@@ -653,7 +653,7 @@ export default function CustomizePage() {
                       <button
                         type="button"
                         onClick={() => setDesignMode("upload")}
-                        className="mt-1 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#FCE48C] via-[#F2BE38] to-[#D49212] text-[#14120F] text-[10px] font-black uppercase tracking-wider cursor-pointer"
+                        className="mt-1 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white text-[10px] font-black uppercase tracking-wider cursor-pointer"
                       >
                         Upload Custom Graphic
                       </button>
@@ -672,16 +672,16 @@ export default function CustomizePage() {
                             className={`group relative rounded-xl border p-2 flex flex-col items-center cursor-pointer transition-all ${
                               isSelected
                                 ? isNativeApp
-                                  ? "border-[#C68A12] ring-2 ring-[#EAB308]/30 bg-[#FFF8E1]"
+                                  ? "border-[#1A63F5] ring-2 ring-[#1A63F5]/30 bg-[#F0F9FF]"
                                   : "border-amber-400 ring-2 ring-amber-400/25 bg-zinc-900"
                                 : isNativeApp
-                                ? "border-[#E6CA82]/70 bg-[#FFFDF8] hover:border-[#C68A12]"
+                                ? "border-[#93C5FD]/70 bg-[#FFFFFF] hover:border-[#1A63F5]"
                                 : "border-zinc-800 bg-zinc-950 hover:border-zinc-600"
                             }`}
                           >
                             <div
                               className={`w-full aspect-square rounded-lg overflow-hidden mb-1.5 flex items-center justify-center p-1.5 ${
-                                isNativeApp ? "bg-[#F6EFE0]" : "bg-zinc-900"
+                                isNativeApp ? "bg-[#F0F9FF]" : "bg-zinc-900"
                               }`}
                             >
                               <img
@@ -696,7 +696,7 @@ export default function CustomizePage() {
                               {preset.title}
                             </span>
                             {isSelected && (
-                              <div className="absolute top-1.5 right-1.5 h-4 w-4 rounded-full bg-gradient-to-br from-[#FDE047] to-[#CA8A04] flex items-center justify-center text-[#14120F] text-[9px] font-black shadow">
+                              <div className="absolute top-1.5 right-1.5 h-4 w-4 rounded-full bg-gradient-to-br from-[#38BDF8] to-[#1D4ED8] flex items-center justify-center text-[#14120F] text-[9px] font-black shadow">
                                 ✓
                               </div>
                             )}
@@ -712,7 +712,7 @@ export default function CustomizePage() {
             {/* Step 2: Garment Base Selection */}
             <div className={`p-4 sm:p-5 rounded-2xl sm:rounded-3xl space-y-3 ${cardSurface}`}>
               <div className="flex items-center gap-2">
-                <span className="h-5 w-1 bg-gradient-to-b from-[#EAB308] to-[#9A6503] rounded-full shrink-0" />
+                <span className="h-5 w-1 bg-gradient-to-b from-[#2563EB] to-[#1A63F5] rounded-full shrink-0" />
                 <h3 className={`text-xs sm:text-base font-black uppercase tracking-wider whitespace-nowrap ${headingText}`}>
                   Step 2: Select Apparel Base
                 </h3>
@@ -729,10 +729,10 @@ export default function CustomizePage() {
                       className={`p-3 rounded-2xl border text-left transition-all cursor-pointer relative flex flex-col justify-between ${
                         isSelected
                           ? isNativeApp
-                            ? "border-[#C68A12] bg-[#FFF6D6] ring-1 ring-[#EAB308]/50 shadow-sm"
+                            ? "border-[#1A63F5] bg-[#EFF6FF] ring-1 ring-[#1A63F5]/50 shadow-sm"
                             : "border-amber-400 bg-amber-400/10 ring-1 ring-amber-400/40"
                           : isNativeApp
-                          ? "border-[#E6CA82]/75 bg-[#FFFDF8] hover:border-[#C68A12]"
+                          ? "border-[#93C5FD]/75 bg-[#FFFFFF] hover:border-[#1A63F5]"
                           : "border-zinc-800 bg-black/80 hover:border-zinc-600"
                       }`}
                     >
@@ -740,7 +740,7 @@ export default function CustomizePage() {
                         <span
                           className={`text-[9px] font-black px-1.5 py-0.5 rounded-full font-mono uppercase whitespace-nowrap ${
                             isNativeApp
-                              ? "bg-[#F5E6BE] text-[#5C4410]"
+                              ? "bg-[#E0F2FE] text-[#0B1F3A]"
                               : "bg-zinc-800 text-emerald-300"
                           }`}
                         >
@@ -750,7 +750,7 @@ export default function CustomizePage() {
                           <span
                             className={`text-[8px] font-black px-1.5 py-0.5 rounded-full uppercase whitespace-nowrap border ${
                               isNativeApp
-                                ? "bg-white text-[#9A6503] border-[#DFB953]"
+                                ? "bg-white text-[#1A63F5] border-[#93C5FD]"
                                 : "bg-amber-500/15 text-amber-300 border-amber-500/30"
                             }`}
                           >
@@ -773,7 +773,7 @@ export default function CustomizePage() {
             {/* Step 3: Color, Placement & Sizing */}
             <div className={`p-4 sm:p-5 rounded-2xl sm:rounded-3xl space-y-5 ${cardSurface}`}>
               <div className="flex items-center gap-2">
-                <span className="h-5 w-1 bg-gradient-to-b from-[#EAB308] to-[#9A6503] rounded-full shrink-0" />
+                <span className="h-5 w-1 bg-gradient-to-b from-[#2563EB] to-[#1A63F5] rounded-full shrink-0" />
                 <h3 className={`text-xs sm:text-base font-black uppercase tracking-wider whitespace-nowrap ${headingText}`}>
                   Step 3: Color, Placement &amp; Size
                 </h3>
@@ -797,9 +797,9 @@ export default function CustomizePage() {
                         aria-label={`Select color ${col.name}`}
                         className={`h-9 w-9 rounded-full border-2 transition-all cursor-pointer flex items-center justify-center ${
                           isSelected
-                            ? "border-[#D49212] scale-110 ring-2 ring-[#EAB308]/40 shadow-md"
+                            ? "border-[#1D4ED8] scale-110 ring-2 ring-[#1A63F5]/40 shadow-md"
                             : isNativeApp
-                            ? "border-[#CBB682] hover:border-[#8A5800]"
+                            ? "border-[#93C5FD] hover:border-[#1D4ED8]"
                             : "border-zinc-600 hover:border-zinc-300"
                         }`}
                         style={{ backgroundColor: col.hex }}
@@ -837,9 +837,9 @@ export default function CustomizePage() {
                         onClick={() => setSelectedPlacement(p.id as PlacementPosition)}
                         className={`py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all text-center cursor-pointer border whitespace-nowrap ${
                           active
-                            ? "bg-gradient-to-r from-[#FCE48C] via-[#F2BE38] to-[#D49212] text-[#14120F] border-[#C68A12] shadow-sm"
+                            ? "bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white border-[#1A63F5] shadow-sm"
                             : isNativeApp
-                            ? "bg-[#FFFBF0] border-[#E6CA82]/80 text-[#3F3626] hover:border-[#C68A12]"
+                            ? "bg-[#F0F9FF] border-[#93C5FD]/80 text-[#475569] hover:border-[#1A63F5]"
                             : "bg-black/80 border-zinc-800 text-zinc-300 hover:border-zinc-600 hover:text-white"
                         }`}
                       >
@@ -867,9 +867,9 @@ export default function CustomizePage() {
                           onClick={() => setSelectedSize(sz)}
                           className={`min-w-[40px] px-3 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer border ${
                             active
-                              ? "bg-gradient-to-r from-[#FCE48C] via-[#F2BE38] to-[#D49212] text-[#14120F] border-[#C68A12] shadow-sm scale-105"
+                              ? "bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white border-[#1A63F5] shadow-sm scale-105"
                               : isNativeApp
-                              ? "bg-[#FFFBF0] border-[#E6CA82]/80 text-[#2A241A] hover:border-[#C68A12]"
+                              ? "bg-[#F0F9FF] border-[#93C5FD]/80 text-[#0B1F3A] hover:border-[#1A63F5]"
                               : "bg-black border-zinc-800 text-zinc-300 hover:border-zinc-600 hover:text-white"
                           }`}
                         >
@@ -891,7 +891,7 @@ export default function CustomizePage() {
                       onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                       className={`h-9 w-9 rounded-xl font-black flex items-center justify-center text-sm border cursor-pointer ${
                         isNativeApp
-                          ? "bg-[#FFF6D6] border-[#DFB953] text-[#14120F] hover:bg-[#FBEBA8]"
+                          ? "bg-[#EFF6FF] border-[#93C5FD] text-[#14120F] hover:bg-[#BAE6FD]"
                           : "bg-zinc-800 border-zinc-700 hover:bg-zinc-700 text-white"
                       }`}
                     >
@@ -905,7 +905,7 @@ export default function CustomizePage() {
                       onClick={() => setQuantity((q) => q + 1)}
                       className={`h-9 w-9 rounded-xl font-black flex items-center justify-center text-sm border cursor-pointer ${
                         isNativeApp
-                          ? "bg-[#FFF6D6] border-[#DFB953] text-[#14120F] hover:bg-[#FBEBA8]"
+                          ? "bg-[#EFF6FF] border-[#93C5FD] text-[#14120F] hover:bg-[#BAE6FD]"
                           : "bg-zinc-800 border-zinc-700 hover:bg-zinc-700 text-white"
                       }`}
                     >
@@ -925,7 +925,7 @@ export default function CustomizePage() {
               className={`p-4 sm:p-5 rounded-2xl sm:rounded-3xl space-y-4 ${cardSurface}`}
             >
               <div className="flex items-center gap-2">
-                <span className="h-5 w-1 bg-gradient-to-b from-[#EAB308] to-[#9A6503] rounded-full shrink-0" />
+                <span className="h-5 w-1 bg-gradient-to-b from-[#2563EB] to-[#1A63F5] rounded-full shrink-0" />
                 <h3 className={`text-xs sm:text-base font-black uppercase tracking-wider whitespace-nowrap ${headingText}`}>
                   Step 4: Contact &amp; Order
                 </h3>
@@ -1031,7 +1031,7 @@ export default function CustomizePage() {
                 </div>
                 <div
                   className={`pt-2 border-t flex items-center justify-between ${
-                    isNativeApp ? "border-[#E6CA82]" : "border-zinc-800"
+                    isNativeApp ? "border-[#93C5FD]" : "border-zinc-800"
                   }`}
                 >
                   <span className={`text-xs font-black uppercase tracking-wider ${headingText}`}>
@@ -1047,7 +1047,7 @@ export default function CustomizePage() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-4 rounded-full bg-gradient-to-r from-[#FCE48C] via-[#F2BE38] to-[#D49212] hover:brightness-105 active:scale-[0.98] text-[#14120F] font-black uppercase tracking-wider text-xs sm:text-sm transition-all shadow-[0_10px_28px_rgba(212,146,18,0.32)] border border-[#C68A12]/40 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full py-4 rounded-full bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] hover:brightness-105 active:scale-[0.98] text-white font-black uppercase tracking-wider text-xs sm:text-sm transition-all shadow-[0_10px_28px_rgba(212,146,18,0.32)] border border-[#1A63F5]/40 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isSubmitting ? (
                   <>
@@ -1126,7 +1126,7 @@ export default function CustomizePage() {
             <div className="flex items-center gap-3 pt-2">
               <Link
                 href="/"
-                className="flex-1 py-3 rounded-full bg-gradient-to-r from-[#FCE48C] via-[#F2BE38] to-[#D49212] text-[#14120F] font-black text-xs uppercase tracking-wider text-center"
+                className="flex-1 py-3 rounded-full bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white font-black text-xs uppercase tracking-wider text-center"
               >
                 Back to Store
               </Link>

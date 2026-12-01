@@ -85,7 +85,7 @@ function VirtualTryOnComingSoonContent() {
     <div
       className={`min-h-screen flex flex-col transition-colors ${
         isNativeApp
-          ? "bg-gradient-to-b from-[#FFFFFF] via-[#FFFDF4] to-[#FCF3D2] text-[#14120F]"
+          ? "bg-gradient-to-b from-[#FFFFFF] via-[#F0F9FF] to-[#E0F2FE] text-[#14120F]"
           : "bg-[#070709] text-white"
       }`}
     >
@@ -93,7 +93,7 @@ function VirtualTryOnComingSoonContent() {
       <header
         className={`sticky top-0 z-40 border-b backdrop-blur-xl px-4 py-3 md:px-8 ${
           isNativeApp
-            ? "bg-[#FFFDF8]/92 border-[#E4C988]/55"
+            ? "bg-[#FFFFFF]/92 border-[#BAE6FD]/55"
             : "bg-[#09090C]/90 border-zinc-800/80"
         }`}
       >
@@ -103,7 +103,7 @@ function VirtualTryOnComingSoonContent() {
             onClick={handleBack}
             className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-all active:scale-95 cursor-pointer ${
               isNativeApp
-                ? "border-[#D4A017]/50 bg-[#FFF8DF] text-[#14120F] hover:bg-[#FCEFC2]"
+                ? "border-[#1A63F5]/50 bg-[#F0F9FF] text-[#14120F] hover:bg-[#E0F2FE]"
                 : "border-zinc-800 bg-zinc-900/90 text-zinc-200 hover:border-zinc-600 hover:text-white"
             }`}
           >
@@ -114,7 +114,7 @@ function VirtualTryOnComingSoonContent() {
           <span
             className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em] ${
               isNativeApp
-                ? "border-[#C68A12]/50 bg-[#FFF4CC] text-[#8A5A00]"
+                ? "border-[#1A63F5]/50 bg-[#EFF6FF] text-[#1D4ED8]"
                 : "border-amber-400/35 bg-amber-400/10 text-amber-300"
             }`}
           >
@@ -131,7 +131,7 @@ function VirtualTryOnComingSoonContent() {
           aria-hidden="true"
           className={`pointer-events-none absolute top-1/2 left-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[110px] ${
             isNativeApp
-              ? "bg-[#F5C542]/28"
+              ? "bg-[#38BDF8]/28"
               : "bg-amber-400/12"
           }`}
         />
@@ -139,13 +139,13 @@ function VirtualTryOnComingSoonContent() {
         <div
           className={`relative z-10 w-full max-w-lg rounded-[28px] border p-6 sm:p-9 text-center shadow-2xl ${
             isNativeApp
-              ? "border-[#DFBE6F]/80 bg-[#FFFDF8]/96 shadow-[0_20px_50px_rgba(166,124,28,0.16)]"
+              ? "border-[#93C5FD]/80 bg-[#FFFFFF]/96 shadow-[0_20px_50px_rgba(26,99,245,0.16)]"
               : "border-amber-400/25 bg-gradient-to-b from-[#131217] via-[#0E0D11] to-[#0A0A0D] shadow-[0_24px_70px_rgba(0,0,0,0.7)]"
           }`}
         >
           {/* Official Brand Emblem */}
           <div className="mx-auto mb-5 flex items-center justify-center">
-            <div className="relative flex h-20 w-20 items-center justify-center rounded-full p-[2.5px] bg-gradient-to-br from-[#FDE68A] via-[#D4A017] to-[#9A6503] shadow-[0_10px_28px_rgba(212,160,23,0.32)]">
+            <div className="relative flex h-20 w-20 items-center justify-center rounded-full p-[2.5px] bg-gradient-to-br from-[#BAE6FD] via-[#1A63F5] to-[#1A63F5] shadow-[0_10px_28px_rgba(26,99,245,0.32)]">
               <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-white p-2">
                 <img
                   src="/official-logo-sm.png"
@@ -155,7 +155,7 @@ function VirtualTryOnComingSoonContent() {
               </div>
               <span
                 data-photo-overlay="true"
-                className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[#EAB308] to-[#9A6503] text-white ring-2 ring-white shadow-md"
+                className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[#2563EB] to-[#1A63F5] text-white ring-2 ring-white shadow-md"
               >
                 <Shirt size={14} strokeWidth={2.4} />
               </span>
@@ -166,7 +166,7 @@ function VirtualTryOnComingSoonContent() {
           <div
             className={`mb-3 inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-[10px] font-black uppercase tracking-[0.22em] ${
               isNativeApp
-                ? "border-[#C68A12]/50 bg-[#FFF4CC] text-[#8A5A00]"
+                ? "border-[#1A63F5]/50 bg-[#EFF6FF] text-[#1D4ED8]"
                 : "border-amber-400/35 bg-amber-400/10 text-amber-300"
             }`}
           >
@@ -184,7 +184,7 @@ function VirtualTryOnComingSoonContent() {
 
           <p
             className={`mx-auto mt-2.5 max-w-sm text-xs sm:text-sm font-medium leading-relaxed ${
-              isNativeApp ? "text-[#4D4332]" : "text-zinc-400"
+              isNativeApp ? "text-[#0B1F3A]" : "text-zinc-400"
             }`}
           >
             Our next-gen Virtual Try-On experience is currently under active development for realistic fit, fabric drape, and instant styling.
@@ -194,13 +194,13 @@ function VirtualTryOnComingSoonContent() {
           <div
             className={`mt-6 rounded-2xl border px-5 py-5 ${
               isNativeApp
-                ? "border-[#D4A017]/65 bg-gradient-to-br from-[#FFF9E3] via-[#FFF3C4] to-[#FCE89C]/75"
+                ? "border-[#1A63F5]/65 bg-gradient-to-br from-[#EFF8FF] via-white to-[#E0F2FE]"
                 : "border-amber-400/35 bg-gradient-to-br from-amber-500/12 via-zinc-900/90 to-zinc-950"
             }`}
           >
             <div
               className={`inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.22em] ${
-                isNativeApp ? "text-[#8A5A00]" : "text-amber-300"
+                isNativeApp ? "text-[#1D4ED8]" : "text-amber-300"
               }`}
             >
               <Calendar size={12} />
@@ -223,7 +223,7 @@ function VirtualTryOnComingSoonContent() {
                 key={cell.label}
                 className={`rounded-xl border px-2 py-3 ${
                   isNativeApp
-                    ? "border-[#E4C988]/70 bg-[#FFFDF7]"
+                    ? "border-[#BAE6FD]/70 bg-[#FFFFFF]"
                     : "border-zinc-800 bg-zinc-900/80"
                 }`}
               >
@@ -236,7 +236,7 @@ function VirtualTryOnComingSoonContent() {
                 </div>
                 <div
                   className={`mt-1 text-[9px] sm:text-[10px] font-bold uppercase tracking-widest ${
-                    isNativeApp ? "text-[#7A6338]" : "text-zinc-400"
+                    isNativeApp ? "text-[#475569]" : "text-zinc-400"
                   }`}
                 >
                   {cell.label}
@@ -252,7 +252,7 @@ function VirtualTryOnComingSoonContent() {
               onClick={handleBack}
               className={`flex-1 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-xs font-black uppercase tracking-wider transition-all active:scale-[0.98] cursor-pointer shadow-md ${
                 isNativeApp
-                  ? "bg-gradient-to-b from-[#FCE89C] via-[#F5B922] to-[#D49014] text-[#111111] border border-[#C68A12]/60"
+                  ? "bg-gradient-to-b from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white border border-[#1A63F5]/60"
                   : "bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-500 text-black hover:brightness-105"
               }`}
             >
@@ -264,7 +264,7 @@ function VirtualTryOnComingSoonContent() {
               href="/customize"
               className={`flex-1 inline-flex items-center justify-center gap-2 rounded-xl border px-5 py-3 text-xs font-black uppercase tracking-wider transition-all active:scale-[0.98] ${
                 isNativeApp
-                  ? "border-[#D4A017]/60 bg-[#FFF8DF] text-[#14120F] hover:bg-[#FCEFC2]"
+                  ? "border-[#1A63F5]/60 bg-[#F0F9FF] text-[#14120F] hover:bg-[#E0F2FE]"
                   : "border-zinc-700 bg-zinc-900 text-zinc-100 hover:border-amber-400/50 hover:text-white"
               }`}
             >

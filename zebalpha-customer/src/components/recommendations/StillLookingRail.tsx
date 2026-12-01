@@ -104,7 +104,7 @@ export function StillLookingRail({
             <span
               className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${
                 isNativeApp
-                  ? "bg-[#EFE1BA] text-[#7A5306]"
+                  ? "bg-[#BAE6FD] text-[#0B1F3A]"
                   : "bg-white/10 text-amber-300"
               }`}
             >
@@ -121,7 +121,7 @@ export function StillLookingRail({
           </div>
           <span
             className={`text-[10px] sm:text-[11px] font-bold shrink-0 ${
-              isNativeApp ? "text-[#7A6848]" : "text-neutral-400"
+              isNativeApp ? "text-[#475569]" : "text-neutral-400"
             }`}
           >
             Pick up where you left off
@@ -150,7 +150,7 @@ export function StillLookingRail({
                 }}
                 className={`group snap-start shrink-0 w-[112px] sm:w-[132px] md:w-[144px] rounded-xl sm:rounded-2xl border p-1.5 sm:p-2 flex flex-col transition-all duration-200 active:scale-[0.97] ${
                   isNativeApp
-                    ? "bg-[#FFFFFF] border-[#E7D8B1] hover:border-[#C28D12] shadow-sm"
+                    ? "bg-[#FFFFFF] border-[#BAE6FD] hover:border-[#1A63F5] shadow-sm"
                     : "bg-neutral-950/90 border-neutral-800 hover:border-white/35"
                 }`}
               >
@@ -175,7 +175,7 @@ export function StillLookingRail({
                   <div className="mt-0.5 flex items-center justify-between gap-1">
                     <span
                       className={`text-[10px] font-bold truncate ${
-                        isNativeApp ? "text-[#8A5A00]" : "text-amber-300/90"
+                        isNativeApp ? "text-[#1D4ED8]" : "text-amber-300/90"
                       }`}
                     >
                       {cluster.subtitle}
@@ -183,7 +183,7 @@ export function StillLookingRail({
                     <ChevronRight
                       size={11}
                       className={`shrink-0 transition-transform group-hover:translate-x-0.5 ${
-                        isNativeApp ? "text-[#7A6848]" : "text-neutral-500"
+                        isNativeApp ? "text-[#475569]" : "text-neutral-500"
                       }`}
                     />
                   </div>

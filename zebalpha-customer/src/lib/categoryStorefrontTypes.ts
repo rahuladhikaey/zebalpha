@@ -280,7 +280,7 @@ export const CATEGORY_THEME_PRESETS: Record<
     label: "Luxe Gold & Ivory (Zebalpha Signature)",
     description: "Warm ivory surface paired with deep obsidian & metallic champagne-gold highlight cards",
     tokens: {
-      pageBg: "#FFFDF9",
+      pageBg: "#FFFFFF",
       headerBg: "#16120B",
       headerText: "#FFFFFF",
       accentBg: "#FDE68A",

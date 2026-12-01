@@ -19,13 +19,13 @@ const GOLD_ACTIVE_UNDERLINE_CLASS =
   "absolute bottom-0 w-8 h-[3px] rounded-full bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-400 shadow-[0_0_14px_#fbbf24]";
 
 const ANDROID_ACTIVE_GOLD_BOX_CLASS =
-  "bg-gradient-to-b from-[#FFE68B] via-[#F2BF43] to-[#C88D0F] text-[#14120F] border border-[#FFF5C8] shadow-[0_6px_16px_rgba(198,138,18,0.32)]";
+  "bg-gradient-to-b from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white border border-[#BAE6FD] shadow-[0_6px_16px_rgba(26,99,245,0.32)]";
 
 const ANDROID_INACTIVE_GOLD_BOX_CLASS =
-  "bg-gradient-to-b from-[#FFFDF8] to-[#F7E8BD] text-[#14120F] border border-[#E3C167]/70 group-hover:border-[#C28D12] shadow-[0_3px_10px_rgba(160,115,20,0.10)] group-active:scale-95";
+  "bg-gradient-to-b from-[#F0F9FF] to-[#E0F2FE] text-[#14120F] border border-[#93C5FD]/70 group-hover:border-[#1A63F5] shadow-[0_3px_10px_rgba(26,99,245,0.10)] group-active:scale-95";
 
 const ANDROID_GOLD_ACTIVE_UNDERLINE_CLASS =
-  "absolute bottom-0 w-8 h-[3px] rounded-full bg-gradient-to-r from-[#D4A017] via-[#EAB308] to-[#9A6503]";
+  "absolute bottom-0 w-8 h-[3px] rounded-full bg-gradient-to-r from-[#38BDF8] via-[#1A63F5] to-[#1D4ED8]";
 
 function AndroidCreamWaveBackdrop() {
   const { experience, isFestivalOverride } = useExperienceTheme();
@@ -298,7 +298,7 @@ export function CategoryNavigationBar({
     return (
       <div
         className={`w-full py-2.5 px-3 md:px-6 ${
-          isNativeApp ? "bg-[#FCF9F2]" : "bg-[#050402]/95 border-b border-amber-500/20"
+          isNativeApp ? "bg-[#FFFFFF]" : "bg-[#050402]/95 border-b border-amber-500/20"
         } ${className}`}
       >
         <div className="flex items-center gap-3 overflow-hidden no-scrollbar animate-pulse">
@@ -310,13 +310,13 @@ export function CategoryNavigationBar({
               <div
                 className={`w-11 h-11 rounded-2xl border ${
                   isNativeApp
-                    ? "bg-[#FAF0D1] border-[#E4C988]"
-                    : "bg-[#120e07] border-amber-500/20"
+                    ? "bg-[#EFF8FF] border-[#BAE6FD]"
+                    : "bg-[#1D4ED8] border-amber-500/20"
                 }`}
               />
               <div
                 className={`w-12 h-2.5 rounded ${
-                  isNativeApp ? "bg-[#F3E2B3]" : "bg-[#1a140a]"
+                  isNativeApp ? "bg-[#BAE6FD]" : "bg-[#1D4ED8]"
                 }`}
               />
             </div>
@@ -366,14 +366,14 @@ export function CategoryNavigationBar({
         onColoredBackdrop
           ? "bg-transparent border-b-0"
           : isNativeApp
-            ? "bg-[#FCF9F2]"
+            ? "bg-[#FFFFFF]"
             : "bg-[#050402]/95 backdrop-blur-xl border-b border-amber-500/20"
       } ${
         onColoredBackdrop
           ? "py-1"
           : isCollapsed
             ? isNativeApp
-              ? "py-1.5 border-b border-[#E5C882] shadow-sm"
+              ? "py-1.5 border-b border-[#BAE6FD] shadow-sm"
               : "py-1.5 border-b border-amber-500/25 shadow-md"
             : "py-1.5"
       } ${className}`}
@@ -414,7 +414,7 @@ export function CategoryNavigationBar({
                 : isNativeApp
                   ? isForYouActive
                     ? "text-[#14120F]"
-                    : "text-[#3B3326] hover:text-[#14120F]"
+                    : "text-[#0B1F3A] hover:text-[#14120F]"
                   : isForYouActive
                     ? "text-white"
                     : "text-zinc-100 hover:text-amber-200"
@@ -470,7 +470,7 @@ export function CategoryNavigationBar({
                   : isNativeApp
                     ? isForYouActive
                       ? "text-[#14120F] font-extrabold"
-                      : "text-[#3B3326] font-semibold"
+                      : "text-[#0B1F3A] font-semibold"
                     : isForYouActive
                       ? "text-white font-extrabold"
                       : "text-zinc-100 font-semibold group-hover:text-amber-200"
@@ -530,7 +530,7 @@ export function CategoryNavigationBar({
                     : isNativeApp
                       ? isSelected
                         ? "text-[#14120F]"
-                        : "text-[#3B3326] hover:text-[#14120F]"
+                        : "text-[#0B1F3A] hover:text-[#14120F]"
                       : isSelected
                         ? "text-white"
                         : "text-zinc-100 hover:text-amber-200"
@@ -596,7 +596,7 @@ export function CategoryNavigationBar({
                       : isNativeApp
                         ? isSelected
                           ? "text-[#14120F] font-extrabold"
-                          : "text-[#3B3326] font-semibold"
+                          : "text-[#0B1F3A] font-semibold"
                         : isSelected
                           ? "text-white font-extrabold"
                           : "text-zinc-100 font-semibold group-hover:text-amber-200"

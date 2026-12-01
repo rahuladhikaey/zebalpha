@@ -22,7 +22,7 @@ export function MeeshoVariantBottomSheet() {
   const t = experience.themeTokens;
   const isLightBtnText =
     (t.primaryButtonText || "").toUpperCase() === "#FFFFFF" ||
-    (t.primaryButtonText || "").toUpperCase() === "#FFFDF8";
+    (t.primaryButtonText || "").toUpperCase() === "#FFFFFF";
 
   // Full product with packages (may be fetched asynchronously if card had slim data)
   const [fullProduct, setFullProduct] = useState<Product | null>(null);
@@ -747,7 +747,7 @@ export function MeeshoVariantBottomSheet() {
               ? { backgroundColor: t.cardBackground, borderColor: t.borderColor }
               : undefined
           }
-          className={`p-4 pt-3 pb-6 sm:pb-4 border-t ${isNativeApp ? "border-[#E5C983] bg-[#FFFDF8]" : "border-neutral-100 bg-white"}`}
+          className={`p-4 pt-3 pb-6 sm:pb-4 border-t ${isNativeApp ? "border-[#BAE6FD] bg-[#FFFFFF]" : "border-neutral-100 bg-white"}`}
         >
           <button
             type="button"
@@ -764,8 +764,8 @@ export function MeeshoVariantBottomSheet() {
                 : undefined
             }
             className={`w-full flex h-13 items-center justify-center gap-2 rounded-xl active:scale-[0.99] font-black uppercase tracking-wider text-sm shadow-md transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed select-none ${isNativeApp
-              ? "bg-gradient-to-r from-[#FCE89C] via-[#F2C34B] to-[#DDA216] text-[#111111] border border-[#D49A18]/60 shadow-[0_6px_18px_rgba(202,138,4,0.28)]"
-              : "bg-[#FEE500] hover:bg-[#FDD800] text-black"
+              ? "bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white border border-[#1A63F5]/60 shadow-[0_6px_18px_rgba(26,99,245,0.28)]"
+              : "bg-[#1A63F5] hover:bg-[#1A63F5] text-white"
               }`}
           >
             {isAdding ? (

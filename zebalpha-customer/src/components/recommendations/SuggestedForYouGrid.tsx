@@ -125,7 +125,7 @@ export function SuggestedForYouGrid({
             <div className="flex items-center gap-1.5">
               <Sparkles
                 size={15}
-                className={isNativeApp ? "text-[#B45309] shrink-0" : "text-amber-400 shrink-0"}
+                className={isNativeApp ? "text-[#1A63F5] shrink-0" : "text-sky-400 shrink-0"}
               />
               <h2
                 style={isNativeApp && isFestivalOverride ? { color: t.primaryText } : undefined}
@@ -138,7 +138,7 @@ export function SuggestedForYouGrid({
             </div>
             <p
               className={`text-[11px] sm:text-xs font-semibold mt-0.5 truncate ${
-                isNativeApp ? "text-[#6E5D40]" : "text-neutral-400"
+                isNativeApp ? "text-[#475569]" : "text-neutral-400"
               }`}
             >
               {resolvedSubtitle}
@@ -183,7 +183,7 @@ export function SuggestedForYouGrid({
                 }}
                 className={`group flex flex-col overflow-hidden rounded-xl sm:rounded-2xl border transition-all duration-200 active:scale-[0.98] ${
                   isNativeApp
-                    ? "bg-[#FFFFFF] border-[#E7D6AA] hover:border-[#C28D12] shadow-sm"
+                    ? "bg-[#FFFFFF] border-[#BAE6FD] hover:border-[#1A63F5] shadow-sm"
                     : "bg-neutral-950/90 border-neutral-800 hover:border-white/35"
                 }`}
               >
@@ -237,7 +237,7 @@ export function SuggestedForYouGrid({
                     {pricing.hasDiscount && (
                       <span
                         className={`text-[9.5px] font-semibold line-through ${
-                          isNativeApp ? "text-[#8A7D65]" : "text-neutral-500"
+                          isNativeApp ? "text-[#475569]" : "text-neutral-500"
                         }`}
                       >
                         ₹{pricing.mrp.toLocaleString("en-IN")}

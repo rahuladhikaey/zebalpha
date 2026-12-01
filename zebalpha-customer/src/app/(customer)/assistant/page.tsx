@@ -295,7 +295,7 @@ export default function AlphaAssistantPage() {
           : "min-h-screen"
       } ${
         isOfficialTheme
-          ? "bg-gradient-to-b from-[#FFFFFF] via-[#FFFDF4] to-[#FAF0D1] text-[#111111]"
+          ? "bg-gradient-to-b from-[#FFFFFF] via-[#F0F9FF] to-[#EFF8FF] text-[#111111]"
           : "bg-black text-white"
       }`}
     >
@@ -309,7 +309,7 @@ export default function AlphaAssistantPage() {
           isNativeApp
             ? "mx-auto max-w-3xl"
             : isOfficialTheme
-              ? "mx-auto max-w-2xl my-4 sm:my-6 h-[calc(100dvh-7.5rem)] rounded-[2rem] border border-[#DFBE6F] bg-[#FFFDF8] shadow-[0_18px_48px_rgba(166,124,28,0.14)] overflow-hidden"
+              ? "mx-auto max-w-2xl my-4 sm:my-6 h-[calc(100dvh-7.5rem)] rounded-[2rem] border border-[#93C5FD] bg-[#FFFFFF] shadow-[0_18px_48px_rgba(26,99,245,0.14)] overflow-hidden"
               : "mx-auto max-w-2xl my-4 sm:my-6 h-[calc(100dvh-7.5rem)] rounded-[2rem] border border-neutral-800 bg-neutral-950 shadow-2xl overflow-hidden"
         }`}
       >
@@ -317,7 +317,7 @@ export default function AlphaAssistantPage() {
         <div
           className={`shrink-0 px-4 py-3 flex items-center justify-between border-b ${
             isOfficialTheme
-              ? "bg-gradient-to-r from-[#FFFFFF] via-[#FAF0D1] to-[#FFFFFF] border-[#E7CFA0]"
+              ? "bg-gradient-to-r from-[#FFFFFF] via-[#EFF8FF] to-[#FFFFFF] border-[#BAE6FD]"
               : "bg-black border-neutral-800"
           }`}
         >
@@ -325,7 +325,7 @@ export default function AlphaAssistantPage() {
             <div
               className={`relative h-10 w-10 shrink-0 rounded-full flex items-center justify-center shadow-sm overflow-hidden ${
                 isOfficialTheme
-                  ? "bg-white border-2 border-[#EAB308]"
+                  ? "bg-white border-2 border-[#1A63F5]"
                   : "bg-white border border-neutral-700"
               }`}
             >
@@ -346,7 +346,7 @@ export default function AlphaAssistantPage() {
                 <span
                   className={`text-[9px] font-black uppercase tracking-widest px-1.5 py-0.5 rounded-full border ${
                     isOfficialTheme
-                      ? "bg-gradient-to-r from-[#FBE28A] to-[#EAB308] text-[#111111] border-[#C68A12]/40"
+                      ? "bg-gradient-to-r from-[#2563EB] to-[#1A63F5] text-white border-[#1A63F5]/40"
                       : "bg-emerald-500/20 text-emerald-400 border-emerald-500/30"
                   }`}
                 >
@@ -355,7 +355,7 @@ export default function AlphaAssistantPage() {
               </h1>
               <span
                 className={`inline-flex items-center gap-1 text-[10px] font-bold tracking-wide mt-1 ${
-                  isOfficialTheme ? "text-[#4A3F2B]" : "text-neutral-400"
+                  isOfficialTheme ? "text-[#0B1F3A]" : "text-neutral-400"
                 }`}
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -370,7 +370,7 @@ export default function AlphaAssistantPage() {
               onClick={handleResetChat}
               className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-extrabold border transition active:scale-95 cursor-pointer ${
                 isOfficialTheme
-                  ? "bg-[#FFFDF8] border-[#DFBE6F] text-[#111111] hover:bg-[#FAF0D1]"
+                  ? "bg-[#FFFFFF] border-[#93C5FD] text-[#111111] hover:bg-[#EFF8FF]"
                   : "bg-neutral-900 border-neutral-700 text-neutral-200 hover:bg-neutral-800"
               }`}
               aria-label="Reset Chat"
@@ -385,7 +385,7 @@ export default function AlphaAssistantPage() {
         <div
           className={`shrink-0 px-3 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar select-none border-b ${
             isOfficialTheme
-              ? "bg-[#FFFDF8] border-[#EDE0BF]"
+              ? "bg-[#FFFFFF] border-[#BAE6FD]"
               : "bg-neutral-950 border-neutral-800/80"
           }`}
         >
@@ -397,7 +397,7 @@ export default function AlphaAssistantPage() {
               disabled={loading}
               className={`whitespace-nowrap text-[11px] font-bold px-3 py-1.5 rounded-full border transition active:scale-95 shrink-0 disabled:opacity-50 cursor-pointer ${
                 isOfficialTheme
-                  ? "bg-[#FAF2DE] hover:bg-[#F5E4B8] text-[#111111] border-[#E4C988]"
+                  ? "bg-[#EFF8FF] hover:bg-[#DBEAFE] text-[#111111] border-[#BAE6FD]"
                   : "bg-neutral-900 hover:bg-neutral-800 text-neutral-200 hover:text-white border-neutral-800"
               }`}
             >
@@ -421,10 +421,10 @@ export default function AlphaAssistantPage() {
                   className={`max-w-[90%] rounded-[1.4rem] px-4 py-3 text-xs sm:text-sm shadow-sm ${
                     isUser
                       ? isOfficialTheme
-                        ? "bg-gradient-to-br from-[#FBE28A] via-[#F2C34B] to-[#DCA118] text-[#111111] font-bold rounded-tr-sm border border-[#CE9412]/50"
+                        ? "bg-gradient-to-br from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white font-bold rounded-tr-sm border border-[#1A63F5]/50"
                         : "bg-white text-black font-bold rounded-tr-sm"
                       : isOfficialTheme
-                        ? "bg-[#FFFDF8] text-[#111111] border border-[#E7CF94] rounded-tl-sm font-medium"
+                        ? "bg-[#FFFFFF] text-[#111111] border border-[#BAE6FD] rounded-tl-sm font-medium"
                         : "bg-neutral-950 text-neutral-200 border border-neutral-800 rounded-tl-sm font-medium"
                   }`}
                 >
@@ -441,7 +441,7 @@ export default function AlphaAssistantPage() {
                             isSpeaking
                               ? "bg-[#FF5E57] text-white"
                               : isOfficialTheme
-                                ? "text-[#7A6847] hover:text-[#111111] hover:bg-[#FAF0D1]"
+                                ? "text-[#475569] hover:text-[#111111] hover:bg-[#EFF8FF]"
                                 : "text-zinc-400 hover:text-white hover:bg-zinc-800"
                           }`}
                           aria-label={isSpeaking ? "Stop reading reply" : "Listen to reply"}
@@ -470,7 +470,7 @@ export default function AlphaAssistantPage() {
                           key={String(item.id)}
                           className={`flex flex-col justify-between overflow-hidden rounded-2xl border p-2 shadow-sm ${
                             isOfficialTheme
-                              ? "border-[#DFBE6F] bg-[#FFFDF8]"
+                              ? "border-[#93C5FD] bg-[#FFFFFF]"
                               : "border-zinc-800 bg-zinc-950"
                           }`}
                         >
@@ -478,7 +478,7 @@ export default function AlphaAssistantPage() {
                             <Link
                               href={`/products/${item.id}`}
                               className={`relative block aspect-square overflow-hidden rounded-xl ${
-                                isOfficialTheme ? "bg-[#F6EFE0]" : "bg-zinc-900"
+                                isOfficialTheme ? "bg-[#F0F9FF]" : "bg-zinc-900"
                               }`}
                             >
                               <img
@@ -540,7 +540,7 @@ export default function AlphaAssistantPage() {
                                   <>
                                     <span
                                       className={`text-[10px] line-through ${
-                                        isOfficialTheme ? "text-[#7A6847]" : "text-zinc-500"
+                                        isOfficialTheme ? "text-[#475569]" : "text-zinc-500"
                                       }`}
                                     >
                                       {formatCurrency(item.mrp)}
@@ -562,7 +562,7 @@ export default function AlphaAssistantPage() {
                               href={`/products/${item.id}`}
                               className={`inline-flex items-center justify-center gap-1 rounded-xl border py-1 text-[10px] font-bold ${
                                 isOfficialTheme
-                                  ? "border-[#DFBE6F] bg-[#FAF4E4] text-[#111111]"
+                                  ? "border-[#93C5FD] bg-[#F0F9FF] text-[#111111]"
                                   : "border-zinc-700 bg-zinc-900 text-zinc-200"
                               }`}
                             >
@@ -583,7 +583,7 @@ export default function AlphaAssistantPage() {
                         href={qLink.href}
                         className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-[11px] font-bold ${
                           isOfficialTheme
-                            ? "border-[#DFBE6F] bg-[#FFFDF8] text-[#111111]"
+                            ? "border-[#93C5FD] bg-[#FFFFFF] text-[#111111]"
                             : "border-zinc-700 bg-zinc-900 text-zinc-200"
                         }`}
                       >
@@ -602,23 +602,23 @@ export default function AlphaAssistantPage() {
               <div
                 className={`rounded-[1.4rem] rounded-tl-sm px-4 py-3.5 flex items-center gap-1.5 shadow-sm border ${
                   isOfficialTheme
-                    ? "bg-[#FFFDF8] border-[#E7CF94]"
+                    ? "bg-[#FFFFFF] border-[#BAE6FD]"
                     : "bg-neutral-950 border-neutral-800"
                 }`}
               >
                 <span
                   className={`h-1.5 w-1.5 rounded-full animate-bounce [animation-delay:-0.3s] ${
-                    isOfficialTheme ? "bg-[#C68A12]" : "bg-white"
+                    isOfficialTheme ? "bg-[#1A63F5]" : "bg-white"
                   }`}
                 />
                 <span
                   className={`h-1.5 w-1.5 rounded-full animate-bounce [animation-delay:-0.15s] ${
-                    isOfficialTheme ? "bg-[#C68A12]" : "bg-white"
+                    isOfficialTheme ? "bg-[#1A63F5]" : "bg-white"
                   }`}
                 />
                 <span
                   className={`h-1.5 w-1.5 rounded-full animate-bounce ${
-                    isOfficialTheme ? "bg-[#C68A12]" : "bg-white"
+                    isOfficialTheme ? "bg-[#1A63F5]" : "bg-white"
                   }`}
                 />
               </div>
@@ -659,7 +659,7 @@ export default function AlphaAssistantPage() {
         <div
           className={`shrink-0 p-3 border-t ${
             isOfficialTheme
-              ? "border-[#E7CFA0] bg-[#FAF2DC]"
+              ? "border-[#BAE6FD] bg-[#F0F9FF]"
               : "border-neutral-800 bg-neutral-950"
           }`}
         >
@@ -687,7 +687,7 @@ export default function AlphaAssistantPage() {
               placeholder="বাংলা / हिन्दी / English-এ খুঁজুন (e.g. ৫০০ টাকার টি-শার্ট)..."
               className={`min-w-0 flex-1 text-xs sm:text-sm rounded-xl px-3.5 py-2.5 outline-none font-medium transition border ${
                 isOfficialTheme
-                  ? "bg-[#FFFDF8] border-[#DEC171] text-[#111111] placeholder:text-[#7A6847] focus:border-[#B8800C]"
+                  ? "bg-[#FFFFFF] border-[#93C5FD] text-[#111111] placeholder:text-[#475569] focus:border-[#0284C7]"
                   : "bg-neutral-900 border-neutral-800 text-white placeholder:text-neutral-500 focus:border-white"
               }`}
             />
@@ -697,7 +697,7 @@ export default function AlphaAssistantPage() {
               aria-label="Send Message"
               className={`h-10 w-10 rounded-xl flex items-center justify-center shadow-md active:scale-95 disabled:opacity-40 transition shrink-0 cursor-pointer ${
                 isOfficialTheme
-                  ? "bg-gradient-to-br from-[#FDE047] via-[#EAB308] to-[#C68A12] text-[#111111]"
+                  ? "bg-gradient-to-br from-[#38BDF8] via-[#1A63F5] to-[#1A63F5] text-[#111111]"
                   : "bg-white text-black hover:bg-neutral-200"
               }`}
             >

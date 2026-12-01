@@ -733,20 +733,20 @@ function ProductsContent() {
     ? "text-[#111111] font-extrabold"
     : "text-emerald-400 font-extrabold";
   const tabInactiveTextClass = isNativeApp
-    ? "text-[#5C4D33] group-hover:text-[#111111]"
+    ? "text-[#0B1F3A] group-hover:text-[#111111]"
     : "text-zinc-400 group-hover:text-white";
   const tabActiveBarClass = isNativeApp
-    ? "absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#F5B922] to-[#D49014] rounded-full shadow-[0_1px_6px_rgba(217,155,22,0.5)]"
+    ? "absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#2563EB] to-[#1A63F5] rounded-full shadow-[0_1px_6px_rgba(26,99,245,0.5)]"
     : "absolute bottom-0 left-0 right-0 h-[3px] bg-emerald-400 rounded-full shadow-[0_0_8px_rgba(16,185,129,0.9)]";
   const filterPillClass = isNativeApp
-    ? "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FFF6D6] border border-[#D4A017]/50 text-xs font-bold text-[#111111]"
+    ? "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EFF6FF] border border-[#1A63F5]/50 text-xs font-bold text-[#111111]"
     : "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-zinc-900 border border-zinc-700 text-xs font-semibold text-emerald-400";
   const filterPillCloseClass = isNativeApp
-    ? "cursor-pointer text-[#6B5B3E] hover:text-[#111111]"
+    ? "cursor-pointer text-[#475569] hover:text-[#111111]"
     : "cursor-pointer hover:text-white";
 
   return (
-    <main className={isNativeApp ? "min-h-screen bg-[#FFFDF7] text-[#111111]" : "min-h-screen bg-black text-white"}>
+    <main className={isNativeApp ? "min-h-screen bg-[#FFFFFF] text-[#111111]" : "min-h-screen bg-black text-white"}>
       <Header title="Browse Catalog" subtitle="Quality Selection" />
 
       {/* ========================================================================= */}
@@ -755,7 +755,7 @@ function ProductsContent() {
       <section
         className={
           isNativeApp
-            ? "sticky top-[60px] md:top-[68px] z-40 bg-[#FFFDF8]/95 backdrop-blur-2xl border-b border-[#E4C988]/70 shadow-sm pt-2.5 pb-1 px-3 sm:px-6 md:px-8"
+            ? "sticky top-[60px] md:top-[68px] z-40 bg-[#FFFFFF]/95 backdrop-blur-2xl border-b border-[#BAE6FD]/70 shadow-sm pt-2.5 pb-1 px-3 sm:px-6 md:px-8"
             : "sticky top-[60px] md:top-[68px] z-40 bg-black/95 backdrop-blur-2xl border-b border-zinc-800/80 shadow-2xl pt-2.5 pb-1 px-3 sm:px-6 md:px-8"
         }
       >
@@ -765,13 +765,13 @@ function ProductsContent() {
             onSubmit={handleSearchSubmit}
             className={
               isNativeApp
-                ? "relative flex items-center rounded-full border border-[#D4A017]/80 bg-white shadow-[0_6px_18px_-8px_rgba(180,120,12,0.28)] focus-within:border-[#B4780C] focus-within:shadow-[0_0_0_2px_rgba(245,185,34,0.25)] transition-all px-1.5 py-1"
+                ? "relative flex items-center rounded-full border border-[#1A63F5]/80 bg-white shadow-[0_6px_18px_-8px_rgba(26,99,245,0.28)] focus-within:border-[#1D4ED8] focus-within:shadow-[0_0_0_2px_rgba(245,185,34,0.25)] transition-all px-1.5 py-1"
                 : "relative flex items-center rounded-full border border-emerald-500/80 bg-zinc-950/90 shadow-[0_0_15px_rgba(16,185,129,0.18)] focus-within:border-emerald-400 focus-within:shadow-[0_0_22px_rgba(16,185,129,0.35)] transition-all px-1.5 py-1"
             }
           >
             <Search
               className={`ml-3 sm:ml-4 h-5 w-5 shrink-0 ${
-                isNativeApp ? "text-[#9A6503]" : "text-emerald-400"
+                isNativeApp ? "text-[#1A63F5]" : "text-emerald-400"
               }`}
             />
             <input
@@ -781,7 +781,7 @@ function ProductsContent() {
               placeholder='Search "Fashion"'
               className={
                 isNativeApp
-                  ? "w-full bg-transparent px-3 py-1.5 sm:py-2 text-xs sm:text-sm md:text-base font-semibold text-[#111111] placeholder:text-[#6B5B3E] outline-none"
+                  ? "w-full bg-transparent px-3 py-1.5 sm:py-2 text-xs sm:text-sm md:text-base font-semibold text-[#111111] placeholder:text-[#475569] outline-none"
                   : "w-full bg-transparent px-3 py-1.5 sm:py-2 text-xs sm:text-sm md:text-base font-semibold text-white placeholder:text-zinc-500 outline-none"
               }
             />
@@ -797,7 +797,7 @@ function ProductsContent() {
                 }}
                 className={
                   isNativeApp
-                    ? "mr-1 p-1 text-[#6B5B3E] hover:text-[#111111] transition-colors"
+                    ? "mr-1 p-1 text-[#475569] hover:text-[#111111] transition-colors"
                     : "mr-1 p-1 text-zinc-400 hover:text-white transition-colors"
                 }
                 aria-label="Clear Search"
@@ -812,10 +812,10 @@ function ProductsContent() {
               className={`mr-1.5 flex h-8 w-8 items-center justify-center rounded-full transition-colors cursor-pointer shrink-0 ${
                 voiceSearch.status === "listening" || voiceSearch.status === "starting"
                   ? isNativeApp
-                    ? "bg-[#F5B922] text-[#111111] animate-pulse"
+                    ? "bg-[#1A63F5] text-white animate-pulse"
                     : "bg-emerald-400 text-black animate-pulse"
                   : isNativeApp
-                    ? "text-[#14120F] hover:bg-[#FAF0D1]"
+                    ? "text-[#14120F] hover:bg-[#EFF8FF]"
                     : "text-emerald-400 hover:bg-zinc-900"
               }`}
             >
@@ -825,7 +825,7 @@ function ProductsContent() {
               type="submit"
               className={
                 isNativeApp
-                  ? "rounded-full bg-gradient-to-r from-[#FCE38A] via-[#F5B922] to-[#D49014] hover:brightness-105 active:scale-95 text-[#111111] border border-[#B4780C]/45 font-black px-5 sm:px-6 py-1.5 sm:py-2 text-xs sm:text-sm tracking-wider shadow-[0_4px_12px_rgba(217,155,22,0.3)] transition-all cursor-pointer shrink-0"
+                  ? "rounded-full bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] hover:brightness-105 active:scale-95 text-white border border-[#1D4ED8]/45 font-black px-5 sm:px-6 py-1.5 sm:py-2 text-xs sm:text-sm tracking-wider shadow-[0_4px_12px_rgba(26,99,245,0.3)] transition-all cursor-pointer shrink-0"
                   : "rounded-full bg-emerald-400 hover:bg-emerald-300 active:scale-95 text-black font-black px-5 sm:px-6 py-1.5 sm:py-2 text-xs sm:text-sm tracking-wider shadow-md transition-all cursor-pointer shrink-0"
               }
             >
@@ -901,7 +901,7 @@ function ProductsContent() {
         <div
           className={
             isNativeApp
-              ? "md:hidden flex items-center justify-between gap-2 mb-3 bg-[#FFFDF8] border border-[#E4C988] rounded-2xl px-3.5 py-2.5 shadow-sm"
+              ? "md:hidden flex items-center justify-between gap-2 mb-3 bg-[#FFFFFF] border border-[#BAE6FD] rounded-2xl px-3.5 py-2.5 shadow-sm"
               : "md:hidden flex items-center justify-between gap-2 mb-3 bg-zinc-950/80 border border-zinc-800/80 rounded-2xl px-3.5 py-2.5 backdrop-blur-md"
           }
         >
@@ -910,20 +910,20 @@ function ProductsContent() {
             onClick={() => setIsMobileFilterOpen(true)}
             className={
               isNativeApp
-                ? "flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#111111] bg-[#FFF6D6] border border-[#D4A017]/60 px-3 py-1.5 rounded-xl active:scale-95 transition-all cursor-pointer shadow-sm"
+                ? "flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#111111] bg-[#EFF6FF] border border-[#1A63F5]/60 px-3 py-1.5 rounded-xl active:scale-95 transition-all cursor-pointer shadow-sm"
                 : "flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-zinc-900 border border-zinc-700 px-3 py-1.5 rounded-xl active:scale-95 transition-all cursor-pointer shadow-sm"
             }
           >
             <SlidersHorizontal
               size={14}
-              className={isNativeApp ? "text-[#9A6503]" : "text-emerald-400"}
+              className={isNativeApp ? "text-[#1A63F5]" : "text-emerald-400"}
             />
             <span>Filters</span>
             {activeFilterCount > 0 && (
               <span
                 className={`flex h-4 w-4 items-center justify-center rounded-full text-[9px] font-black ${
                   isNativeApp
-                    ? "bg-[#F5B922] text-[#111111]"
+                    ? "bg-[#1A63F5] text-white"
                     : "bg-emerald-400 text-black"
                 }`}
               >
@@ -934,7 +934,7 @@ function ProductsContent() {
 
           <div
             className={`text-[11px] font-bold truncate ${
-              isNativeApp ? "text-[#4A3F2B]" : "text-zinc-400"
+              isNativeApp ? "text-[#0B1F3A]" : "text-zinc-400"
             }`}
           >
             {filtered.length} products found
@@ -946,7 +946,7 @@ function ProductsContent() {
               onClick={() => setFilters(INITIAL_FILTER_STATE)}
               className={
                 isNativeApp
-                  ? "text-[11px] font-bold text-[#9A6503] hover:text-[#111111]"
+                  ? "text-[11px] font-bold text-[#1A63F5] hover:text-[#111111]"
                   : "text-[11px] font-bold text-emerald-400 hover:text-emerald-300"
               }
             >
@@ -971,7 +971,7 @@ function ProductsContent() {
             <div
               className={
                 isNativeApp
-                  ? "relative z-10 w-full h-[88vh] max-h-[88vh] bg-[#FFFDF8] border-t border-[#E4C988] rounded-t-3xl shadow-2xl flex flex-col overflow-hidden"
+                  ? "relative z-10 w-full h-[88vh] max-h-[88vh] bg-[#FFFFFF] border-t border-[#BAE6FD] rounded-t-3xl shadow-2xl flex flex-col overflow-hidden"
                   : "relative z-10 w-full h-[88vh] max-h-[88vh] bg-zinc-950 border-t border-zinc-800 rounded-t-3xl shadow-2xl flex flex-col overflow-hidden"
               }
             >
@@ -980,14 +980,14 @@ function ProductsContent() {
               <div
                 className={
                   isNativeApp
-                    ? "flex items-center justify-between border-b border-[#E4C988]/80 px-5 py-4 shrink-0 bg-[#FFFDF8]"
+                    ? "flex items-center justify-between border-b border-[#BAE6FD]/80 px-5 py-4 shrink-0 bg-[#FFFFFF]"
                     : "flex items-center justify-between border-b border-zinc-800/90 px-5 py-4 shrink-0 bg-zinc-950"
                 }
               >
                 <div className="flex items-center gap-2">
                   <SlidersHorizontal
                     size={18}
-                    className={isNativeApp ? "text-[#9A6503]" : "text-emerald-400"}
+                    className={isNativeApp ? "text-[#1A63F5]" : "text-emerald-400"}
                   />
                   <span
                     className={`text-base font-black uppercase tracking-wider ${
@@ -1000,7 +1000,7 @@ function ProductsContent() {
                     <span
                       className={`flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-black ${
                         isNativeApp
-                          ? "bg-[#F5B922] text-[#111111]"
+                          ? "bg-[#1A63F5] text-white"
                           : "bg-emerald-400 text-black"
                       }`}
                     >
@@ -1016,7 +1016,7 @@ function ProductsContent() {
                       onClick={() => setFilters(INITIAL_FILTER_STATE)}
                       className={
                         isNativeApp
-                          ? "text-xs font-bold text-[#9A6503] hover:text-[#111111] cursor-pointer"
+                          ? "text-xs font-bold text-[#1A63F5] hover:text-[#111111] cursor-pointer"
                           : "text-xs font-bold text-emerald-400 hover:text-emerald-300 cursor-pointer"
                       }
                     >
@@ -1028,7 +1028,7 @@ function ProductsContent() {
                     onClick={() => setIsMobileFilterOpen(false)}
                     className={
                       isNativeApp
-                        ? "rounded-full bg-[#FFF6D6] border border-[#E4C988] p-2 text-[#111111] hover:bg-[#FCE38A] transition-colors cursor-pointer"
+                        ? "rounded-full bg-[#EFF6FF] border border-[#BAE6FD] p-2 text-[#111111] hover:bg-[#DBEAFE] transition-colors cursor-pointer"
                         : "rounded-full bg-zinc-900 p-2 text-zinc-400 hover:text-white transition-colors cursor-pointer"
                     }
                     aria-label="Close Filters"
@@ -1062,7 +1062,7 @@ function ProductsContent() {
               <div
                 className={
                   isNativeApp
-                    ? "shrink-0 border-t border-[#E4C988]/80 bg-[#FFFDF8] px-5 py-3.5 pb-[max(env(safe-area-inset-bottom,16px),24px)] shadow-[0_-10px_24px_rgba(160,115,20,0.14)]"
+                    ? "shrink-0 border-t border-[#BAE6FD]/80 bg-[#FFFFFF] px-5 py-3.5 pb-[max(env(safe-area-inset-bottom,16px),24px)] shadow-[0_-10px_24px_rgba(26,99,245,0.14)]"
                     : "shrink-0 border-t border-zinc-800 bg-zinc-950 px-5 py-3.5 pb-[max(env(safe-area-inset-bottom,16px),24px)] shadow-[0_-12px_30px_rgba(0,0,0,0.9)]"
                 }
               >
@@ -1071,7 +1071,7 @@ function ProductsContent() {
                   onClick={() => setIsMobileFilterOpen(false)}
                   className={
                     isNativeApp
-                      ? "w-full flex items-center justify-center rounded-2xl bg-gradient-to-r from-[#FCE38A] via-[#F5B922] to-[#D49014] border border-[#B4780C]/45 active:scale-[0.98] py-3.5 text-center text-sm font-black uppercase tracking-wider text-[#111111] shadow-[0_6px_18px_rgba(217,155,22,0.35)] transition-all cursor-pointer"
+                      ? "w-full flex items-center justify-center rounded-2xl bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] border border-[#1D4ED8]/45 active:scale-[0.98] py-3.5 text-center text-sm font-black uppercase tracking-wider text-white shadow-[0_6px_18px_rgba(26,99,245,0.35)] transition-all cursor-pointer"
                       : "w-full flex items-center justify-center rounded-2xl bg-emerald-400 hover:bg-emerald-300 active:scale-[0.98] py-3.5 text-center text-sm font-black uppercase tracking-wider text-black shadow-[0_0_20px_rgba(16,185,129,0.4)] transition-all cursor-pointer"
                   }
                 >
@@ -1089,7 +1089,7 @@ function ProductsContent() {
           {/* ========================================================================= */}
           <aside
             className={`hidden md:block w-60 lg:w-72 shrink-0 sticky top-[150px] max-h-[calc(100vh-150px)] overflow-y-auto no-scrollbar border-r pr-4 ${
-              isNativeApp ? "border-[#E4C988]/80" : "border-zinc-800/80"
+              isNativeApp ? "border-[#BAE6FD]/80" : "border-zinc-800/80"
             }`}
           >
             <ProductFilters
@@ -1118,11 +1118,11 @@ function ProductsContent() {
             <div
               className={
                 isNativeApp
-                  ? "flex items-center gap-2 overflow-x-auto no-scrollbar mb-3 px-3 py-2 rounded-xl bg-[#FFFDF8] border border-[#E4C988]"
+                  ? "flex items-center gap-2 overflow-x-auto no-scrollbar mb-3 px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#BAE6FD]"
                   : "flex items-center gap-2 overflow-x-auto no-scrollbar mb-3 px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800"
               }
             >
-              <span className={`text-[11px] font-black uppercase tracking-wider shrink-0 ${isNativeApp ? "text-[#5C4D33]" : "text-zinc-400"}`}>
+              <span className={`text-[11px] font-black uppercase tracking-wider shrink-0 ${isNativeApp ? "text-[#0B1F3A]" : "text-zinc-400"}`}>
                 Sort By:
               </span>
               {(
@@ -1143,10 +1143,10 @@ function ProductsContent() {
                     className={`shrink-0 px-3 py-1 rounded-full text-xs font-bold transition cursor-pointer ${
                       active
                         ? isNativeApp
-                          ? "bg-[#111111] text-[#FFE68B]"
+                          ? "bg-[#111111] text-[#DBEAFE]"
                           : "bg-emerald-400 text-black font-extrabold"
                         : isNativeApp
-                          ? "text-[#4A3F2B] hover:bg-[#FFF6D6]"
+                          ? "text-[#0B1F3A] hover:bg-[#EFF6FF]"
                           : "text-zinc-300 hover:bg-zinc-900"
                     }`}
                   >
@@ -1171,7 +1171,7 @@ function ProductsContent() {
               <div
                 className={
                   isNativeApp
-                    ? "mb-3 rounded-xl border border-[#DFBE6F] bg-[#FFF8E1] px-3.5 py-2.5 text-xs font-bold text-[#6E4705]"
+                    ? "mb-3 rounded-xl border border-[#93C5FD] bg-[#F0F9FF] px-3.5 py-2.5 text-xs font-bold text-[#0B1F3A]"
                     : "mb-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 text-xs font-bold text-amber-200"
                 }
               >
@@ -1184,13 +1184,13 @@ function ProductsContent() {
               <div
                 className={
                   isNativeApp
-                    ? "hidden md:flex flex-wrap items-center gap-2 mb-4 p-2.5 rounded-xl bg-[#FFFDF8] border border-[#E4C988]"
+                    ? "hidden md:flex flex-wrap items-center gap-2 mb-4 p-2.5 rounded-xl bg-[#FFFFFF] border border-[#BAE6FD]"
                     : "hidden md:flex flex-wrap items-center gap-2 mb-4 p-2.5 rounded-xl bg-zinc-950 border border-zinc-800"
                 }
               >
                 <span
                   className={`text-xs font-bold ${
-                    isNativeApp ? "text-[#4A3F2B]" : "text-zinc-400"
+                    isNativeApp ? "text-[#0B1F3A]" : "text-zinc-400"
                   }`}
                 >
                   Active Filters:
@@ -1199,7 +1199,7 @@ function ProductsContent() {
                   <span
                     className={
                       isNativeApp
-                        ? "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FCE38A]/55 border border-[#D4A017]/55 text-xs font-bold text-[#111111] capitalize"
+                        ? "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#DBEAFE]/55 border border-[#1A63F5]/55 text-xs font-bold text-[#111111] capitalize"
                         : "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-xs font-bold text-emerald-400 capitalize"
                     }
                   >
@@ -1344,7 +1344,7 @@ function ProductsContent() {
                   onClick={() => setFilters(INITIAL_FILTER_STATE)}
                   className={
                     isNativeApp
-                      ? "text-xs font-black uppercase text-[#9A6503] hover:text-[#111111] ml-auto cursor-pointer"
+                      ? "text-xs font-black uppercase text-[#1A63F5] hover:text-[#111111] ml-auto cursor-pointer"
                       : "text-xs font-black uppercase text-emerald-400 hover:text-emerald-300 ml-auto cursor-pointer"
                   }
                 >
@@ -1358,7 +1358,7 @@ function ProductsContent() {
               <div
                 className={
                   isNativeApp
-                    ? "mb-4 rounded-2xl sm:rounded-3xl border border-[#E4C988] bg-gradient-to-br from-[#FFFFFF] via-[#FFFDF8] to-[#FFF7DF] p-3.5 sm:p-5 shadow-[0_10px_26px_-10px_rgba(166,124,28,0.18)] space-y-3"
+                    ? "mb-4 rounded-2xl sm:rounded-3xl border border-[#BAE6FD] bg-gradient-to-br from-[#FFFFFF] via-[#FFFFFF] to-[#F0F9FF] p-3.5 sm:p-5 shadow-[0_10px_26px_-10px_rgba(26,99,245,0.18)] space-y-3"
                     : "mb-4 rounded-2xl sm:rounded-3xl border border-amber-400/35 bg-gradient-to-br from-zinc-950 via-zinc-950 to-amber-950/20 p-3.5 sm:p-5 shadow-2xl space-y-3"
                 }
               >
@@ -1367,7 +1367,7 @@ function ProductsContent() {
                     <div
                       className={
                         isNativeApp
-                          ? "h-12 w-12 shrink-0 overflow-hidden rounded-2xl border border-[#E4C988] bg-[#FFF8DB] flex items-center justify-center text-[#9A6503] shadow-sm"
+                          ? "h-12 w-12 shrink-0 overflow-hidden rounded-2xl border border-[#BAE6FD] bg-[#EFF8FF] flex items-center justify-center text-[#1A63F5] shadow-sm"
                           : "h-12 w-12 shrink-0 overflow-hidden rounded-2xl border border-zinc-700 bg-zinc-900 flex items-center justify-center text-amber-400"
                       }
                     >
@@ -1402,7 +1402,7 @@ function ProductsContent() {
                       </div>
                       <p
                         className={`mt-0.5 text-[11px] sm:text-xs font-semibold truncate ${
-                          isNativeApp ? "text-[#6E5C3D]" : "text-zinc-400"
+                          isNativeApp ? "text-[#475569]" : "text-zinc-400"
                         }`}
                       >
                         Official ZebAlpha Store • {primaryStoreMatch.totalSellerProducts}{" "}
@@ -1421,7 +1421,7 @@ function ProductsContent() {
                       }}
                       className={
                         isNativeApp
-                          ? "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#C68A12]/60 bg-gradient-to-r from-[#FCE89C] via-[#F5B922] to-[#D49014] px-4 py-2.5 text-[11px] font-black uppercase tracking-wider text-[#14120F] shadow-[0_4px_12px_rgba(217,155,22,0.25)] hover:brightness-105 active:scale-[0.98] transition-all cursor-pointer disabled:opacity-80"
+                          ? "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#1A63F5]/60 bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] px-4 py-2.5 text-[11px] font-black uppercase tracking-wider text-white shadow-[0_4px_12px_rgba(26,99,245,0.25)] hover:brightness-105 active:scale-[0.98] transition-all cursor-pointer disabled:opacity-80"
                           : "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-[11px] font-black uppercase tracking-wider text-black hover:bg-zinc-200 transition-colors cursor-pointer disabled:opacity-80"
                       }
                     >
@@ -1445,7 +1445,7 @@ function ProductsContent() {
                 <div
                   className={`grid grid-cols-2 gap-2 rounded-xl p-1 ${
                     isNativeApp
-                      ? "bg-[#FAF1D8]/80 border border-[#EAD296]"
+                      ? "bg-[#E0F2FE]/80 border border-[#BAE6FD]"
                       : "bg-zinc-900 border border-zinc-800"
                   }`}
                 >
@@ -1461,7 +1461,7 @@ function ProductsContent() {
                           ? "bg-[#F03A46] text-white shadow-sm"
                           : "bg-amber-400 text-black shadow-sm"
                         : isNativeApp
-                          ? "bg-transparent text-[#5C4E35] hover:bg-white/70"
+                          ? "bg-transparent text-[#475569] hover:bg-white/70"
                           : "bg-transparent text-zinc-400 hover:text-white"
                     }`}
                   >
@@ -1479,7 +1479,7 @@ function ProductsContent() {
                           ? "bg-[#F03A46] text-white shadow-sm"
                           : "bg-amber-400 text-black shadow-sm"
                         : isNativeApp
-                          ? "bg-transparent text-[#5C4E35] hover:bg-white/70"
+                          ? "bg-transparent text-[#475569] hover:bg-white/70"
                           : "bg-transparent text-zinc-400 hover:text-white"
                     }`}
                   >
@@ -1492,7 +1492,7 @@ function ProductsContent() {
             {/* Products Counter */}
             <div
               className={`flex items-center justify-between mb-3 text-xs font-bold ${
-                isNativeApp ? "text-[#4A3F2B]" : "text-zinc-400"
+                isNativeApp ? "text-[#0B1F3A]" : "text-zinc-400"
               }`}
             >
               <div>
@@ -1522,7 +1522,7 @@ function ProductsContent() {
               <div
                 className={
                   isNativeApp
-                    ? "rounded-3xl border border-[#E4C988] bg-gradient-to-b from-[#FFFFFF] to-[#FFF7DA] p-8 sm:p-12 text-center text-[#4A3F2B] shadow-[0_12px_28px_-14px_rgba(160,115,20,0.2)] my-8"
+                    ? "rounded-3xl border border-[#BAE6FD] bg-gradient-to-b from-[#FFFFFF] to-[#EFF8FF] p-8 sm:p-12 text-center text-[#0B1F3A] shadow-[0_12px_28px_-14px_rgba(26,99,245,0.2)] my-8"
                     : "rounded-3xl border border-zinc-800 bg-zinc-950/60 p-8 sm:p-12 text-center text-zinc-400 my-8"
                 }
               >
@@ -1530,7 +1530,7 @@ function ProductsContent() {
                   size={48}
                   className={
                     isNativeApp
-                      ? "mx-auto mb-4 text-[#B4780C] opacity-90"
+                      ? "mx-auto mb-4 text-[#1D4ED8] opacity-90"
                       : "mx-auto mb-4 opacity-40 text-emerald-400"
                   }
                 />
@@ -1545,7 +1545,7 @@ function ProductsContent() {
                 </h3>
                 <p
                   className={`text-xs font-semibold mt-1 max-w-sm mx-auto ${
-                    isNativeApp ? "text-[#4A3F2B]" : "text-zinc-400"
+                    isNativeApp ? "text-[#0B1F3A]" : "text-zinc-400"
                   }`}
                 >
                   {selectedCategory
@@ -1574,7 +1574,7 @@ function ProductsContent() {
                         }}
                         className={
                           isNativeApp
-                            ? "rounded-full border border-[#D4A017]/60 bg-[#FFFDF8] hover:bg-[#FCE38A] text-[#111111] px-3.5 py-1.5 text-xs font-extrabold shadow-sm transition-all cursor-pointer"
+                            ? "rounded-full border border-[#1A63F5]/60 bg-[#FFFFFF] hover:bg-[#DBEAFE] text-[#111111] px-3.5 py-1.5 text-xs font-extrabold shadow-sm transition-all cursor-pointer"
                             : "rounded-full border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer"
                         }
                       >
@@ -1594,7 +1594,7 @@ function ProductsContent() {
                     }}
                     className={
                       isNativeApp
-                        ? "rounded-full border border-[#B4780C]/45 bg-gradient-to-r from-[#FCE38A] via-[#F5B922] to-[#D49014] text-[#111111] px-6 py-2.5 text-xs font-black uppercase tracking-wider shadow-[0_6px_18px_rgba(217,155,22,0.28)] active:scale-95 transition-all cursor-pointer"
+                        ? "rounded-full border border-[#1D4ED8]/45 bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white px-6 py-2.5 text-xs font-black uppercase tracking-wider shadow-[0_6px_18px_rgba(26,99,245,0.28)] active:scale-95 transition-all cursor-pointer"
                         : "rounded-full border border-white/20 bg-white text-black px-6 py-2.5 text-xs font-black uppercase tracking-wider hover:bg-neutral-200 transition-all cursor-pointer"
                     }
                   >
@@ -1629,7 +1629,7 @@ function ProductsContent() {
                         key={product.id}
                         className={
                           isNativeApp
-                            ? "group relative flex flex-col overflow-hidden rounded-xl sm:rounded-[2rem] bg-white shadow-[0_8px_22px_-12px_rgba(160,115,20,0.22)] transition-all hover:-translate-y-1 border border-[#E4C988] isolate"
+                            ? "group relative flex flex-col overflow-hidden rounded-xl sm:rounded-[2rem] bg-white shadow-[0_8px_22px_-12px_rgba(26,99,245,0.22)] transition-all hover:-translate-y-1 border border-[#BAE6FD] isolate"
                             : "group relative flex flex-col overflow-hidden rounded-xl sm:rounded-[2rem] bg-zinc-950 shadow-2xl transition-all hover:-translate-y-1 hover:shadow-2xl hover:border-zinc-700 border border-zinc-800 isolate"
                         }
                       >
@@ -1657,7 +1657,7 @@ function ProductsContent() {
                           <Link href={`/products/${product.id}`} className="mb-auto">
                             <p
                               className={`text-[9px] font-black uppercase tracking-[0.18em] truncate ${
-                                isNativeApp ? "text-[#9A6503]" : "text-emerald-400"
+                                isNativeApp ? "text-[#1A63F5]" : "text-emerald-400"
                               }`}
                             >
                               {shopDisplayName}
@@ -1678,7 +1678,7 @@ function ProductsContent() {
                               <span
                                 className={`inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 text-[10px] font-black border ${
                                   isNativeApp
-                                    ? "bg-[#FAF0D1] border-[#E4C988] text-[#111111]"
+                                    ? "bg-[#EFF8FF] border-[#BAE6FD] text-[#111111]"
                                     : "bg-white text-black border-white/10"
                                 }`}
                               >
@@ -1688,7 +1688,7 @@ function ProductsContent() {
                               {typeof product.review_count === "number" && product.review_count > 0 && (
                                 <span
                                   className={`text-[10px] font-bold ${
-                                    isNativeApp ? "text-[#7A6C52]" : "text-zinc-400"
+                                    isNativeApp ? "text-[#475569]" : "text-zinc-400"
                                   }`}
                                 >
                                   ({product.review_count})
@@ -1710,7 +1710,7 @@ function ProductsContent() {
                                 {hasDiscount && (
                                   <span
                                     className={`text-[10px] font-bold line-through ${
-                                      isNativeApp ? "text-[#6B5B3E]" : "text-zinc-400"
+                                      isNativeApp ? "text-[#475569]" : "text-zinc-400"
                                     }`}
                                   >
                                     ₹{displayMrp}
@@ -1722,7 +1722,7 @@ function ProductsContent() {
                                 <span
                                   className={
                                     isNativeApp
-                                      ? "text-[9px] font-black uppercase text-[#111111] bg-[#FFF6D6] border border-[#D4A017]/50 px-2 py-0.5 rounded-full inline-block w-fit mt-1"
+                                      ? "text-[9px] font-black uppercase text-[#111111] bg-[#EFF6FF] border border-[#1A63F5]/50 px-2 py-0.5 rounded-full inline-block w-fit mt-1"
                                       : "text-[9px] font-black uppercase text-zinc-300 bg-white/10 border border-white/10 px-2 py-0.5 rounded-full inline-block w-fit mt-1"
                                   }
                                 >
@@ -1754,12 +1754,12 @@ function ProductsContent() {
                 {totalPages > 1 && (
                   <div
                     className={`mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 border-t pt-6 px-2 ${
-                      isNativeApp ? "border-[#E4C988]/80" : "border-zinc-800/80"
+                      isNativeApp ? "border-[#BAE6FD]/80" : "border-zinc-800/80"
                     }`}
                   >
                     <div
                       className={`text-xs font-bold ${
-                        isNativeApp ? "text-[#4A3F2B]" : "text-zinc-400"
+                        isNativeApp ? "text-[#0B1F3A]" : "text-zinc-400"
                       }`}
                     >
                       Showing{" "}
@@ -1786,10 +1786,10 @@ function ProductsContent() {
                         className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all border ${
                           page <= 1
                             ? isNativeApp
-                              ? "bg-[#FFFDF8] border-[#E4C988]/60 text-[#9B8968] cursor-not-allowed opacity-50"
+                              ? "bg-[#FFFFFF] border-[#BAE6FD]/60 text-[#1A63F5] cursor-not-allowed opacity-50"
                               : "bg-zinc-950 border-zinc-900 text-zinc-600 cursor-not-allowed opacity-40"
                             : isNativeApp
-                              ? "bg-[#FFF6D6] border-[#D4A017]/60 text-[#111111] hover:bg-[#FCE38A] shadow-sm active:scale-95 cursor-pointer"
+                              ? "bg-[#EFF6FF] border-[#1A63F5]/60 text-[#111111] hover:bg-[#DBEAFE] shadow-sm active:scale-95 cursor-pointer"
                               : "bg-zinc-900 border-zinc-700 text-white hover:bg-zinc-800 hover:border-white shadow-md active:scale-95 cursor-pointer"
                         }`}
                       >
@@ -1799,7 +1799,7 @@ function ProductsContent() {
                       <span
                         className={
                           isNativeApp
-                            ? "px-3.5 py-2 rounded-xl bg-white border border-[#E4C988] text-xs font-black text-[#111111]"
+                            ? "px-3.5 py-2 rounded-xl bg-white border border-[#BAE6FD] text-xs font-black text-[#111111]"
                             : "px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-black text-white"
                         }
                       >
@@ -1818,10 +1818,10 @@ function ProductsContent() {
                         className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all border ${
                           page >= totalPages
                             ? isNativeApp
-                              ? "bg-[#FFFDF8] border-[#E4C988]/60 text-[#9B8968] cursor-not-allowed opacity-50"
+                              ? "bg-[#FFFFFF] border-[#BAE6FD]/60 text-[#1A63F5] cursor-not-allowed opacity-50"
                               : "bg-zinc-950 border-zinc-900 text-zinc-600 cursor-not-allowed opacity-40"
                             : isNativeApp
-                              ? "bg-[#FFF6D6] border-[#D4A017]/60 text-[#111111] hover:bg-[#FCE38A] shadow-sm active:scale-95 cursor-pointer"
+                              ? "bg-[#EFF6FF] border-[#1A63F5]/60 text-[#111111] hover:bg-[#DBEAFE] shadow-sm active:scale-95 cursor-pointer"
                               : "bg-zinc-900 border-zinc-700 text-white hover:bg-zinc-800 hover:border-white shadow-md active:scale-95 cursor-pointer"
                         }`}
                       >

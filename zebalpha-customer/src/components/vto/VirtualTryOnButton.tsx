@@ -28,14 +28,14 @@ export function VirtualTryOnButton({
   if (variant === "compact") {
     const content = (
       <>
-        <Shirt size={14} className={isNativeApp ? "text-[#9A6503]" : "text-amber-400"} />
+        <Shirt size={14} className={isNativeApp ? "text-[#1A63F5]" : "text-sky-400"} />
         <span>{label}</span>
       </>
     );
 
-    const buttonClasses = `group relative inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border text-xs font-black uppercase tracking-wider shadow-lg transition-all active:scale-95 cursor-pointer ${
+    const buttonClasses = `group relative inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border text-xs font-black uppercase tracking-wider shadow-sm transition-all active:scale-95 cursor-pointer ${
       isNativeApp
-        ? "bg-[#FFF4CC] border-[#C68A12]/70 text-[#111111] hover:bg-[#FCE89C]"
+        ? "bg-[#EFF8FF] border-[#93C5FD] text-[#1D4ED8] hover:bg-[#DBEAFE]"
         : "bg-gradient-to-r from-zinc-900 via-zinc-850 to-zinc-900 border-zinc-700 text-white hover:border-white hover:shadow-[0_0_20px_rgba(255,255,255,0.15)]"
     } ${className}`;
 
@@ -63,7 +63,7 @@ export function VirtualTryOnButton({
   if (variant === "badge") {
     const content = (
       <>
-        <Shirt size={12} className="text-amber-400 group-hover:text-black transition-colors" />
+        <Shirt size={12} className="text-sky-300 group-hover:text-black transition-colors" />
         <span>{label}</span>
       </>
     );
@@ -96,31 +96,31 @@ export function VirtualTryOnButton({
     );
   }
 
-  // Premium PDP & Full Luxury Button
+  // Premium PDP & Full Luxury Button (Sky Blue + White + Royal Blue)
   const innerContent = (
     <>
       <div
         className={`absolute inset-0 transition-opacity ${
           isNativeApp
-            ? "bg-gradient-to-r from-[#E4C988]/40 via-[#F5B922]/30 to-[#E4C988]/40 opacity-70"
-            : "bg-gradient-to-r from-zinc-800 via-amber-400/25 to-zinc-800 opacity-60 group-hover:opacity-100"
+            ? "bg-gradient-to-r from-[#BAE6FD]/45 via-[#93C5FD]/30 to-[#BAE6FD]/45 opacity-80"
+            : "bg-gradient-to-r from-zinc-800 via-sky-400/25 to-zinc-800 opacity-60 group-hover:opacity-100"
         }`}
       />
 
       <div
         className={`relative flex items-center justify-between px-4 sm:px-5 py-3 sm:py-3.5 rounded-[calc(1rem-1px)] backdrop-blur-md border transition-all ${
           isNativeApp
-            ? "bg-gradient-to-r from-[#FFFDF7] via-[#FFF6D6] to-[#FFFDF7] border-[#D4A017]/60"
-            : "bg-gradient-to-r from-zinc-950 via-zinc-900 to-zinc-950 border-zinc-800/90 group-hover:border-amber-400/40"
+            ? "bg-gradient-to-r from-[#F0F9FF] via-white to-[#EFF6FF] border-[#BAE6FD]"
+            : "bg-gradient-to-r from-zinc-950 via-zinc-900 to-zinc-950 border-zinc-800/90 group-hover:border-sky-400/40"
         }`}
       >
         <div className="flex items-center gap-3 sm:gap-3.5">
           {/* Icon Badge */}
           <div
-            className={`flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl border shadow-inner transition-all ${
+            className={`flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl border shadow-xs transition-all ${
               isNativeApp
-                ? "bg-[#FFF0B8] border-[#D4A017]/60 text-[#8A5A00]"
-                : "bg-zinc-900 border-zinc-700/80 text-amber-300 group-hover:scale-105 group-hover:bg-amber-300 group-hover:text-black"
+                ? "bg-[#E0F2FE] border-[#93C5FD] text-[#1A63F5]"
+                : "bg-zinc-900 border-zinc-700/80 text-sky-300 group-hover:scale-105 group-hover:bg-sky-300 group-hover:text-black"
             }`}
           >
             <Shirt size={18} />
@@ -130,7 +130,7 @@ export function VirtualTryOnButton({
             <div className="flex items-center gap-2 flex-wrap">
               <span
                 className={`text-xs sm:text-sm font-black uppercase tracking-widest ${
-                  isNativeApp ? "text-[#14120F]" : "text-white"
+                  isNativeApp ? "text-[#0B1F3A]" : "text-white"
                 }`}
               >
                 {label}
@@ -138,8 +138,8 @@ export function VirtualTryOnButton({
               <span
                 className={`rounded-full px-2 py-0.5 text-[8px] sm:text-[9px] font-black uppercase tracking-widest border ${
                   isNativeApp
-                    ? "bg-[#FCE89C] text-[#7A4F00] border-[#C68A12]/50"
-                    : "bg-amber-400/15 text-amber-300 border-amber-400/35"
+                    ? "bg-[#DBEAFE] text-[#1D4ED8] border-[#93C5FD]"
+                    : "bg-sky-400/15 text-sky-300 border-sky-400/35"
                 }`}
               >
                 Coming Soon
@@ -148,7 +148,7 @@ export function VirtualTryOnButton({
             <p
               className={`text-[10px] sm:text-[11px] font-bold mt-0.5 transition-colors ${
                 isNativeApp
-                  ? "text-[#5E4B26]"
+                  ? "text-slate-600"
                   : "text-zinc-400 group-hover:text-zinc-300"
               }`}
             >
@@ -161,8 +161,8 @@ export function VirtualTryOnButton({
         <div
           className={`h-7 w-7 sm:h-8 sm:w-8 rounded-full border flex items-center justify-center transition-all shrink-0 ${
             isNativeApp
-              ? "bg-[#FFF4CC] border-[#D4A017]/60 text-[#8A5A00]"
-              : "bg-zinc-900 border-zinc-800 text-zinc-400 group-hover:text-amber-300 group-hover:border-amber-400/50"
+              ? "bg-[#EFF6FF] border-[#93C5FD] text-[#1A63F5]"
+              : "bg-zinc-900 border-zinc-800 text-zinc-400 group-hover:text-sky-300 group-hover:border-sky-400/50"
           }`}
         >
           <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
@@ -171,10 +171,10 @@ export function VirtualTryOnButton({
     </>
   );
 
-  const containerClasses = `group relative block w-full overflow-hidden rounded-2xl p-[1px] shadow-xl transition-all duration-300 active:scale-[0.99] cursor-pointer ${
+  const containerClasses = `group relative block w-full overflow-hidden rounded-2xl p-[1px] shadow-md transition-all duration-300 active:scale-[0.99] cursor-pointer ${
     isNativeApp
-      ? "bg-gradient-to-br from-[#E4C988] via-[#D4A017]/60 to-[#E4C988] shadow-[0_6px_20px_rgba(180,120,12,0.12)]"
-      : "bg-gradient-to-br from-zinc-900 via-black to-zinc-950 hover:shadow-[0_0_25px_rgba(245,185,34,0.14)]"
+      ? "bg-gradient-to-br from-[#BAE6FD] via-[#93C5FD] to-[#BAE6FD] shadow-[0_6px_20px_rgba(26,99,245,0.10)]"
+      : "bg-gradient-to-br from-zinc-900 via-black to-zinc-950 hover:shadow-[0_0_25px_rgba(56,189,248,0.16)]"
   } ${className}`;
 
   if (href) {

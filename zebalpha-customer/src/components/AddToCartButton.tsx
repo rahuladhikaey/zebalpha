@@ -30,7 +30,7 @@ export function AddToCartButton({
   const t = experience.themeTokens;
   const isLightBtnText =
     (t.primaryButtonText || "").toUpperCase() === "#FFFFFF" ||
-    (t.primaryButtonText || "").toUpperCase() === "#FFFDF8";
+    (t.primaryButtonText || "").toUpperCase() === "#FFFFFF";
   
   const isUpcomingDrop = false;
   const isOutOfStock = (product.stock !== undefined && product.stock !== null && Number(product.stock) <= 0) || product.status === "OUT_OF_STOCK";
@@ -206,9 +206,9 @@ export function AddToCartButton({
     if (compact) {
       return (
         <div 
-          className={`flex h-8 w-20 items-center justify-between rounded-full text-xs font-black shadow-lg overflow-hidden transition-all active:scale-95 sm:h-10 sm:w-24 sm:rounded-xl border ${
+          className={`flex h-8 w-20 items-center justify-between rounded-full text-xs font-black shadow-sm overflow-hidden transition-all active:scale-95 sm:h-10 sm:w-24 sm:rounded-xl border ${
             isNativeApp
-              ? "bg-[#FFFDF8] text-[#14120F] border-[#DFBE6F]"
+              ? "bg-white text-[#0B1F3A] border-[#93C5FD]"
               : "bg-white text-black border-neutral-200"
           }`}
         >
@@ -216,7 +216,7 @@ export function AddToCartButton({
             type="button"
             onClick={handleDecrement}
             className={`flex h-full flex-1 items-center justify-center transition-colors cursor-pointer select-none ${
-              isNativeApp ? "bg-[#FAF2DE] hover:bg-[#F5E4B8] text-[#14120F]" : "bg-white hover:bg-neutral-200 text-black"
+              isNativeApp ? "bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1D4ED8]" : "bg-white hover:bg-neutral-200 text-black"
             }`}
             aria-label="Decrease quantity"
           >
@@ -225,9 +225,11 @@ export function AddToCartButton({
           <span 
             onClick={handleCenterClick}
             title="Click to view cart or change size"
+            data-photo-overlay={isNativeApp ? "true" : undefined}
+            style={isNativeApp ? { color: "#FFFFFF" } : undefined}
             className={`flex h-full flex-1 items-center justify-center text-[11px] sm:text-xs font-black cursor-pointer transition-colors select-none px-1 ${
               isNativeApp
-                ? "bg-gradient-to-b from-[#FCE89C] to-[#EAB308] text-[#111111]"
+                ? "bg-gradient-to-b from-[#2563EB] to-[#1A63F5] text-white"
                 : "bg-black text-white hover:bg-neutral-800"
             }`}
           >
@@ -237,7 +239,7 @@ export function AddToCartButton({
             type="button"
             onClick={handleIncrement}
             className={`flex h-full flex-1 items-center justify-center transition-colors cursor-pointer select-none ${
-              isNativeApp ? "bg-[#FAF2DE] hover:bg-[#F5E4B8] text-[#14120F]" : "bg-white hover:bg-neutral-200 text-black"
+              isNativeApp ? "bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1D4ED8]" : "bg-white hover:bg-neutral-200 text-black"
             }`}
             aria-label="Increase quantity"
           >
@@ -262,7 +264,7 @@ export function AddToCartButton({
           className
             ? `${className} !justify-between !px-1 !py-1 gap-1 overflow-hidden`
             : isNativeApp
-              ? "flex h-10 min-w-[6.5rem] px-1 py-1 gap-1 items-center justify-between rounded-xl border border-[#DFBE6F] bg-[#FFFDF8] text-sm font-black text-[#14120F] shadow-sm overflow-hidden transition-all active:scale-95"
+              ? "flex h-10 min-w-[6.5rem] px-1 py-1 gap-1 items-center justify-between rounded-xl border border-[#93C5FD] bg-white text-sm font-black text-[#0B1F3A] shadow-sm overflow-hidden transition-all active:scale-95"
               : "flex h-10 min-w-[6.5rem] px-1 py-1 gap-1 items-center justify-between rounded-xl border border-neutral-700 bg-neutral-900 text-sm font-black text-white shadow-lg overflow-hidden transition-all active:scale-95"
         }
       >
@@ -276,7 +278,7 @@ export function AddToCartButton({
           }
           className={`flex h-full w-8 sm:w-9 shrink-0 items-center justify-center rounded-lg transition-colors cursor-pointer select-none ${
             isNativeApp
-              ? "bg-[#FAF2DE] hover:bg-[#F5E4B8] text-[#14120F]"
+              ? "bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1D4ED8]"
               : "bg-neutral-900 hover:bg-neutral-800 text-white"
           }`}
           aria-label="Decrease quantity"
@@ -286,17 +288,20 @@ export function AddToCartButton({
         <span 
           onClick={handleCenterClick}
           title="Click to view cart or change size"
+          data-photo-overlay={isNativeApp ? "true" : undefined}
           style={
             isNativeApp && isFestivalOverride
               ? {
-                  background: t.primaryButtonBg || t.primaryColor,
-                  color: t.primaryButtonText || "#14120F",
+                  background: t.primaryButtonBg || "#1A63F5",
+                  color: t.primaryButtonText || "#FFFFFF",
                 }
-              : undefined
+              : isNativeApp
+                ? { color: "#FFFFFF" }
+                : undefined
           }
           className={`flex h-full flex-1 min-w-0 items-center justify-center text-xs sm:text-sm font-black px-2 rounded-lg animate-in zoom-in-50 duration-200 cursor-pointer transition-colors select-none whitespace-nowrap ${
             isNativeApp
-              ? "bg-gradient-to-r from-[#FCE89C] via-[#F2C34B] to-[#DDA216] text-[#111111] shadow-sm"
+              ? "bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white shadow-sm"
               : "bg-white text-black hover:bg-neutral-200"
           }`}
         >
@@ -312,7 +317,7 @@ export function AddToCartButton({
           }
           className={`flex h-full w-8 sm:w-9 shrink-0 items-center justify-center rounded-lg transition-colors cursor-pointer select-none ${
             isNativeApp
-              ? "bg-[#FAF2DE] hover:bg-[#F5E4B8] text-[#14120F]"
+              ? "bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1D4ED8]"
               : "bg-neutral-900 hover:bg-neutral-800 text-white"
           }`}
           aria-label="Increase quantity"
@@ -328,19 +333,21 @@ export function AddToCartButton({
       <button
         type="button"
         onClick={handleAdd}
-        data-photo-overlay={isNativeApp && isFestivalOverride && isLightBtnText ? "true" : undefined}
+        data-photo-overlay={isNativeApp ? "true" : undefined}
         style={
           isNativeApp && isFestivalOverride
             ? {
-                background: t.primaryButtonBg || t.primaryColor,
-                color: t.primaryButtonText || "#14120F",
-                borderColor: t.borderColor || t.primaryDark,
+                background: t.primaryButtonBg || "#1A63F5",
+                color: t.primaryButtonText || "#FFFFFF",
+                borderColor: t.borderColor || "#1D4ED8",
               }
-            : undefined
+            : isNativeApp
+              ? { color: "#FFFFFF" }
+              : undefined
         }
         className={`flex h-8 w-8 sm:h-10 sm:w-24 items-center justify-center rounded-full sm:rounded-xl font-black text-sm shadow-md transition-all active:scale-95 cursor-pointer ${
           isNativeApp
-            ? "border border-[#D49A18]/60 bg-gradient-to-b from-[#FCE89C] via-[#F2C34B] to-[#DDA216] text-[#111111]"
+            ? "border border-[#1D4ED8] bg-gradient-to-b from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white"
             : "border border-white/20 bg-white text-black hover:bg-neutral-200"
         }`}
         aria-label="Add to cart"
@@ -352,14 +359,14 @@ export function AddToCartButton({
   }
 
   const defaultClasses = isNativeApp
-    ? "flex h-10 w-full sm:w-28 items-center justify-center rounded-xl bg-gradient-to-b from-[#FCE89C] via-[#F2C34B] to-[#DDA216] text-[#111111] font-black text-xs uppercase tracking-widest shadow-[0_4px_14px_rgba(202,138,4,0.28),inset_0_1px_0_rgba(255,255,255,0.75)] hover:brightness-105 border border-[#D49A18]/55 transition-all active:scale-95 cursor-pointer"
+    ? "flex h-10 w-full sm:w-28 items-center justify-center rounded-xl bg-gradient-to-b from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white font-black text-xs uppercase tracking-widest shadow-[0_4px_14px_rgba(26,99,245,0.28)] hover:brightness-105 border border-[#1D4ED8] transition-all active:scale-95 cursor-pointer"
     : "flex h-10 w-24 items-center justify-center rounded-xl bg-white text-black font-black text-xs uppercase tracking-widest shadow-md hover:bg-neutral-200 hover:shadow-[0_0_15px_rgba(255,255,255,0.3)] transition-all active:scale-95 cursor-pointer";
 
   const resolvedClass = className
     ? (isNativeApp
         ? variant === "outline"
-          ? `${className} !bg-[#FFF4CC] !text-[#111111] !border-[#C68A12]/80 shadow-sm hover:!bg-[#FCE89C]`
-          : `${className} !bg-gradient-to-b !from-[#FCE89C] !via-[#F2C34B] !to-[#DDA216] !text-[#111111] !border-[#D49A18]/55 shadow-[0_4px_14px_rgba(202,138,4,0.25)]`
+          ? `${className} !bg-[#EFF6FF] !text-[#1D4ED8] !border-[#93C5FD] shadow-xs hover:!bg-[#DBEAFE]`
+          : `${className} !bg-gradient-to-b !from-[#2563EB] !via-[#1A63F5] !to-[#1D4ED8] !text-white !border-[#1D4ED8] shadow-[0_4px_14px_rgba(26,99,245,0.28)]`
         : className)
     : defaultClasses;
 
@@ -368,24 +375,24 @@ export function AddToCartButton({
       type="button"
       onClick={handleAdd}
       data-photo-overlay={
-        isNativeApp && isFestivalOverride && variant !== "outline" && isLightBtnText
-          ? "true"
-          : undefined
+        isNativeApp && variant !== "outline" ? "true" : undefined
       }
       style={
         isNativeApp && isFestivalOverride
           ? variant === "outline"
             ? {
-                backgroundColor: t.secondaryButtonBg || "#FFFFFF",
-                color: t.secondaryButtonText || t.primaryColor,
-                borderColor: t.borderColor || t.primaryColor,
+                backgroundColor: t.secondaryButtonBg || "#EFF6FF",
+                color: t.secondaryButtonText || "#1D4ED8",
+                borderColor: t.borderColor || "#93C5FD",
               }
             : {
-                background: t.primaryButtonBg || t.primaryColor,
-                color: t.primaryButtonText || "#14120F",
-                borderColor: t.borderColor || t.primaryDark,
+                background: t.primaryButtonBg || "#1A63F5",
+                color: t.primaryButtonText || "#FFFFFF",
+                borderColor: t.primaryDark || "#1D4ED8",
               }
-          : undefined
+          : isNativeApp && variant !== "outline"
+            ? { color: "#FFFFFF" }
+            : undefined
       }
       className={resolvedClass}
     >

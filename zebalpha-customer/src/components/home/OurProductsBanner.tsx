@@ -28,7 +28,7 @@ export function OurProductsBanner({
   const t = experience.themeTokens;
   const isLightBtnText =
     (t.primaryButtonText || "").toUpperCase() === "#FFFFFF" ||
-    (t.primaryButtonText || "").toUpperCase() === "#FFFDF8";
+    (t.primaryButtonText || "").toUpperCase() === "#FFFFFF";
   const uid = useId().replace(/:/g, "");
   const ribbonGoldId = `opRibbonGold-${uid}`;
   const ribbonDeepId = `opRibbonDeep-${uid}`;
@@ -54,13 +54,13 @@ export function OurProductsBanner({
               }
             : undefined
         }
-        className="relative mb-6 overflow-hidden rounded-2xl bg-gradient-to-r from-[#FFFDF8] via-[#FAF0D1] to-[#FFFDF8] border border-[#E2BE66]/85 shadow-[0_8px_22px_rgba(166,124,28,0.10)] px-4 py-3.5"
+        className="relative mb-6 overflow-hidden rounded-2xl bg-gradient-to-r from-[#EFF8FF] via-white to-[#E0F2FE] border border-[#BAE6FD] shadow-[0_8px_22px_rgba(26,99,245,0.08)] px-4 py-3.5"
       >
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <span
               style={isFestivalOverride ? { borderColor: t.borderColor } : undefined}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white p-0.5 border-2 border-[#E2BE66] shadow-[0_4px_12px_rgba(166,124,28,0.22)] overflow-hidden"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white p-0.5 border-2 border-[#93C5FD] shadow-[0_4px_12px_rgba(26,99,245,0.16)] overflow-hidden"
             >
               <img
                 src={experience.assets?.festivalLogoUrl || "/official-logo-sm.png"}
@@ -71,16 +71,16 @@ export function OurProductsBanner({
             <div className="min-w-0">
               <h2
                 style={isFestivalOverride ? { color: t.primaryText } : undefined}
-                className="text-base font-black uppercase tracking-tight leading-none text-[#14120F]"
+                className="text-base font-black uppercase tracking-tight leading-none text-[#0B1F3A]"
               >
                 {firstWord}{" "}
-                <span style={isFestivalOverride ? { color: t.promoBadgeColor || t.primaryColor } : undefined} className="text-[#9A6503]">
+                <span style={isFestivalOverride ? { color: t.promoBadgeColor || t.primaryColor } : undefined} className="text-[#1A63F5]">
                   {restWords}
                 </span>
               </h2>
               <p
                 style={isFestivalOverride ? { color: t.secondaryText } : undefined}
-                className="mt-1 text-[11px] font-medium text-[#5C4E35] truncate"
+                className="mt-1 text-[11px] font-medium text-slate-600 truncate"
               >
                 {subtitle}
               </p>
@@ -88,21 +88,21 @@ export function OurProductsBanner({
           </div>
 
           <Link
-            href={ctaHref || "/customize"}
-            aria-label={ctaLabel || "Create Custom Apparel Design"}
-            data-photo-overlay={isFestivalOverride && isLightBtnText ? "true" : undefined}
+            href={ctaHref || "/products"}
+            aria-label={ctaLabel || "Explore Products"}
+            data-photo-overlay="true"
             style={
               isFestivalOverride
                 ? {
-                    background: t.primaryButtonBg || t.primaryColor,
-                    color: t.primaryButtonText || "#14120F",
-                    borderColor: t.borderColor,
+                    background: t.primaryButtonBg || "#1A63F5",
+                    color: t.primaryButtonText || "#FFFFFF",
+                    borderColor: t.primaryDark || "#1D4ED8",
                   }
-                : undefined
+                : { color: "#FFFFFF" }
             }
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-gradient-to-b from-[#FCE89C] via-[#EAB308] to-[#C68A12] border border-[#FFF5C8] px-3.5 py-2 text-[11px] font-black text-[#111111] shadow-sm active:scale-95 transition-transform"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] border border-[#1D4ED8] px-3.5 py-2 text-[11px] font-black text-white shadow-[0_4px_14px_rgba(26,99,245,0.28)] active:scale-95 transition-transform"
           >
-            <span>{ctaLabel || "Create"}</span>
+            <span>{ctaLabel || "Explore"}</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>

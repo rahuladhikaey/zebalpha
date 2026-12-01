@@ -138,7 +138,7 @@ export default function ProductImageCarousel({
       <div
         className={`relative overflow-hidden rounded-3xl sm:rounded-[2.5rem] border shadow-2xl ${
           isNativeApp
-            ? "bg-white border-[#E4C988] shadow-[0_10px_28px_-14px_rgba(160,115,20,0.22)]"
+            ? "bg-white border-[#BAE6FD] shadow-[0_10px_28px_-14px_rgba(26,99,245,0.22)]"
             : "bg-zinc-950 border-zinc-800"
         }`}
         onMouseDown={onStart}
@@ -188,7 +188,7 @@ export default function ProductImageCarousel({
               <div key={idx} className="flex-none w-full p-1 sm:p-2">
                 <div
                   className={`relative overflow-hidden rounded-[1.35rem] sm:rounded-[2rem] flex items-center justify-center w-full aspect-square sm:aspect-[4/5] lg:aspect-[3/4] min-h-[290px] sm:min-h-[440px] md:min-h-[540px] max-h-[680px] ${
-                    isNativeApp ? "bg-[#FFFDF8]" : "bg-zinc-950"
+                    isNativeApp ? "bg-[#FFFFFF]" : "bg-zinc-950"
                   }`}
                 >
                   {isVisibleOrAdjacent ? (
@@ -210,7 +210,7 @@ export default function ProductImageCarousel({
                   ) : (
                     <div
                       className={`w-full h-full animate-pulse ${
-                        isNativeApp ? "bg-[#FAF0D1]/60" : "bg-zinc-900/40"
+                        isNativeApp ? "bg-[#EFF8FF]/60" : "bg-zinc-900/40"
                       }`}
                     />
                   )}
@@ -248,10 +248,10 @@ export default function ProductImageCarousel({
                 className={`transition-all duration-500 rounded-full ${
                   idx === currentIndex
                     ? isNativeApp
-                      ? "bg-[#D97706] h-2 w-8 shadow-sm"
+                      ? "bg-[#1A63F5] h-2 w-8 shadow-sm"
                       : "bg-white h-2 w-10 shadow-lg shadow-white/20"
                     : isNativeApp
-                      ? "bg-[#D4A017]/35 h-2 w-2 hover:bg-[#D97706]/70"
+                      ? "bg-[#1A63F5]/35 h-2 w-2 hover:bg-[#1A63F5]/70"
                       : "bg-zinc-700 h-2 w-2 hover:bg-zinc-500"
                 }`}
               />
@@ -263,18 +263,18 @@ export default function ProductImageCarousel({
       {/* Footer Info */}
       <div
         className={`mt-2 sm:mt-3.5 flex items-center justify-between px-1.5 text-[10px] font-black uppercase tracking-widest ${
-          isNativeApp ? "text-[#4A3F2B]" : "text-zinc-400"
+          isNativeApp ? "text-[#0B1F3A]" : "text-zinc-400"
         }`}
       >
         <div className="flex items-center gap-2">
           <div
             className={`w-1.5 h-1.5 rounded-full animate-pulse ${
-              isNativeApp ? "bg-[#D97706]" : "bg-white"
+              isNativeApp ? "bg-[#1A63F5]" : "bg-white"
             }`}
           />
           <span>Interactive Gallery</span>
         </div>
-        <span className={isNativeApp ? "text-[#6B5B3E]" : "text-zinc-500"}>
+        <span className={isNativeApp ? "text-[#475569]" : "text-zinc-500"}>
           Slide to explore
         </span>
       </div>

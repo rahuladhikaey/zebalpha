@@ -56,7 +56,7 @@ function resolveSmartRibbonVisual(badge?: SmartBadgeType | string | null): {
     case "Bestseller":
       return {
         label: "Bestseller",
-        barClassName: "bg-gradient-to-r from-[#B45309] to-[#D97706] text-white",
+        barClassName: "bg-gradient-to-r from-[#B45309] to-[#1A63F5] text-white",
         icon: <TrendingUp size={12} className="shrink-0 text-amber-200" />,
       };
     case "In Demand":
@@ -272,7 +272,7 @@ export function SmartFeedProductCard({
           {hasDiscount && (
             <span
               className={`text-[11px] sm:text-xs font-semibold line-through ${
-                isNativeApp ? "text-[#8A7D65]" : "text-neutral-500"
+                isNativeApp ? "text-[#475569]" : "text-neutral-500"
               }`}
             >
               ₹{displayMrp.toLocaleString("en-IN")}

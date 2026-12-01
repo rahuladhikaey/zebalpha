@@ -27,7 +27,7 @@ export function BuyNowButton({
   const [isNavigating, setIsNavigating] = useState(false);
   const isLightBtnText =
     (t.primaryButtonText || "").toUpperCase() === "#FFFFFF" ||
-    (t.primaryButtonText || "").toUpperCase() === "#FFFDF8";
+    (t.primaryButtonText || "").toUpperCase() === "#FFFFFF";
   
   const isUpcomingDrop = false;
 
@@ -83,12 +83,12 @@ export function BuyNowButton({
   };
 
   const defaultClasses = isNativeApp
-    ? "flex h-11 w-full items-center justify-center rounded-xl bg-gradient-to-b from-[#FCE89C] via-[#F2C34B] to-[#DDA216] text-[10px] font-black uppercase tracking-[0.2em] text-[#111111] shadow-[0_6px_18px_rgba(202,138,4,0.28),inset_0_1px_0_rgba(255,255,255,0.75)] hover:brightness-105 border border-[#D49A18]/55 transition-all active:scale-95 cursor-pointer"
+    ? "flex h-11 w-full items-center justify-center rounded-xl bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-[10px] font-black uppercase tracking-[0.2em] text-white shadow-[0_6px_18px_rgba(26,99,245,0.28)] hover:brightness-105 border border-[#1D4ED8] transition-all active:scale-95 cursor-pointer"
     : "flex h-11 w-full items-center justify-center rounded-xl bg-white text-[10px] font-black uppercase tracking-[0.2em] text-black shadow-xl shadow-white/10 transition-all hover:bg-zinc-200 active:scale-95 cursor-pointer";
 
   const resolvedClass = className
     ? (isNativeApp
-        ? `${className} border border-[#B4780C]/55 shadow-[0_6px_18px_rgba(202,138,4,0.26)]`
+        ? `${className} !bg-gradient-to-r !from-[#2563EB] !via-[#1A63F5] !to-[#1D4ED8] !text-white !border-[#1D4ED8] shadow-[0_6px_18px_rgba(26,99,245,0.28)]`
         : className)
     : defaultClasses;
 
@@ -97,15 +97,17 @@ export function BuyNowButton({
       type="button"
       disabled={isNavigating}
       onClick={handleBuyNow}
-      data-photo-overlay={isNativeApp && isFestivalOverride && isLightBtnText ? "true" : undefined}
+      data-photo-overlay={isNativeApp ? "true" : undefined}
       style={
         isNativeApp && isFestivalOverride
           ? {
-              background: t.primaryButtonBg || t.primaryColor,
-              color: t.primaryButtonText || "#14120F",
-              borderColor: t.borderColor || t.primaryDark,
+              background: t.primaryButtonBg || "#1A63F5",
+              color: t.primaryButtonText || "#FFFFFF",
+              borderColor: t.primaryDark || "#1D4ED8",
             }
-          : undefined
+          : isNativeApp
+            ? { color: "#FFFFFF" }
+            : undefined
       }
       className={`${resolvedClass} disabled:opacity-80`}
     >

@@ -53,11 +53,11 @@ export function QuickCartButton({
   };
 
   const normalStyle = isNativeApp
-    ? "bg-[#FFFDF8]/95 text-[#14120F] backdrop-blur-md border border-[#DFBE6F] hover:bg-[#FAF2DE] hover:scale-110 shadow-[0_4px_12px_rgba(166,124,28,0.2)]"
+    ? "bg-[#FFFFFF]/95 text-[#14120F] backdrop-blur-md border border-[#93C5FD] hover:bg-[#EFF8FF] hover:scale-110 shadow-[0_4px_12px_rgba(26,99,245,0.2)]"
     : "bg-white/90 text-neutral-900 backdrop-blur-md border border-white/60 hover:bg-white hover:scale-110 hover:shadow-xl";
 
   const inCartStyle = isNativeApp
-    ? "bg-gradient-to-br from-[#FDE047] via-[#EAB308] to-[#C68A12] text-[#111111] border border-[#FFF3C4] shadow-lg scale-105"
+    ? "bg-gradient-to-br from-[#38BDF8] via-[#1A63F5] to-[#1A63F5] text-[#111111] border border-[#E0F2FE] shadow-lg scale-105"
     : "bg-black text-white border border-neutral-700 shadow-lg scale-105";
 
   return (

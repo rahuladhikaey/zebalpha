@@ -961,7 +961,7 @@ export default function ProductDetailTemplate({
                       aria-label="Share this product"
                       title="Share product"
                       className={`flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border backdrop-blur-md shadow-md transition-all active:scale-90 cursor-pointer ${isNativeApp
-                          ? "bg-[#FFFDF8]/95 border-[#DFBE6F] text-[#14120F] hover:bg-[#FAF2DE]"
+                          ? "bg-[#FFFFFF]/95 border-[#93C5FD] text-[#14120F] hover:bg-[#EFF8FF]"
                           : "bg-black/65 border-white/20 text-white hover:bg-black/85"
                         }`}
                     >
@@ -1077,8 +1077,8 @@ export default function ProductDetailTemplate({
                     >
                       <Play className="h-[18px] w-[18px] sm:h-5 sm:w-5 fill-white text-white ml-0.5" />
                       <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FFD23F] opacity-75" />
-                        <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-[#FFB800] border-[1.75px] border-white shadow-sm" />
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#38BDF8] opacity-75" />
+                        <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-[#1A63F5] border-[1.75px] border-white shadow-sm" />
                       </span>
                     </span>
                     <span
@@ -1187,7 +1187,7 @@ export default function ProductDetailTemplate({
                     href={`/store/${product.seller_store_slug}`}
                     className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-black transition-all ${
                       isNativeApp
-                        ? "border-[#DFBE6F] bg-[#FFF8DB] text-[#9A6503] hover:bg-[#FCE89C] hover:text-[#14120F]"
+                        ? "border-[#93C5FD] bg-[#EFF8FF] text-[#1A63F5] hover:bg-[#DBEAFE] hover:text-[#14120F]"
                         : "border-amber-400/40 bg-amber-400/10 text-amber-300 hover:bg-amber-400/20"
                     }`}
                   >
@@ -1203,7 +1203,7 @@ export default function ProductDetailTemplate({
               <a
                 href="#reviews"
                 className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-black transition cursor-pointer ${isNativeApp
-                    ? "border-[#DFC78E] bg-[#FFFDF7] text-[#111111] hover:bg-[#FAF0D1]"
+                    ? "border-[#93C5FD] bg-[#FFFFFF] text-[#111111] hover:bg-[#EFF8FF]"
                     : "border-zinc-800 bg-zinc-950 text-white hover:border-zinc-600"
                   }`}
               >
@@ -1213,7 +1213,7 @@ export default function ProductDetailTemplate({
                     {totalReviewCount > 0 ? averageRating.toFixed(1) : "Be first"}
                   </span>
                 </span>
-                <span className={isNativeApp ? "text-[#7A6C52] font-bold" : "text-zinc-400 font-bold"}>
+                <span className={isNativeApp ? "text-[#475569] font-bold" : "text-zinc-400 font-bold"}>
                   {totalReviewCount > 0
                     ? `• ${totalReviewCount} review${totalReviewCount === 1 ? "" : "s"}`
                     : "• Rate this product"}
@@ -1254,7 +1254,7 @@ export default function ProductDetailTemplate({
                 firstOrderConfig.discountAmount > 0 && (
                   <div
                     className={`mt-2.5 flex items-center justify-between gap-3 rounded-2xl border px-3.5 py-2.5 ${isNativeApp
-                        ? "border-[#D4A017]/60 bg-gradient-to-r from-[#FFF9E3] via-[#FFF3C4] to-[#FCE89C]/70"
+                        ? "border-[#93C5FD] bg-gradient-to-r from-[#EFF8FF] via-white to-[#DBEAFE]/80 shadow-[0_4px_16px_rgba(26,99,245,0.08)]"
                         : "border-emerald-500/35 bg-gradient-to-r from-emerald-950/55 via-zinc-900/90 to-zinc-950"
                       }`}
                   >
@@ -1262,7 +1262,7 @@ export default function ProductDetailTemplate({
                       <span
                         data-photo-overlay="true"
                         className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-white shadow-sm ${isNativeApp
-                            ? "bg-gradient-to-br from-[#EAB308] to-[#B45309]"
+                            ? "bg-gradient-to-br from-[#2563EB] to-[#0EA5E9]"
                             : "bg-emerald-600"
                           }`}
                       >
@@ -1272,19 +1272,19 @@ export default function ProductDetailTemplate({
                         {displayPrice >= firstOrderConfig.minOrderAmount ? (
                           <>
                             <p
-                              className={`text-xs sm:text-sm font-black leading-tight ${isNativeApp ? "text-[#14120F]" : "text-emerald-300"
+                              className={`text-xs sm:text-sm font-black leading-tight ${isNativeApp ? "text-[#0B1F3A]" : "text-emerald-300"
                                 }`}
                             >
                               ₹{Math.max(0, displayPrice - firstOrderConfig.discountAmount).toLocaleString("en-IN")}{" "}
                               <span
-                                className={`font-bold text-[11px] ${isNativeApp ? "text-[#7A4F00]" : "text-white"
+                                className={`font-bold text-[11px] ${isNativeApp ? "text-[#1A63F5]" : "text-white"
                                   }`}
                               >
                                 with {firstOrderConfig.badgeText}
                               </span>
                             </p>
                             <p
-                              className={`text-[10px] sm:text-[11px] font-semibold mt-0.5 ${isNativeApp ? "text-[#5C4924]" : "text-zinc-400"
+                              className={`text-[10px] sm:text-[11px] font-semibold mt-0.5 ${isNativeApp ? "text-slate-600" : "text-zinc-400"
                                 }`}
                             >
                               Flat ₹{firstOrderConfig.discountAmount} OFF auto-applied at checkout
@@ -1293,13 +1293,13 @@ export default function ProductDetailTemplate({
                         ) : (
                           <>
                             <p
-                              className={`text-xs sm:text-sm font-black leading-tight ${isNativeApp ? "text-[#14120F]" : "text-emerald-300"
+                              className={`text-xs sm:text-sm font-black leading-tight ${isNativeApp ? "text-[#0B1F3A]" : "text-emerald-300"
                                 }`}
                             >
                               {firstOrderConfig.badgeText}: Flat ₹{firstOrderConfig.discountAmount} OFF
                             </p>
                             <p
-                              className={`text-[10px] sm:text-[11px] font-semibold mt-0.5 ${isNativeApp ? "text-[#5C4924]" : "text-zinc-400"
+                              className={`text-[10px] sm:text-[11px] font-semibold mt-0.5 ${isNativeApp ? "text-slate-600" : "text-zinc-400"
                                 }`}
                             >
                               Add ₹{(firstOrderConfig.minOrderAmount - displayPrice).toLocaleString("en-IN")} more in cart (Min ₹{firstOrderConfig.minOrderAmount}) to unlock
@@ -1310,7 +1310,7 @@ export default function ProductDetailTemplate({
                     </div>
                     <span
                       className={`shrink-0 rounded-lg border px-2 py-1 font-mono text-[10px] font-black uppercase tracking-wider ${isNativeApp
-                          ? "border-[#C68A12]/60 bg-[#FFFDF7] text-[#8A5A00]"
+                          ? "border-[#93C5FD] bg-white text-[#1D4ED8]"
                           : "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
                         }`}
                     >
@@ -1745,7 +1745,7 @@ export default function ProductDetailTemplate({
                   href={`/store/${product.seller_store_slug}`}
                   className={
                     isNativeApp
-                      ? "inline-flex items-center gap-1.5 rounded-full border border-[#C68A12]/70 bg-gradient-to-r from-[#FCE89C] via-[#F5B922] to-[#D49014] px-4 py-2 text-xs font-black uppercase tracking-wider text-[#14120F] shadow-sm hover:brightness-105 shrink-0"
+                      ? "inline-flex items-center gap-1.5 rounded-full border border-[#1A63F5]/70 bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] px-4 py-2 text-xs font-black uppercase tracking-wider text-white shadow-sm hover:brightness-105 shrink-0"
                       : "inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-black uppercase tracking-wider text-black hover:bg-zinc-200 transition-colors shrink-0"
                   }
                 >
@@ -1792,7 +1792,7 @@ export default function ProductDetailTemplate({
                 </div>
                 <span
                   className={`text-xs font-black uppercase tracking-wider px-3.5 py-1.5 rounded-full flex items-center gap-1 ${isNativeApp
-                      ? "bg-[#FAF0D1] text-[#111111] border border-[#DFC78E]"
+                      ? "bg-[#EFF8FF] text-[#111111] border border-[#93C5FD]"
                       : "text-black bg-white shadow-xl shadow-white/10"
                     }`}
                 >
@@ -1803,12 +1803,12 @@ export default function ProductDetailTemplate({
               {/* Rating Card & Breakdown Grid */}
               <div
                 className={`grid grid-cols-1 md:grid-cols-12 gap-6 items-center p-6 rounded-[2rem] border shadow-xl ${isNativeApp
-                    ? "bg-[#FFFDF7] border-[#E8D5A8]"
+                    ? "bg-[#FFFFFF] border-[#BAE6FD]"
                     : "bg-zinc-950 border-zinc-800"
                   }`}
               >
                 <div
-                  className={`md:col-span-4 text-center md:border-r md:pr-6 space-y-2 ${isNativeApp ? "border-[#E8D5A8]" : "border-zinc-800"
+                  className={`md:col-span-4 text-center md:border-r md:pr-6 space-y-2 ${isNativeApp ? "border-[#BAE6FD]" : "border-zinc-800"
                     }`}
                 >
                   <p className={`text-5xl font-black leading-none ${isNativeApp ? "text-[#111111]" : "text-white"}`}>
@@ -1819,12 +1819,12 @@ export default function ProductDetailTemplate({
                       <Star
                         key={i}
                         size={18}
-                        className={i < Math.round(averageRating) ? "fill-amber-400 text-amber-400" : isNativeApp ? "text-[#DFD5C0]" : "text-zinc-700"}
+                        className={i < Math.round(averageRating) ? "fill-amber-400 text-amber-400" : isNativeApp ? "text-[#BAE6FD]" : "text-zinc-700"}
                       />
                     ))}
                   </div>
                   <p
-                    className={`text-[10px] font-extrabold uppercase tracking-wider ${isNativeApp ? "text-[#7A6C52]" : "text-zinc-400"
+                    className={`text-[10px] font-extrabold uppercase tracking-wider ${isNativeApp ? "text-[#475569]" : "text-zinc-400"
                       }`}
                   >
                     Based on {totalReviewCount} review{totalReviewCount === 1 ? "" : "s"}
@@ -1834,12 +1834,12 @@ export default function ProductDetailTemplate({
                 <div className="md:col-span-8 space-y-2 text-xs">
                   {([5, 4, 3, 2, 1] as const).map((star) => (
                     <div key={star} className="flex items-center gap-3">
-                      <span className={`w-3 font-extrabold text-right ${isNativeApp ? "text-[#5C503B]" : "text-zinc-300"}`}>
+                      <span className={`w-3 font-extrabold text-right ${isNativeApp ? "text-[#0B1F3A]" : "text-zinc-300"}`}>
                         {star}
                       </span>
                       <Star size={10} className="text-amber-400 shrink-0 fill-amber-400" aria-hidden="true" />
                       <div
-                        className={`flex-1 h-2.5 rounded-full overflow-hidden border ${isNativeApp ? "bg-[#F3E9D2] border-[#E8D5A8]" : "bg-zinc-900 border-zinc-800"
+                        className={`flex-1 h-2.5 rounded-full overflow-hidden border ${isNativeApp ? "bg-[#E0F2FE] border-[#BAE6FD]" : "bg-zinc-900 border-zinc-800"
                           }`}
                       >
                         <div
@@ -1848,7 +1848,7 @@ export default function ProductDetailTemplate({
                           style={{ width: `${starCounts[star]}%` }}
                         />
                       </div>
-                      <span className={`w-8 text-right font-extrabold ${isNativeApp ? "text-[#7A6C52]" : "text-zinc-400"}`}>
+                      <span className={`w-8 text-right font-extrabold ${isNativeApp ? "text-[#475569]" : "text-zinc-400"}`}>
                         {starCounts[star]}%
                       </span>
                     </div>
@@ -1873,7 +1873,7 @@ export default function ProductDetailTemplate({
                     <div
                       key={r.id || i}
                       className={`p-5 rounded-[1.75rem] border shadow-xl space-y-2.5 transition ${isNativeApp
-                          ? "bg-[#FFFDF7] border-[#E8D5A8] hover:border-[#D6BC82]"
+                          ? "bg-[#FFFFFF] border-[#BAE6FD] hover:border-[#93C5FD]"
                           : "bg-zinc-950 border-zinc-800 hover:border-zinc-700"
                         }`}
                     >
@@ -1881,7 +1881,7 @@ export default function ProductDetailTemplate({
                         <div className="flex items-center gap-3">
                           <div
                             className={`h-9 w-9 rounded-full flex items-center justify-center font-black text-sm border ${isNativeApp
-                                ? "bg-[#FAF0D1] text-[#111111] border-[#DFC78E]"
+                                ? "bg-[#EFF8FF] text-[#111111] border-[#93C5FD]"
                                 : "bg-zinc-900 text-white border-zinc-800"
                               }`}
                           >
@@ -1912,7 +1912,7 @@ export default function ProductDetailTemplate({
                                     si < r.rating
                                       ? "fill-amber-400 text-amber-400"
                                       : isNativeApp
-                                        ? "text-[#DFD5C0]"
+                                        ? "text-[#BAE6FD]"
                                         : "text-zinc-700"
                                   }
                                   aria-hidden="true"
@@ -1921,12 +1921,12 @@ export default function ProductDetailTemplate({
                             </div>
                           </div>
                         </div>
-                        <span className={`text-[9px] font-extrabold uppercase tracking-wider ${isNativeApp ? "text-[#7A6C52]" : "text-zinc-500"}`}>
+                        <span className={`text-[9px] font-extrabold uppercase tracking-wider ${isNativeApp ? "text-[#475569]" : "text-zinc-500"}`}>
                           {new Date(r.created_at).toLocaleDateString()}
                         </span>
                       </div>
                       {r.comment && (
-                        <p className={`text-xs font-bold leading-relaxed pl-12 ${isNativeApp ? "text-[#3D3527]" : "text-zinc-300"}`}>
+                        <p className={`text-xs font-bold leading-relaxed pl-12 ${isNativeApp ? "text-[#0B1F3A]" : "text-zinc-300"}`}>
                           {r.comment}
                         </p>
                       )}
@@ -1934,13 +1934,13 @@ export default function ProductDetailTemplate({
                   ))
                 ) : (
                   <div
-                    className={`text-center py-8 border-2 border-dashed rounded-[2rem] space-y-2 ${isNativeApp ? "border-[#E4C988] bg-[#FFFDF7]" : "border-zinc-800 bg-zinc-950"
+                    className={`text-center py-8 border-2 border-dashed rounded-[2rem] space-y-2 ${isNativeApp ? "border-[#BAE6FD] bg-[#FFFFFF]" : "border-zinc-800 bg-zinc-950"
                       }`}
                   >
                     <p className={`text-sm font-black ${isNativeApp ? "text-[#111111]" : "text-zinc-400"}`}>
                       No reviews yet
                     </p>
-                    <p className={`text-xs font-bold ${isNativeApp ? "text-[#7A6C52]" : "text-zinc-500"}`}>
+                    <p className={`text-xs font-bold ${isNativeApp ? "text-[#475569]" : "text-zinc-500"}`}>
                       Tap the stars above to submit the first global rating for this product!
                     </p>
                   </div>
@@ -1984,12 +1984,12 @@ export default function ProductDetailTemplate({
           isNativeApp
             ? {
                 backgroundColor: "var(--dems-card-bg, #FFFFFF)",
-                borderColor: "var(--dems-border, #DFBE6F)",
+                borderColor: "var(--dems-border, #BAE6FD)",
               }
             : undefined
         }
         className={`fixed bottom-0 left-0 right-0 z-[60] flex w-full items-center border-t lg:hidden px-3 gap-2 overflow-x-hidden ${isNativeApp
-            ? "min-h-[68px] py-2.5 pb-[max(env(safe-area-inset-bottom,10px),12px)] bg-[#FFFFFF] border-[#DFBE6F] shadow-[0_-10px_28px_rgba(160,115,20,0.14)]"
+            ? "min-h-[68px] py-2.5 pb-[max(env(safe-area-inset-bottom,10px),12px)] bg-white border-[#BAE6FD] shadow-[0_-10px_28px_rgba(26,99,245,0.10)]"
             : "h-16 bg-black/95 backdrop-blur-md border-zinc-800 shadow-2xl"
           }`}
       >
@@ -1998,12 +1998,14 @@ export default function ProductDetailTemplate({
             <button
               type="button"
               onClick={handleNotifyDrop}
+              data-photo-overlay={isNativeApp && !isDropNotified ? "true" : undefined}
+              style={isNativeApp && !isDropNotified ? { color: "#FFFFFF" } : undefined}
               className={`flex-1 flex items-center justify-center rounded-xl text-[10px] font-black uppercase tracking-wider transition-all cursor-pointer ${isDropNotified
                   ? isNativeApp
-                    ? "bg-[#FFF6D6] text-[#8A5800] border border-[#D49A18]/60 cursor-default"
+                    ? "bg-[#EFF6FF] text-[#1D4ED8] border border-[#93C5FD] cursor-default"
                     : "bg-emerald-950 text-emerald-400 border border-emerald-800 cursor-default"
                   : isNativeApp
-                    ? "bg-gradient-to-b from-[#FCE89C] via-[#F5B922] to-[#D49014] text-[#111111] border border-[#B4780C]/55 shadow-sm"
+                    ? "bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white border border-[#1D4ED8] shadow-sm"
                     : "bg-white text-black"
                 }`}
             >
@@ -2012,7 +2014,7 @@ export default function ProductDetailTemplate({
             <Link
               href="/new-drops"
               className={`px-3 flex items-center justify-center rounded-xl border text-[10px] font-black ${isNativeApp
-                  ? "bg-[#FFF4CC] border-[#C68A12]/70 text-[#111111]"
+                  ? "bg-[#EFF6FF] border-[#93C5FD] text-[#1D4ED8]"
                   : "bg-zinc-900 border-zinc-800 text-white"
                 }`}
             >
@@ -2027,22 +2029,22 @@ export default function ProductDetailTemplate({
                 style={
                   isNativeApp
                     ? {
-                        backgroundColor: "var(--dems-btn-secondary-bg, #FFF4CC)",
-                        borderColor: "var(--dems-border, #C68A12)",
-                        color: "var(--dems-btn-secondary-text, #111111)",
+                        backgroundColor: "var(--dems-btn-secondary-bg, #EFF6FF)",
+                        borderColor: "var(--dems-border, #93C5FD)",
+                        color: "var(--dems-btn-secondary-text, #1D4ED8)",
                       }
                     : undefined
                 }
-                className={`flex flex-col items-center justify-center min-w-[56px] px-2 h-11 rounded-xl border text-[9px] font-black uppercase tracking-wider transition-all shadow-sm active:scale-95 shrink-0 ${isNativeApp
-                    ? "bg-[#FFF4CC] border-[#C68A12]/70 text-[#111111] hover:brightness-95"
+                className={`flex flex-col items-center justify-center min-w-[56px] px-2 h-11 rounded-xl border text-[9px] font-black uppercase tracking-wider transition-all shadow-xs active:scale-95 shrink-0 ${isNativeApp
+                    ? "bg-[#EFF6FF] border-[#93C5FD] text-[#1D4ED8] hover:bg-[#DBEAFE]"
                     : "bg-gradient-to-r from-zinc-900 to-zinc-850 border-zinc-700/80 text-white hover:border-white"
                   }`}
                 aria-label="Virtual Try-On"
               >
                 <Shirt
                   size={13}
-                  style={isNativeApp ? { color: "var(--dems-primary, #9A6503)" } : undefined}
-                  className={isNativeApp ? "text-[#9A6503]" : "text-amber-400"}
+                  style={isNativeApp ? { color: "var(--dems-primary, #1A63F5)" } : undefined}
+                  className={isNativeApp ? "text-[#1A63F5]" : "text-sky-400"}
                 />
                 <span className="mt-0.5 leading-none whitespace-nowrap">Try On</span>
               </Link>
@@ -2053,7 +2055,7 @@ export default function ProductDetailTemplate({
                 variant="outline"
                 onBeforeAdd={handleValidateAndProceed}
                 className={`flex h-11 w-full min-w-0 items-center justify-center rounded-xl text-[10px] font-black uppercase tracking-widest transition-colors border cursor-pointer ${isNativeApp
-                    ? "bg-[#FFF4CC] text-[#111111] border-[#C68A12]/80"
+                    ? "bg-[#EFF6FF] text-[#1D4ED8] border-[#93C5FD]"
                     : "bg-zinc-900 text-white hover:bg-zinc-800 border-zinc-800"
                   }`}
               />
@@ -2061,7 +2063,7 @@ export default function ProductDetailTemplate({
                 product={computedProduct}
                 onBeforeBuy={handleValidateAndProceed}
                 className={`flex h-11 w-full min-w-0 items-center justify-center rounded-xl text-[10px] font-black uppercase tracking-widest transition-colors cursor-pointer ${isNativeApp
-                    ? "bg-gradient-to-b from-[#FCE89C] via-[#F5B922] to-[#D49014] text-[#111111] shadow-sm"
+                    ? "bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white shadow-sm"
                     : "bg-white text-black hover:bg-zinc-200"
                   }`}
               />
@@ -2072,7 +2074,7 @@ export default function ProductDetailTemplate({
             <button
               disabled
               className={`flex h-full w-full items-center justify-center rounded-xl text-[10px] font-black uppercase tracking-widest border cursor-not-allowed ${isNativeApp
-                  ? "bg-[#FFF6D6] text-[#6B5A3C] border-[#E4C988]"
+                  ? "bg-slate-100 text-slate-500 border-slate-200"
                   : "bg-zinc-900 text-zinc-500 border-zinc-800"
                 }`}
             >

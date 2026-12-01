@@ -169,7 +169,7 @@ export function ShareBottomSheet() {
         onClick={(e) => e.stopPropagation()}
         className={`w-full sm:max-w-md rounded-t-[28px] sm:rounded-[28px] border p-5 pb-7 sm:p-6 shadow-2xl animate-in slide-in-from-bottom-6 duration-300 ${
           isNativeApp
-            ? "bg-[#FFFDF8] border-[#E4C988] text-[#14120F]"
+            ? "bg-[#FFFFFF] border-[#BAE6FD] text-[#14120F]"
             : "bg-zinc-950 border-zinc-800 text-white"
         }`}
       >
@@ -194,7 +194,7 @@ export function ShareBottomSheet() {
               </h3>
               <p
                 className={`text-[11px] font-medium ${
-                  isNativeApp ? "text-[#6D5B3E]" : "text-zinc-400"
+                  isNativeApp ? "text-[#475569]" : "text-zinc-400"
                 }`}
               >
                 Choose an app or copy invite link
@@ -208,7 +208,7 @@ export function ShareBottomSheet() {
             aria-label="Close share sheet"
             className={`flex h-8 w-8 items-center justify-center rounded-full transition active:scale-90 cursor-pointer ${
               isNativeApp
-                ? "bg-[#F5EBD0] text-[#3D3528] hover:bg-[#ECDCAE]"
+                ? "bg-[#E0F2FE] text-[#0B1F3A] hover:bg-[#BAE6FD]"
                 : "bg-zinc-900 text-zinc-400 hover:bg-zinc-800 hover:text-white"
             }`}
           >
@@ -220,14 +220,14 @@ export function ShareBottomSheet() {
         <div
           className={`mb-5 flex items-center gap-3.5 rounded-2xl border p-3 ${
             isNativeApp
-              ? "bg-[#FAF3E1]/70 border-[#E8D29B]"
+              ? "bg-[#EFF8FF]/70 border-[#BAE6FD]"
               : "bg-zinc-900/80 border-zinc-800"
           }`}
         >
           <div
             className={`h-12 w-12 shrink-0 overflow-hidden rounded-xl border ${
               isNativeApp
-                ? "bg-white border-[#DFBE6F]"
+                ? "bg-white border-[#93C5FD]"
                 : "bg-white border-zinc-700"
             }`}
           >
@@ -252,7 +252,7 @@ export function ShareBottomSheet() {
             <p className="truncate text-xs font-extrabold">{payload.title}</p>
             <p
               className={`truncate text-[11px] font-medium ${
-                isNativeApp ? "text-[#6D5B3E]" : "text-zinc-400"
+                isNativeApp ? "text-[#475569]" : "text-zinc-400"
               }`}
             >
               {payload.subtitle || payload.url}
@@ -271,7 +271,7 @@ export function ShareBottomSheet() {
                 onClick={ch.onClick}
                 className={`group flex flex-col items-center gap-2 rounded-2xl border py-3 px-2 transition-all active:scale-95 cursor-pointer ${
                   isNativeApp
-                    ? "bg-white border-[#ECE0BE] hover:border-[#C28D12]"
+                    ? "bg-white border-[#BAE6FD] hover:border-[#1A63F5]"
                     : "bg-zinc-900/70 border-zinc-800 hover:border-zinc-700"
                 }`}
               >
@@ -291,13 +291,13 @@ export function ShareBottomSheet() {
           <div
             className={`flex items-center gap-2 rounded-2xl border p-1.5 pl-3.5 ${
               isNativeApp
-                ? "bg-white border-[#E4C988]"
+                ? "bg-white border-[#BAE6FD]"
                 : "bg-zinc-900 border-zinc-800"
             }`}
           >
             <span
               className={`flex-1 truncate text-xs font-semibold ${
-                isNativeApp ? "text-[#4A3E2A]" : "text-zinc-300"
+                isNativeApp ? "text-[#0B1F3A]" : "text-zinc-300"
               }`}
             >
               {payload.url}
@@ -309,7 +309,7 @@ export function ShareBottomSheet() {
                 copiedMode === "link"
                   ? "bg-emerald-600 text-white"
                   : isNativeApp
-                  ? "bg-gradient-to-r from-[#FCE89C] via-[#F2C34B] to-[#DDA216] text-[#111111]"
+                  ? "bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white"
                   : "bg-white text-black hover:bg-zinc-200"
               }`}
             >
@@ -334,7 +334,7 @@ export function ShareBottomSheet() {
               copiedMode === "message"
                 ? "border-emerald-500/50 bg-emerald-500/15 text-emerald-500"
                 : isNativeApp
-                ? "border-[#E4C988]/80 bg-[#FAF3E1]/60 text-[#59482C] hover:bg-[#F5E8C7]"
+                ? "border-[#BAE6FD]/80 bg-[#EFF8FF]/60 text-[#0B1F3A] hover:bg-[#E0F2FE]"
                 : "border-zinc-800 bg-zinc-900/50 text-zinc-300 hover:bg-zinc-900"
             }`}
           >

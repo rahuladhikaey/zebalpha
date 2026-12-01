@@ -14,7 +14,7 @@ const DEFAULT_ITEMS: SduiMarqueeItem[] = [
 ];
 
 function getOfferIcon(icon: string, isNativeApp: boolean) {
-  const cls = isNativeApp ? "w-3.5 h-3.5 text-[#9A6503]" : "w-4 h-4 text-white";
+  const cls = isNativeApp ? "w-3.5 h-3.5 text-[#1A63F5]" : "w-4 h-4 text-white";
   switch (icon) {
     case "sparkles":
       return <ShieldCheck className={cls} strokeWidth={2.4} />;
@@ -75,7 +75,7 @@ export function MovingOfferBanner({ initialItems }: MovingOfferBannerProps = {})
             }
             className={`p-1 rounded-full flex items-center justify-center ${
               isNativeApp
-                ? "bg-[#FAF0D1] border border-[#DFBE6F]"
+                ? "bg-[#EFF8FF] border border-[#93C5FD]"
                 : "bg-white/10"
             }`}
           >
@@ -95,7 +95,7 @@ export function MovingOfferBanner({ initialItems }: MovingOfferBannerProps = {})
           </span>
           <span
             style={isNativeApp && isFestivalOverride ? { color: t.primaryColor } : undefined}
-            className={`text-xs select-none ${isNativeApp ? "text-[#B8800C]" : "text-white/30"}`}
+            className={`text-xs select-none ${isNativeApp ? "text-[#0284C7]" : "text-white/30"}`}
           >
             ✦
           </span>
@@ -117,7 +117,7 @@ export function MovingOfferBanner({ initialItems }: MovingOfferBannerProps = {})
       }
       className={`w-full h-10 min-h-[40px] overflow-hidden flex items-center border-y relative z-10 ${
         isNativeApp
-          ? "bg-gradient-to-r from-[#FFFFFF] via-[#FBF1CE] to-[#FFFFFF] text-[#111111] border-[#E5C97B]/85 shadow-[0_4px_14px_rgba(180,130,20,0.08)]"
+          ? "bg-gradient-to-r from-[#FFFFFF] via-[#E0F2FE] to-[#FFFFFF] text-[#111111] border-[#93C5FD]/85 shadow-[0_4px_14px_rgba(26,99,245,0.08)]"
           : "bg-black text-white border-neutral-800 shadow-[0_4px_20px_rgba(0,0,0,0.8)]"
       }`}
     >

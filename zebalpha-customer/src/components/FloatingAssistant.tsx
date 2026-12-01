@@ -325,7 +325,7 @@ export default function FloatingAssistant() {
   const t = experience.themeTokens;
   const isLightBtnText =
     (t.primaryButtonText || "").toUpperCase() === "#FFFFFF" ||
-    (t.primaryButtonText || "").toUpperCase() === "#FFFDF8";
+    (t.primaryButtonText || "").toUpperCase() === "#FFFFFF";
   const isVoiceActive =
     voiceSearch.status === "listening" || voiceSearch.status === "starting";
 
@@ -344,21 +344,21 @@ export default function FloatingAssistant() {
           <div
             className={`mb-3 w-[92vw] sm:w-[410px] h-[560px] max-h-[80vh] rounded-[2rem] flex flex-col overflow-hidden animate-in zoom-in-95 duration-200 z-[90] border ${
               isOfficialTheme
-                ? "bg-[#FCF9F2] border-[#DFBE6F] text-[#14120F] shadow-[0_20px_50px_rgba(140,95,12,0.22)]"
+                ? "bg-[#FFFFFF] border-[#93C5FD] text-[#14120F] shadow-[0_20px_50px_rgba(140,95,12,0.22)]"
                 : "bg-neutral-950 border-neutral-800 text-white shadow-[0_20px_60px_rgba(0,0,0,0.9)]"
             }`}
           >
             {/* Header */}
             <div
               className={`px-4 py-3 flex items-center justify-between border-b ${
-                isOfficialTheme ? "bg-[#FAF2DC] border-[#E7CFA0]" : "bg-black border-neutral-800"
+                isOfficialTheme ? "bg-[#F0F9FF] border-[#BAE6FD]" : "bg-black border-neutral-800"
               }`}
             >
               <div className="flex items-center gap-2.5 min-w-0">
                 <div
                   className={`relative h-9 w-9 shrink-0 rounded-full flex items-center justify-center font-black text-xs shadow-md overflow-hidden ${
                     isOfficialTheme
-                      ? "bg-[#111111] border-2 border-[#D4AF37]"
+                      ? "bg-[#111111] border-2 border-[#1A63F5]"
                       : "bg-white text-black border border-neutral-700"
                   }`}
                 >
@@ -374,7 +374,7 @@ export default function FloatingAssistant() {
                     <span
                       className={`text-[9px] font-black uppercase tracking-widest px-1.5 py-0.5 rounded-full border ${
                         isOfficialTheme
-                          ? "bg-gradient-to-r from-[#FBE28A] to-[#EAB308] text-[#111111] border-[#C68A12]/40"
+                          ? "bg-gradient-to-r from-[#2563EB] to-[#1A63F5] text-white border-[#1A63F5]/40"
                           : "bg-emerald-500/20 text-emerald-400 border-emerald-500/30"
                       }`}
                     >
@@ -383,7 +383,7 @@ export default function FloatingAssistant() {
                   </h4>
                   <span
                     className={`inline-flex items-center gap-1 text-[9.5px] font-extrabold tracking-wide mt-1 ${
-                      isOfficialTheme ? "text-[#6D5B3B]" : "text-neutral-400"
+                      isOfficialTheme ? "text-[#475569]" : "text-neutral-400"
                     }`}
                   >
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -397,7 +397,7 @@ export default function FloatingAssistant() {
                   onClick={() => setIsOpen(false)}
                   className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-black border transition ${
                     isOfficialTheme
-                      ? "bg-[#FFFDF8] border-[#DFBE6F] text-[#14120F] hover:bg-[#FAF0D1]"
+                      ? "bg-[#FFFFFF] border-[#93C5FD] text-[#14120F] hover:bg-[#EFF8FF]"
                       : "bg-neutral-900 border-neutral-700 text-neutral-200 hover:bg-neutral-800"
                   }`}
                 >
@@ -411,7 +411,7 @@ export default function FloatingAssistant() {
                   }}
                   className={`h-8 w-8 rounded-full flex items-center justify-center transition active:scale-90 cursor-pointer ${
                     isOfficialTheme
-                      ? "bg-[#FFFDF8] border border-[#E0C16E] text-[#4B402D] hover:text-[#14120F]"
+                      ? "bg-[#FFFFFF] border border-[#93C5FD] text-[#334155] hover:text-[#14120F]"
                       : "bg-neutral-900 hover:bg-neutral-800 text-neutral-400 hover:text-white"
                   }`}
                   aria-label="Close Assistant"
@@ -424,7 +424,7 @@ export default function FloatingAssistant() {
             {/* Multilingual Quick Options Bar */}
             <div
               className={`px-3 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar select-none border-b ${
-                isOfficialTheme ? "bg-[#FFFDF8] border-[#EDE0BF]" : "bg-neutral-950 border-neutral-800/80"
+                isOfficialTheme ? "bg-[#FFFFFF] border-[#BAE6FD]" : "bg-neutral-950 border-neutral-800/80"
               }`}
             >
               {QUICK_OPTIONS.map((opt) => (
@@ -435,7 +435,7 @@ export default function FloatingAssistant() {
                   disabled={loading}
                   className={`whitespace-nowrap text-[10px] font-bold px-3 py-1.5 rounded-full border transition active:scale-95 shrink-0 cursor-pointer disabled:opacity-50 ${
                     isOfficialTheme
-                      ? "bg-[#FAF2DE] hover:bg-[#F5E4B8] text-[#292319] border-[#E4C988]"
+                      ? "bg-[#EFF8FF] hover:bg-[#DBEAFE] text-[#0B1F3A] border-[#BAE6FD]"
                       : "bg-neutral-900 hover:bg-neutral-800 text-neutral-300 hover:text-white border-neutral-800"
                   }`}
                 >
@@ -445,7 +445,7 @@ export default function FloatingAssistant() {
             </div>
 
             {/* Messages Feed Area */}
-            <div className={`flex-1 overflow-y-auto p-3.5 space-y-3 scrollbar-hide ${isOfficialTheme ? "bg-[#FCF9F2]" : "bg-neutral-900/40"}`}>
+            <div className={`flex-1 overflow-y-auto p-3.5 space-y-3 scrollbar-hide ${isOfficialTheme ? "bg-[#FFFFFF]" : "bg-neutral-900/40"}`}>
               {messages.map((m) => {
                 const isUser = m.role === "user";
                 const isSpeaking = speakingId === m.id;
@@ -457,10 +457,10 @@ export default function FloatingAssistant() {
                       className={`max-w-[90%] rounded-[1.35rem] px-3.5 py-2.5 text-xs shadow-sm ${
                         isUser
                           ? isOfficialTheme
-                            ? "bg-gradient-to-br from-[#FBE28A] via-[#F2C34B] to-[#DCA118] text-[#111111] font-bold rounded-tr-none border border-[#CE9412]/50"
+                            ? "bg-gradient-to-br from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white font-bold rounded-tr-none border border-[#1A63F5]/50"
                             : "bg-white text-black font-bold rounded-tr-none"
                           : isOfficialTheme
-                            ? "bg-[#FFFDF8] text-[#221D15] border border-[#E7CF94] rounded-tl-none font-medium"
+                            ? "bg-[#FFFFFF] text-[#0B1F3A] border border-[#BAE6FD] rounded-tl-none font-medium"
                             : "bg-neutral-950 text-neutral-200 border border-neutral-800 rounded-tl-none font-medium"
                       }`}
                     >
@@ -478,7 +478,7 @@ export default function FloatingAssistant() {
                               isSpeaking
                                 ? "bg-[#FF5E57] text-white"
                                 : isOfficialTheme
-                                  ? "text-[#7A6847] hover:text-[#111111]"
+                                  ? "text-[#475569] hover:text-[#111111]"
                                   : "text-zinc-400 hover:text-white"
                             }`}
                           >
@@ -503,7 +503,7 @@ export default function FloatingAssistant() {
                               onClick={() => setIsOpen(false)}
                               className={`group flex flex-col overflow-hidden rounded-xl border p-1.5 transition hover:-translate-y-0.5 ${
                                 isOfficialTheme
-                                  ? "border-[#DFBE6F] bg-[#FFFDF8] hover:border-[#F03A46]"
+                                  ? "border-[#93C5FD] bg-[#FFFFFF] hover:border-[#F03A46]"
                                   : "border-zinc-800 bg-zinc-950 hover:border-zinc-600"
                               }`}
                             >
@@ -578,12 +578,12 @@ export default function FloatingAssistant() {
                 <div className="flex justify-start">
                   <div
                     className={`rounded-[1.35rem] rounded-tl-none p-3.5 flex items-center gap-1.5 shadow-sm border ${
-                      isOfficialTheme ? "bg-[#FFFDF8] border-[#E7CF94]" : "bg-neutral-950 border-neutral-800"
+                      isOfficialTheme ? "bg-[#FFFFFF] border-[#BAE6FD]" : "bg-neutral-950 border-neutral-800"
                     }`}
                   >
-                    <span className={`h-1.5 w-1.5 rounded-full animate-bounce [animation-delay:-0.3s] ${isOfficialTheme ? "bg-[#C68A12]" : "bg-white"}`} />
-                    <span className={`h-1.5 w-1.5 rounded-full animate-bounce [animation-delay:-0.15s] ${isOfficialTheme ? "bg-[#C68A12]" : "bg-white"}`} />
-                    <span className={`h-1.5 w-1.5 rounded-full animate-bounce ${isOfficialTheme ? "bg-[#C68A12]" : "bg-white"}`} />
+                    <span className={`h-1.5 w-1.5 rounded-full animate-bounce [animation-delay:-0.3s] ${isOfficialTheme ? "bg-[#1A63F5]" : "bg-white"}`} />
+                    <span className={`h-1.5 w-1.5 rounded-full animate-bounce [animation-delay:-0.15s] ${isOfficialTheme ? "bg-[#1A63F5]" : "bg-white"}`} />
+                    <span className={`h-1.5 w-1.5 rounded-full animate-bounce ${isOfficialTheme ? "bg-[#1A63F5]" : "bg-white"}`} />
                   </div>
                 </div>
               )}
@@ -606,7 +606,7 @@ export default function FloatingAssistant() {
             </div>
 
             {/* Prompt Form with Voice Mic Button */}
-            <div className={`p-3 border-t ${isOfficialTheme ? "border-[#E7CFA0] bg-[#FAF2DC]" : "border-neutral-800 bg-neutral-950"}`}>
+            <div className={`p-3 border-t ${isOfficialTheme ? "border-[#BAE6FD] bg-[#F0F9FF]" : "border-neutral-800 bg-neutral-950"}`}>
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
@@ -636,7 +636,7 @@ export default function FloatingAssistant() {
                   placeholder="বাংলা / हिन्दी / English-এ জিজ্ঞেস করুন..."
                   className={`min-w-0 flex-1 text-xs rounded-xl px-3.5 py-2.5 outline-none font-medium transition border ${
                     isOfficialTheme
-                      ? "bg-[#FFFDF8] border-[#DEC171] text-[#14120F] placeholder:text-[#8C7B5B] focus:border-[#B8800C]"
+                      ? "bg-[#FFFFFF] border-[#93C5FD] text-[#14120F] placeholder:text-[#475569] focus:border-[#0284C7]"
                       : "bg-neutral-900 border-neutral-800 text-white placeholder:text-neutral-500 focus:border-white"
                   }`}
                 />
@@ -645,7 +645,7 @@ export default function FloatingAssistant() {
                   disabled={loading || !prompt.trim()}
                   className={`h-9 w-9 rounded-xl flex items-center justify-center shadow-md active:scale-95 disabled:opacity-40 disabled:grayscale transition shrink-0 cursor-pointer ${
                     isOfficialTheme
-                      ? "bg-gradient-to-br from-[#FDE047] via-[#EAB308] to-[#C68A12] text-[#111111]"
+                      ? "bg-gradient-to-br from-[#38BDF8] via-[#1A63F5] to-[#1A63F5] text-[#111111]"
                       : "bg-white text-black hover:bg-neutral-200"
                   }`}
                   aria-label="Send Message"
@@ -668,13 +668,13 @@ export default function FloatingAssistant() {
             ...(isOfficialTheme && isFestivalOverride
               ? {
                   background: `linear-gradient(135deg, ${t.accentColor || t.primaryButtonBg}, ${t.primaryColor})`,
-                  borderColor: t.cardBackground || "#FFFDF8",
+                  borderColor: t.cardBackground || "#FFFFFF",
                 }
               : {}),
           }}
           className={`pointer-events-auto relative h-14 w-14 sm:h-16 sm:w-16 rounded-full shadow-2xl flex items-center justify-center border-2 transition-shadow cursor-grab active:cursor-grabbing shrink-0 select-none ${
             isOfficialTheme
-              ? "bg-gradient-to-br from-[#FEF08A] to-[#C68A12] border-[#FFFDF8] shadow-[0_8px_24px_rgba(180,120,16,0.35)]"
+              ? "bg-gradient-to-br from-[#BAE6FD] to-[#1A63F5] border-[#FFFFFF] shadow-[0_8px_24px_rgba(180,120,16,0.35)]"
               : `bg-white border-4 border-white ${isDragging ? "shadow-emerald-400/40 shadow-3xl" : "shadow-slate-400/40 hover:scale-105"}`
           }`}
           aria-label="Open Alpha AI Shopping Assistant"
@@ -686,7 +686,7 @@ export default function FloatingAssistant() {
                 : undefined
             }
             className={`absolute inset-0 rounded-full overflow-hidden flex items-center justify-center bg-black p-1 border ${
-              isOfficialTheme ? "border-[#EAB308]/80" : "border-zinc-800"
+              isOfficialTheme ? "border-[#1A63F5]/80" : "border-zinc-800"
             }`}
           >
             <img src={experience.assets?.festivalLogoUrl || "/official-logo-sm.png"} alt="Alpha AI" className="h-full w-full object-cover rounded-full" />

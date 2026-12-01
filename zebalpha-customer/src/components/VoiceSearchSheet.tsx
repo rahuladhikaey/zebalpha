@@ -541,21 +541,21 @@ export function VoiceSearchSheet({ controller, isNativeApp }: VoiceSearchSheetPr
         onClick={(e) => e.stopPropagation()}
         className={`w-full sm:max-w-md rounded-t-[28px] sm:rounded-3xl border shadow-2xl overflow-hidden transition-all pb-[max(env(safe-area-inset-bottom),1.25rem)] ${
           isNativeApp
-            ? "bg-[#FCF9F2] border-[#DFBE6F] text-[#14120F]"
+            ? "bg-[#FFFFFF] border-[#93C5FD] text-[#14120F]"
             : "bg-[#0D0B08] border-amber-500/45 text-white"
         }`}
       >
         {/* Header Bar */}
         <div
           className={`flex items-center justify-between px-5 pt-4 pb-3 border-b ${
-            isNativeApp ? "border-[#EAD9AE]/80 bg-[#FAF3E1]/70" : "border-amber-500/20 bg-black/40"
+            isNativeApp ? "border-[#BAE6FD]/80 bg-[#EFF8FF]/70" : "border-amber-500/20 bg-black/40"
           }`}
         >
           <div className="flex items-center gap-2">
             <span
               className={`flex h-7 w-7 items-center justify-center rounded-full ${
                 isNativeApp
-                  ? "bg-gradient-to-br from-[#FDE68A] to-[#D99B16] text-[#111111]"
+                  ? "bg-gradient-to-br from-[#BAE6FD] to-[#1A63F5] text-[#111111]"
                   : "bg-amber-400 text-black"
               }`}
             >
@@ -567,7 +567,7 @@ export function VoiceSearchSheet({ controller, isNativeApp }: VoiceSearchSheetPr
               </p>
               <p
                 className={`mt-0.5 text-[10px] font-semibold ${
-                  isNativeApp ? "text-[#7A673E]" : "text-amber-300/80"
+                  isNativeApp ? "text-[#475569]" : "text-amber-300/80"
                 }`}
               >
                 {t("voice_listening_in")} {activeLangMeta.nativeLabel}
@@ -580,7 +580,7 @@ export function VoiceSearchSheet({ controller, isNativeApp }: VoiceSearchSheetPr
             aria-label={t("close")}
             className={`flex h-8 w-8 items-center justify-center rounded-full transition-colors cursor-pointer ${
               isNativeApp
-                ? "bg-[#F3E4BB] text-[#14120F] hover:bg-[#EAD196]"
+                ? "bg-[#E0F2FE] text-[#14120F] hover:bg-[#BAE6FD]"
                 : "bg-zinc-900 text-zinc-300 hover:bg-zinc-800"
             }`}
           >
@@ -595,13 +595,13 @@ export function VoiceSearchSheet({ controller, isNativeApp }: VoiceSearchSheetPr
               <>
                 <span
                   className={`absolute h-24 w-24 rounded-full opacity-25 animate-ping ${
-                    isNativeApp ? "bg-[#EAB308]" : "bg-amber-400"
+                    isNativeApp ? "bg-[#1A63F5]" : "bg-amber-400"
                   }`}
                 />
                 <span
                   style={{ transform: `scale(${ringScale})` }}
                   className={`absolute h-24 w-24 rounded-full transition-transform duration-75 ${
-                    isNativeApp ? "bg-[#F5D57A]/45" : "bg-amber-400/25"
+                    isNativeApp ? "bg-[#38BDF8]/45" : "bg-amber-400/25"
                   }`}
                 />
               </>
@@ -614,11 +614,11 @@ export function VoiceSearchSheet({ controller, isNativeApp }: VoiceSearchSheetPr
               className={`relative z-10 flex h-[76px] w-[76px] items-center justify-center rounded-full shadow-lg transition-transform active:scale-95 cursor-pointer ${
                 status === "error"
                   ? isNativeApp
-                    ? "bg-[#FDE68A] text-[#14120F] border-2 border-[#C68A12]"
+                    ? "bg-[#BAE6FD] text-[#14120F] border-2 border-[#1A63F5]"
                     : "bg-zinc-800 text-amber-400 border border-amber-500/50"
                   : isNativeApp
-                    ? "bg-gradient-to-b from-[#FCE89C] via-[#F2BF43] to-[#C88D0F] text-[#111111] border-2 border-[#FFF8DF]"
-                    : "bg-gradient-to-b from-[#fde68a] via-[#eab308] to-[#ca8a04] text-black border border-amber-200"
+                    ? "bg-gradient-to-b from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white border-2 border-[#F0F9FF]"
+                    : "bg-gradient-to-b from-[#BAE6FD] via-[#1A63F5] to-[#1D4ED8] text-black border border-amber-200"
               }`}
             >
               {status === "error" ? (
@@ -631,7 +631,7 @@ export function VoiceSearchSheet({ controller, isNativeApp }: VoiceSearchSheetPr
 
           {status === "processing" ? (
             <p className="text-sm font-extrabold tracking-tight flex items-center gap-1.5">
-              <Loader2 className="h-4 w-4 text-[#D49014] animate-spin" />
+              <Loader2 className="h-4 w-4 text-[#1D4ED8] animate-spin" />
               {t("voice_searching_for")} &ldquo;{transcript}&rdquo;
             </p>
           ) : transcript ? (
@@ -640,7 +640,7 @@ export function VoiceSearchSheet({ controller, isNativeApp }: VoiceSearchSheetPr
               {translatedPreview && (
                 <p
                   className={`text-[11px] font-bold ${
-                    isNativeApp ? "text-[#8E6208]" : "text-amber-300"
+                    isNativeApp ? "text-[#1A63F5]" : "text-amber-300"
                   }`}
                 >
                   Matching: {translatedPreview}
@@ -651,7 +651,7 @@ export function VoiceSearchSheet({ controller, isNativeApp }: VoiceSearchSheetPr
             <div className="space-y-2.5">
               <p
                 className={`text-xs font-semibold leading-relaxed ${
-                  isNativeApp ? "text-[#7A500B]" : "text-amber-200"
+                  isNativeApp ? "text-[#0B1F3A]" : "text-amber-200"
                 }`}
               >
                 {errorMsg}
@@ -661,7 +661,7 @@ export function VoiceSearchSheet({ controller, isNativeApp }: VoiceSearchSheetPr
                 onClick={onRetry}
                 className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-black shadow-sm active:scale-95 cursor-pointer ${
                   isNativeApp
-                    ? "bg-gradient-to-r from-[#FBE28A] to-[#D99B16] text-[#111111]"
+                    ? "bg-gradient-to-r from-[#DBEAFE] to-[#1A63F5] text-[#111111]"
                     : "bg-amber-400 text-black"
                 }`}
               >
@@ -685,7 +685,7 @@ export function VoiceSearchSheet({ controller, isNativeApp }: VoiceSearchSheetPr
               </p>
               <p
                 className={`text-xs font-medium ${
-                  isNativeApp ? "text-[#6E624D]" : "text-zinc-400"
+                  isNativeApp ? "text-[#475569]" : "text-zinc-400"
                 }`}
               >
                 Try: &ldquo;{activeLangMeta.samplePrompt}&rdquo;
@@ -697,12 +697,12 @@ export function VoiceSearchSheet({ controller, isNativeApp }: VoiceSearchSheetPr
         {/* Language Picker Pills */}
         <div
           className={`px-5 pt-3 border-t ${
-            isNativeApp ? "border-[#EAD9AE]/70" : "border-zinc-800"
+            isNativeApp ? "border-[#BAE6FD]/70" : "border-zinc-800"
           }`}
         >
           <p
             className={`mb-2 text-[10px] font-extrabold uppercase tracking-wider ${
-              isNativeApp ? "text-[#6E624D]" : "text-zinc-400"
+              isNativeApp ? "text-[#475569]" : "text-zinc-400"
             }`}
           >
             {t("voice_choose_lang")}
@@ -718,10 +718,10 @@ export function VoiceSearchSheet({ controller, isNativeApp }: VoiceSearchSheetPr
                   className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all active:scale-95 cursor-pointer ${
                     selected
                       ? isNativeApp
-                        ? "bg-[#14120F] text-[#FCF9F2] shadow-sm"
+                        ? "bg-[#14120F] text-[#FFFFFF] shadow-sm"
                         : "bg-amber-400 text-black"
                       : isNativeApp
-                        ? "bg-[#FFFDF8] border border-[#DFBE6F] text-[#3A301F] hover:bg-[#F7EBC7]"
+                        ? "bg-[#FFFFFF] border border-[#93C5FD] text-[#0B1F3A] hover:bg-[#E0F2FE]"
                         : "bg-zinc-900 border border-zinc-700 text-zinc-300 hover:border-amber-400/50"
                   }`}
                 >
@@ -737,7 +737,7 @@ export function VoiceSearchSheet({ controller, isNativeApp }: VoiceSearchSheetPr
               onClick={() => onSampleSearch(activeLangMeta.samplePrompt)}
               className={`mt-3 w-full rounded-xl py-2 text-[11px] font-bold border transition-colors cursor-pointer ${
                 isNativeApp
-                  ? "bg-[#FFFDF8] border-[#DFBE6F] text-[#5C4E35] hover:bg-[#FAF0D1]"
+                  ? "bg-[#FFFFFF] border-[#93C5FD] text-[#475569] hover:bg-[#EFF8FF]"
                   : "bg-zinc-900 border-zinc-800 text-zinc-300 hover:bg-zinc-800"
               }`}
             >

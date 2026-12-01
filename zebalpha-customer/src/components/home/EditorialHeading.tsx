@@ -22,7 +22,7 @@ export function EditorialHeading({
       {/* Eyebrow */}
       <span
         className={`text-[10px] sm:text-xs font-black uppercase tracking-[0.26em] ${
-          isNativeApp ? "text-[#9A6503]" : "text-rose-500"
+          isNativeApp ? "text-[#1A63F5]" : "text-rose-500"
         }`}
       >
         {eyebrow}
@@ -37,7 +37,7 @@ export function EditorialHeading({
         <span>{titleLine1} </span>
         <span
           className={`font-serif italic font-normal drop-shadow-sm pl-0.5 sm:pl-1.5 ${
-            isNativeApp ? "text-[#9E7416]" : "text-amber-300"
+            isNativeApp ? "text-[#475569]" : "text-amber-300"
           }`}
         >
           {titleLine2}
@@ -48,7 +48,7 @@ export function EditorialHeading({
       {subtitle && (
         <p
           className={`text-[11px] sm:text-sm font-medium max-w-lg pt-0.5 leading-relaxed ${
-            isNativeApp ? "text-[#4A3F2B]" : "text-neutral-400"
+            isNativeApp ? "text-[#0B1F3A]" : "text-neutral-400"
           }`}
         >
           {subtitle}

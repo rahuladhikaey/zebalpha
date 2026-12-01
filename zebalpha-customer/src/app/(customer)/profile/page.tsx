@@ -90,7 +90,7 @@ export default function ProfileDashboard() {
             <div className="mt-8 flex flex-col gap-3">
               <Link
                 href="/login"
-                className="inline-flex w-full items-center justify-center rounded-2xl bg-gradient-to-r from-[#FCE89C] via-[#F2C34B] to-[#DDA216] border border-[#D49A18]/65 px-8 py-3.5 text-xs font-black uppercase tracking-widest text-[#111111] shadow-[0_6px_18px_rgba(202,138,4,0.28)] transition hover:brightness-105 active:scale-95"
+                className="inline-flex w-full items-center justify-center rounded-2xl bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] border border-[#1A63F5]/65 px-8 py-3.5 text-xs font-black uppercase tracking-widest text-white shadow-[0_6px_18px_rgba(26,99,245,0.28)] transition hover:brightness-105 active:scale-95"
               >
                 Sign In With Email
               </Link>
@@ -126,14 +126,14 @@ export default function ProfileDashboard() {
         <div
           className={`rounded-[2.5rem] border animate-in fade-in zoom-in-95 duration-300 overflow-hidden mb-6 ${
             isOfficialTheme
-              ? "bg-[#FFFDF8] border-[#E4C988] shadow-[0_12px_32px_rgba(166,124,28,0.12)]"
+              ? "bg-[#FFFFFF] border-[#BAE6FD] shadow-[0_12px_32px_rgba(26,99,245,0.12)]"
               : "bg-zinc-950 shadow-2xl border-zinc-800/90"
           }`}
         >
           <div
             className={`h-32 sm:h-36 border-b relative ${
               isOfficialTheme
-                ? "bg-gradient-to-r from-[#FFFFFF] via-[#FCF3D4] to-[#F7E1A0] border-[#E4C988]"
+                ? "bg-gradient-to-r from-[#FFFFFF] via-[#E0F2FE] to-[#BAE6FD] border-[#BAE6FD]"
                 : "bg-gradient-to-r from-zinc-900 via-zinc-950 to-zinc-900 border-zinc-800/80"
             }`}
           >
@@ -151,15 +151,15 @@ export default function ProfileDashboard() {
             <div
               className={`absolute top-4 right-4 z-10 flex items-center gap-2 rounded-2xl backdrop-blur-md px-3.5 py-1.5 border shadow-lg select-none ${
                 isOfficialTheme
-                  ? "bg-[#FFFDF8]/95 border-[#DFBE6F]"
+                  ? "bg-[#FFFFFF]/95 border-[#93C5FD]"
                   : "bg-zinc-950/90 border-zinc-700"
               }`}
             >
-              <Coins className={`h-4 w-4 ${isOfficialTheme ? "text-[#9A6503]" : "text-amber-400"}`} />
+              <Coins className={`h-4 w-4 ${isOfficialTheme ? "text-[#1A63F5]" : "text-amber-400"}`} />
               <div className="text-left leading-none">
                 <span
                   className={`text-[7px] font-black uppercase tracking-widest block ${
-                    isOfficialTheme ? "text-[#9A6503]" : "text-zinc-400"
+                    isOfficialTheme ? "text-[#1A63F5]" : "text-zinc-400"
                   }`}
                 >
                   Reward Coins
@@ -180,7 +180,7 @@ export default function ProfileDashboard() {
               <div
                 className={`flex h-24 w-24 sm:h-28 sm:w-28 shrink-0 items-center justify-center rounded-full border-4 text-4xl font-black shadow-2xl z-10 overflow-hidden ${
                   isOfficialTheme
-                    ? "border-[#FFFDF8] bg-[#FAF0D1] text-[#111111]"
+                    ? "border-[#FFFFFF] bg-[#EFF8FF] text-[#111111]"
                     : "border-black bg-zinc-900 text-white"
                 }`}
               >
@@ -194,7 +194,7 @@ export default function ProfileDashboard() {
                 <span
                   className={`inline-flex rounded-full border px-2.5 py-0.5 text-[9px] font-black uppercase tracking-widest mb-1.5 ${
                     isOfficialTheme
-                      ? "bg-[#FAF0D1] border-[#DFBE6F] text-[#111111]"
+                      ? "bg-[#EFF8FF] border-[#93C5FD] text-[#111111]"
                       : "bg-white/10 border-white/20 text-white"
                   }`}
                 >
@@ -207,7 +207,7 @@ export default function ProfileDashboard() {
                 >
                   {displayName}
                 </h1>
-                <p className={`text-xs font-semibold truncate ${isOfficialTheme ? "text-[#4A3F2B]" : "text-zinc-400"}`}>
+                <p className={`text-xs font-semibold truncate ${isOfficialTheme ? "text-[#0B1F3A]" : "text-zinc-400"}`}>
                   {user.email}
                 </p>
               </div>
@@ -325,7 +325,7 @@ export default function ProfileDashboard() {
                   className="w-full flex items-center justify-between p-4 bg-zinc-950 rounded-2xl border border-zinc-800/80 hover:border-zinc-600 transition-all group active:scale-[0.98] text-left cursor-pointer"
                 >
                   <div className="flex items-center gap-3.5">
-                    <div className={`flex h-10 w-10 items-center justify-center rounded-xl border transition-colors ${isNativeApp ? "bg-[#FAF0D1] text-[#9A6503] border-[#E4C988]" : "bg-zinc-900 text-teal-400 border-zinc-800 group-hover:bg-zinc-800"}`}>
+                    <div className={`flex h-10 w-10 items-center justify-center rounded-xl border transition-colors ${isNativeApp ? "bg-[#EFF8FF] text-[#1A63F5] border-[#BAE6FD]" : "bg-zinc-900 text-teal-400 border-zinc-800 group-hover:bg-zinc-800"}`}>
                       <Globe size={18} />
                     </div>
                     <div>
@@ -389,7 +389,7 @@ export default function ProfileDashboard() {
             onClick={() => {
               void shareProfessionally(buildAppInviteSharePayload(isNativeApp));
             }}
-            className="w-full rounded-2xl bg-gradient-to-r from-[#FCE89C] via-[#F2C34B] to-[#DDA216] border border-[#D49A18]/65 px-6 py-3.5 text-xs font-black uppercase tracking-widest text-[#111111] shadow-[0_6px_18px_rgba(202,138,4,0.28)] transition-all hover:brightness-105 active:scale-95 cursor-pointer flex items-center justify-center gap-2"
+            className="w-full rounded-2xl bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] border border-[#1A63F5]/65 px-6 py-3.5 text-xs font-black uppercase tracking-widest text-white shadow-[0_6px_18px_rgba(26,99,245,0.28)] transition-all hover:brightness-105 active:scale-95 cursor-pointer flex items-center justify-center gap-2"
           >
             <Share2 size={16} strokeWidth={2.5} />
             <span>Invite Friends</span>

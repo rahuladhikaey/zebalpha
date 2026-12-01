@@ -6,7 +6,7 @@ export default function StorefrontLoading() {
 
       {/* Storefront Hero Banner Skeleton */}
       <div className="mx-auto max-w-[1400px] px-3.5 md:px-8 pt-4 space-y-5">
-        <div className="rounded-3xl border border-[var(--dems-border,#EAD296)] bg-[var(--dems-surface,#FFFDF8)] p-5 shadow-sm animate-pulse">
+        <div className="rounded-3xl border border-[var(--dems-border, #BAE6FD)] bg-[var(--dems-surface, #F0F9FF)] p-5 shadow-sm animate-pulse">
           <div className="h-28 sm:h-40 w-full rounded-2xl bg-black/5 mb-4" />
           <div className="flex items-center gap-3.5">
             <div className="h-14 w-14 rounded-2xl bg-black/10 shrink-0" />
@@ -22,7 +22,7 @@ export default function StorefrontLoading() {
           {[1, 2, 3, 4, 5, 6].map((i) => (
             <div
               key={i}
-              className="rounded-2xl border border-[var(--dems-border,#EAD296)] bg-[var(--dems-card-bg,#FFFFFF)] p-2.5 space-y-2.5 animate-pulse"
+              className="rounded-2xl border border-[var(--dems-border, #BAE6FD)] bg-[var(--dems-card-bg,#FFFFFF)] p-2.5 space-y-2.5 animate-pulse"
             >
               <div className="aspect-[3/4] w-full rounded-xl bg-black/5" />
               <div className="h-3 w-3/4 rounded bg-black/10" />

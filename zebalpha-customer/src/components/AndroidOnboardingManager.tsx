@@ -551,9 +551,9 @@ export function AndroidOnboardingManager() {
             <div
               className={`h-7 w-7 rounded-full flex items-center justify-center text-xs font-black transition-all ${
                 isStepActive("language")
-                  ? "bg-gradient-to-br from-[#FEF08A] to-[#D49B1A] text-[#111111] shadow-md scale-105"
+                  ? "bg-gradient-to-br from-[#BAE6FD] to-[#1D4ED8] text-[#111111] shadow-md scale-105"
                   : isStepDone("language")
-                  ? "bg-gradient-to-br from-[#FDE68A] to-[#C68A12] text-[#111111]"
+                  ? "bg-gradient-to-br from-[#BAE6FD] to-[#1A63F5] text-[#111111]"
                   : "bg-neutral-900 border border-neutral-700 text-neutral-400"
               }`}
             >
@@ -561,7 +561,7 @@ export function AndroidOnboardingManager() {
             </div>
             <span
               className={`text-[10px] font-bold tracking-wider uppercase ${
-                isStepActive("language") ? "text-[#EAB308]" : "text-neutral-500"
+                isStepActive("language") ? "text-[#475569]" : "text-neutral-500"
               }`}
             >
               {t("step_language")}
@@ -573,9 +573,9 @@ export function AndroidOnboardingManager() {
             <div
               className={`h-7 w-7 rounded-full flex items-center justify-center text-xs font-black transition-all ${
                 isStepActive("login")
-                  ? "bg-gradient-to-br from-[#FEF08A] to-[#D49B1A] text-[#111111] shadow-md scale-105"
+                  ? "bg-gradient-to-br from-[#BAE6FD] to-[#1D4ED8] text-[#111111] shadow-md scale-105"
                   : isStepDone("login")
-                  ? "bg-gradient-to-br from-[#FDE68A] to-[#C68A12] text-[#111111]"
+                  ? "bg-gradient-to-br from-[#BAE6FD] to-[#1A63F5] text-[#111111]"
                   : "bg-neutral-900 border border-neutral-700 text-neutral-400"
               }`}
             >
@@ -583,7 +583,7 @@ export function AndroidOnboardingManager() {
             </div>
             <span
               className={`text-[10px] font-bold tracking-wider uppercase ${
-                isStepActive("login") ? "text-[#EAB308]" : "text-neutral-500"
+                isStepActive("login") ? "text-[#475569]" : "text-neutral-500"
               }`}
             >
               {t("step_login")}
@@ -595,7 +595,7 @@ export function AndroidOnboardingManager() {
             <div
               className={`h-7 w-7 rounded-full flex items-center justify-center text-xs font-black transition-all ${
                 isStepActive("welcome")
-                  ? "bg-gradient-to-br from-[#FEF08A] to-[#D49B1A] text-[#111111] shadow-md scale-105"
+                  ? "bg-gradient-to-br from-[#BAE6FD] to-[#1D4ED8] text-[#111111] shadow-md scale-105"
                   : "bg-neutral-900 border border-neutral-700 text-neutral-400"
               }`}
             >
@@ -696,7 +696,7 @@ export function AndroidOnboardingManager() {
               <button
                 type="button"
                 onClick={handleLanguageContinue}
-                className="w-full h-14 rounded-2xl bg-gradient-to-r from-[#FCE89C] via-[#F2C34B] to-[#DDA216] text-[#111111] border border-[#D49A18]/60 font-extrabold text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_8px_22px_rgba(202,138,4,0.28)] active:scale-[0.98] transition-all cursor-pointer"
+                className="w-full h-14 rounded-2xl bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white border border-[#1A63F5]/60 font-extrabold text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_8px_22px_rgba(26,99,245,0.28)] active:scale-[0.98] transition-all cursor-pointer"
               >
                 <span>{selectedLang === "bn" ? "এগিয়ে যান" : selectedLang === "hi" ? "आगे बढ़ें" : "Continue"}</span>
                 <span className="text-base">✦</span>
@@ -771,7 +771,7 @@ export function AndroidOnboardingManager() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full h-14 rounded-2xl bg-gradient-to-r from-[#FCE89C] via-[#F2C34B] to-[#DDA216] text-[#111111] border border-[#D49A18]/60 font-extrabold text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_8px_22px_rgba(202,138,4,0.28)] active:scale-[0.98] transition-all disabled:opacity-50 cursor-pointer"
+                className="w-full h-14 rounded-2xl bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white border border-[#1A63F5]/60 font-extrabold text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_8px_22px_rgba(26,99,245,0.28)] active:scale-[0.98] transition-all disabled:opacity-50 cursor-pointer"
               >
                 {loading ? t("signing_in") : t("sign_in_button")}
               </button>
@@ -879,7 +879,7 @@ export function AndroidOnboardingManager() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full h-14 rounded-2xl bg-gradient-to-r from-[#FCE89C] via-[#F2C34B] to-[#DDA216] text-[#111111] border border-[#D49A18]/60 font-extrabold text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_8px_22px_rgba(202,138,4,0.28)] active:scale-[0.98] transition-all disabled:opacity-50 cursor-pointer"
+                className="w-full h-14 rounded-2xl bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white border border-[#1A63F5]/60 font-extrabold text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_8px_22px_rgba(26,99,245,0.28)] active:scale-[0.98] transition-all disabled:opacity-50 cursor-pointer"
               >
                 {loading ? t("sending_otp") : t("send_otp_button")}
               </button>
@@ -974,7 +974,7 @@ export function AndroidOnboardingManager() {
           <div className="flex-1 flex flex-col justify-between py-2 text-center animate-in zoom-in-95 duration-300">
             <div>
               {/* Official ZebAlpha Brand Badge */}
-              <div className="mx-auto h-20 w-20 rounded-full bg-white p-1.5 flex items-center justify-center mb-5 shadow-2xl border-2 border-[#E2BE66]">
+              <div className="mx-auto h-20 w-20 rounded-full bg-white p-1.5 flex items-center justify-center mb-5 shadow-2xl border-2 border-[#93C5FD]">
                 <img src="/official-logo-sm.png" alt="ZebAlpha" className="h-full w-full rounded-full object-contain" />
               </div>
 
@@ -991,8 +991,8 @@ export function AndroidOnboardingManager() {
 
               {/* Value Badges */}
               <div className="mt-6 space-y-2.5 text-left max-w-sm mx-auto">
-                <div className="flex items-center gap-3 p-3 rounded-xl bg-[#FFFDF8] border border-[#E6CA82]/80">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#FAF0D1] text-[#9A6503] shrink-0">
+                <div className="flex items-center gap-3 p-3 rounded-xl bg-[#FFFFFF] border border-[#93C5FD]/80">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#EFF8FF] text-[#1A63F5] shrink-0">
                     <Check size={14} strokeWidth={3} />
                   </span>
                   <span className="text-xs font-bold text-neutral-800">
@@ -1000,8 +1000,8 @@ export function AndroidOnboardingManager() {
                   </span>
                 </div>
 
-                <div className="flex items-center gap-3 p-3 rounded-xl bg-[#FFFDF8] border border-[#E6CA82]/80">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#FAF0D1] text-[#9A6503] shrink-0">
+                <div className="flex items-center gap-3 p-3 rounded-xl bg-[#FFFFFF] border border-[#93C5FD]/80">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#EFF8FF] text-[#1A63F5] shrink-0">
                     <Check size={14} strokeWidth={3} />
                   </span>
                   <span className="text-xs font-bold text-neutral-800">
@@ -1009,8 +1009,8 @@ export function AndroidOnboardingManager() {
                   </span>
                 </div>
 
-                <div className="flex items-center gap-3 p-3 rounded-xl bg-[#FFFDF8] border border-[#E6CA82]/80">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#FAF0D1] text-[#9A6503] shrink-0">
+                <div className="flex items-center gap-3 p-3 rounded-xl bg-[#FFFFFF] border border-[#93C5FD]/80">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#EFF8FF] text-[#1A63F5] shrink-0">
                     <Check size={14} strokeWidth={3} />
                   </span>
                   <span className="text-xs font-bold text-neutral-800">
@@ -1025,7 +1025,7 @@ export function AndroidOnboardingManager() {
               <button
                 type="button"
                 onClick={handleCompleteWelcome}
-                className="w-full h-14 rounded-2xl bg-gradient-to-r from-[#FCE89C] via-[#F2C34B] to-[#DDA216] text-[#111111] border border-[#D49A18]/60 font-extrabold text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_8px_22px_rgba(202,138,4,0.28)] active:scale-[0.98] transition-all cursor-pointer"
+                className="w-full h-14 rounded-2xl bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white border border-[#1A63F5]/60 font-extrabold text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_8px_22px_rgba(26,99,245,0.28)] active:scale-[0.98] transition-all cursor-pointer"
               >
                 <span>{t("start_shopping")}</span>
               </button>

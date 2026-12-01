@@ -29,15 +29,15 @@ export function FirstOrderOfferBanner() {
         href={targetHref}
         className={`group relative flex flex-col sm:flex-row sm:items-center justify-between gap-3 overflow-hidden rounded-2xl border px-4 py-3.5 sm:px-6 sm:py-4 transition-all active:scale-[0.99] ${
           isNativeApp
-            ? "border-[#D4A017]/65 bg-gradient-to-r from-[#FFF9E3] via-[#FFF2C2] to-[#FCE694]/90 shadow-[0_8px_24px_rgba(180,120,12,0.14)]"
-            : "border-amber-400/35 bg-gradient-to-r from-[#17130A] via-[#12100B] to-[#1A1407] shadow-[0_10px_30px_rgba(245,185,34,0.12)] hover:border-amber-400/60"
+            ? "border-[#93C5FD] bg-gradient-to-r from-[#EFF8FF] via-white to-[#DBEAFE]/80 shadow-[0_8px_24px_rgba(26,99,245,0.10)]"
+            : "border-sky-400/35 bg-gradient-to-r from-[#0B172A] via-[#0F172A] to-[#0E1E38] shadow-[0_10px_30px_rgba(26,99,245,0.14)] hover:border-sky-400/60"
         }`}
       >
         {/* Left: Emblem + Headline */}
         <div className="flex items-center gap-3.5 min-w-0">
           <div
             data-photo-overlay="true"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#F5B922] via-[#EAB308] to-[#B45309] text-white shadow-md"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#2563EB] via-[#1A63F5] to-[#0EA5E9] text-white shadow-md"
           >
             <Gift size={20} strokeWidth={2.4} />
           </div>
@@ -45,18 +45,19 @@ export function FirstOrderOfferBanner() {
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               <span
-                data-keep-dark={isNativeApp ? "true" : undefined}
+                data-photo-overlay={isNativeApp ? "true" : undefined}
+                style={isNativeApp ? { color: "#FFFFFF" } : undefined}
                 className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9px] font-black uppercase tracking-wider border ${
                   isNativeApp
-                    ? "bg-[#14120F] text-[#FCE89C] border-[#14120F]"
-                    : "bg-amber-400/15 text-amber-300 border-amber-400/35"
+                    ? "bg-[#1A63F5] text-white border-[#1D4ED8]"
+                    : "bg-sky-400/15 text-sky-300 border-sky-400/35"
                 }`}
               >
                 {config.badgeText}
               </span>
               <span
                 className={`inline-flex items-center gap-1 text-[10px] font-bold ${
-                  isNativeApp ? "text-[#047857]" : "text-emerald-400"
+                  isNativeApp ? "text-[#15803D]" : "text-emerald-400"
                 }`}
               >
                 <CheckCircle2 size={11} />
@@ -66,7 +67,7 @@ export function FirstOrderOfferBanner() {
 
             <h2
               className={`mt-1 text-sm sm:text-base font-black tracking-tight truncate ${
-                isNativeApp ? "text-[#14120F]" : "text-white"
+                isNativeApp ? "text-[#0B1F3A]" : "text-white"
               }`}
             >
               {config.bannerTitle}
@@ -74,7 +75,7 @@ export function FirstOrderOfferBanner() {
 
             <p
               className={`text-[11px] sm:text-xs font-semibold ${
-                isNativeApp ? "text-[#5C4924]" : "text-zinc-400"
+                isNativeApp ? "text-slate-600" : "text-zinc-400"
               }`}
             >
               {config.minOrderAmount > 0
@@ -89,7 +90,7 @@ export function FirstOrderOfferBanner() {
               • Code{" "}
               <span
                 className={`font-mono font-black ${
-                  isNativeApp ? "text-[#8A5A00]" : "text-amber-300"
+                  isNativeApp ? "text-[#1A63F5]" : "text-sky-300"
                 }`}
               >
                 {config.code}
@@ -101,11 +102,12 @@ export function FirstOrderOfferBanner() {
         {/* Right: CTA Pill */}
         <div className="flex items-center justify-end shrink-0">
           <span
-            data-keep-dark={isNativeApp ? "true" : undefined}
+            data-photo-overlay={isNativeApp ? "true" : undefined}
+            style={isNativeApp ? { color: "#FFFFFF" } : undefined}
             className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-[11px] font-black uppercase tracking-wider transition-all ${
               isNativeApp
-                ? "bg-[#14120F] text-[#FFF8DF] shadow-sm"
-                : "bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-500 text-black group-hover:brightness-105"
+                ? "bg-[#1A63F5] text-white shadow-sm"
+                : "bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] text-white group-hover:brightness-105"
             }`}
           >
             <span>{ctaLabel}</span>

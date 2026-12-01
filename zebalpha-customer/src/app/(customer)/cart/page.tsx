@@ -244,7 +244,7 @@ export default function CartPage() {
         <p className="text-sm font-bold text-zinc-400 mb-6 text-center">Add some limited drops to start your collection!</p>
         <button 
           onClick={() => router.push('/')}
-          className={`${isOfficialTheme ? "bg-gradient-to-r from-[#FCE89C] via-[#F2C34B] to-[#DDA216] text-[#111111] border border-[#D49A18]/60 shadow-[0_6px_18px_rgba(202,138,4,0.28)]" : "bg-white text-black hover:bg-zinc-200 shadow-white/10"} px-8 py-3.5 rounded-2xl font-black text-sm uppercase tracking-widest transition-colors shadow-lg cursor-pointer`}
+          className={`${isOfficialTheme ? "bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white border border-[#1A63F5]/60 shadow-[0_6px_18px_rgba(26,99,245,0.28)]" : "bg-white text-white hover:bg-zinc-200 shadow-white/10"} px-8 py-3.5 rounded-2xl font-black text-sm uppercase tracking-widest transition-colors shadow-lg cursor-pointer`}
         >
           Browse Collection
         </button>
@@ -469,14 +469,14 @@ export default function CartPage() {
               {discountResolution.firstOrderApplied ? (
                 <div className={`flex items-center justify-between gap-3 rounded-2xl border p-3.5 ${
                   isOfficialTheme
-                    ? "border-[#D4A017]/65 bg-gradient-to-r from-[#FFF9E3] via-[#FFF3C4] to-[#FCE89C]/75"
+                    ? "border-[#1A63F5]/65 bg-gradient-to-r from-[#EFF8FF] via-white to-[#E0F2FE]"
                     : "border-emerald-500/40 bg-emerald-950/40"
                 }`}>
                   <div className="flex items-center gap-2.5 min-w-0">
                     <span
                       data-photo-overlay="true"
                       className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-white ${
-                        isOfficialTheme ? "bg-gradient-to-br from-[#EAB308] to-[#B45309]" : "bg-emerald-600"
+                        isOfficialTheme ? "bg-gradient-to-br from-[#2563EB] to-[#1A63F5]" : "bg-emerald-600"
                       }`}
                     >
                       <Gift size={15} />
@@ -486,14 +486,14 @@ export default function CartPage() {
                         <CheckCircle2 size={13} className="shrink-0" />
                         <span>1st Order Offer Applied • Saved ₹{discountResolution.firstOrderDiscount}</span>
                       </p>
-                      <p className={`text-[10px] font-semibold mt-0.5 ${isOfficialTheme ? "text-[#5C4924]" : "text-zinc-400"}`}>
+                      <p className={`text-[10px] font-semibold mt-0.5 ${isOfficialTheme ? "text-[#475569]" : "text-zinc-400"}`}>
                         Auto-applied for new customers ({firstOrderConfig.code})
                       </p>
                     </div>
                   </div>
                   <span className={`shrink-0 rounded-lg border px-2 py-0.5 font-mono text-[10px] font-black uppercase ${
                     isOfficialTheme
-                      ? "border-[#C68A12]/60 bg-[#FFFDF7] text-[#8A5A00]"
+                      ? "border-[#1A63F5]/60 bg-[#FFFFFF] text-[#1D4ED8]"
                       : "border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
                   }`}>
                     -₹{discountResolution.firstOrderDiscount}
@@ -506,7 +506,7 @@ export default function CartPage() {
               ) : discountResolution.amountNeededForFirstOrder > 0 ? (
                 <div className={`rounded-2xl border p-3.5 space-y-2 ${
                   isOfficialTheme
-                    ? "border-[#D4A017]/55 bg-[#FFF9E3]"
+                    ? "border-[#1A63F5]/55 bg-[#F0F9FF]"
                     : "border-amber-400/30 bg-amber-500/10"
                 }`}>
                   <div className="flex items-center justify-between gap-2">
@@ -516,13 +516,13 @@ export default function CartPage() {
                         Add ₹{discountResolution.amountNeededForFirstOrder} more for Flat ₹{firstOrderConfig.discountAmount} OFF!
                       </span>
                     </p>
-                    <span className={`font-mono text-[10px] font-black ${isOfficialTheme ? "text-[#8A5A00]" : "text-amber-200"}`}>
+                    <span className={`font-mono text-[10px] font-black ${isOfficialTheme ? "text-[#1D4ED8]" : "text-amber-200"}`}>
                       {firstOrderConfig.code}
                     </span>
                   </div>
-                  <div className={`h-1.5 w-full overflow-hidden rounded-full ${isOfficialTheme ? "bg-[#E4C988]/50" : "bg-zinc-800"}`}>
+                  <div className={`h-1.5 w-full overflow-hidden rounded-full ${isOfficialTheme ? "bg-[#BAE6FD]/50" : "bg-zinc-800"}`}>
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-[#F5B922] to-[#10B981] transition-all duration-300"
+                      className="h-full rounded-full bg-gradient-to-r from-[#1A63F5] to-[#10B981] transition-all duration-300"
                       style={{
                         width: `${Math.min(100, Math.round((totalValue / Math.max(1, firstOrderConfig.minOrderAmount)) * 100))}%`,
                       }}
@@ -719,25 +719,25 @@ export default function CartPage() {
           isNativeApp ? "bottom-[68px] pb-1" : "bottom-0"
         } ${
           isOfficialTheme
-            ? "bg-[#FFFDF8]/96 border-[#DFBE6F]"
+            ? "bg-[#FFFFFF]/96 border-[#93C5FD]"
             : "bg-zinc-950/95 border-zinc-800"
         }`}
       >
         <div className="max-w-2xl mx-auto flex items-center justify-between px-5 py-3.5">
           <div className="flex flex-col">
-            <span className={`text-xs font-bold ${isOfficialTheme ? "text-[#6B5D44]" : "text-zinc-400"}`}>Item Total</span>
+            <span className={`text-xs font-bold ${isOfficialTheme ? "text-[#475569]" : "text-zinc-400"}`}>Item Total</span>
             <span className={`text-xl font-black tracking-tight ${isOfficialTheme ? "text-[#14120F]" : "text-white"}`}>₹{grandTotal}</span>
           </div>
           <button 
             disabled={cart.filter(item => (item.stock ?? Infinity) > 0).length === 0}
             onClick={() => router.push(appliedCoupon ? `/checkout?coupon=${appliedCoupon.code}` : '/checkout')}
-            data-photo-overlay={isOfficialTheme ? undefined : undefined}
+            data-photo-overlay={isOfficialTheme ? "true" : undefined}
             style={
               isOfficialTheme && cart.filter(item => (item.stock ?? Infinity) > 0).length > 0
                 ? {
-                    background: "var(--dems-btn-primary-bg, #F2C34B)",
-                    color: "var(--dems-btn-primary-text, #14120F)",
-                    borderColor: "var(--dems-border, #DFBE6F)",
+                    background: "var(--dems-btn-primary-bg, #1A63F5)",
+                    color: "var(--dems-btn-primary-text, #FFFFFF)",
+                    borderColor: "var(--dems-border, #1D4ED8)",
                   }
                 : undefined
             }
@@ -745,7 +745,7 @@ export default function CartPage() {
               cart.filter(item => (item.stock ?? Infinity) > 0).length === 0
                 ? "bg-zinc-800 text-zinc-500 cursor-not-allowed"
                 : isOfficialTheme
-                ? "bg-gradient-to-r from-[#FCE89C] via-[#F2C34B] to-[#DDA216] text-[#111111] border border-[#D49A18]/60 shadow-[0_6px_18px_rgba(202,138,4,0.3)]"
+                ? "bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white border border-[#1A63F5]/60 shadow-[0_6px_18px_rgba(26,99,245,0.3)]"
                 : "bg-white text-black hover:bg-zinc-200 shadow-white/10"
             }`}
           >

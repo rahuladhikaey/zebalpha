@@ -188,7 +188,7 @@ function CategoriesContent() {
           </div>
 
           {/* Sticky Category Search Bar */}
-          <div className={`sticky z-30 backdrop-blur-xl py-2 mb-6 ${isNativeApp ? "top-[62px]" : "top-[60px] md:top-[68px]"} ${isOfficialTheme ? "bg-[#FCF9F2]/95" : "bg-black/95"}`}>
+          <div className={`sticky z-30 backdrop-blur-xl py-2 mb-6 ${isNativeApp ? "top-[62px]" : "top-[60px] md:top-[68px]"} ${isOfficialTheme ? "bg-[#FFFFFF]/95" : "bg-black/95"}`}>
             <div className="relative w-full">
               <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
               <input
@@ -369,7 +369,7 @@ function CategoriesContent() {
               onClick={handleBackToDirectory}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-bold transition-all cursor-pointer shadow-sm group ${
                 isOfficialTheme
-                  ? "bg-[#FFFDF8] hover:bg-[#FAF2DE] border-[#DFBE6F] text-[#14120F]"
+                  ? "bg-[#FFFFFF] hover:bg-[#EFF8FF] border-[#93C5FD] text-[#14120F]"
                   : "bg-zinc-900 hover:bg-zinc-800 border-zinc-800 text-zinc-300 hover:text-white"
               }`}
             >
@@ -631,7 +631,7 @@ function CategoryCard({
       onClick={onSelect}
       className={`group relative flex flex-col overflow-hidden rounded-2xl border p-3.5 sm:p-4 text-left transition-all hover:scale-[1.02] cursor-pointer ${
         isNativeApp
-          ? "bg-[#FFFDF8] border-[#E5C882]/85 hover:border-[#C28D12] shadow-[0_8px_20px_rgba(166,124,28,0.09)]"
+          ? "bg-[#FFFFFF] border-[#BAE6FD]/85 hover:border-[#1A63F5] shadow-[0_8px_20px_rgba(26,99,245,0.09)]"
           : "bg-zinc-950 border-zinc-800/80 hover:border-zinc-500 hover:bg-zinc-900/60 hover:shadow-2xl"
       }`}
     >
@@ -639,7 +639,7 @@ function CategoryCard({
       <div
         className={`relative h-24 sm:h-28 w-full rounded-xl border flex items-center justify-center overflow-hidden mb-3 transition-colors ${
           isNativeApp
-            ? "bg-[#FAF3E1] border-[#EFE1BE] group-hover:border-[#C28D12]"
+            ? "bg-[#EFF8FF] border-[#E0F2FE] group-hover:border-[#1A63F5]"
             : "bg-zinc-900 border-zinc-800/80 group-hover:border-zinc-700"
         }`}
       >
@@ -676,14 +676,14 @@ function CategoryCard({
             {category.name}
           </h2>
           {category.description && (
-            <p className={`text-[10px] sm:text-[11px] line-clamp-1 mt-0.5 ${isNativeApp ? "text-[#6B5D44]" : "text-zinc-400"}`}>
+            <p className={`text-[10px] sm:text-[11px] line-clamp-1 mt-0.5 ${isNativeApp ? "text-[#475569]" : "text-zinc-400"}`}>
               {category.description}
             </p>
           )}
         </div>
 
-        <div className={`mt-3 pt-2 border-t flex items-center justify-between ${isNativeApp ? "border-[#EFE1BE]" : "border-zinc-900"}`}>
-          <span className={`text-[10px] font-bold ${isNativeApp ? "text-[#8E6208]" : "text-zinc-400"}`}>
+        <div className={`mt-3 pt-2 border-t flex items-center justify-between ${isNativeApp ? "border-[#E0F2FE]" : "border-zinc-900"}`}>
+          <span className={`text-[10px] font-bold ${isNativeApp ? "text-[#1A63F5]" : "text-zinc-400"}`}>
             {typeof subCount === "number" && subCount > 0
               ? `${subCount} Subcategories`
               : "Explore"}
@@ -691,7 +691,7 @@ function CategoryCard({
           <ChevronRight
             size={14}
             className={`group-hover:translate-x-0.5 transition-all ${
-              isNativeApp ? "text-[#8E6208]" : "text-zinc-400 group-hover:text-white"
+              isNativeApp ? "text-[#1A63F5]" : "text-zinc-400 group-hover:text-white"
             }`}
           />
         </div>

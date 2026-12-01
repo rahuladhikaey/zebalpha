@@ -89,7 +89,7 @@ export function AndroidLanguageModal() {
 
                 <div
                   className={`flex h-6 w-6 items-center justify-center rounded-full border transition-all ${
-                    isSelected ? "border-[#C68A12] bg-gradient-to-br from-[#FDE047] to-[#C68A12] text-[#111111]" : "border-neutral-300 bg-white"
+                    isSelected ? "border-[#1A63F5] bg-gradient-to-br from-[#38BDF8] to-[#1A63F5] text-[#111111]" : "border-neutral-300 bg-white"
                   }`}
                 >
                   {isSelected && <Check size={14} strokeWidth={3} />}
@@ -103,7 +103,7 @@ export function AndroidLanguageModal() {
         <button
           onClick={closeLanguageModal}
           type="button"
-          className="w-full h-13 rounded-2xl bg-gradient-to-r from-[#FCE89C] via-[#F2C34B] to-[#DDA216] text-[#111111] border border-[#D49A18]/55 font-extrabold text-sm uppercase tracking-wider flex items-center justify-center shadow-[0_6px_20px_rgba(202,138,4,0.28)] active:scale-[0.98] transition-all"
+          className="w-full h-13 rounded-2xl bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white border border-[#1A63F5]/55 font-extrabold text-sm uppercase tracking-wider flex items-center justify-center shadow-[0_6px_20px_rgba(26,99,245,0.28)] active:scale-[0.98] transition-all"
         >
           {t("done")} ✦
         </button>

@@ -189,15 +189,15 @@ export function PromotionalGridSection({
 
   if (isGoldTheme) {
     return (
-      <section className="relative w-full my-8 sm:my-12 overflow-hidden rounded-3xl bg-gradient-to-b from-[#FFFDF8] via-[#FFF8E6] to-[#FFFDF8] border border-[#E4C988] shadow-[0_14px_38px_-12px_rgba(166,124,28,0.18)] p-4 sm:p-7">
+      <section className="relative w-full my-8 sm:my-12 overflow-hidden rounded-3xl bg-gradient-to-b from-[#FFFFFF] via-[#F0F9FF] to-[#FFFFFF] border border-[#BAE6FD] shadow-[0_14px_38px_-12px_rgba(26,99,245,0.18)] p-4 sm:p-7">
         <div className="text-center max-w-3xl mx-auto pb-5 sm:pb-6">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF3C4] border border-[#DFBE6F] px-3 py-0.5 text-[10px] font-black uppercase tracking-[0.25em] text-[#9A6503]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E0F2FE] border border-[#93C5FD] px-3 py-0.5 text-[10px] font-black uppercase tracking-[0.25em] text-[#1A63F5]">
             ZEBALPHA FESTIVE SHOWCASE
           </span>
           <h2 className="mt-2 text-2xl sm:text-4xl font-black uppercase tracking-tight text-[#14120F]">
             {overrideTitle || campaign.title || "TOP DEALS"}
           </h2>
-          <p className="mt-1 text-xs sm:text-sm font-semibold text-[#5C4E35]">
+          <p className="mt-1 text-xs sm:text-sm font-semibold text-[#475569]">
             {overrideSubtitle ||
               campaign.subtitle ||
               "Festive Picks • Unbeatable Prices • Shop More, Celebrate Bigger"}
@@ -210,9 +210,9 @@ export function PromotionalGridSection({
               key={slot.slot_number}
               href={slot.destination_url || "/products"}
               prefetch={false}
-              className="group relative flex flex-col overflow-hidden rounded-2xl bg-white border border-[#E4C988] p-2 sm:p-2.5 shadow-[0_6px_18px_-8px_rgba(166,124,28,0.18)] hover:-translate-y-0.5 hover:border-[#B4780C] transition-all"
+              className="group relative flex flex-col overflow-hidden rounded-2xl bg-white border border-[#BAE6FD] p-2 sm:p-2.5 shadow-[0_6px_18px_-8px_rgba(26,99,245,0.18)] hover:-translate-y-0.5 hover:border-[#1D4ED8] transition-all"
             >
-              <div className="relative w-full aspect-[4/3] sm:aspect-square overflow-hidden rounded-xl bg-[#FAF3E1]">
+              <div className="relative w-full aspect-[4/3] sm:aspect-square overflow-hidden rounded-xl bg-[#EFF8FF]">
                 <img
                   src={slot.image_url}
                   alt={slot.title}
@@ -224,7 +224,7 @@ export function PromotionalGridSection({
                 <div className="text-xs sm:text-sm font-bold text-[#14120F] truncate">
                   {slot.title}
                 </div>
-                <div className="mt-0.5 inline-block rounded-full bg-[#FFF4D4] border border-[#E5C675] px-2.5 py-0.5 text-[11px] sm:text-xs font-black text-[#9A6503]">
+                <div className="mt-0.5 inline-block rounded-full bg-[#E0F2FE] border border-[#93C5FD] px-2.5 py-0.5 text-[11px] sm:text-xs font-black text-[#1A63F5]">
                   {slot.price_label}
                 </div>
               </div>

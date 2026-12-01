@@ -68,7 +68,7 @@ export function Footer() {
     <footer
       ref={footerRef}
       data-keep-dark="true"
-      className="relative overflow-hidden border-t border-[#E4C988]/70 bg-black text-white selection:bg-white selection:text-black min-h-[480px]"
+      className="relative overflow-hidden border-t border-[#BAE6FD]/70 bg-black text-white selection:bg-white selection:text-black min-h-[480px]"
     >
       
       {/* 1st Layer: Vivid Visible Background Video Player (Lazy-loaded) */}
@@ -104,7 +104,7 @@ export function Footer() {
         <div className="flex items-center justify-between mb-8 pb-4 border-b border-white/20 flex-wrap gap-3">
           <div className="flex items-center gap-3">
             <span
-              className="flex h-2.5 w-2.5 rounded-full animate-pulse bg-[#FACC15] shadow-[0_0_12px_#FACC15]"
+              className="flex h-2.5 w-2.5 rounded-full animate-pulse bg-[#1A63F5] shadow-[0_0_12px_#FACC15]"
             />
             <span className="inline-flex items-center gap-1.5 rounded-full bg-red-600/90 text-white font-black text-[9px] sm:text-[10px] px-3 py-1 uppercase tracking-wider shadow-xl backdrop-blur-md">
               <Flame className="w-3 h-3 fill-white" />
@@ -124,7 +124,7 @@ export function Footer() {
             {isMuted ? (
               <VolumeX className="w-4 h-4 text-neutral-300" />
             ) : (
-              <Volume2 className="w-4 h-4 text-[#FACC15]" />
+              <Volume2 className="w-4 h-4 text-[#1A63F5]" />
             )}
             <span>{isMuted ? "Sound Off" : "Sound On"}</span>
           </button>
@@ -142,7 +142,7 @@ export function Footer() {
               </div>
               <div>
                 <span>ZebAlpha</span>
-                <span className="block text-[10px] font-bold tracking-widest normal-case text-[#FACC15]">
+                <span className="block text-[10px] font-bold tracking-widest normal-case text-[#1A63F5]">
                   Indian E-Commerce Marketplace
                 </span>
               </div>
@@ -208,19 +208,19 @@ export function Footer() {
             {isNativeApp && (
               <div className="mt-6 grid grid-cols-2 gap-4 pt-5 border-t border-white/20 text-xs font-bold lg:hidden">
                 <div className="space-y-2">
-                  <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-[#FACC15]">Shop</h3>
+                  <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-[#1A63F5]">Shop</h3>
                   <ul className="space-y-1.5 text-neutral-100">
-                    <li><Link href="/products" className="hover:text-[#FACC15] transition-colors">All Products</Link></li>
-                    <li><Link href="/categories" className="hover:text-[#FACC15] transition-colors">Categories</Link></li>
-                    <li><Link href="/about" className="hover:text-[#FACC15] transition-colors">About ZebAlpha</Link></li>
+                    <li><Link href="/products" className="hover:text-[#1A63F5] transition-colors">All Products</Link></li>
+                    <li><Link href="/categories" className="hover:text-[#1A63F5] transition-colors">Categories</Link></li>
+                    <li><Link href="/about" className="hover:text-[#1A63F5] transition-colors">About ZebAlpha</Link></li>
                   </ul>
                 </div>
                 <div className="space-y-2">
-                  <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-[#FACC15]">Support</h3>
+                  <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-[#1A63F5]">Support</h3>
                   <ul className="space-y-1.5 text-neutral-100">
-                    <li><Link href="/profile/orders" className="hover:text-[#FACC15] transition-colors">Track Order</Link></li>
-                    <li><Link href="/contact" className="hover:text-[#FACC15] transition-colors">Help Desk</Link></li>
-                    <li><Link href="/return-policy" className="hover:text-[#FACC15] transition-colors">Return Policy</Link></li>
+                    <li><Link href="/profile/orders" className="hover:text-[#1A63F5] transition-colors">Track Order</Link></li>
+                    <li><Link href="/contact" className="hover:text-[#1A63F5] transition-colors">Help Desk</Link></li>
+                    <li><Link href="/return-policy" className="hover:text-[#1A63F5] transition-colors">Return Policy</Link></li>
                   </ul>
                 </div>
               </div>

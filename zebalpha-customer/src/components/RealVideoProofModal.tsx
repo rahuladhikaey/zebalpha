@@ -97,14 +97,14 @@ export function RealVideoProofModal({
       <div
         style={cardWidthStyle}
         className={`relative my-auto flex flex-col rounded-[1.75rem] overflow-hidden shadow-2xl border ${isNativeApp
-            ? "bg-[#FFFDF8] border-[#DFBE6F] text-[#14120F]"
+            ? "bg-[#FFFFFF] border-[#93C5FD] text-[#14120F]"
             : "bg-zinc-950 border-zinc-800 text-white"
           }`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Trust Header — Creator Account & Platform Names Intentionally Hidden */}
         <div
-          className={`flex items-center justify-between gap-3 px-4 py-2.5 border-b shrink-0 ${isNativeApp ? "border-[#EFE1BC] bg-[#FFF8E4]" : "border-zinc-800 bg-zinc-900/95"
+          className={`flex items-center justify-between gap-3 px-4 py-2.5 border-b shrink-0 ${isNativeApp ? "border-[#BAE6FD] bg-[#F0F9FF]" : "border-zinc-800 bg-zinc-900/95"
             }`}
         >
           <div className="flex items-center gap-2.5 min-w-0">
@@ -120,7 +120,7 @@ export function RealVideoProofModal({
                 <span>ZebAlpha Verified Video</span>
               </p>
               <p
-                className={`text-[11px] font-bold truncate ${isNativeApp ? "text-[#5C4E35]" : "text-zinc-300"
+                className={`text-[11px] font-bold truncate ${isNativeApp ? "text-[#475569]" : "text-zinc-300"
                   }`}
               >
                 Real Product &amp; Intact Packaging Proof
@@ -133,7 +133,7 @@ export function RealVideoProofModal({
             onClick={onClose}
             aria-label="Close Video Proof"
             className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition cursor-pointer ${isNativeApp
-                ? "border-[#DFBE6F] bg-white text-[#14120F] hover:bg-[#F03A46] hover:text-white"
+                ? "border-[#93C5FD] bg-white text-[#14120F] hover:bg-[#F03A46] hover:text-white"
                 : "border-zinc-700 bg-zinc-900 text-zinc-300 hover:bg-white hover:text-black"
               }`}
           >
@@ -203,11 +203,11 @@ export function RealVideoProofModal({
 
         {/* Sticky Bottom Bar — Keeps Buyer 100% Inside ZebAlpha */}
         <div
-          className={`px-4 py-3 border-t space-y-2 shrink-0 ${isNativeApp ? "border-[#EFE1BC] bg-[#FFFDF8]" : "border-zinc-800 bg-zinc-950"
+          className={`px-4 py-3 border-t space-y-2 shrink-0 ${isNativeApp ? "border-[#BAE6FD] bg-[#FFFFFF]" : "border-zinc-800 bg-zinc-950"
             }`}
         >
           <p
-            className={`text-[11px] font-semibold line-clamp-1 ${isNativeApp ? "text-[#5C4E35]" : "text-zinc-400"
+            className={`text-[11px] font-semibold line-clamp-1 ${isNativeApp ? "text-[#475569]" : "text-zinc-400"
               }`}
           >
             {productName}
@@ -227,7 +227,7 @@ export function RealVideoProofModal({
 
           <div className="flex items-center justify-between text-[10px] pt-0.5">
             <span
-              className={`inline-flex items-center gap-1 font-semibold ${isNativeApp ? "text-[#7A6847]" : "text-zinc-500"
+              className={`inline-flex items-center gap-1 font-semibold ${isNativeApp ? "text-[#475569]" : "text-zinc-500"
                 }`}
             >
               <Lock size={10} />
@@ -236,7 +236,7 @@ export function RealVideoProofModal({
             <button
               type="button"
               onClick={() => setReloadNonce((n) => n + 1)}
-              className={`inline-flex items-center gap-1 font-bold underline underline-offset-2 cursor-pointer ${isNativeApp ? "text-[#9A6503] hover:text-[#F03A46]" : "text-zinc-400 hover:text-white"
+              className={`inline-flex items-center gap-1 font-bold underline underline-offset-2 cursor-pointer ${isNativeApp ? "text-[#1A63F5] hover:text-[#F03A46]" : "text-zinc-400 hover:text-white"
                 }`}
             >
               <RotateCw size={10} />

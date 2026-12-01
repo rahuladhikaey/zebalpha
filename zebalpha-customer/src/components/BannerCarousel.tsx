@@ -257,7 +257,7 @@ export function BannerCarousel() {
         }
         className={`relative w-full overflow-hidden group isolate touch-pan-y ${
           isNativeApp
-            ? "mt-1 rounded-2xl bg-[#FFFDF8] border border-[#E2BE66]/80 shadow-[0_10px_26px_rgba(166,124,28,0.13)]"
+            ? "mt-1 rounded-2xl bg-[#FFFFFF] border border-[#93C5FD]/80 shadow-[0_10px_26px_rgba(26,99,245,0.13)]"
             : "mt-2 md:mt-4 rounded-2xl sm:rounded-3xl md:rounded-[2rem] bg-neutral-950 border border-neutral-800/80 shadow-[0_20px_50px_rgba(0,0,0,0.8)]"
         }`}
       >
@@ -277,7 +277,7 @@ export function BannerCarousel() {
               const bannerSrc = IMAGE_VARIANTS.heroBanner(banner.src);
               const slideStyle = {
                 backgroundColor:
-                  banner.bgColor || (isNativeApp ? "#FAF4E4" : "#0A0A0C"),
+                  banner.bgColor || (isNativeApp ? "#F0F9FF" : "#0A0A0C"),
               };
               const slideClassName =
                 "relative h-full w-full shrink-0 overflow-hidden block";
@@ -428,10 +428,10 @@ export function BannerCarousel() {
                   className={`relative block h-1.5 overflow-hidden rounded-full transition-all duration-300 ${
                     isActive
                       ? isNativeApp
-                        ? "w-7 bg-[#E6D4A6]"
+                        ? "w-7 bg-[#BAE6FD]"
                         : "w-7 bg-white/25"
                       : isNativeApp
-                      ? "w-1.5 bg-[#D4BC82]/80 hover:bg-[#B88D26]"
+                      ? "w-1.5 bg-[#38BDF8]/80 hover:bg-[#1A63F5]"
                       : "w-1.5 bg-white/30 hover:bg-white/60"
                   }`}
                 >
@@ -440,7 +440,7 @@ export function BannerCarousel() {
                       key={`${currentIndex}-${isPaused ? "paused" : "play"}`}
                       className={`absolute inset-0 origin-left rounded-full ${
                         isNativeApp
-                          ? "bg-gradient-to-r from-[#EAB308] to-[#B45309]"
+                          ? "bg-gradient-to-r from-[#2563EB] to-[#1A63F5]"
                           : "bg-white"
                       }`}
                       style={{

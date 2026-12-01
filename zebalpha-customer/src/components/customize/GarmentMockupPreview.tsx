@@ -380,7 +380,7 @@ export function GarmentMockupPreview({
           dragMode === "move" ? "cursor-move" : "cursor-grab active:cursor-grabbing"
         } ${
           isNativeApp
-            ? "bg-[radial-gradient(circle_at_50%_42%,#FFFFFF_0%,#F8F2E2_62%,#ECE0C4_100%)] border border-[#DFC070] shadow-[0_14px_38px_rgba(160,115,20,0.14)]"
+            ? "bg-[radial-gradient(circle_at_50%_42%,#FFFFFF_0%,#F8F2E2_62%,#ECE0C4_100%)] border border-[#93C5FD] shadow-[0_14px_38px_rgba(26,99,245,0.14)]"
             : "bg-[radial-gradient(circle_at_50%_40%,#2B303D_0%,#151720_58%,#0A0B0F_100%)] border border-zinc-700/80 shadow-[0_20px_60px_rgba(0,0,0,0.75)]"
         }`}
       >
@@ -414,9 +414,9 @@ export function GarmentMockupPreview({
                     onClick={() => onSelectApparelBase(base)}
                     className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border backdrop-blur-md transition-all cursor-pointer shrink-0 shadow-sm active:scale-95 ${
                       active
-                        ? "bg-gradient-to-r from-[#FCE48C] via-[#F2BE38] to-[#D49212] text-[#14120F] border-[#B87D0B] font-black"
+                        ? "bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white border-[#1A63F5] font-black"
                         : isNativeApp
-                        ? "bg-white/92 border-[#DFC070]/85 text-[#3F3626] hover:border-[#C68A12] font-bold"
+                        ? "bg-white/92 border-[#93C5FD]/85 text-[#475569] hover:border-[#1A63F5] font-bold"
                         : "bg-black/75 border-white/15 text-zinc-200 hover:border-amber-400/50 font-bold"
                     }`}
                   >
@@ -434,7 +434,7 @@ export function GarmentMockupPreview({
                           active
                             ? "bg-black/15 text-[#14120F] font-black"
                             : isNativeApp
-                            ? "bg-[#FAF0D1] text-[#8A5800] font-bold"
+                            ? "bg-[#EFF8FF] text-[#1D4ED8] font-bold"
                             : "bg-white/10 text-amber-300 font-bold"
                         }`}
                       >
@@ -449,7 +449,7 @@ export function GarmentMockupPreview({
             <div
               className={`inline-flex items-center gap-1.5 min-w-0 max-w-[66%] px-2.5 py-1 rounded-full backdrop-blur-md border shadow-sm ${
                 isNativeApp
-                  ? "bg-white/95 border-[#DFC070]/90 text-[#14120F]"
+                  ? "bg-white/95 border-[#93C5FD]/90 text-[#14120F]"
                   : "bg-black/75 border-white/15 text-white"
               }`}
             >
@@ -590,7 +590,7 @@ export function GarmentMockupPreview({
             <div
               className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border backdrop-blur-md text-[10px] font-black uppercase tracking-wider shadow-lg ${
                 isNativeApp
-                  ? "bg-white/95 border-[#D6A124] text-[#8A5800]"
+                  ? "bg-white/95 border-[#1A63F5] text-[#1D4ED8]"
                   : "bg-black/80 border-amber-400/40 text-amber-300"
               }`}
             >
@@ -606,7 +606,7 @@ export function GarmentMockupPreview({
             <span
               className={`px-3 py-1 rounded-full text-[10px] font-bold backdrop-blur-md border ${
                 isNativeApp
-                  ? "bg-white/90 border-[#DFC070] text-[#5C4A2B]"
+                  ? "bg-white/90 border-[#93C5FD] text-[#0B1F3A]"
                   : "bg-black/75 border-zinc-700 text-zinc-300"
               }`}
             >
@@ -625,7 +625,7 @@ export function GarmentMockupPreview({
           <div
             className={`inline-flex items-center gap-1 p-1 rounded-full border backdrop-blur-md shadow-sm ${
               isNativeApp
-                ? "bg-white/95 border-[#DFC070]"
+                ? "bg-white/95 border-[#93C5FD]"
                 : "bg-black/80 border-white/15"
             }`}
           >
@@ -634,9 +634,9 @@ export function GarmentMockupPreview({
               onClick={() => triggerFlipTo("front")}
               className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider transition cursor-pointer ${
                 viewSide === "front"
-                  ? "bg-gradient-to-r from-[#FCE48C] via-[#F0BA34] to-[#D49212] text-[#14120F] shadow-sm"
+                  ? "bg-gradient-to-r from-[#DBEAFE] via-[#38BDF8] to-[#1D4ED8] text-[#14120F] shadow-sm"
                   : isNativeApp
-                  ? "text-[#5C4A2B] hover:text-[#14120F]"
+                  ? "text-[#0B1F3A] hover:text-[#14120F]"
                   : "text-zinc-300 hover:text-white"
               }`}
             >
@@ -647,9 +647,9 @@ export function GarmentMockupPreview({
               onClick={() => triggerFlipTo("back")}
               className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider transition cursor-pointer ${
                 viewSide === "back"
-                  ? "bg-gradient-to-r from-[#FCE48C] via-[#F0BA34] to-[#D49212] text-[#14120F] shadow-sm"
+                  ? "bg-gradient-to-r from-[#DBEAFE] via-[#38BDF8] to-[#1D4ED8] text-[#14120F] shadow-sm"
                   : isNativeApp
-                  ? "text-[#5C4A2B] hover:text-[#14120F]"
+                  ? "text-[#0B1F3A] hover:text-[#14120F]"
                   : "text-zinc-300 hover:text-white"
               }`}
             >
@@ -666,9 +666,9 @@ export function GarmentMockupPreview({
                 onClick={() => setDragMode((m) => (m === "move" ? "tilt" : "move"))}
                 className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[10px] font-black uppercase tracking-wider border backdrop-blur-md transition cursor-pointer shadow-sm ${
                   dragMode === "move"
-                    ? "bg-[#14120F] text-[#FCE48C] border-[#D49212]"
+                    ? "bg-[#14120F] text-[#DBEAFE] border-[#1D4ED8]"
                     : isNativeApp
-                    ? "bg-white/95 text-[#14120F] border-[#DFC070]"
+                    ? "bg-white/95 text-[#14120F] border-[#93C5FD]"
                     : "bg-black/80 text-zinc-200 border-white/15 hover:border-amber-400/50"
                 }`}
               >
@@ -683,9 +683,9 @@ export function GarmentMockupPreview({
                 onClick={() => setShowFineTune((v) => !v)}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-wider border backdrop-blur-md transition cursor-pointer shadow-sm ${
                   showFineTune
-                    ? "bg-gradient-to-r from-[#FCE48C] via-[#F0BA34] to-[#D49212] text-[#14120F] border-[#C68A12]"
+                    ? "bg-gradient-to-r from-[#DBEAFE] via-[#38BDF8] to-[#1D4ED8] text-[#14120F] border-[#1A63F5]"
                     : isNativeApp
-                    ? "bg-white/95 text-[#8A5800] border-[#D6A124]"
+                    ? "bg-white/95 text-[#1D4ED8] border-[#1A63F5]"
                     : "bg-black/80 text-amber-300 border-amber-400/40 hover:border-amber-300"
                 }`}
               >
@@ -715,7 +715,7 @@ export function GarmentMockupPreview({
         <div
           className={`flex items-center justify-between gap-2 p-2 rounded-2xl border ${
             isNativeApp
-              ? "bg-white border-[#E4C87A] shadow-sm"
+              ? "bg-white border-[#93C5FD] shadow-sm"
               : "bg-zinc-900/90 border-zinc-800"
           }`}
         >
@@ -727,7 +727,7 @@ export function GarmentMockupPreview({
                     ? "text-[#0F766E]"
                     : "text-emerald-400"
                   : isNativeApp
-                  ? "text-[#9A6503]"
+                  ? "text-[#1A63F5]"
                   : "text-amber-400"
               }`}
             />
@@ -741,7 +741,7 @@ export function GarmentMockupPreview({
               </span>
               <span
                 className={`text-[9px] font-medium block mt-0.5 truncate ${
-                  isNativeApp ? "text-[#5C4E35]" : "text-zinc-400"
+                  isNativeApp ? "text-[#475569]" : "text-zinc-400"
                 }`}
               >
                 {bgRemovalError
@@ -756,7 +756,7 @@ export function GarmentMockupPreview({
           <div
             className={`inline-flex items-center gap-1 p-1 rounded-full border shrink-0 ${
               isNativeApp
-                ? "bg-[#FFFBF0] border-[#E6CA82]"
+                ? "bg-[#F0F9FF] border-[#93C5FD]"
                 : "bg-black/80 border-zinc-800"
             }`}
           >
@@ -765,9 +765,9 @@ export function GarmentMockupPreview({
               onClick={() => onRemoveBackgroundChange(false)}
               className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider transition cursor-pointer whitespace-nowrap ${
                 !removeBackground
-                  ? "bg-gradient-to-r from-[#FCE48C] via-[#F2BE38] to-[#D49212] text-[#14120F] shadow-sm"
+                  ? "bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white shadow-sm"
                   : isNativeApp
-                  ? "text-[#5C4E35] hover:text-[#14120F]"
+                  ? "text-[#475569] hover:text-[#14120F]"
                   : "text-zinc-400 hover:text-white"
               }`}
             >
@@ -780,9 +780,9 @@ export function GarmentMockupPreview({
               onClick={() => onRemoveBackgroundChange(true)}
               className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider transition cursor-pointer whitespace-nowrap disabled:opacity-50 ${
                 removeBackground
-                  ? "bg-gradient-to-r from-[#FCE48C] via-[#F2BE38] to-[#D49212] text-[#14120F] shadow-sm"
+                  ? "bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white shadow-sm"
                   : isNativeApp
-                  ? "text-[#5C4E35] hover:text-[#14120F]"
+                  ? "text-[#475569] hover:text-[#14120F]"
                   : "text-zinc-400 hover:text-white"
               }`}
             >
@@ -797,17 +797,17 @@ export function GarmentMockupPreview({
       <div
         className={`flex items-center justify-between gap-2 px-2 py-1.5 rounded-xl text-[10px] sm:text-[11px] font-semibold border ${
           isNativeApp
-            ? "bg-[#FFFBF0] border-[#E8D08F]/80 text-[#4A3C22]"
+            ? "bg-[#F0F9FF] border-[#BAE6FD]/80 text-[#0B1F3A]"
             : "bg-zinc-900/70 border-zinc-800 text-zinc-300"
         }`}
       >
         <span className="inline-flex items-center gap-1.5 truncate">
-          <Ruler className={`w-3.5 h-3.5 shrink-0 ${isNativeApp ? "text-[#9A6503]" : "text-amber-400"}`} />
+          <Ruler className={`w-3.5 h-3.5 shrink-0 ${isNativeApp ? "text-[#1A63F5]" : "text-amber-400"}`} />
           <span className="truncate">{sizeSpec.label}</span>
         </span>
         <span className="shrink-0 whitespace-nowrap">
           Print:{" "}
-          <strong className={isNativeApp ? "text-[#8A5800]" : "text-amber-300"}>
+          <strong className={isNativeApp ? "text-[#1D4ED8]" : "text-amber-300"}>
             {zoneBox.inchLabel}
           </strong>
         </span>
@@ -818,14 +818,14 @@ export function GarmentMockupPreview({
         <div
           className={`p-3.5 rounded-2xl border space-y-3 animate-in fade-in ${
             isNativeApp
-              ? "bg-white border-[#E4C87A] shadow-sm"
+              ? "bg-white border-[#93C5FD] shadow-sm"
               : "bg-zinc-900/90 border-zinc-800"
           }`}
         >
           <div className="flex items-center justify-between">
             <span
               className={`inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider ${
-                isNativeApp ? "text-[#8A5800]" : "text-amber-300"
+                isNativeApp ? "text-[#1D4ED8]" : "text-amber-300"
               }`}
             >
               <Maximize2 className="w-3.5 h-3.5" />
@@ -835,7 +835,7 @@ export function GarmentMockupPreview({
               type="button"
               onClick={() => onPrintTransformChange(DEFAULT_TRANSFORM)}
               className={`inline-flex items-center gap-1 text-[10px] font-bold cursor-pointer ${
-                isNativeApp ? "text-[#5C4A2B] hover:text-[#14120F]" : "text-zinc-400 hover:text-white"
+                isNativeApp ? "text-[#0B1F3A] hover:text-[#14120F]" : "text-zinc-400 hover:text-white"
               }`}
             >
               <RotateCcw className="w-3 h-3" />
@@ -847,11 +847,11 @@ export function GarmentMockupPreview({
             <div>
               <div
                 className={`flex justify-between text-[10px] font-bold mb-1 ${
-                  isNativeApp ? "text-[#4A3C22]" : "text-zinc-400"
+                  isNativeApp ? "text-[#0B1F3A]" : "text-zinc-400"
                 }`}
               >
                 <span>Print Size</span>
-                <span className={`font-mono font-black ${isNativeApp ? "text-[#8A5800]" : "text-amber-300"}`}>
+                <span className={`font-mono font-black ${isNativeApp ? "text-[#1D4ED8]" : "text-amber-300"}`}>
                   {Math.round((printTransform.scale || 1) * 100)}%
                 </span>
               </div>
@@ -869,11 +869,11 @@ export function GarmentMockupPreview({
             <div>
               <div
                 className={`flex justify-between text-[10px] font-bold mb-1 ${
-                  isNativeApp ? "text-[#4A3C22]" : "text-zinc-400"
+                  isNativeApp ? "text-[#0B1F3A]" : "text-zinc-400"
                 }`}
               >
                 <span>Left / Right</span>
-                <span className={`font-mono font-black ${isNativeApp ? "text-[#8A5800]" : "text-amber-300"}`}>
+                <span className={`font-mono font-black ${isNativeApp ? "text-[#1D4ED8]" : "text-amber-300"}`}>
                   {Math.round((printTransform.offsetX || 0) * 100)}
                 </span>
               </div>
@@ -891,11 +891,11 @@ export function GarmentMockupPreview({
             <div>
               <div
                 className={`flex justify-between text-[10px] font-bold mb-1 ${
-                  isNativeApp ? "text-[#4A3C22]" : "text-zinc-400"
+                  isNativeApp ? "text-[#0B1F3A]" : "text-zinc-400"
                 }`}
               >
                 <span>Up / Down</span>
-                <span className={`font-mono font-black ${isNativeApp ? "text-[#8A5800]" : "text-amber-300"}`}>
+                <span className={`font-mono font-black ${isNativeApp ? "text-[#1D4ED8]" : "text-amber-300"}`}>
                   {Math.round((printTransform.offsetY || 0) * 100)}
                 </span>
               </div>
@@ -914,12 +914,12 @@ export function GarmentMockupPreview({
           {removeBackground && (
             <div
               className={`pt-2.5 border-t ${
-                isNativeApp ? "border-[#EFE1BE]" : "border-zinc-800"
+                isNativeApp ? "border-[#E0F2FE]" : "border-zinc-800"
               }`}
             >
               <div
                 className={`flex justify-between text-[10px] font-bold mb-1 ${
-                  isNativeApp ? "text-[#4A3C22]" : "text-zinc-400"
+                  isNativeApp ? "text-[#0B1F3A]" : "text-zinc-400"
                 }`}
               >
                 <span>BG Cutout Edge Cleanliness</span>

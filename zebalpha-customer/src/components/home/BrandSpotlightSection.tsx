@@ -90,14 +90,14 @@ export function BrandSpotlightSection({
     <section className="my-10 space-y-5">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <span className="text-[11px] font-black uppercase tracking-[0.22em] text-[#9A6503]">
+          <span className="text-[11px] font-black uppercase tracking-[0.22em] text-[#1A63F5]">
             {subtitle}
           </span>
           <h2 className="mt-1 text-xl sm:text-2xl font-black tracking-tight text-[#14120F]">
             {title}
           </h2>
         </div>
-        <span className="rounded-full border border-[#DFBE6F] bg-[#FFF8DB] px-3 py-1 text-[10px] font-black uppercase tracking-wider text-[#9A6503]">
+        <span className="rounded-full border border-[#93C5FD] bg-[#EFF8FF] px-3 py-1 text-[10px] font-black uppercase tracking-wider text-[#1A63F5]">
           Sponsored
         </span>
       </div>
@@ -106,7 +106,7 @@ export function BrandSpotlightSection({
         {spotlights.slice(0, 2).map((camp) => (
           <div
             key={camp.id}
-            className="overflow-hidden rounded-[1.75rem] border border-[#EAD296] bg-gradient-to-br from-[#FFFDF8] via-white to-[#FFF8EB] p-5 sm:p-6 shadow-[0_12px_32px_rgba(166,124,28,0.1)]"
+            className="overflow-hidden rounded-[1.75rem] border border-[#BAE6FD] bg-gradient-to-br from-[#FFFFFF] via-white to-[#F0F9FF] p-5 sm:p-6 shadow-[0_12px_32px_rgba(26,99,245,0.1)]"
           >
             <div className="flex items-start justify-between gap-3">
               <div>
@@ -127,7 +127,7 @@ export function BrandSpotlightSection({
                     </div>
                   )}
                   {camp.offer_badge && (
-                    <span className="inline-flex rounded-full bg-[#FFF8DB] border border-[#DFBE6F] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-[#9A6503]">
+                    <span className="inline-flex rounded-full bg-[#EFF8FF] border border-[#93C5FD] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-[#1A63F5]">
                       {camp.offer_badge}
                     </span>
                   )}
@@ -136,7 +136,7 @@ export function BrandSpotlightSection({
                   {camp.headline}
                 </h3>
                 {camp.tagline && (
-                  <p className="mt-0.5 text-xs font-medium text-[#5C4E35]">{camp.tagline}</p>
+                  <p className="mt-0.5 text-xs font-medium text-[#475569]">{camp.tagline}</p>
                 )}
               </div>
 
@@ -162,9 +162,9 @@ export function BrandSpotlightSection({
                   key={prod.id}
                   href={`/products/${prod.id}?brand_campaign=${camp.id}`}
                   onClick={() => handleProductClick(camp.id, prod.id)}
-                  className="group rounded-2xl border border-[#F0E2BE] bg-white p-2 hover:border-[#F03A46]/50 transition-all"
+                  className="group rounded-2xl border border-[#BAE6FD] bg-white p-2 hover:border-[#F03A46]/50 transition-all"
                 >
-                  <div className="aspect-[4/5] overflow-hidden rounded-xl bg-[#FFF9EB]">
+                  <div className="aspect-[4/5] overflow-hidden rounded-xl bg-[#F0F9FF]">
                     {prod.image_url ? (
                       <img
                         src={prod.image_url}

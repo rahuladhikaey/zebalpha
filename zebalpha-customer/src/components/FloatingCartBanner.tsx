@@ -17,7 +17,7 @@ export default function FloatingCartBanner() {
   const t = experience.themeTokens;
   const isLightBtnText =
     (t.primaryButtonText || "").toUpperCase() === "#FFFFFF" ||
-    (t.primaryButtonText || "").toUpperCase() === "#FFFDF8";
+    (t.primaryButtonText || "").toUpperCase() === "#FFFFFF";
   
   const [offerThreshold, setOfferThreshold] = useState(0);
   const [offerPercentage, setOfferPercentage] = useState(0);
@@ -62,13 +62,13 @@ export default function FloatingCartBanner() {
               }
             : undefined
         }
-        className="max-w-xl mx-auto bg-[#FFFDF8]/96 backdrop-blur-xl rounded-2xl p-3 sm:p-4 shadow-[0_14px_34px_rgba(140,95,12,0.22)] border border-[#DFBE6F] flex flex-col gap-2.5"
+        className="max-w-xl mx-auto bg-[#FFFFFF]/96 backdrop-blur-xl rounded-2xl p-3 sm:p-4 shadow-[0_14px_34px_rgba(140,95,12,0.22)] border border-[#93C5FD] flex flex-col gap-2.5"
       >
         {/* Offer Section (Only when active) */}
         {hasValidOffer && (
           <div>
             <div className="flex items-center gap-2 mb-1.5">
-              <span className="text-[#111111] bg-gradient-to-br from-[#FCE89C] to-[#EAB308] p-1 rounded-full border border-[#C68A12]/40">
+              <span className="text-white bg-gradient-to-br from-[#2563EB] to-[#1A63F5] p-1 rounded-full border border-[#1A63F5]/40">
                 <Lock size={13} />
               </span>
               <p className="text-[#14120F] font-black text-xs sm:text-sm tracking-tight truncate">
@@ -79,9 +79,9 @@ export default function FloatingCartBanner() {
             </div>
             
             {/* Progress Bar */}
-            <div className="w-full h-1.5 bg-[#EDE0BF] rounded-full overflow-hidden">
+            <div className="w-full h-1.5 bg-[#BAE6FD] rounded-full overflow-hidden">
               <div 
-                className="h-full bg-gradient-to-r from-[#F5B922] to-[#C68A12] rounded-full transition-all duration-500 ease-out"
+                className="h-full bg-gradient-to-r from-[#2563EB] to-[#1A63F5] rounded-full transition-all duration-500 ease-out"
                 style={{ width: `${progressPercent}%` }}
               />
             </div>
@@ -89,9 +89,9 @@ export default function FloatingCartBanner() {
         )}
 
         {/* Cart Info & Action Button */}
-        <div className={`flex items-center justify-between gap-3 ${hasValidOffer ? "pt-2 border-t border-[#EDE0BF]" : ""}`}>
+        <div className={`flex items-center justify-between gap-3 ${hasValidOffer ? "pt-2 border-t border-[#BAE6FD]" : ""}`}>
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="h-9 w-9 rounded-xl bg-[#FAF2DC] flex items-center justify-center text-[#9A6503] border border-[#E4C988] shrink-0">
+            <div className="h-9 w-9 rounded-xl bg-[#F0F9FF] flex items-center justify-center text-[#1A63F5] border border-[#BAE6FD] shrink-0">
               <ShoppingBag size={18} />
             </div>
             <div className="flex flex-col min-w-0">
@@ -117,7 +117,7 @@ export default function FloatingCartBanner() {
                   }
                 : undefined
             }
-            className="bg-gradient-to-r from-[#FCE89C] via-[#F2C34B] to-[#DDA216] hover:brightness-105 active:scale-95 transition-all text-[#111111] border border-[#D49A18]/65 px-4 py-2.5 sm:px-5 sm:py-2.5 rounded-xl font-black text-xs sm:text-sm tracking-wider uppercase flex items-center gap-1.5 shadow-[0_6px_16px_rgba(202,138,4,0.28)] shrink-0 cursor-pointer"
+            className="bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] hover:brightness-105 active:scale-95 transition-all text-white border border-[#1A63F5]/65 px-4 py-2.5 sm:px-5 sm:py-2.5 rounded-xl font-black text-xs sm:text-sm tracking-wider uppercase flex items-center gap-1.5 shadow-[0_6px_16px_rgba(26,99,245,0.28)] shrink-0 cursor-pointer"
           >
             <span>View Cart</span>
             <ArrowRight size={14} strokeWidth={2.5} />

@@ -97,7 +97,7 @@ export function MobileSearch({ className }: { className?: string } = {}) {
                 }
               : undefined
           }
-          className="relative flex w-full h-[50px] items-center rounded-full border-[1.5px] border-[#DFBE6F] bg-[#FFFDF8] pl-4 pr-2.5 shadow-[0_6px_18px_rgba(166,124,28,0.10),inset_0_1px_0_rgba(255,255,255,0.95)] transition-all focus-within:border-[#B8800C] focus-within:shadow-[0_6px_22px_rgba(184,128,12,0.2)]"
+          className="relative flex w-full h-[50px] items-center rounded-full border-[1.5px] border-[#93C5FD] bg-[#FFFFFF] pl-4 pr-2.5 shadow-[0_6px_18px_rgba(26,99,245,0.10),inset_0_1px_0_rgba(255,255,255,0.95)] transition-all focus-within:border-[#0284C7] focus-within:shadow-[0_6px_22px_rgba(184,128,12,0.2)]"
         >
           <Search
             style={isFestivalOverride ? { color: t.primaryColor } : undefined}
@@ -121,7 +121,7 @@ export function MobileSearch({ className }: { className?: string } = {}) {
                           : "opacity-0 translate-y-4"
                     }`}
                   >
-                    <span className="text-[#6E624D] text-[13.5px] font-medium tracking-tight">
+                    <span className="text-[#475569] text-[13.5px] font-medium tracking-tight">
                       Search for {item}...
                     </span>
                   </div>
@@ -159,7 +159,7 @@ export function MobileSearch({ className }: { className?: string } = {}) {
                       }
                     : undefined
                 }
-                className="mr-1 px-3 py-1 rounded-full bg-gradient-to-r from-[#FBE28A] to-[#D99B16] text-[11px] font-black text-[#111111] shadow-sm active:scale-95 cursor-pointer"
+                className="mr-1 px-3 py-1 rounded-full bg-gradient-to-r from-[#DBEAFE] to-[#1A63F5] text-[11px] font-black text-[#111111] shadow-sm active:scale-95 cursor-pointer"
               >
                 Go
               </button>
@@ -171,8 +171,8 @@ export function MobileSearch({ className }: { className?: string } = {}) {
               style={isFestivalOverride && !isListening ? { color: t.primaryColor } : undefined}
               className={`flex h-9 w-9 items-center justify-center rounded-full transition-all active:scale-90 cursor-pointer ${
                 isListening
-                  ? "bg-gradient-to-br from-[#FDE047] to-[#D97706] text-[#111111] animate-pulse shadow-sm"
-                  : "text-[#14120F] hover:bg-[#FAF0D1]"
+                  ? "bg-gradient-to-br from-[#38BDF8] to-[#1A63F5] text-[#111111] animate-pulse shadow-sm"
+                  : "text-[#14120F] hover:bg-[#EFF8FF]"
               }`}
             >
               <Mic className="h-[19px] w-[19px] stroke-[2.1]" />
@@ -183,18 +183,18 @@ export function MobileSearch({ className }: { className?: string } = {}) {
         <VoiceSearchSheet controller={voiceSearch} isNativeApp={true} />
 
         {isOpen && inputValue.trim().length > 0 && (
-          <div className="absolute top-full left-0 right-0 mt-2 bg-[#FFFDF8] border border-[#DFBE6F] rounded-2xl shadow-[0_18px_40px_rgba(140,95,12,0.18)] overflow-hidden z-50 animate-in fade-in slide-in-from-top-2 duration-200">
-            <div className="p-2.5 border-b border-[#EFE1BE] flex items-center justify-between text-[11px] text-[#6B5D44]">
+          <div className="absolute top-full left-0 right-0 mt-2 bg-[#FFFFFF] border border-[#93C5FD] rounded-2xl shadow-[0_18px_40px_rgba(140,95,12,0.18)] overflow-hidden z-50 animate-in fade-in slide-in-from-top-2 duration-200">
+            <div className="p-2.5 border-b border-[#E0F2FE] flex items-center justify-between text-[11px] text-[#475569]">
               <span className="flex items-center gap-1 font-bold">
                 Suggestions
               </span>
-              {isLoading && <span className="text-[#8E6208] animate-pulse">Loading...</span>}
+              {isLoading && <span className="text-[#1A63F5] animate-pulse">Loading...</span>}
             </div>
 
-            <div className="max-h-72 overflow-y-auto divide-y divide-[#F3E8CB]">
+            <div className="max-h-72 overflow-y-auto divide-y divide-[#E0F2FE]">
               {matchedStores.length > 0 && (
-                <div className="bg-[#FFF9E6]/90 p-2 space-y-1.5">
-                  <p className="px-1 text-[10px] font-black uppercase tracking-wider text-[#9A6503] flex items-center gap-1">
+                <div className="bg-[#EFF6FF]/90 p-2 space-y-1.5">
+                  <p className="px-1 text-[10px] font-black uppercase tracking-wider text-[#1A63F5] flex items-center gap-1">
                     <Store className="w-3 h-3" /> Verified Official Stores
                   </p>
                   {matchedStores.map((st) => (
@@ -202,9 +202,9 @@ export function MobileSearch({ className }: { className?: string } = {}) {
                       key={st.id}
                       href={`/store/${st.store_slug}`}
                       onClick={() => setIsOpen(false)}
-                      className="flex items-center gap-2.5 rounded-xl border border-[#E4C988] bg-white p-2 hover:bg-[#FFFDF8] transition-colors"
+                      className="flex items-center gap-2.5 rounded-xl border border-[#BAE6FD] bg-white p-2 hover:bg-[#FFFFFF] transition-colors"
                     >
-                      <div className="h-8 w-8 rounded-lg overflow-hidden bg-[#FFF8DB] border border-[#E4C988] flex items-center justify-center shrink-0 text-[#9A6503]">
+                      <div className="h-8 w-8 rounded-lg overflow-hidden bg-[#EFF8FF] border border-[#BAE6FD] flex items-center justify-center shrink-0 text-[#1A63F5]">
                         {st.business_logo_url ? (
                           <img src={st.business_logo_url} alt={st.business_name} className="h-full w-full object-cover" />
                         ) : (
@@ -216,11 +216,11 @@ export function MobileSearch({ className }: { className?: string } = {}) {
                           <span className="truncate">{st.business_name}</span>
                           <ShieldCheck className="w-3 h-3 text-emerald-600 shrink-0" />
                         </p>
-                        <p className="text-[10px] font-semibold text-[#7A673E] truncate">
+                        <p className="text-[10px] font-semibold text-[#475569] truncate">
                           Visit Official Mini-Storefront
                         </p>
                       </div>
-                      <ArrowRight className="w-3.5 h-3.5 text-[#8E6208] shrink-0" />
+                      <ArrowRight className="w-3.5 h-3.5 text-[#1A63F5] shrink-0" />
                     </Link>
                   ))}
                 </div>
@@ -231,9 +231,9 @@ export function MobileSearch({ className }: { className?: string } = {}) {
                     key={prod.id}
                     href={`/products/${prod.id}`}
                     onClick={() => setIsOpen(false)}
-                    className="flex items-center gap-2.5 p-2.5 hover:bg-[#FAF1D6] transition-colors group"
+                    className="flex items-center gap-2.5 p-2.5 hover:bg-[#E0F2FE] transition-colors group"
                   >
-                    <div className="relative w-8 h-8 rounded-md overflow-hidden bg-[#F7EED7] flex-shrink-0 border border-[#E7CF94]">
+                    <div className="relative w-8 h-8 rounded-md overflow-hidden bg-[#E0F2FE] flex-shrink-0 border border-[#BAE6FD]">
                       <Image
                         src={prod.image_url || prod.thumbnail_url || "/placeholder.png"}
                         alt={prod.name}
@@ -243,19 +243,19 @@ export function MobileSearch({ className }: { className?: string } = {}) {
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-xs font-bold text-[#14120F] truncate">{prod.name}</p>
-                      <p className="text-[10px] text-[#7A673E] font-bold">₹{prod.price}</p>
+                      <p className="text-[10px] text-[#475569] font-bold">₹{prod.price}</p>
                     </div>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#8E6208]" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#1A63F5]" />
                   </Link>
                 ))
               ) : !isLoading && matchedStores.length === 0 ? (
-                <div className="p-3 text-center text-xs text-[#6B5D44]">No items matching &quot;{inputValue}&quot;</div>
+                <div className="p-3 text-center text-xs text-[#475569]">No items matching &quot;{inputValue}&quot;</div>
               ) : null}
             </div>
 
             <button
               onClick={() => handleSearch()}
-              className="w-full p-2.5 bg-[#FAF2DC] text-center text-[11px] font-black text-[#14120F] uppercase tracking-wider hover:bg-[#F5E4B8] transition-colors border-t border-[#EFE1BE]"
+              className="w-full p-2.5 bg-[#F0F9FF] text-center text-[11px] font-black text-[#14120F] uppercase tracking-wider hover:bg-[#DBEAFE] transition-colors border-t border-[#E0F2FE]"
             >
               See all for &quot;{inputValue}&quot; →
             </button>
@@ -329,7 +329,7 @@ export function MobileSearch({ className }: { className?: string } = {}) {
         <button
           type="button"
           onClick={() => handleSearch()}
-          className="ml-1.5 px-6 sm:px-7 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-[#fae59a] via-[#f3bc4c] to-[#d69022] border border-amber-200/90 text-black text-sm sm:text-base font-black uppercase tracking-wider hover:brightness-110 active:scale-95 transition-all shadow-[0_0_18px_rgba(243,188,76,0.65),inset_0_1px_1px_rgba(255,255,255,0.7)] flex items-center justify-center shrink-0 cursor-pointer"
+          className="ml-1.5 px-6 sm:px-7 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-[#BAE6FD] via-[#38BDF8] to-[#1A63F5] border border-amber-200/90 text-black text-sm sm:text-base font-black uppercase tracking-wider hover:brightness-110 active:scale-95 transition-all shadow-[0_0_18px_rgba(243,188,76,0.65),inset_0_1px_1px_rgba(255,255,255,0.7)] flex items-center justify-center shrink-0 cursor-pointer"
         >
           GO
         </button>

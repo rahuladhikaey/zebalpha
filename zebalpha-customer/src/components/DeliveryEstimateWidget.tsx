@@ -284,7 +284,7 @@ export function DeliveryEstimateWidget({
     return (
       <div
         className={`flex items-center gap-1.5 text-[10px] sm:text-[11px] leading-tight ${
-          isNativeApp ? "text-[#4E4229]" : "text-zinc-400"
+          isNativeApp ? "text-slate-600" : "text-zinc-400"
         } ${className}`}
       >
         <Truck
@@ -293,7 +293,7 @@ export function DeliveryEstimateWidget({
         />
         <span className="truncate">
           Delivery by{" "}
-          <strong className={`font-extrabold ${isNativeApp ? "text-[#111111]" : "text-emerald-300"}`}>
+          <strong className={`font-extrabold ${isNativeApp ? "text-[#0B1F3A]" : "text-emerald-300"}`}>
             {compactDate}
           </strong>
         </span>
@@ -309,7 +309,7 @@ export function DeliveryEstimateWidget({
     <div
       className={`rounded-2xl border p-4 transition-all ${
         isNativeApp
-          ? "border-[#E5C882] bg-[#FFFDF8] text-[#111111] shadow-[0_6px_18px_rgba(166,124,28,0.08)]"
+          ? "border-[#BAE6FD] bg-white text-[#0B1F3A] shadow-[0_6px_18px_rgba(26,99,245,0.06)]"
           : "border-zinc-800 bg-zinc-950 text-white shadow-xl"
       } ${className}`}
     >
@@ -323,7 +323,7 @@ export function DeliveryEstimateWidget({
                   ? "bg-rose-50 border-rose-200 text-rose-700"
                   : "bg-rose-950/50 border-rose-500/40 text-rose-400"
                 : isNativeApp
-                ? "bg-[#FAF0D1] border-[#E4C988] text-[#8A5A03]"
+                ? "bg-[#E0F2FE] border-[#93C5FD] text-[#1A63F5]"
                 : "bg-emerald-500/10 border-emerald-500/30 text-emerald-400"
             }`}
           >
@@ -336,19 +336,19 @@ export function DeliveryEstimateWidget({
                 <p className={`text-sm font-black ${isNativeApp ? "text-rose-700" : "text-rose-400"}`}>
                   Currently Out of Stock
                 </p>
-                <p className={`text-xs font-medium ${isNativeApp ? "text-[#6D5F42]" : "text-zinc-400"}`}>
+                <p className={`text-xs font-medium ${isNativeApp ? "text-slate-500" : "text-zinc-400"}`}>
                   Delivery resumes once restocked by seller.
                 </p>
               </>
             ) : (
               <>
-                <p className={`text-sm sm:text-[15px] font-black leading-snug ${isNativeApp ? "text-[#111111]" : "text-white"}`}>
+                <p className={`text-sm sm:text-[15px] font-black leading-snug ${isNativeApp ? "text-[#0B1F3A]" : "text-white"}`}>
                   Delivery by{" "}
                   <span className={isNativeApp ? "text-[#15803D]" : "text-emerald-400"}>
                     {displayRange}
                   </span>
                 </p>
-                <p className={`text-xs font-semibold leading-snug ${isNativeApp ? "text-[#5E4E2E]" : "text-zinc-400"}`}>
+                <p className={`text-xs font-semibold leading-snug ${isNativeApp ? "text-slate-600" : "text-zinc-400"}`}>
                   {loading
                     ? "Verifying pincode availability..."
                     : `7-day doorstep delivery${estimate.cod_available !== false ? " • Cash on Delivery available" : ""}`}
@@ -368,7 +368,7 @@ export function DeliveryEstimateWidget({
             }}
             className={`shrink-0 whitespace-nowrap rounded-xl border px-3.5 py-1.5 text-[11px] font-black uppercase tracking-wider transition cursor-pointer active:scale-95 ${
               isNativeApp
-                ? "border-[#D4A017]/60 bg-[#FAF0D1] text-[#111111] hover:bg-[#F5E3AF]"
+                ? "border-[#93C5FD] bg-[#EFF6FF] text-[#1D4ED8] hover:bg-[#DBEAFE]"
                 : "border-zinc-700 bg-zinc-900 text-white hover:bg-zinc-800"
             }`}
           >
@@ -380,16 +380,16 @@ export function DeliveryEstimateWidget({
       {/* Divider + Pincode Controls */}
       <div
         className={`mt-3.5 pt-3 border-t ${
-          isNativeApp ? "border-[#EFE3BF]" : "border-zinc-800/80"
+          isNativeApp ? "border-[#E0F2FE]" : "border-zinc-800/80"
         }`}
       >
         {pincode && !isEditing ? (
           <div className="flex items-center justify-between gap-2 text-xs">
-            <div className={`flex items-center gap-1.5 font-medium ${isNativeApp ? "text-[#5D4C2D]" : "text-zinc-400"}`}>
-              <MapPin size={13} className={isNativeApp ? "text-[#8A5A03]" : "text-emerald-400"} />
+            <div className={`flex items-center gap-1.5 font-medium ${isNativeApp ? "text-slate-600" : "text-zinc-400"}`}>
+              <MapPin size={13} className={isNativeApp ? "text-[#1A63F5]" : "text-emerald-400"} />
               <span>
                 Delivering to{" "}
-                <strong className={`font-black ${isNativeApp ? "text-[#111111]" : "text-white"}`}>
+                <strong className={`font-black ${isNativeApp ? "text-[#0B1F3A]" : "text-white"}`}>
                   {pincode}
                 </strong>
               </span>
@@ -401,7 +401,7 @@ export function DeliveryEstimateWidget({
                 onClick={() => void runPinLookup(pincode)}
                 className={`inline-flex items-center gap-1 text-[11px] font-black uppercase tracking-wider cursor-pointer transition ${
                   isNativeApp
-                    ? "text-[#8A5A03] hover:text-[#111111]"
+                    ? "text-[#1A63F5] hover:text-[#1D4ED8]"
                     : "text-emerald-400 hover:text-emerald-300"
                 }`}
               >
@@ -417,7 +417,7 @@ export function DeliveryEstimateWidget({
                 <MapPin
                   size={14}
                   className={`absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none ${
-                    isNativeApp ? "text-[#8A5A03]" : "text-zinc-400"
+                    isNativeApp ? "text-[#1A63F5]" : "text-zinc-400"
                   }`}
                 />
                 <input
@@ -434,7 +434,7 @@ export function DeliveryEstimateWidget({
                   aria-label="Enter delivery PIN code"
                   className={`w-full rounded-xl border pl-8 pr-3 py-2 text-xs font-bold outline-none transition ${
                     isNativeApp
-                      ? "border-[#DEC88B] bg-white text-[#111111] placeholder:text-[#8B7B5B] focus:border-[#C28D12]"
+                      ? "border-[#BAE6FD] bg-white text-[#0B1F3A] placeholder:text-slate-400 focus:border-[#1A63F5]"
                       : "border-zinc-700 bg-zinc-900 text-white placeholder:text-zinc-500 focus:border-white"
                   }`}
                 />
@@ -443,9 +443,11 @@ export function DeliveryEstimateWidget({
               <button
                 type="submit"
                 disabled={loading}
+                data-photo-overlay={isNativeApp ? "true" : undefined}
+                style={isNativeApp ? { color: "#FFFFFF" } : undefined}
                 className={`shrink-0 whitespace-nowrap rounded-xl px-4 py-2 text-xs font-black uppercase tracking-wider transition cursor-pointer active:scale-95 inline-flex items-center gap-1 ${
                   isNativeApp
-                    ? "bg-gradient-to-r from-[#F3C64F] via-[#E1AD25] to-[#C88D0F] text-[#111111] shadow-sm"
+                    ? "bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white shadow-sm"
                     : "bg-white text-black hover:bg-zinc-200"
                 }`}
               >
@@ -463,7 +465,7 @@ export function DeliveryEstimateWidget({
                   }}
                   className={`shrink-0 rounded-xl border px-3 py-2 text-xs font-bold transition cursor-pointer ${
                     isNativeApp
-                      ? "border-[#DEC88B] bg-[#FAF0D1] text-[#111111]"
+                      ? "border-[#BAE6FD] bg-[#EFF6FF] text-[#1D4ED8]"
                       : "border-zinc-700 bg-zinc-900 text-zinc-300 hover:text-white"
                   }`}
                 >

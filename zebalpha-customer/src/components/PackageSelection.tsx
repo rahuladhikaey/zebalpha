@@ -531,11 +531,11 @@ export function PackageSelection({
                     className={`relative w-16 h-20 sm:w-[72px] sm:h-[88px] rounded-xl overflow-hidden border-2 transition-all duration-200 flex items-center justify-center ${
                       isSelected
                         ? isNativeApp
-                          ? "border-[#14120F] ring-2 ring-[#D4A017]/55 shadow-[0_6px_16px_rgba(20,18,15,0.16)] -translate-y-0.5 bg-[#FFFDF8]"
+                          ? "border-[#1A63F5] ring-2 ring-[#93C5FD] shadow-[0_6px_16px_rgba(26,99,245,0.18)] -translate-y-0.5 bg-white"
                           : "border-white ring-2 ring-white/45 shadow-xl -translate-y-0.5 bg-zinc-900"
                         : isAnyInStock
                         ? isNativeApp
-                          ? "border-[#E4D3A5] bg-[#FAF4E4] hover:border-[#B8860B]"
+                          ? "border-[#BAE6FD] bg-[#F0F9FF] hover:border-[#1A63F5]"
                           : "border-zinc-800 bg-zinc-950 hover:border-zinc-600"
                         : "border-zinc-800/60 bg-zinc-950/50"
                     }`}
@@ -597,10 +597,10 @@ export function PackageSelection({
                     className={`mt-1.5 w-full truncate text-center text-[11px] capitalize leading-tight ${
                       isSelected
                         ? isNativeApp
-                          ? "font-black text-[#14120F]"
+                          ? "font-black text-[#1A63F5]"
                           : "font-black text-white"
                         : isNativeApp
-                        ? "font-semibold text-[#5C4E36]"
+                        ? "font-semibold text-slate-600"
                         : "font-semibold text-zinc-400 group-hover:text-zinc-200"
                     }`}
                   >
@@ -665,11 +665,17 @@ export function PackageSelection({
                 type="button"
                 disabled={isOutOfStock}
                 onClick={() => onSizeSelect(sizeName)}
+                data-photo-overlay={isSelected && isNativeApp ? "true" : undefined}
+                style={isSelected && isNativeApp ? { color: "#FFFFFF" } : undefined}
                 className={`relative flex min-w-[58px] sm:min-w-[66px] h-12 flex-col items-center justify-center rounded-xl border px-3 text-center transition-all ${
                   isOutOfStock
                     ? "border-zinc-850 bg-zinc-950/40 text-zinc-600 cursor-not-allowed overflow-hidden opacity-45"
                     : isSelected
-                    ? "border-white bg-white text-black shadow-xl font-black scale-105"
+                    ? isNativeApp
+                      ? "border-[#1D4ED8] bg-gradient-to-b from-[#2563EB] to-[#1A63F5] text-white shadow-[0_6px_16px_rgba(26,99,245,0.28)] font-black scale-105"
+                      : "border-white bg-white text-black shadow-xl font-black scale-105"
+                    : isNativeApp
+                    ? "border-[#BAE6FD] bg-white text-[#0B1F3A] hover:border-[#1A63F5] hover:bg-[#F0F9FF] cursor-pointer"
                     : "border-zinc-800 bg-zinc-950 text-zinc-300 hover:border-zinc-700 hover:bg-zinc-900 cursor-pointer"
                 }`}
                 title={
@@ -702,7 +708,11 @@ export function PackageSelection({
                     isOutOfStock
                       ? "text-zinc-600 line-through"
                       : isSelected
-                      ? "text-black"
+                      ? isNativeApp
+                        ? "text-white"
+                        : "text-black"
+                      : isNativeApp
+                      ? "text-[#0B1F3A]"
                       : "text-white"
                   }`}
                 >
@@ -716,7 +726,13 @@ export function PackageSelection({
                 ) : matchedPkg?.price ? (
                   <span
                     className={`text-[9px] font-bold ${
-                      isSelected ? "text-zinc-800" : "text-zinc-400"
+                      isSelected
+                        ? isNativeApp
+                          ? "text-sky-100"
+                          : "text-zinc-800"
+                        : isNativeApp
+                        ? "text-slate-500"
+                        : "text-zinc-400"
                     }`}
                   >
                     ₹{matchedPkg.price}

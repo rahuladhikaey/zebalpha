@@ -19,7 +19,7 @@ const searchItems = [
 
 export default function AnimatedSearchBar() {
   return (
-    <Suspense fallback={<div className="h-10 w-full max-w-md bg-[#FAF2DC] border border-[#E4C988] rounded-full animate-pulse" />}>
+    <Suspense fallback={<div className="h-10 w-full max-w-md bg-[#F0F9FF] border border-[#BAE6FD] rounded-full animate-pulse" />}>
       <AnimatedSearchBarContent />
     </Suspense>
   );
@@ -96,15 +96,15 @@ function AnimatedSearchBarContent() {
 
   return (
     <div ref={containerRef} className="relative w-full max-w-md">
-      <div className="relative flex items-center w-full bg-[#FFFDF8] rounded-full border-[1.5px] border-[#DFBE6F] p-1.5 focus-within:border-[#B8800C] focus-within:shadow-[0_0_20px_rgba(250,204,21,0.4)] transition-all duration-300 shadow-[0_4px_14px_rgba(120,20,25,0.22),inset_0_1px_0_rgba(255,255,255,0.95)]">
+      <div className="relative flex items-center w-full bg-[#FFFFFF] rounded-full border-[1.5px] border-[#93C5FD] p-1.5 focus-within:border-[#0284C7] focus-within:shadow-[0_0_20px_rgba(250,204,21,0.4)] transition-all duration-300 shadow-[0_4px_14px_rgba(120,20,25,0.22),inset_0_1px_0_rgba(255,255,255,0.95)]">
         <div className="pl-3 pr-2 flex items-center justify-center">
-          <Search strokeWidth={2.3} className="w-4 h-4 text-[#9A6503]" />
+          <Search strokeWidth={2.3} className="w-4 h-4 text-[#1A63F5]" />
         </div>
         
         <div className="flex-1 relative h-8 flex items-center">
           {!inputValue && (
-            <div className="absolute inset-0 flex items-center pointer-events-none text-[#6E624D] text-sm font-semibold tracking-wide truncate">
-              Search &quot;{displayText}&quot;<span className="animate-pulse text-[#B8800C] font-bold">|</span>
+            <div className="absolute inset-0 flex items-center pointer-events-none text-[#475569] text-sm font-semibold tracking-wide truncate">
+              Search &quot;{displayText}&quot;<span className="animate-pulse text-[#0284C7] font-bold">|</span>
             </div>
           )}
           <input 
@@ -130,7 +130,7 @@ function AnimatedSearchBarContent() {
           type="button"
           onClick={handleSearch}
           aria-label="Submit Search"
-          className="flex items-center justify-center px-4 py-1.5 rounded-full bg-gradient-to-b from-[#FCE89C] via-[#F2C34B] to-[#DDA216] border border-[#C68A12]/70 text-[#111111] text-xs font-black uppercase tracking-wider hover:brightness-105 transition-all active:scale-95 shadow-[0_2px_10px_rgba(202,138,4,0.3)] shrink-0 cursor-pointer"
+          className="flex items-center justify-center px-4 py-1.5 rounded-full bg-gradient-to-b from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] border border-[#1A63F5]/70 text-white text-xs font-black uppercase tracking-wider hover:brightness-105 transition-all active:scale-95 shadow-[0_2px_10px_rgba(26,99,245,0.3)] shrink-0 cursor-pointer"
         >
           GO
         </button>
@@ -138,18 +138,18 @@ function AnimatedSearchBarContent() {
 
       {/* Live Debounced Search Autocomplete & Preview (Section 11) */}
       {isOpen && inputValue.trim().length > 0 && (
-        <div className="absolute top-full left-0 right-0 mt-2 bg-[#FFFDF8] border border-[#DFBE6F] rounded-2xl shadow-[0_18px_42px_rgba(92,65,12,0.2)] overflow-hidden z-50 animate-in fade-in slide-in-from-top-2 duration-200">
-          <div className="p-3 border-b border-[#EDE0BF] bg-[#FAF2DC]/60 flex items-center justify-between text-xs text-[#6E624D]">
+        <div className="absolute top-full left-0 right-0 mt-2 bg-[#FFFFFF] border border-[#93C5FD] rounded-2xl shadow-[0_18px_42px_rgba(92,65,12,0.2)] overflow-hidden z-50 animate-in fade-in slide-in-from-top-2 duration-200">
+          <div className="p-3 border-b border-[#BAE6FD] bg-[#F0F9FF]/60 flex items-center justify-between text-xs text-[#475569]">
             <span className="flex items-center gap-1.5 font-bold text-[#14120F]">
               Quick Results
             </span>
-            {isLoading && <span className="text-[#9A6503] font-semibold animate-pulse">Searching...</span>}
+            {isLoading && <span className="text-[#1A63F5] font-semibold animate-pulse">Searching...</span>}
           </div>
 
-          <div className="max-h-80 overflow-y-auto divide-y divide-[#EDE0BF]/80">
+          <div className="max-h-80 overflow-y-auto divide-y divide-[#BAE6FD]/80">
             {matchedStores.length > 0 && (
-              <div className="bg-[#FFF9E6]/85 p-2 space-y-1.5">
-                <p className="px-1.5 text-[10px] font-black uppercase tracking-wider text-[#9A6503] flex items-center gap-1">
+              <div className="bg-[#EFF6FF]/85 p-2 space-y-1.5">
+                <p className="px-1.5 text-[10px] font-black uppercase tracking-wider text-[#1A63F5] flex items-center gap-1">
                   <Store className="w-3 h-3" /> Verified Official Stores
                 </p>
                 {matchedStores.map((st) => (
@@ -157,9 +157,9 @@ function AnimatedSearchBarContent() {
                     key={st.id}
                     href={`/store/${st.store_slug}`}
                     onClick={() => setIsOpen(false)}
-                    className="flex items-center gap-2.5 rounded-xl border border-[#E4C988] bg-white p-2.5 hover:border-[#C68A12] hover:bg-[#FFFDF8] transition-all group"
+                    className="flex items-center gap-2.5 rounded-xl border border-[#BAE6FD] bg-white p-2.5 hover:border-[#1A63F5] hover:bg-[#FFFFFF] transition-all group"
                   >
-                    <div className="h-9 w-9 rounded-lg overflow-hidden bg-[#FFF8DB] border border-[#E4C988] flex items-center justify-center shrink-0 text-[#9A6503]">
+                    <div className="h-9 w-9 rounded-lg overflow-hidden bg-[#EFF8FF] border border-[#BAE6FD] flex items-center justify-center shrink-0 text-[#1A63F5]">
                       {st.business_logo_url ? (
                         <img
                           src={st.business_logo_url}
@@ -172,16 +172,16 @@ function AnimatedSearchBarContent() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <p className="text-xs font-black text-[#14120F] truncate group-hover:text-[#9A6503]">
+                        <p className="text-xs font-black text-[#14120F] truncate group-hover:text-[#1A63F5]">
                           {st.business_name}
                         </p>
                         <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                       </div>
-                      <p className="text-[10px] font-semibold text-[#6E624D] truncate">
+                      <p className="text-[10px] font-semibold text-[#475569] truncate">
                         Verified Official Storefront
                       </p>
                     </div>
-                    <span className="shrink-0 rounded-full bg-[#FAF2DC] border border-[#DFBE6F] px-2.5 py-1 text-[10px] font-black text-[#14120F]">
+                    <span className="shrink-0 rounded-full bg-[#F0F9FF] border border-[#93C5FD] px-2.5 py-1 text-[10px] font-black text-[#14120F]">
                       Visit Store →
                     </span>
                   </Link>
@@ -194,9 +194,9 @@ function AnimatedSearchBarContent() {
                   key={prod.id}
                   href={`/products/${prod.id}`}
                   onClick={() => setIsOpen(false)}
-                  className="flex items-center gap-3 p-3 hover:bg-[#FAF2DC]/75 transition-colors group"
+                  className="flex items-center gap-3 p-3 hover:bg-[#F0F9FF]/75 transition-colors group"
                 >
-                  <div className="relative w-10 h-10 rounded-lg overflow-hidden bg-[#FAF2DC] border border-[#E4C988]/70 flex-shrink-0">
+                  <div className="relative w-10 h-10 rounded-lg overflow-hidden bg-[#F0F9FF] border border-[#BAE6FD]/70 flex-shrink-0">
                     <Image
                       src={prod.image_url || prod.thumbnail_url || '/placeholder.png'}
                       alt={prod.name}
@@ -205,18 +205,18 @@ function AnimatedSearchBarContent() {
                     />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-bold text-[#14120F] truncate group-hover:text-[#9A6503] transition-colors">
+                    <p className="text-sm font-bold text-[#14120F] truncate group-hover:text-[#1A63F5] transition-colors">
                       {prod.name}
                     </p>
-                    <p className="text-xs text-[#6E624D] font-semibold">
+                    <p className="text-xs text-[#475569] font-semibold">
                       ₹{prod.price} {prod.brand && `• ${prod.brand}`}
                     </p>
                   </div>
-                  <ArrowRight className="w-4 h-4 text-[#9A6503] group-hover:translate-x-0.5 transition-all" />
+                  <ArrowRight className="w-4 h-4 text-[#1A63F5] group-hover:translate-x-0.5 transition-all" />
                 </Link>
               ))
             ) : !isLoading && matchedStores.length === 0 ? (
-              <div className="p-4 text-center text-xs text-[#6E624D] font-medium">
+              <div className="p-4 text-center text-xs text-[#475569] font-medium">
                 No products found for &quot;{inputValue}&quot;
               </div>
             ) : null}
@@ -224,7 +224,7 @@ function AnimatedSearchBarContent() {
 
           <button
             onClick={handleSearch}
-            className="w-full p-2.5 bg-[#FAF2DC] text-center text-xs font-black text-[#14120F] uppercase tracking-wider hover:bg-[#F3E2B3] transition-colors border-t border-[#E4C988] cursor-pointer"
+            className="w-full p-2.5 bg-[#F0F9FF] text-center text-xs font-black text-[#14120F] uppercase tracking-wider hover:bg-[#BAE6FD] transition-colors border-t border-[#BAE6FD] cursor-pointer"
           >
             View all results for &quot;{inputValue}&quot; →
           </button>

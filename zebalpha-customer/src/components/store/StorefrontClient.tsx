@@ -119,7 +119,7 @@ export function StorefrontClient({
         key={product.id}
         className={
           isNativeApp
-            ? "group relative flex flex-col overflow-hidden rounded-2xl bg-white border border-[#EAD296] shadow-[0_6px_18px_-10px_rgba(160,115,20,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C68A12] isolate"
+            ? "group relative flex flex-col overflow-hidden rounded-2xl bg-white border border-[#BAE6FD] shadow-[0_6px_18px_-10px_rgba(26,99,245,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1A63F5] isolate"
             : "group relative flex flex-col overflow-hidden rounded-2xl bg-zinc-950 border border-zinc-800/90 shadow-xl transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-600 isolate"
         }
       >
@@ -142,7 +142,7 @@ export function StorefrontClient({
         >
           <span
             className={`text-[10px] font-black uppercase tracking-wider truncate ${
-              isNativeApp ? "text-[#9A6503]" : "text-amber-400/90"
+              isNativeApp ? "text-[#1A63F5]" : "text-amber-400/90"
             }`}
           >
             {seller?.business_name || product.brand || "ZebAlpha"}
@@ -167,7 +167,7 @@ export function StorefrontClient({
               <>
                 <span
                   className={`text-[10px] sm:text-[11px] font-semibold line-through ${
-                    isNativeApp ? "text-[#8A7A5E]" : "text-zinc-500"
+                    isNativeApp ? "text-[#475569]" : "text-zinc-500"
                   }`}
                 >
                   ₹{mrp.toLocaleString("en-IN")}
@@ -190,21 +190,21 @@ export function StorefrontClient({
     return (
       <div
         className={`min-h-screen pb-24 ${
-          isNativeApp ? "bg-[#FFFDF8] text-[#14120F]" : "bg-black text-white"
+          isNativeApp ? "bg-[#FFFFFF] text-[#14120F]" : "bg-black text-white"
         }`}
       >
         <div className="mx-auto max-w-6xl px-3.5 py-6 sm:px-6 sm:py-10 space-y-7">
           <div
             className={`rounded-3xl border p-6 sm:p-8 text-center space-y-3 ${
               isNativeApp
-                ? "border-[#E4C988] bg-gradient-to-b from-white to-[#FFF7DF]"
+                ? "border-[#BAE6FD] bg-gradient-to-b from-white to-[#F0F9FF]"
                 : "border-zinc-800 bg-zinc-950"
             }`}
           >
             <div
               className={`mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border ${
                 isNativeApp
-                  ? "border-[#DFBE6F] bg-[#FFF8DB] text-[#9A6503]"
+                  ? "border-[#93C5FD] bg-[#EFF8FF] text-[#1A63F5]"
                   : "border-zinc-700 bg-zinc-900 text-amber-400"
               }`}
             >
@@ -215,7 +215,7 @@ export function StorefrontClient({
             </h1>
             <p
               className={`mx-auto max-w-lg text-xs sm:text-sm font-medium ${
-                isNativeApp ? "text-[#5C4E35]" : "text-zinc-400"
+                isNativeApp ? "text-[#475569]" : "text-zinc-400"
               }`}
             >
               Explore curated ZebAlpha Official &amp; Trending Indian Styles below with fast
@@ -226,7 +226,7 @@ export function StorefrontClient({
                 href="/products"
                 className={
                   isNativeApp
-                    ? "inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#FCE38A] via-[#F5B922] to-[#D49014] px-6 py-2.5 text-xs font-black uppercase tracking-wider text-[#14120F] shadow-md"
+                    ? "inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] px-6 py-2.5 text-xs font-black uppercase tracking-wider text-white shadow-md"
                     : "inline-flex items-center gap-2 rounded-full bg-white px-6 py-2.5 text-xs font-black uppercase tracking-wider text-black hover:bg-zinc-200"
                 }
               >
@@ -242,7 +242,7 @@ export function StorefrontClient({
                 <div>
                   <span
                     className={`text-[10px] font-black uppercase tracking-[0.22em] ${
-                      isNativeApp ? "text-[#9A6503]" : "text-amber-400"
+                      isNativeApp ? "text-[#1A63F5]" : "text-amber-400"
                     }`}
                   >
                     ZebAlpha Official &amp; Trending
@@ -252,7 +252,7 @@ export function StorefrontClient({
                 <Link
                   href="/products"
                   className={`text-xs font-black hover:underline shrink-0 ${
-                    isNativeApp ? "text-[#9A6503]" : "text-zinc-300"
+                    isNativeApp ? "text-[#1A63F5]" : "text-zinc-300"
                   }`}
                 >
                   View All →
@@ -274,7 +274,7 @@ export function StorefrontClient({
   return (
     <div
       className={`min-h-screen pb-24 ${
-        isNativeApp ? "bg-[#FFFDF8] text-[#14120F]" : "bg-black text-white"
+        isNativeApp ? "bg-[#FFFFFF] text-[#14120F]" : "bg-black text-white"
       }`}
     >
       {/* 1. CLEAN BRANDED STORE HEADER (Zero Text Clipping, Zero Seller Address Leak) */}
@@ -282,7 +282,7 @@ export function StorefrontClient({
         <div
           className={`overflow-hidden rounded-3xl border shadow-lg ${
             isNativeApp
-              ? "border-[#E4C988] bg-white shadow-[0_12px_30px_-14px_rgba(166,124,28,0.22)]"
+              ? "border-[#BAE6FD] bg-white shadow-[0_12px_30px_-14px_rgba(26,99,245,0.22)]"
               : "border-zinc-800 bg-zinc-950"
           }`}
         >
@@ -298,7 +298,7 @@ export function StorefrontClient({
               <div
                 className={
                   isNativeApp
-                    ? "h-full w-full bg-gradient-to-r from-[#FFF3C4] via-[#F7D774] to-[#E9B93B]"
+                    ? "h-full w-full bg-gradient-to-r from-[#E0F2FE] via-[#BAE6FD] to-[#38BDF8]"
                     : "h-full w-full bg-gradient-to-r from-zinc-900 via-amber-950/70 to-zinc-900"
                 }
               />
@@ -326,7 +326,7 @@ export function StorefrontClient({
               <div
                 className={`h-14 w-14 sm:h-16 sm:w-16 shrink-0 overflow-hidden rounded-2xl border-2 shadow-sm flex items-center justify-center ${
                   isNativeApp
-                    ? "border-[#E4C988] bg-[#FFF8DB] text-[#9A6503]"
+                    ? "border-[#BAE6FD] bg-[#EFF8FF] text-[#1A63F5]"
                     : "border-zinc-700 bg-zinc-900 text-amber-400"
                 }`}
               >
@@ -362,7 +362,7 @@ export function StorefrontClient({
                 {displayTagline && (
                   <p
                     className={`mt-1 text-xs sm:text-sm font-medium line-clamp-2 ${
-                      isNativeApp ? "text-[#5C4E35]" : "text-zinc-300"
+                      isNativeApp ? "text-[#475569]" : "text-zinc-300"
                     }`}
                   >
                     {displayTagline}
@@ -371,11 +371,11 @@ export function StorefrontClient({
 
                 <div
                   className={`mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-bold ${
-                    isNativeApp ? "text-[#7A6847]" : "text-zinc-400"
+                    isNativeApp ? "text-[#475569]" : "text-zinc-400"
                   }`}
                 >
                   <span className="inline-flex items-center gap-1">
-                    <ShoppingBag size={12} className={isNativeApp ? "text-[#9A6503]" : "text-amber-400"} />
+                    <ShoppingBag size={12} className={isNativeApp ? "text-[#1A63F5]" : "text-amber-400"} />
                     {products.length} {products.length === 1 ? "Product" : "Products"}
                   </span>
                   <span>•</span>
@@ -394,13 +394,13 @@ export function StorefrontClient({
           <div
             className={`flex flex-1 min-w-0 items-center rounded-2xl border px-3 py-2.5 shadow-sm transition-colors ${
               isNativeApp
-                ? "border-[#E4C988] bg-white focus-within:border-[#B4780C]"
+                ? "border-[#BAE6FD] bg-white focus-within:border-[#1D4ED8]"
                 : "border-zinc-800 bg-zinc-950 focus-within:border-amber-400/60"
             }`}
           >
             <Search
               size={15}
-              className={`mr-2 shrink-0 ${isNativeApp ? "text-[#9A6503]" : "text-zinc-400"}`}
+              className={`mr-2 shrink-0 ${isNativeApp ? "text-[#1A63F5]" : "text-zinc-400"}`}
             />
             <input
               type="search"
@@ -409,7 +409,7 @@ export function StorefrontClient({
               placeholder={`Search in ${seller.business_name}...`}
               className={`w-full min-w-0 bg-transparent text-xs sm:text-sm font-semibold outline-none ${
                 isNativeApp
-                  ? "text-[#14120F] placeholder:text-[#8A7A5E]"
+                  ? "text-[#14120F] placeholder:text-[#475569]"
                   : "text-white placeholder:text-zinc-500"
               }`}
             />
@@ -429,11 +429,11 @@ export function StorefrontClient({
           <div
             className={`inline-flex items-center gap-1.5 rounded-2xl border px-3 py-2.5 shadow-sm shrink-0 ${
               isNativeApp
-                ? "border-[#E4C988] bg-[#FFF8DB]/65 text-[#14120F]"
+                ? "border-[#BAE6FD] bg-[#EFF8FF]/65 text-[#14120F]"
                 : "border-zinc-800 bg-zinc-950 text-white"
             }`}
           >
-            <ArrowUpDown size={13} className={isNativeApp ? "text-[#9A6503]" : "text-amber-400"} />
+            <ArrowUpDown size={13} className={isNativeApp ? "text-[#1A63F5]" : "text-amber-400"} />
             <select
               value={sortBy}
               onChange={(e) =>
@@ -468,10 +468,10 @@ export function StorefrontClient({
                   className={`shrink-0 rounded-full border px-3.5 py-1.5 text-[11px] sm:text-xs font-black transition-all cursor-pointer ${
                     active
                       ? isNativeApp
-                        ? "border-[#B4780C] bg-gradient-to-r from-[#FCE38A] to-[#F5B922] text-[#14120F] shadow-sm"
+                        ? "border-[#1D4ED8] bg-gradient-to-r from-[#DBEAFE] to-[#1A63F5] text-[#14120F] shadow-sm"
                         : "border-amber-400 bg-amber-400 text-black"
                       : isNativeApp
-                        ? "border-[#EAD296] bg-white text-[#5C4E35] hover:border-[#C68A12]"
+                        ? "border-[#BAE6FD] bg-white text-[#475569] hover:border-[#1A63F5]"
                         : "border-zinc-800 bg-zinc-950 text-zinc-400 hover:text-white"
                   }`}
                 >
@@ -484,7 +484,7 @@ export function StorefrontClient({
 
         {/* 3. CLEAN SINGLE-LINE COUNT BAR & COMPETITOR-FREE PRODUCT GRID */}
         <div className="flex items-center justify-between gap-2 text-[11px] sm:text-xs font-bold">
-          <span className={isNativeApp ? "text-[#5C4E35]" : "text-zinc-400"}>
+          <span className={isNativeApp ? "text-[#475569]" : "text-zinc-400"}>
             <strong className={isNativeApp ? "text-[#14120F]" : "text-white"}>
               {filteredProducts.length}
             </strong>{" "}
@@ -493,7 +493,7 @@ export function StorefrontClient({
           <Link
             href="/products"
             className={`inline-flex items-center gap-1 whitespace-nowrap font-black hover:underline ${
-              isNativeApp ? "text-[#9A6503]" : "text-amber-400"
+              isNativeApp ? "text-[#1A63F5]" : "text-amber-400"
             }`}
           >
             <span>All ZebAlpha</span>
@@ -505,7 +505,7 @@ export function StorefrontClient({
           <div
             className={`rounded-3xl border p-10 text-center space-y-2.5 ${
               isNativeApp
-                ? "border-[#E4C988] bg-white text-[#5C4E35]"
+                ? "border-[#BAE6FD] bg-white text-[#475569]"
                 : "border-zinc-800 bg-zinc-950 text-zinc-400"
             }`}
           >

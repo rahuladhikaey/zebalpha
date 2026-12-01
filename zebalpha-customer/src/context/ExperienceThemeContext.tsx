@@ -10,7 +10,90 @@ import {
   isValidHexColor,
 } from "@/lib/experienceThemes";
 
-const DEMS_CACHE_STORAGE_KEY = "zebalpha_dems_active_cache_v3";
+const DEMS_CACHE_STORAGE_KEY = "zebalpha_dems_active_cache_v4";
+
+function isYellowishHex(color?: string | null): boolean {
+  if (!color || typeof color !== "string") return false;
+  const trimmed = color.trim();
+  const match = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(trimmed);
+  if (!match) return false;
+  let hex = match[1];
+  if (hex.length === 3) {
+    hex = hex
+      .split("")
+      .map((c) => c + c)
+      .join("");
+  }
+  const r = parseInt(hex.slice(0, 2), 16) / 255;
+  const g = parseInt(hex.slice(2, 4), 16) / 255;
+  const b = parseInt(hex.slice(4, 6), 16) / 255;
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const delta = max - min;
+  if (delta < 0.025) return false;
+  const l = (max + min) / 2;
+  const s = delta / (1 - Math.abs(2 * l - 1));
+  if (s < 0.14) return false;
+  let h = 0;
+  if (max === r) {
+    h = 60 * (((g - b) / delta) % 6);
+  } else if (max === g) {
+    h = 60 * ((b - r) / delta + 2);
+  } else {
+    h = 60 * ((r - g) / delta + 4);
+  }
+  if (h < 0) h += 360;
+  // Covers warm cream/beige/champagne, amber-gold, sunny yellow, neon lime-yellow, olive-brown
+  return h >= 32 && h <= 82;
+}
+
+function sanitizeExperiencePayload(
+  exp: CustomerActiveExperiencePayload
+): CustomerActiveExperiencePayload {
+  const def = PREBUILT_EXPERIENCE_PRESETS[0].theme_tokens;
+  const raw = exp.themeTokens || def;
+  const primaryBtnWasYellow = isYellowishHex(raw.primaryButtonBg);
+  const secondaryBtnWasYellow = isYellowishHex(raw.secondaryButtonBg);
+
+  const sanitizedTokens = {
+    ...def,
+    ...raw,
+    primaryColor: isYellowishHex(raw.primaryColor) ? def.primaryColor : raw.primaryColor || def.primaryColor,
+    primaryDark: isYellowishHex(raw.primaryDark) ? def.primaryDark : raw.primaryDark || def.primaryDark,
+    primaryLight: isYellowishHex(raw.primaryLight) ? def.primaryLight : raw.primaryLight || def.primaryLight,
+    secondaryColor: isYellowishHex(raw.secondaryColor) ? def.secondaryColor : raw.secondaryColor || def.secondaryColor,
+    accentColor: isYellowishHex(raw.accentColor) ? def.accentColor : raw.accentColor || def.accentColor,
+    backgroundColor: isYellowishHex(raw.backgroundColor) ? "#FFFFFF" : raw.backgroundColor || "#FFFFFF",
+    surfaceColor: isYellowishHex(raw.surfaceColor) ? "#F0F9FF" : raw.surfaceColor || "#F0F9FF",
+    cardBackground: isYellowishHex(raw.cardBackground) ? "#FFFFFF" : raw.cardBackground || "#FFFFFF",
+    primaryText: isYellowishHex(raw.primaryText) ? "#0B1F3A" : raw.primaryText || "#0B1F3A",
+    secondaryText: isYellowishHex(raw.secondaryText) ? "#475569" : raw.secondaryText || "#475569",
+    borderColor: isYellowishHex(raw.borderColor) ? "#BAE6FD" : raw.borderColor || "#BAE6FD",
+    primaryButtonBg: primaryBtnWasYellow ? "#1A63F5" : raw.primaryButtonBg || "#1A63F5",
+    primaryButtonText: primaryBtnWasYellow
+      ? "#FFFFFF"
+      : isYellowishHex(raw.primaryButtonText)
+        ? "#FFFFFF"
+        : raw.primaryButtonText || "#FFFFFF",
+    secondaryButtonBg: secondaryBtnWasYellow ? "#EFF6FF" : raw.secondaryButtonBg || "#EFF6FF",
+    secondaryButtonText:
+      secondaryBtnWasYellow || isYellowishHex(raw.secondaryButtonText)
+        ? "#1D4ED8"
+        : raw.secondaryButtonText || "#1D4ED8",
+    navBarBg: isYellowishHex(raw.navBarBg) ? "#FFFFFF" : raw.navBarBg || "#FFFFFF",
+    navBarIcon: isYellowishHex(raw.navBarIcon) ? "#0B1F3A" : raw.navBarIcon || "#0B1F3A",
+    searchBarBg: isYellowishHex(raw.searchBarBg) ? "#FFFFFF" : raw.searchBarBg || "#FFFFFF",
+    categoryBarBg: isYellowishHex(raw.categoryBarBg) ? "#F0F9FF" : raw.categoryBarBg || "#F0F9FF",
+    priceColor: isYellowishHex(raw.priceColor) ? "#0B1F3A" : raw.priceColor || "#0B1F3A",
+    promoBadgeColor: isYellowishHex(raw.promoBadgeColor) ? "#1A63F5" : raw.promoBadgeColor || "#1A63F5",
+    warningColor: isYellowishHex(raw.warningColor) ? "#0284C7" : raw.warningColor || "#0284C7",
+  };
+
+  return {
+    ...exp,
+    themeTokens: sanitizedTokens,
+  };
+}
 
 export const DEFAULT_FALLBACK_EXPERIENCE: CustomerActiveExperiencePayload = {
   version: 1,
@@ -56,14 +139,15 @@ function validateExperiencePayload(raw: any): raw is CustomerActiveExperiencePay
   return true;
 }
 
-export function applyThemeCssVariables(exp: CustomerActiveExperiencePayload) {
+export function applyThemeCssVariables(rawExp: CustomerActiveExperiencePayload) {
   if (typeof document === "undefined") return;
+  const exp = sanitizeExperiencePayload(rawExp);
   const root = document.documentElement;
   const t = exp.themeTokens || DEFAULT_FALLBACK_EXPERIENCE.themeTokens;
   const art = exp.assets || DEFAULT_ASSETS;
   const defTokens = DEFAULT_FALLBACK_EXPERIENCE.themeTokens;
 
-  // Determine whether any visual token or festival identity differs from default everyday coral
+  // Determine whether any visual token or festival identity differs from default everyday Sky/Royal Blue
   const isCustomOrFestival =
     !exp.isDefault ||
     exp.activeExperienceId !== "exp_default_zebalpha" ||
@@ -122,7 +206,7 @@ export function ExperienceThemeProvider({
 }) {
   const [experience, setExperience] = useState<CustomerActiveExperiencePayload>(() => {
     if (initialExperience && validateExperiencePayload(initialExperience)) {
-      return initialExperience;
+      return sanitizeExperiencePayload(initialExperience);
     }
     if (typeof window !== "undefined") {
       try {
@@ -132,7 +216,7 @@ export function ExperienceThemeProvider({
           if (validateExperiencePayload(parsed)) {
             const endMs = parsed.effectiveEndAt ? new Date(parsed.effectiveEndAt).getTime() : null;
             if (parsed.isDefault || !endMs || Number.isNaN(endMs) || endMs > Date.now()) {
-              return parsed;
+              return sanitizeExperiencePayload(parsed);
             }
           }
         }
@@ -166,8 +250,9 @@ export function ExperienceThemeProvider({
       if (event.data?.type !== "ZEBALPHA_DEMS_PREVIEW") return;
       const incoming = event.data?.payload;
       if (validateExperiencePayload(incoming)) {
-        setExperience(incoming);
-        applyThemeCssVariables(incoming);
+        const cleaned = sanitizeExperiencePayload(incoming);
+        setExperience(cleaned);
+        applyThemeCssVariables(cleaned);
       }
     };
 
@@ -185,19 +270,20 @@ export function ExperienceThemeProvider({
   useEffect(() => {
     if (isPreviewMode) return;
     if (initialExperience && validateExperiencePayload(initialExperience)) {
+      const cleanedInitial = sanitizeExperiencePayload(initialExperience);
       setExperience((prev) => {
         if (
-          Number(initialExperience.version) >= Number(prev.version) ||
-          initialExperience.activeExperienceId !== prev.activeExperienceId
+          Number(cleanedInitial.version) >= Number(prev.version) ||
+          cleanedInitial.activeExperienceId !== prev.activeExperienceId
         ) {
-          applyThemeCssVariables(initialExperience);
+          applyThemeCssVariables(cleanedInitial);
           try {
             window.localStorage.setItem(
               DEMS_CACHE_STORAGE_KEY,
-              JSON.stringify(initialExperience)
+              JSON.stringify(cleanedInitial)
             );
           } catch {}
-          return initialExperience;
+          return cleanedInitial;
         }
         return prev;
       });
@@ -238,12 +324,13 @@ export function ExperienceThemeProvider({
         if (!fullRes.ok) return;
         const fullJson = await fullRes.json();
         if (fullJson?.success && validateExperiencePayload(fullJson.data)) {
-          setExperience(fullJson.data);
-          applyThemeCssVariables(fullJson.data);
+          const cleanedRemote = sanitizeExperiencePayload(fullJson.data);
+          setExperience(cleanedRemote);
+          applyThemeCssVariables(cleanedRemote);
           try {
             window.localStorage.setItem(
               DEMS_CACHE_STORAGE_KEY,
-              JSON.stringify(fullJson.data)
+              JSON.stringify(cleanedRemote)
             );
           } catch {
             // Ignore quota error

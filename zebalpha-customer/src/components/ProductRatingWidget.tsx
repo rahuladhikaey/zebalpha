@@ -166,7 +166,7 @@ export function ProductRatingWidget({
     return (
       <div
         className={`flex items-center gap-2 text-xs font-bold py-1.5 ${
-          isNativeApp ? "text-[#6D604A]" : "text-zinc-400"
+          isNativeApp ? "text-[#475569]" : "text-zinc-400"
         }`}
       >
         <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -184,7 +184,7 @@ export function ProductRatingWidget({
           variant === "card"
             ? `rounded-[1.75rem] border p-5 space-y-2.5 ${
                 isNativeApp
-                  ? "bg-[#FFFDF7] border-[#E8D5A8] text-[#111111]"
+                  ? "bg-[#FFFFFF] border-[#BAE6FD] text-[#111111]"
                   : "bg-zinc-950 border-zinc-800 text-white"
               }`
             : "flex flex-col gap-1.5 pt-1"
@@ -209,7 +209,7 @@ export function ProductRatingWidget({
                     i < savedReview.rating
                       ? "fill-amber-400 text-amber-400"
                       : isNativeApp
-                        ? "text-[#DFD5C0]"
+                        ? "text-[#BAE6FD]"
                         : "text-zinc-700"
                   }
                 />
@@ -229,7 +229,7 @@ export function ProductRatingWidget({
             }}
             className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[10px] font-black uppercase tracking-wider cursor-pointer transition ${
               isNativeApp
-                ? "border-[#E4C988] bg-[#FAF0D1] text-[#111111] hover:bg-[#F3E2B3]"
+                ? "border-[#BAE6FD] bg-[#EFF8FF] text-[#111111] hover:bg-[#BAE6FD]"
                 : "border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800"
             }`}
           >
@@ -241,7 +241,7 @@ export function ProductRatingWidget({
         {savedReview.comment && (
           <p
             className={`text-xs font-medium italic line-clamp-2 ${
-              isNativeApp ? "text-[#5C503B]" : "text-zinc-400"
+              isNativeApp ? "text-[#0B1F3A]" : "text-zinc-400"
             }`}
           >
             &ldquo;{savedReview.comment}&rdquo;
@@ -258,7 +258,7 @@ export function ProductRatingWidget({
         variant === "card"
           ? `rounded-[1.75rem] border p-5 sm:p-6 space-y-4 ${
               isNativeApp
-                ? "bg-[#FFFDF7] border-[#E8D5A8] text-[#111111] shadow-sm"
+                ? "bg-[#FFFFFF] border-[#BAE6FD] text-[#111111] shadow-sm"
                 : "bg-zinc-950 border-zinc-800 text-white shadow-xl"
             }`
           : "space-y-2.5 pt-1"
@@ -268,7 +268,7 @@ export function ProductRatingWidget({
         <div className="space-y-0.5">
           <p
             className={`text-[11px] font-black uppercase tracking-wider ${
-              isNativeApp ? "text-[#5C503B]" : "text-zinc-300"
+              isNativeApp ? "text-[#0B1F3A]" : "text-zinc-300"
             }`}
           >
             {savedReview
@@ -280,7 +280,7 @@ export function ProductRatingWidget({
                   : "Rate Product"}
           </p>
           {variant === "card" && (
-            <p className={`text-[11px] font-medium ${isNativeApp ? "text-[#7A6C52]" : "text-zinc-500"}`}>
+            <p className={`text-[11px] font-medium ${isNativeApp ? "text-[#475569]" : "text-zinc-500"}`}>
               Your rating updates immediately across all ZebAlpha product pages.
             </p>
           )}
@@ -306,7 +306,7 @@ export function ProductRatingWidget({
                   star <= displayStarCount
                     ? "fill-amber-400 text-amber-400"
                     : isNativeApp
-                      ? "text-[#D4C5A6]"
+                      ? "text-[#1A63F5]"
                       : "text-zinc-700"
                 }
               />
@@ -325,7 +325,7 @@ export function ProductRatingWidget({
             onChange={(e) => setComment(e.target.value)}
             className={`flex-1 rounded-xl border px-3 py-2 text-xs font-medium focus:outline-none ${
               isNativeApp
-                ? "border-[#DFC78E] bg-white text-[#111111] placeholder:text-[#8B7D63] focus:border-[#B98718]"
+                ? "border-[#93C5FD] bg-white text-[#111111] placeholder:text-[#475569] focus:border-[#1A63F5]"
                 : "border-zinc-800 bg-zinc-900 text-white placeholder:text-zinc-500 focus:border-zinc-500"
             }`}
           />
@@ -341,7 +341,7 @@ export function ProductRatingWidget({
                 }}
                 className={`rounded-xl border px-3 py-2 text-[11px] font-black uppercase tracking-wider cursor-pointer ${
                   isNativeApp
-                    ? "border-[#DFC78E] text-[#5C503B] hover:bg-[#FAF0D1]"
+                    ? "border-[#93C5FD] text-[#0B1F3A] hover:bg-[#EFF8FF]"
                     : "border-zinc-800 text-zinc-400 hover:bg-zinc-900"
                 }`}
               >
@@ -353,7 +353,7 @@ export function ProductRatingWidget({
               disabled={submitting || rating < 1}
               className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-[11px] font-black uppercase tracking-wider transition disabled:opacity-50 cursor-pointer ${
                 isNativeApp
-                  ? "bg-gradient-to-r from-[#F6CE5B] to-[#D9A128] text-[#111111] shadow-sm hover:brightness-105"
+                  ? "bg-gradient-to-r from-[#38BDF8] to-[#1A63F5] text-[#111111] shadow-sm hover:brightness-105"
                   : "bg-white text-black hover:bg-zinc-200"
               }`}
             >

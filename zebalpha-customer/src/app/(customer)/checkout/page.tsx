@@ -1343,14 +1343,14 @@ function CheckoutContent() {
                   {discountResolution.firstOrderApplied ? (
                     <div
                       className={`flex items-center justify-between gap-2.5 rounded-2xl border p-3 ${isNativeApp
-                        ? "border-[#D4A017]/65 bg-gradient-to-r from-[#FFF9E3] via-[#FFF3C4] to-[#FCE89C]/75"
+                        ? "border-[#1A63F5]/65 bg-gradient-to-r from-[#EFF8FF] via-white to-[#E0F2FE]"
                         : "border-emerald-500/40 bg-emerald-950/40"
                         }`}
                     >
                       <div className="flex items-center gap-2 min-w-0">
                         <span
                           data-photo-overlay="true"
-                          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-white ${isNativeApp ? "bg-gradient-to-br from-[#EAB308] to-[#B45309]" : "bg-emerald-600"
+                          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-white ${isNativeApp ? "bg-gradient-to-br from-[#2563EB] to-[#1A63F5]" : "bg-emerald-600"
                             }`}
                         >
                           <Gift size={14} />
@@ -1360,14 +1360,14 @@ function CheckoutContent() {
                             <CheckCircle2 size={12} className="shrink-0" />
                             <span>1st Order Offer Applied!</span>
                           </p>
-                          <p className={`text-[10px] font-semibold truncate ${isNativeApp ? "text-[#5C4924]" : "text-zinc-400"}`}>
+                          <p className={`text-[10px] font-semibold truncate ${isNativeApp ? "text-[#475569]" : "text-zinc-400"}`}>
                             Saving ₹{discountResolution.firstOrderDiscount} ({firstOrderConfig.code})
                           </p>
                         </div>
                       </div>
                       <span
                         className={`shrink-0 rounded-lg border px-2 py-0.5 font-mono text-[10px] font-black ${isNativeApp
-                          ? "border-[#C68A12]/60 bg-[#FFFDF7] text-[#8A5A00]"
+                          ? "border-[#1A63F5]/60 bg-[#FFFFFF] text-[#1D4ED8]"
                           : "border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
                           }`}
                       >
@@ -1377,7 +1377,7 @@ function CheckoutContent() {
                   ) : isFirstOrderEligible && discountResolution.amountNeededForFirstOrder > 0 ? (
                     <div
                       className={`rounded-2xl border p-3 text-[11px] font-bold flex items-center gap-2 ${isNativeApp
-                        ? "border-[#D4A017]/55 bg-[#FFF9E3] text-[#14120F]"
+                        ? "border-[#1A63F5]/55 bg-[#F0F9FF] text-[#14120F]"
                         : "border-amber-400/30 bg-amber-500/10 text-amber-300"
                         }`}
                     >
