@@ -618,7 +618,7 @@ export function VoiceSearchSheet({ controller, isNativeApp }: VoiceSearchSheetPr
                     : "bg-zinc-800 text-amber-400 border border-amber-500/50"
                   : isNativeApp
                     ? "bg-gradient-to-b from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white border-2 border-[#F0F9FF]"
-                    : "bg-gradient-to-b from-[#BAE6FD] via-[#1A63F5] to-[#1D4ED8] text-black border border-amber-200"
+                    : "bg-gradient-to-b from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white border border-[#93C5FD]"
               }`}
             >
               {status === "error" ? (

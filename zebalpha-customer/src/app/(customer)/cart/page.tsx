@@ -244,7 +244,8 @@ export default function CartPage() {
         <p className="text-sm font-bold text-zinc-400 mb-6 text-center">Add some limited drops to start your collection!</p>
         <button 
           onClick={() => router.push('/')}
-          className={`${isOfficialTheme ? "bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white border border-[#1A63F5]/60 shadow-[0_6px_18px_rgba(26,99,245,0.28)]" : "bg-white text-white hover:bg-zinc-200 shadow-white/10"} px-8 py-3.5 rounded-2xl font-black text-sm uppercase tracking-widest transition-colors shadow-lg cursor-pointer`}
+          data-photo-overlay={isOfficialTheme ? "true" : undefined}
+          className={`${isOfficialTheme ? "bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white border border-[#1A63F5]/60 shadow-[0_6px_18px_rgba(26,99,245,0.28)]" : "bg-white text-black hover:bg-zinc-200 shadow-white/10"} px-8 py-3.5 rounded-2xl font-black text-sm uppercase tracking-widest transition-colors shadow-lg cursor-pointer`}
         >
           Browse Collection
         </button>

@@ -695,9 +695,10 @@ export default function AlphaAssistantPage() {
               type="submit"
               disabled={loading || !prompt.trim()}
               aria-label="Send Message"
+              data-photo-overlay={isOfficialTheme ? "true" : undefined}
               className={`h-10 w-10 rounded-xl flex items-center justify-center shadow-md active:scale-95 disabled:opacity-40 transition shrink-0 cursor-pointer ${
                 isOfficialTheme
-                  ? "bg-gradient-to-br from-[#38BDF8] via-[#1A63F5] to-[#1A63F5] text-[#111111]"
+                  ? "bg-gradient-to-br from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white"
                   : "bg-white text-black hover:bg-neutral-200"
               }`}
             >

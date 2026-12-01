@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { X, Home, User, UserCheck, Package, Heart, Zap, MapPin } from "lucide-react";
+import { X, User, UserCheck, Package, Zap, MapPin } from "lucide-react";
 import { useZebQuick } from "@/context/ZebQuickContext";
 
 export function ZebQuickDrawer({
@@ -15,15 +15,14 @@ export function ZebQuickDrawer({
 
   if (!isOpen) return null;
 
-  const menuItems = [
-    { label: "ZebAlpha Home", href: "/", icon: Home, badge: "Main App" },
+  const menuItems: Array<{ label: string; href: string; icon: any; badge?: string }> = [
     { label: "Account", href: "/zeb-quick/account", icon: User },
     { label: "View Profile", href: "/zeb-quick/account#profile", icon: UserCheck },
     { label: "My Orders", href: "/zeb-quick/orders", icon: Package },
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex">
+    <div className="fixed inset-0 z-[60] flex">
       {/* Backdrop */}
       <div
         className="fixed inset-0 bg-black/50 backdrop-blur-xs"

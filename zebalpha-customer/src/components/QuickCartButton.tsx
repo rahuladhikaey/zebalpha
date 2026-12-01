@@ -57,7 +57,7 @@ export function QuickCartButton({
     : "bg-white/90 text-neutral-900 backdrop-blur-md border border-white/60 hover:bg-white hover:scale-110 hover:shadow-xl";
 
   const inCartStyle = isNativeApp
-    ? "bg-gradient-to-br from-[#38BDF8] via-[#1A63F5] to-[#1A63F5] text-[#111111] border border-[#E0F2FE] shadow-lg scale-105"
+    ? "bg-gradient-to-br from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white border border-[#1D4ED8] shadow-lg scale-105"
     : "bg-black text-white border border-neutral-700 shadow-lg scale-105";
 
   return (
@@ -65,6 +65,7 @@ export function QuickCartButton({
       type="button"
       onClick={handleClick}
       disabled={isOutOfStock}
+      data-photo-overlay={isInCart ? "true" : undefined}
       aria-label={isInCart ? `${quantity} in cart` : "Add to cart"}
       title={isInCart ? `${quantity} in cart` : "Add to cart"}
       className={`group/cart flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full transition-all duration-300 shadow-md cursor-pointer select-none ${

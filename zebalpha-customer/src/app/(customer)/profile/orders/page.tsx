@@ -514,6 +514,23 @@ export default function MyOrdersPage() {
               const hasReturn = hasActiveReturn(order);
               const deliveryInfo = resolveOrderDeliveryDisplay(order);
 
+              let parsedOrderNotes: any = null;
+              try {
+                const rawNotes = (order as any).notes;
+                if (rawNotes && typeof rawNotes === "object") {
+                  parsedOrderNotes = rawNotes;
+                } else if (typeof rawNotes === "string" && rawNotes.trim().startsWith("{")) {
+                  parsedOrderNotes = JSON.parse(rawNotes);
+                }
+              } catch {}
+
+              const isCustomOrder =
+                Boolean(parsedOrderNotes?.isCustomOrder) ||
+                String(order.payment_method || "").toUpperCase().startsWith("CUSTOM_") ||
+                items.some((it: any) => it?.is_custom_design);
+              const customPaidNow = Number(parsedOrderNotes?.paidAmount ?? (String(order.payment_method || "").toUpperCase() === "CUSTOM_ADVANCE_79" ? 79 : order.total_amount));
+              const customBalanceDue = Number(parsedOrderNotes?.balanceDue ?? Math.max(0, Number(order.total_amount || 0) - customPaidNow));
+
               return (
                 <div key={order.id} className="group relative overflow-hidden rounded-[2.5rem] bg-zinc-950 p-6 md:p-8 border border-zinc-800 shadow-2xl transition-all hover:border-zinc-700">
                   <div className="flex flex-col md:flex-row justify-between gap-6">
@@ -552,6 +569,16 @@ export default function MyOrdersPage() {
                           </span>
                         )}
 
+                        {isCustomOrder && (
+                          <span
+                            data-photo-overlay="true"
+                            style={{ color: "#FFFFFF" }}
+                            className="rounded-full bg-[#1A63F5] border border-[#1D4ED8] px-3 py-1 text-[10px] font-black uppercase tracking-wider text-white"
+                          >
+                            🎨 CUSTOM DESIGN
+                          </span>
+                        )}
+
                         {!isCancelled && !isDelivered && (
                           <span className="rounded-full bg-emerald-950/60 border border-emerald-500/40 px-3 py-1 text-[10px] font-black tracking-wide text-emerald-300">
                             🚚 {deliveryInfo.displayText}
@@ -574,7 +601,12 @@ export default function MyOrdersPage() {
                         <div className="space-y-3">
                           {items.map((item: any, idx: number) => {
                             const prodId = item.product_id || item.id;
-                            const targetUrl = prodId ? `/products/${prodId}` : "#";
+                            const isCustomItem = Boolean(item.is_custom_design || isCustomOrder);
+                            const targetUrl = isCustomItem
+                              ? `/profile/orders/${order.id}`
+                              : prodId
+                                ? `/products/${prodId}`
+                                : "#";
                             const itemImg = item.image_url ||
                                             item.image ||
                                             (Array.isArray(item.images) && item.images[0]) ||
@@ -593,7 +625,7 @@ export default function MyOrdersPage() {
                                       <img
                                         src={itemImg}
                                         alt={item.name || "Product"}
-                                        className="h-full w-full object-cover transition-transform duration-300 group-hover/thumb:scale-105"
+                                        className={`h-full w-full transition-transform duration-300 group-hover/thumb:scale-105 ${isCustomItem ? "object-contain p-1 bg-white" : "object-cover"}`}
                                         onError={(e) => {
                                           const el = e.target as HTMLElement;
                                           el.style.display = "none";
@@ -613,12 +645,22 @@ export default function MyOrdersPage() {
                                       <h4 className="font-bold text-white text-sm sm:text-base leading-tight group-hover/link:text-zinc-300 transition-colors line-clamp-2">
                                         {item.name || "Ordered Product"}
                                       </h4>
-                                      <div className="flex items-center gap-2 mt-1">
+                                      <div className="flex items-center gap-1.5 flex-wrap mt-1">
                                         <span className="text-xs font-black text-white">₹{item.price || item.subtotal || 0}</span>
                                         <span className="text-xs text-zinc-400 font-semibold">• Qty: {item.quantity || 1}</span>
                                         {item.size && (
                                           <span className="text-[10px] bg-zinc-800 border border-zinc-700 px-2 py-0.5 rounded text-zinc-300 font-bold">
                                             Size: {item.size}
+                                          </span>
+                                        )}
+                                        {item.color && (
+                                          <span className="text-[10px] bg-zinc-800 border border-zinc-700 px-2 py-0.5 rounded text-zinc-300 font-bold">
+                                            Color: {item.color}
+                                          </span>
+                                        )}
+                                        {item.placement && (
+                                          <span className="text-[10px] bg-[#EFF6FF] border border-[#93C5FD] px-2 py-0.5 rounded text-[#1D4ED8] font-bold">
+                                            {item.placement}
                                           </span>
                                         )}
                                       </div>
@@ -684,12 +726,28 @@ export default function MyOrdersPage() {
                     </div>
 
                     {/* Total & Placed Date */}
-                    <div className="flex flex-row md:flex-col justify-between items-center md:items-end border-t md:border-t-0 md:border-l border-zinc-800 pt-4 md:pt-0 md:pl-8 text-left md:text-right min-w-[150px]">
+                    <div className="flex flex-row md:flex-col justify-between items-center md:items-end border-t md:border-t-0 md:border-l border-zinc-800 pt-4 md:pt-0 md:pl-8 text-left md:text-right min-w-[165px]">
                       <div className="space-y-1">
                         <p className="text-[10px] font-black uppercase tracking-widest text-zinc-400">
-                          {String(order.payment_method || '').toUpperCase() === 'COD' ? 'Total (COD)' : 'Total Paid'}
+                          {isCustomOrder
+                            ? "Custom Order Total"
+                            : String(order.payment_method || '').toUpperCase() === 'COD'
+                              ? 'Total (COD)'
+                              : 'Total Paid'}
                         </p>
                         <p className="text-2xl font-black text-white">₹{order.total_amount}</p>
+                        {isCustomOrder && (
+                          <div className="space-y-0.5 pt-0.5">
+                            <p className="text-[10.5px] font-black text-[#15803D]">
+                              ✓ ₹{customPaidNow} Prepaid Paid
+                            </p>
+                            {customBalanceDue > 0 && (
+                              <p className="text-[10.5px] font-black text-[#1A63F5]">
+                                Balance on Delivery: ₹{customBalanceDue}
+                              </p>
+                            )}
+                          </div>
+                        )}
                       </div>
                       <div className="text-right space-y-2">
                         <div>

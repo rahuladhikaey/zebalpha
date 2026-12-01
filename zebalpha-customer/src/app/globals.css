@@ -236,26 +236,26 @@ html:is(.is-official-theme, .is-android-app) {
   --za-surface: #F0F9FF;
   --za-surface-soft: #F8FAFC;
   --za-surface-muted: #EFF6FF;
-  --za-ink: #0B1F3A;
-  --za-ink-muted: #475569;
+  --za-ink: #111827;
+  --za-ink-muted: #374151;
   --za-gold-light: #E0F2FE;
   --za-gold: #38BDF8;
   --za-gold-deep: #1A63F5;
   --za-border-gold: #BAE6FD;
   background-color: #FFFFFF;
-  color: #0B1F3A;
+  color: #111827;
 }
 
 html:is(.is-official-theme, .is-android-app) body {
   background-color: var(--dems-bg, #FFFFFF);
   background-image: none;
-  color: var(--dems-text-primary, #0B1F3A);
+  color: var(--dems-text-primary, #111827);
 }
 
 html:is(.is-official-theme, .is-android-app) .bg-page {
   background-color: var(--dems-bg, #FFFFFF);
   background-image: none;
-  color: var(--dems-text-primary, #0B1F3A);
+  color: var(--dems-text-primary, #111827);
 }
 
 /* Primary page wrappers across the whole site & app: controlled by DEMS --dems-bg */
@@ -263,7 +263,7 @@ html:is(.is-official-theme, .is-android-app) main,
 html:is(.is-official-theme, .is-android-app) .min-h-screen:not([data-keep-dark]):not([data-photo-overlay]) {
   background-color: var(--dems-bg, #FFFFFF);
   background-image: none;
-  color: var(--dems-text-primary, #0B1F3A);
+  color: var(--dems-text-primary, #111827);
 }
 
 /* Dark page containers, cards & sections converted to Pure Crisp White */
@@ -296,7 +296,7 @@ html:is(.is-official-theme, .is-android-app) :is(
   .bg-\[\#141418\]
 ):not([data-keep-dark]):not([data-keep-dark] *):not([data-photo-overlay]):not([data-photo-overlay] *):not([class*="inset-0"]):not([class*="pointer-events-none"]):not(.absolute) {
   background-color: #FFFFFF;
-  color: #0B1F3A;
+  color: #111827;
 }
 
 /* Inner panels, pills, chips & subtle glass containers -> clean airy Sky-White surface */
@@ -342,29 +342,29 @@ html:is(.is-official-theme, .is-android-app) :is(
   .bg-white\/10
 ):not([data-keep-dark]):not([data-keep-dark] *):not([data-photo-overlay]):not([data-photo-overlay] *):not([class*="inset-0"]):not([class*="pointer-events-none"]) {
   background-color: #F0F9FF;
-  color: #0B1F3A;
+  color: #111827;
 }
 
-/* Override Tailwind dark gradient surfaces -> pure crisp white (preserving [data-keep-dark], [data-photo-overlay], and absolute image scrims) */
-html:is(.is-official-theme, .is-android-app) [class*="from-black"]:not([data-keep-dark]):not([data-keep-dark] *):not([data-photo-overlay]):not([data-photo-overlay] *):not([class*="inset-0"]),
-html:is(.is-official-theme, .is-android-app) [class*="from-zinc-9"]:not([data-keep-dark]):not([data-keep-dark] *):not([data-photo-overlay]):not([data-photo-overlay] *):not([class*="inset-0"]),
-html:is(.is-official-theme, .is-android-app) [class*="from-neutral-9"]:not([data-keep-dark]):not([data-keep-dark] *):not([data-photo-overlay]):not([data-photo-overlay] *):not([class*="inset-0"]),
-html:is(.is-official-theme, .is-android-app) [class*="from-[#0"]:not([data-keep-dark]):not([data-keep-dark] *):not([data-photo-overlay]):not([data-photo-overlay] *):not([class*="inset-0"]),
-html:is(.is-official-theme, .is-android-app) [class*="from-[#1"]:not([data-keep-dark]):not([data-keep-dark] *):not([data-photo-overlay]):not([data-photo-overlay] *):not([class*="inset-0"]) {
+/* Override Tailwind dark gradient surfaces -> pure crisp white (preserving [data-keep-dark], [data-photo-overlay], Royal/Sky/Green gradients, bg-clip-text & absolute image scrims) */
+html:is(.is-official-theme, .is-android-app) [class*="from-black"]:not([data-keep-dark]):not([data-keep-dark] *):not([data-photo-overlay]):not([data-photo-overlay] *):not([class*="inset-0"]):not(.bg-clip-text),
+html:is(.is-official-theme, .is-android-app) [class*="from-zinc-9"]:not([data-keep-dark]):not([data-keep-dark] *):not([data-photo-overlay]):not([data-photo-overlay] *):not([class*="inset-0"]):not(.bg-clip-text),
+html:is(.is-official-theme, .is-android-app) [class*="from-neutral-9"]:not([data-keep-dark]):not([data-keep-dark] *):not([data-photo-overlay]):not([data-photo-overlay] *):not([class*="inset-0"]):not(.bg-clip-text),
+html:is(.is-official-theme, .is-android-app) [class*="from-[#0"]:not([data-keep-dark]):not([data-keep-dark] *):not([data-photo-overlay]):not([data-photo-overlay] *):not([class*="inset-0"]):not(.bg-clip-text):not([class~="from-[#0EA5E9]"]):not([class~="from-[#0284C7]"]):not([class~="from-[#0C831F]"]):not([class~="from-[#0369A1]"]),
+html:is(.is-official-theme, .is-android-app) [class*="from-[#1"]:not([data-keep-dark]):not([data-keep-dark] *):not([data-photo-overlay]):not([data-photo-overlay] *):not([class*="inset-0"]):not(.bg-clip-text):not([class~="from-[#1A63F5]"]):not([class~="from-[#1D4ED8]"]):not([class~="from-[#10B981]"]):not([class~="from-[#16A34A]"]):not([class~="from-[#15803D]"]) {
   background-color: #FFFFFF;
   background-image: none;
-  color: #0B1F3A;
+  color: #111827;
 }
 
 html:is(.is-official-theme, .is-android-app) :is(input, textarea, select):not([data-keep-dark]):not([data-keep-dark] *) {
-  color: #0B1F3A;
+  color: #111827;
 }
 
 html:is(.is-official-theme, .is-android-app) :is(input, textarea, select):is(.bg-black, [class*="bg-zinc-9"], [class*="bg-neutral-9"], [class*="bg-zinc-8"], [class*="bg-neutral-8"]) {
   background-color: #FFFFFF;
   background-image: none;
   border-color: #BAE6FD;
-  color: #0B1F3A;
+  color: #111827;
 }
 
 html:is(.is-official-theme, .is-android-app) input::placeholder,
@@ -376,14 +376,14 @@ html:is(.is-official-theme, .is-android-app) textarea::placeholder {
 html:is(.is-official-theme, .is-android-app) .royal-card {
   background: var(--dems-card-bg, #FFFFFF);
   border-color: var(--dems-border, #DCEBFF);
-  color: var(--dems-text-primary, #0B1F3A);
+  color: var(--dems-text-primary, #111827);
   box-shadow: 0 10px 28px -12px rgba(26, 99, 245, 0.12);
 }
 
 html:is(.is-official-theme, .is-android-app) .royal-glass {
   background: var(--dems-surface, rgba(240, 249, 255, 0.94));
   border-color: var(--dems-border, #BAE6FD);
-  color: var(--dems-text-primary, #0B1F3A);
+  color: var(--dems-text-primary, #111827);
 }
 
 html:is(.is-official-theme, .is-android-app) :is(
@@ -474,14 +474,14 @@ html:is(.is-official-theme, .is-android-app) :is(
   border-color: #86EFAC;
 }
 
-/* Crisp Deep-Navy primary ink on White/Sky pages — protects photo overlays, dark badges & bright colored pills */
-html:is(.is-official-theme, .is-android-app) :is(.text-white, .text-zinc-50, .text-zinc-100, .text-zinc-200, .text-neutral-50, .text-neutral-100, .text-neutral-200, .text-slate-100, .text-slate-200, .text-gray-100, .text-gray-200):not([data-keep-dark]):not([data-keep-dark] *):not([data-photo-overlay]):not([data-photo-overlay] *):not([class*="bg-rose-6"]):not([class*="bg-rose-5"]):not([class*="bg-red-6"]):not([class*="bg-red-5"]):not([class*="bg-emerald-6"]):not([class*="bg-green-6"]):not([class*="bg-blue-6"]):not([class*="bg-indigo-6"]):not([class*="bg-[#1A63F5]"]):not([class*="bg-[#1D4ED8]"]):not([class*="bg-[#2563EB]"]):not([class*="bg-[#0C831F]"]):not([class*="from-[#2563EB]"]):not([class*="from-[#1A63F5]"]):not([class*="from-[#1D4ED8]"]):not([class*="from-[#0EA5E9]"]):not([class*="bg-[#1A63F5]"] *):not([class*="bg-[#1D4ED8]"] *):not([class*="bg-[#2563EB]"] *):not([class*="from-[#2563EB]"] *):not([class*="from-[#1A63F5]"] *):not([class*="from-[#1D4ED8]"] *):not([class*="bg-[#0C831F]"] *) {
-  color: #0B1F3A;
+/* Crisp Pure-Black primary ink on White/Sky pages — uses exact whole-token [class~="..."] matches so selection:bg-[#1A63F5] or bg-[#1A63F5]/10 NEVER disable dark text! */
+html:is(.is-official-theme, .is-android-app) :is(.text-white, .text-zinc-50, .text-zinc-100, .text-zinc-200, .text-neutral-50, .text-neutral-100, .text-neutral-200, .text-slate-100, .text-slate-200, .text-gray-100, .text-gray-200):not([data-keep-dark]):not([data-keep-dark] *):not([data-photo-overlay]):not([data-photo-overlay] *):not([class~="bg-rose-600"]):not([class~="bg-rose-500"]):not([class~="bg-red-600"]):not([class~="bg-red-500"]):not([class~="bg-emerald-600"]):not([class~="bg-green-600"]):not([class~="bg-blue-600"]):not([class~="bg-indigo-600"]):not([class~="bg-rose-600"] *):not([class~="bg-rose-500"] *):not([class~="bg-red-600"] *):not([class~="bg-red-500"] *):not([class~="bg-emerald-600"] *):not([class~="bg-green-600"] *):not([class~="bg-blue-600"] *):not([class~="bg-indigo-600"] *):not([class~="bg-[#1A63F5]"]):not([class~="bg-[#1D4ED8]"]):not([class~="bg-[#2563EB]"]):not([class~="bg-[#0C831F]"]):not([class~="from-[#2563EB]"]):not([class~="from-[#1A63F5]"]):not([class~="from-[#1D4ED8]"]):not([class~="from-[#0EA5E9]"]):not([class~="bg-[#1A63F5]"] *):not([class~="bg-[#1D4ED8]"] *):not([class~="bg-[#2563EB]"] *):not([class~="from-[#2563EB]"] *):not([class~="from-[#1A63F5]"] *):not([class~="from-[#1D4ED8]"] *):not([class~="from-[#0EA5E9]"] *):not([class~="bg-[#0C831F]"] *) {
+  color: #111827;
 }
 
-/* Clear Cool-Slate secondary ink on White/Sky pages */
+/* Clear Dark-Charcoal secondary ink on White/Sky pages */
 html:is(.is-official-theme, .is-android-app) :is(.text-zinc-300, .text-zinc-400, .text-zinc-500, .text-zinc-600, .text-neutral-300, .text-neutral-400, .text-neutral-500, .text-neutral-600, .text-slate-300, .text-slate-400, .text-gray-300, .text-gray-400):not([data-keep-dark]):not([data-keep-dark] *):not([data-photo-overlay]):not([data-photo-overlay] *) {
-  color: #475569;
+  color: #374151;
 }
 
 /* Accent inks adapted from dark-mode pastel tints to crisp Royal Blue & Fresh Green contrast on White/Sky */

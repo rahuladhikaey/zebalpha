@@ -378,11 +378,7 @@ export function GarmentMockupPreview({
         data-keep-dark={!isNativeApp ? "true" : undefined}
         className={`relative w-full aspect-[4/4.4] sm:aspect-square rounded-3xl overflow-hidden select-none touch-pan-y ${
           dragMode === "move" ? "cursor-move" : "cursor-grab active:cursor-grabbing"
-        } ${
-          isNativeApp
-            ? "bg-[radial-gradient(circle_at_50%_42%,#FFFFFF_0%,#F8F2E2_62%,#ECE0C4_100%)] border border-[#93C5FD] shadow-[0_14px_38px_rgba(26,99,245,0.14)]"
-            : "bg-[radial-gradient(circle_at_50%_40%,#2B303D_0%,#151720_58%,#0A0B0F_100%)] border border-zinc-700/80 shadow-[0_20px_60px_rgba(0,0,0,0.75)]"
-        }`}
+        } bg-[radial-gradient(circle_at_50%_40%,#FFFFFF_0%,#EFF6FF_64%,#DBEAFE_100%)] border-2 border-[#93C5FD] shadow-[0_14px_38px_rgba(26,99,245,0.14)]`}
       >
         {/* Subtle Colored Ambient Studio Halo behind garment */}
         <div
@@ -390,7 +386,7 @@ export function GarmentMockupPreview({
           className="absolute inset-0 pointer-events-none transition-colors duration-500 blur-3xl"
           style={{
             backgroundColor: selectedColor.hex,
-            opacity: isNativeApp ? (selectedColor.isDark ? 0.08 : 0.14) : 0.16,
+            opacity: selectedColor.isDark ? 0.08 : 0.14,
           }}
         />
 
@@ -412,30 +408,28 @@ export function GarmentMockupPreview({
                     key={base.id}
                     type="button"
                     onClick={() => onSelectApparelBase(base)}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border backdrop-blur-md transition-all cursor-pointer shrink-0 shadow-sm active:scale-95 ${
+                    data-photo-overlay={active ? "true" : undefined}
+                    style={active ? { color: "#FFFFFF" } : undefined}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border-2 backdrop-blur-md transition-all cursor-pointer shrink-0 shadow-sm active:scale-95 ${
                       active
-                        ? "bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white border-[#1A63F5] font-black"
-                        : isNativeApp
-                        ? "bg-white/92 border-[#93C5FD]/85 text-[#475569] hover:border-[#1A63F5] font-bold"
-                        : "bg-black/75 border-white/15 text-zinc-200 hover:border-amber-400/50 font-bold"
+                        ? "bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white border-[#1D4ED8] font-black shadow-[0_4px_14px_rgba(26,99,245,0.32)]"
+                        : "bg-white/95 border-[#93C5FD] text-[#0B1F3A] hover:border-[#1A63F5] hover:bg-[#EFF6FF] font-extrabold"
                     }`}
                   >
                     {isTote ? (
-                      <ShoppingBag className="w-3 h-3 shrink-0" />
+                      <ShoppingBag className={`w-3.5 h-3.5 shrink-0 ${active ? "text-white" : "text-[#1A63F5]"}`} />
                     ) : (
-                      <Shirt className="w-3 h-3 shrink-0" />
+                      <Shirt className={`w-3.5 h-3.5 shrink-0 ${active ? "text-white" : "text-[#1A63F5]"}`} />
                     )}
-                    <span className="text-[10px] leading-none whitespace-nowrap">
+                    <span className="text-[10.5px] leading-none whitespace-nowrap">
                       {getShortGarmentLabel(base)}
                     </span>
                     {base.gsm && (
                       <span
                         className={`text-[8.5px] font-mono px-1.5 py-0.5 rounded-full leading-none whitespace-nowrap ${
                           active
-                            ? "bg-black/15 text-[#14120F] font-black"
-                            : isNativeApp
-                            ? "bg-[#EFF8FF] text-[#1D4ED8] font-bold"
-                            : "bg-white/10 text-amber-300 font-bold"
+                            ? "bg-white/20 text-white font-black"
+                            : "bg-[#DBEAFE] text-[#1D4ED8] font-extrabold"
                         }`}
                       >
                         {base.gsm}
@@ -446,13 +440,7 @@ export function GarmentMockupPreview({
               })}
             </div>
           ) : (
-            <div
-              className={`inline-flex items-center gap-1.5 min-w-0 max-w-[66%] px-2.5 py-1 rounded-full backdrop-blur-md border shadow-sm ${
-                isNativeApp
-                  ? "bg-white/95 border-[#93C5FD]/90 text-[#14120F]"
-                  : "bg-black/75 border-white/15 text-white"
-              }`}
-            >
+            <div className="inline-flex items-center gap-1.5 min-w-0 max-w-[66%] px-3 py-1 rounded-full backdrop-blur-md border-2 bg-white/95 border-[#93C5FD] text-[#0B1F3A] shadow-sm">
               <span
                 className="h-2.5 w-2.5 rounded-full shrink-0 border border-black/25"
                 style={{ backgroundColor: selectedColor.hex }}
@@ -561,7 +549,7 @@ export function GarmentMockupPreview({
                     }}
                   />
                   {dragMode === "move" && (
-                    <div className="absolute -inset-1 border border-dashed border-amber-400 rounded-lg bg-amber-400/5" />
+                    <div className="absolute -inset-1 border-2 border-dashed border-[#1A63F5] rounded-lg bg-[#1A63F5]/10" />
                   )}
                 </div>
               )}
@@ -616,28 +604,22 @@ export function GarmentMockupPreview({
           </div>
         )}
 
-        {/* Bottom Floating Control Bar */}
+        {/* Bottom Floating Control Bar (Bold Royal Blue & White Highlighted Buttons) */}
         <div
           className="absolute bottom-3 inset-x-3 z-30 flex items-center justify-between gap-2"
           onPointerDown={(e) => e.stopPropagation()}
         >
           {/* Front / Back 3D Flip Toggle */}
-          <div
-            className={`inline-flex items-center gap-1 p-1 rounded-full border backdrop-blur-md shadow-sm ${
-              isNativeApp
-                ? "bg-white/95 border-[#93C5FD]"
-                : "bg-black/80 border-white/15"
-            }`}
-          >
+          <div className="inline-flex items-center gap-1 p-1 rounded-full border-2 border-[#93C5FD] bg-white/95 backdrop-blur-md shadow-[0_4px_14px_rgba(26,99,245,0.14)]">
             <button
               type="button"
               onClick={() => triggerFlipTo("front")}
-              className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider transition cursor-pointer ${
+              data-photo-overlay={viewSide === "front" ? "true" : undefined}
+              style={viewSide === "front" ? { color: "#FFFFFF" } : undefined}
+              className={`px-3 py-1 rounded-full text-[10.5px] font-black uppercase tracking-wider transition cursor-pointer ${
                 viewSide === "front"
-                  ? "bg-gradient-to-r from-[#DBEAFE] via-[#38BDF8] to-[#1D4ED8] text-[#14120F] shadow-sm"
-                  : isNativeApp
-                  ? "text-[#0B1F3A] hover:text-[#14120F]"
-                  : "text-zinc-300 hover:text-white"
+                  ? "bg-gradient-to-r from-[#2563EB] to-[#1A63F5] text-white shadow-sm"
+                  : "text-[#1E3A8A] hover:bg-[#EFF6FF]"
               }`}
             >
               Front
@@ -645,12 +627,12 @@ export function GarmentMockupPreview({
             <button
               type="button"
               onClick={() => triggerFlipTo("back")}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider transition cursor-pointer ${
+              data-photo-overlay={viewSide === "back" ? "true" : undefined}
+              style={viewSide === "back" ? { color: "#FFFFFF" } : undefined}
+              className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-[10.5px] font-black uppercase tracking-wider transition cursor-pointer ${
                 viewSide === "back"
-                  ? "bg-gradient-to-r from-[#DBEAFE] via-[#38BDF8] to-[#1D4ED8] text-[#14120F] shadow-sm"
-                  : isNativeApp
-                  ? "text-[#0B1F3A] hover:text-[#14120F]"
-                  : "text-zinc-300 hover:text-white"
+                  ? "bg-gradient-to-r from-[#2563EB] to-[#1A63F5] text-white shadow-sm"
+                  : "text-[#1E3A8A] hover:bg-[#EFF6FF]"
               }`}
             >
               <FlipHorizontal2 className="w-3 h-3" />
@@ -664,15 +646,15 @@ export function GarmentMockupPreview({
               <button
                 type="button"
                 onClick={() => setDragMode((m) => (m === "move" ? "tilt" : "move"))}
-                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[10px] font-black uppercase tracking-wider border backdrop-blur-md transition cursor-pointer shadow-sm ${
+                data-photo-overlay={dragMode === "move" ? "true" : undefined}
+                style={dragMode === "move" ? { color: "#FFFFFF" } : undefined}
+                className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[10.5px] font-black uppercase tracking-wider border-2 backdrop-blur-md transition cursor-pointer shadow-[0_4px_12px_rgba(26,99,245,0.15)] active:scale-95 ${
                   dragMode === "move"
-                    ? "bg-[#14120F] text-[#DBEAFE] border-[#1D4ED8]"
-                    : isNativeApp
-                    ? "bg-white/95 text-[#14120F] border-[#93C5FD]"
-                    : "bg-black/80 text-zinc-200 border-white/15 hover:border-amber-400/50"
+                    ? "bg-gradient-to-r from-[#2563EB] to-[#1A63F5] text-white border-[#1D4ED8] ring-2 ring-[#93C5FD]"
+                    : "bg-white/95 text-[#1D4ED8] border-[#1A63F5] hover:bg-[#EFF6FF]"
                 }`}
               >
-                <Move className="w-3 h-3" />
+                <Move className="w-3.5 h-3.5" />
                 <span>{dragMode === "move" ? "Moving" : "Move"}</span>
               </button>
             )}
@@ -681,16 +663,16 @@ export function GarmentMockupPreview({
               <button
                 type="button"
                 onClick={() => setShowFineTune((v) => !v)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-wider border backdrop-blur-md transition cursor-pointer shadow-sm ${
+                data-photo-overlay={showFineTune ? "true" : undefined}
+                style={showFineTune ? { color: "#FFFFFF" } : undefined}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10.5px] font-black uppercase tracking-wider border-2 backdrop-blur-md transition cursor-pointer shadow-[0_4px_12px_rgba(26,99,245,0.15)] active:scale-95 ${
                   showFineTune
-                    ? "bg-gradient-to-r from-[#DBEAFE] via-[#38BDF8] to-[#1D4ED8] text-[#14120F] border-[#1A63F5]"
-                    : isNativeApp
-                    ? "bg-white/95 text-[#1D4ED8] border-[#1A63F5]"
-                    : "bg-black/80 text-amber-300 border-amber-400/40 hover:border-amber-300"
+                    ? "bg-gradient-to-r from-[#2563EB] to-[#1A63F5] text-white border-[#1D4ED8] ring-2 ring-[#93C5FD]"
+                    : "bg-[#EFF6FF] text-[#1D4ED8] border-[#1A63F5] hover:bg-[#DBEAFE]"
                 }`}
               >
-                <SlidersHorizontal className="w-3 h-3" />
-                <span>Adjust Print</span>
+                <SlidersHorizontal className="w-3.5 h-3.5" />
+                <span>Adjust</span>
               </button>
             )}
           </div>
@@ -700,11 +682,11 @@ export function GarmentMockupPreview({
         {isSubmitting && (
           <div
             data-keep-dark="true"
-            className="absolute inset-0 z-40 bg-black/80 backdrop-blur-sm flex flex-col items-center justify-center gap-3 animate-in fade-in"
+            className="absolute inset-0 z-40 bg-[#0B1F3A]/80 backdrop-blur-sm flex flex-col items-center justify-center gap-3 animate-in fade-in"
           >
-            <div className="h-8 w-8 rounded-full border-2 border-amber-400 border-t-transparent animate-spin" />
-            <span className="text-xs font-black uppercase tracking-widest text-amber-300">
-              Submitting Your Custom Order...
+            <div className="h-8 w-8 rounded-full border-2 border-[#38BDF8] border-t-transparent animate-spin" />
+            <span className="text-xs font-black uppercase tracking-widest text-white">
+              Confirming Your Custom Order...
             </span>
           </div>
         )}
@@ -712,38 +694,18 @@ export function GarmentMockupPreview({
 
       {/* Design Background Mode Switcher: With Background vs Remove Background (Transparent Cutout) */}
       {onRemoveBackgroundChange && (
-        <div
-          className={`flex items-center justify-between gap-2 p-2 rounded-2xl border ${
-            isNativeApp
-              ? "bg-white border-[#93C5FD] shadow-sm"
-              : "bg-zinc-900/90 border-zinc-800"
-          }`}
-        >
-          <div className="flex items-center gap-1.5 pl-1 min-w-0">
-            <Scissors
-              className={`w-3.5 h-3.5 shrink-0 ${
-                removeBackground
-                  ? isNativeApp
-                    ? "text-[#0F766E]"
-                    : "text-emerald-400"
-                  : isNativeApp
-                  ? "text-[#1A63F5]"
-                  : "text-amber-400"
-              }`}
-            />
+        <div className="flex items-center justify-between gap-2 p-2.5 rounded-2xl border-2 border-[#BFDBFE] bg-white shadow-[0_4px_16px_rgba(26,99,245,0.06)]">
+          <div className="flex items-center gap-2 pl-1 min-w-0">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#EFF6FF] border border-[#BFDBFE]">
+              <Scissors
+                className={`w-4 h-4 ${removeBackground ? "text-[#15803D]" : "text-[#1A63F5]"}`}
+              />
+            </span>
             <div className="min-w-0">
-              <span
-                className={`text-[10px] sm:text-[11px] font-black uppercase tracking-wider block leading-none truncate ${
-                  isNativeApp ? "text-[#14120F]" : "text-white"
-                }`}
-              >
+              <span className="text-[10.5px] sm:text-[11px] font-black uppercase tracking-wider block leading-none truncate text-[#0B1F3A]">
                 Design Background
               </span>
-              <span
-                className={`text-[9px] font-medium block mt-0.5 truncate ${
-                  isNativeApp ? "text-[#475569]" : "text-zinc-400"
-                }`}
-              >
+              <span className="text-[9.5px] font-semibold block mt-0.5 truncate text-slate-500">
                 {bgRemovalError
                   ? bgRemovalError
                   : removeBackground
@@ -753,22 +715,16 @@ export function GarmentMockupPreview({
             </div>
           </div>
 
-          <div
-            className={`inline-flex items-center gap-1 p-1 rounded-full border shrink-0 ${
-              isNativeApp
-                ? "bg-[#F0F9FF] border-[#93C5FD]"
-                : "bg-black/80 border-zinc-800"
-            }`}
-          >
+          <div className="inline-flex items-center gap-1 p-1 rounded-full border-2 border-[#93C5FD] bg-[#EFF6FF] shrink-0">
             <button
               type="button"
               onClick={() => onRemoveBackgroundChange(false)}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider transition cursor-pointer whitespace-nowrap ${
+              data-photo-overlay={!removeBackground ? "true" : undefined}
+              style={!removeBackground ? { color: "#FFFFFF" } : undefined}
+              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[10px] font-black uppercase tracking-wider transition cursor-pointer whitespace-nowrap ${
                 !removeBackground
-                  ? "bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white shadow-sm"
-                  : isNativeApp
-                  ? "text-[#475569] hover:text-[#14120F]"
-                  : "text-zinc-400 hover:text-white"
+                  ? "bg-gradient-to-r from-[#2563EB] to-[#1A63F5] text-white shadow-sm"
+                  : "text-[#1E3A8A] hover:bg-white"
               }`}
             >
               <ImageIcon className="w-3 h-3 shrink-0" />
@@ -778,12 +734,12 @@ export function GarmentMockupPreview({
               type="button"
               disabled={!designImageSrc || isRemovingBg}
               onClick={() => onRemoveBackgroundChange(true)}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider transition cursor-pointer whitespace-nowrap disabled:opacity-50 ${
+              data-photo-overlay={removeBackground ? "true" : undefined}
+              style={removeBackground ? { color: "#FFFFFF" } : undefined}
+              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[10px] font-black uppercase tracking-wider transition cursor-pointer whitespace-nowrap disabled:opacity-50 ${
                 removeBackground
-                  ? "bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white shadow-sm"
-                  : isNativeApp
-                  ? "text-[#475569] hover:text-[#14120F]"
-                  : "text-zinc-400 hover:text-white"
+                  ? "bg-gradient-to-r from-[#2563EB] to-[#1A63F5] text-white shadow-sm"
+                  : "text-[#1E3A8A] hover:bg-white"
               }`}
             >
               <Scissors className="w-3 h-3 shrink-0" />
@@ -794,49 +750,29 @@ export function GarmentMockupPreview({
       )}
 
       {/* Live Size-Wise Spec & Print Area Readout */}
-      <div
-        className={`flex items-center justify-between gap-2 px-2 py-1.5 rounded-xl text-[10px] sm:text-[11px] font-semibold border ${
-          isNativeApp
-            ? "bg-[#F0F9FF] border-[#BAE6FD]/80 text-[#0B1F3A]"
-            : "bg-zinc-900/70 border-zinc-800 text-zinc-300"
-        }`}
-      >
+      <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-[10.5px] sm:text-[11px] font-bold border border-[#BFDBFE] bg-[#F0F9FF] text-[#0B1F3A]">
         <span className="inline-flex items-center gap-1.5 truncate">
-          <Ruler className={`w-3.5 h-3.5 shrink-0 ${isNativeApp ? "text-[#1A63F5]" : "text-amber-400"}`} />
+          <Ruler className="w-3.5 h-3.5 shrink-0 text-[#1A63F5]" />
           <span className="truncate">{sizeSpec.label}</span>
         </span>
         <span className="shrink-0 whitespace-nowrap">
           Print:{" "}
-          <strong className={isNativeApp ? "text-[#1D4ED8]" : "text-amber-300"}>
-            {zoneBox.inchLabel}
-          </strong>
+          <strong className="text-[#1D4ED8]">{zoneBox.inchLabel}</strong>
         </span>
       </div>
 
       {/* Collapsible Live Artwork Size & Position Sliders */}
       {showFineTune && onPrintTransformChange && (
-        <div
-          className={`p-3.5 rounded-2xl border space-y-3 animate-in fade-in ${
-            isNativeApp
-              ? "bg-white border-[#93C5FD] shadow-sm"
-              : "bg-zinc-900/90 border-zinc-800"
-          }`}
-        >
+        <div className="p-3.5 rounded-2xl border-2 border-[#93C5FD] bg-white shadow-[0_6px_20px_rgba(26,99,245,0.10)] space-y-3 animate-in fade-in">
           <div className="flex items-center justify-between">
-            <span
-              className={`inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider ${
-                isNativeApp ? "text-[#1D4ED8]" : "text-amber-300"
-              }`}
-            >
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-[#1D4ED8]">
               <Maximize2 className="w-3.5 h-3.5" />
               <span>Live Artwork Size &amp; Position</span>
             </span>
             <button
               type="button"
               onClick={() => onPrintTransformChange(DEFAULT_TRANSFORM)}
-              className={`inline-flex items-center gap-1 text-[10px] font-bold cursor-pointer ${
-                isNativeApp ? "text-[#0B1F3A] hover:text-[#14120F]" : "text-zinc-400 hover:text-white"
-              }`}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EFF6FF] border border-[#93C5FD] text-[10px] font-extrabold text-[#1D4ED8] hover:bg-[#DBEAFE] cursor-pointer"
             >
               <RotateCcw className="w-3 h-3" />
               <span>Reset</span>
@@ -845,13 +781,9 @@ export function GarmentMockupPreview({
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <div
-                className={`flex justify-between text-[10px] font-bold mb-1 ${
-                  isNativeApp ? "text-[#0B1F3A]" : "text-zinc-400"
-                }`}
-              >
+              <div className="flex justify-between text-[10px] font-bold mb-1 text-[#0B1F3A]">
                 <span>Print Size</span>
-                <span className={`font-mono font-black ${isNativeApp ? "text-[#1D4ED8]" : "text-amber-300"}`}>
+                <span className="font-mono font-black text-[#1A63F5]">
                   {Math.round((printTransform.scale || 1) * 100)}%
                 </span>
               </div>
@@ -862,18 +794,14 @@ export function GarmentMockupPreview({
                 step={0.05}
                 value={printTransform.scale}
                 onChange={(e) => updateTransform({ scale: Number(e.target.value) })}
-                className="w-full accent-amber-500 cursor-pointer"
+                className="w-full accent-[#1A63F5] cursor-pointer"
               />
             </div>
 
             <div>
-              <div
-                className={`flex justify-between text-[10px] font-bold mb-1 ${
-                  isNativeApp ? "text-[#0B1F3A]" : "text-zinc-400"
-                }`}
-              >
+              <div className="flex justify-between text-[10px] font-bold mb-1 text-[#0B1F3A]">
                 <span>Left / Right</span>
-                <span className={`font-mono font-black ${isNativeApp ? "text-[#1D4ED8]" : "text-amber-300"}`}>
+                <span className="font-mono font-black text-[#1A63F5]">
                   {Math.round((printTransform.offsetX || 0) * 100)}
                 </span>
               </div>
@@ -884,18 +812,14 @@ export function GarmentMockupPreview({
                 step={0.02}
                 value={printTransform.offsetX}
                 onChange={(e) => updateTransform({ offsetX: Number(e.target.value) })}
-                className="w-full accent-amber-500 cursor-pointer"
+                className="w-full accent-[#1A63F5] cursor-pointer"
               />
             </div>
 
             <div>
-              <div
-                className={`flex justify-between text-[10px] font-bold mb-1 ${
-                  isNativeApp ? "text-[#0B1F3A]" : "text-zinc-400"
-                }`}
-              >
+              <div className="flex justify-between text-[10px] font-bold mb-1 text-[#0B1F3A]">
                 <span>Up / Down</span>
-                <span className={`font-mono font-black ${isNativeApp ? "text-[#1D4ED8]" : "text-amber-300"}`}>
+                <span className="font-mono font-black text-[#1A63F5]">
                   {Math.round((printTransform.offsetY || 0) * 100)}
                 </span>
               </div>
@@ -906,24 +830,16 @@ export function GarmentMockupPreview({
                 step={0.02}
                 value={printTransform.offsetY}
                 onChange={(e) => updateTransform({ offsetY: Number(e.target.value) })}
-                className="w-full accent-amber-500 cursor-pointer"
+                className="w-full accent-[#1A63F5] cursor-pointer"
               />
             </div>
           </div>
 
           {removeBackground && (
-            <div
-              className={`pt-2.5 border-t ${
-                isNativeApp ? "border-[#E0F2FE]" : "border-zinc-800"
-              }`}
-            >
-              <div
-                className={`flex justify-between text-[10px] font-bold mb-1 ${
-                  isNativeApp ? "text-[#0B1F3A]" : "text-zinc-400"
-                }`}
-              >
+            <div className="pt-2.5 border-t border-[#E0F2FE]">
+              <div className="flex justify-between text-[10px] font-bold mb-1 text-[#0B1F3A]">
                 <span>BG Cutout Edge Cleanliness</span>
-                <span className={`font-mono font-black ${isNativeApp ? "text-[#0F766E]" : "text-emerald-400"}`}>
+                <span className="font-mono font-black text-[#15803D]">
                   {bgTolerance}
                 </span>
               </div>
@@ -934,7 +850,7 @@ export function GarmentMockupPreview({
                 step={4}
                 value={bgTolerance}
                 onChange={(e) => setBgTolerance(Number(e.target.value))}
-                className="w-full accent-amber-500 cursor-pointer"
+                className="w-full accent-[#1A63F5] cursor-pointer"
               />
             </div>
           )}

@@ -157,19 +157,12 @@ export function CuratedCollectionsSection({
                             }
                           : undefined
                       }
-                      className="group relative flex flex-col items-center rounded-2xl bg-[#FFFFFF] border border-[#BAE6FD]/85 transition-all duration-300 active:scale-95 text-center overflow-hidden cursor-pointer p-1.5 w-[108px] sm:w-[126px] lg:w-auto shrink-0 lg:shrink shadow-[0_6px_16px_rgba(26,99,245,0.09)] hover:border-[#1A63F5]"
+                      className="group relative flex flex-col items-center rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] transition-all duration-300 active:scale-95 text-center overflow-hidden cursor-pointer p-1.5 w-[108px] sm:w-[126px] lg:w-auto shrink-0 lg:shrink shadow-[0_6px_16px_rgba(15,23,42,0.06)] hover:border-[#93C5FD]"
                     >
-                      <div
-                        style={
-                          isFestivalOverride
-                            ? { background: `linear-gradient(180deg, ${t.surfaceColor}, ${t.cardBackground})` }
-                            : undefined
-                        }
-                        className="relative w-full aspect-square rounded-xl bg-gradient-to-b from-[#EFF8FF] to-[#BAE6FD] overflow-hidden flex items-center justify-center"
-                      >
+                      <div className="relative w-full aspect-square rounded-xl bg-[#FFFFFF] overflow-hidden flex items-center justify-center">
                         {failedImages[keyId] ? (
-                          <div className="w-full h-full flex flex-col items-center justify-center p-1">
-                            <span className="text-[9px] font-bold uppercase tracking-wider text-[#0B1F3A] text-center truncate max-w-full">
+                          <div className="w-full h-full flex flex-col items-center justify-center p-1 bg-[#F8FAFC]">
+                            <span className="text-[9px] font-bold uppercase tracking-wider text-[#111827] text-center truncate max-w-full">
                               {item.title}
                             </span>
                           </div>
@@ -185,16 +178,10 @@ export function CuratedCollectionsSection({
                             }}
                           />
                         )}
-                        {/* Dark translucent frosted pill overlay inside image bottom */}
-                        <div
-                          data-photo-overlay="true"
-                          className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1D4ED8]/90 via-[#1D4ED8]/75 to-transparent px-1.5 py-1.5"
-                        >
-                          <span className="block text-[10.5px] font-bold tracking-tight text-white truncate drop-shadow-sm">
-                            {item.title}
-                          </span>
-                        </div>
                       </div>
+                      <span className="mt-1.5 mb-0.5 block w-full px-1 text-[11px] font-bold tracking-tight text-[#111827] truncate">
+                        {item.title}
+                      </span>
                     </Link>
                   );
                 }

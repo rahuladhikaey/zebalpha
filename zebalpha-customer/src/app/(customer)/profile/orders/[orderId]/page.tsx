@@ -35,7 +35,8 @@ import {
 
 interface OrderItem {
   id?: string;
-  product_id?: string;
+  product_id?: string | null;
+  is_custom_design?: boolean;
   name?: string;
   title?: string;
   price?: number;
@@ -48,6 +49,14 @@ interface OrderItem {
   image?: string;
   images?: string[];
   package_name?: string;
+  size?: string;
+  selected_size?: string;
+  color?: string;
+  selected_color?: string;
+  placement?: string;
+  garment_gsm?: string;
+  design_source?: string;
+  design_title?: string;
   variant?: any;
   subtotal?: number;
 }
@@ -537,8 +546,25 @@ export default function OrderDetailPage() {
 
   // Semantic Payment Status Tag Renderer
   const renderPaymentStatusTag = (pm?: string, ps?: string) => {
-    const isCod = String(pm || "").toUpperCase() === "COD";
+    const method = String(pm || "").toUpperCase();
+    const isCod = method === "COD";
     const status = String(ps || "").toUpperCase();
+
+    if (method === "CUSTOM_ADVANCE_79" || status === "ADVANCE_79_PAID") {
+      return (
+        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-[#EFF6FF] border border-[#93C5FD] text-[#1D4ED8] text-[11px] font-bold">
+          ⚡ ₹79 Prepaid Paid · Balance on Delivery
+        </span>
+      );
+    }
+
+    if (method === "CUSTOM_PREPAID_ONLINE" && (status === "COMPLETE" || status === "PAID")) {
+      return (
+        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 text-[11px] font-bold">
+          ⚡ Full Prepaid Paid (Custom Studio)
+        </span>
+      );
+    }
 
     if (isCod) {
       return (
@@ -977,34 +1003,77 @@ interface TimelineStep {
                     {group.items.map((item: OrderItem, iIdx: number) => {
                       const pName = item.name || item.title || "Essential Garment Item";
                       const pPrice = Number(item.price) || 0;
-                      const pMrp = Number(item.mrp) || Math.round(pPrice * 1.4);
+                      const isCustomItem = Boolean(
+                        item.is_custom_design ||
+                        String(item.id || "").startsWith("custom-") ||
+                        parsedNotes?.isCustomOrder ||
+                        String(order.payment_method || "").toUpperCase().startsWith("CUSTOM_")
+                      );
+                      const pMrp = isCustomItem ? pPrice : Number(item.mrp) || Math.round(pPrice * 1.4);
                       const qty = Number(item.quantity || item.units) || 1;
                       const discountPct = pMrp > pPrice ? Math.round(((pMrp - pPrice) / pMrp) * 100) : 0;
                       const pImage = item.image_url || item.image || (item.images && item.images[0]) || "/placeholder.jpg";
-                      const pId = item.product_id || item.id;
+                      const pId = !isCustomItem ? (item.product_id || item.id) : null;
                       const orderStatusLower = String(order.order_status || "").toLowerCase();
                       const canRateItem =
-                        Boolean(pId) && (orderStatusLower === "delivered" || orderStatusLower === "completed");
+                        !isCustomItem &&
+                        Boolean(pId) &&
+                        (orderStatusLower === "delivered" || orderStatusLower === "completed");
+                      const customSize = item.size || item.selected_size || parsedNotes?.garmentSize;
+                      const customColor = item.color || item.selected_color || parsedNotes?.garmentColor;
+                      const customPlacement = item.placement || parsedNotes?.placement;
 
                       return (
                         <div key={iIdx} className="p-6 flex flex-col gap-4 hover:bg-zinc-900/30 transition">
                           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
                             <div className="flex items-center gap-4">
-                              <div className="h-20 w-20 shrink-0 rounded-2xl bg-zinc-900 border border-zinc-800 overflow-hidden relative">
+                              <div className={`h-20 w-20 shrink-0 rounded-2xl border overflow-hidden relative ${isCustomItem ? "bg-white border-[#93C5FD] p-1" : "bg-zinc-900 border-zinc-800"}`}>
                                 <img
                                   src={pImage}
                                   alt={pName}
-                                  className="h-full w-full object-cover"
+                                  className={`h-full w-full ${isCustomItem ? "object-contain" : "object-cover"}`}
                                   onError={(e) => {
                                     (e.target as HTMLElement).setAttribute("src", "/official-logo.png");
                                   }}
                                 />
                               </div>
                               <div className="space-y-1">
-                                <h4 className="text-sm font-black text-white line-clamp-1">{pName}</h4>
-                                <p className="text-xs text-zinc-400 font-medium">
-                                  Package/Size: <span className="text-zinc-200 font-bold">{item.package_name || "Standard"}</span> • Qty: <span className="text-white font-bold">{qty}</span>
-                                </p>
+                                {isCustomItem && (
+                                  <span
+                                    data-photo-overlay="true"
+                                    style={{ color: "#FFFFFF" }}
+                                    className="inline-flex items-center gap-1 rounded-full bg-[#1A63F5] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider"
+                                  >
+                                    🎨 Custom Design Studio
+                                  </span>
+                                )}
+                                <h4 className="text-sm font-black text-white line-clamp-2">{pName}</h4>
+                                {isCustomItem ? (
+                                  <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-[11px] font-bold">
+                                    {customSize && (
+                                      <span className="rounded-md bg-[#EFF6FF] border border-[#93C5FD] px-2 py-0.5 text-[#1D4ED8]">
+                                        Size: {customSize}
+                                      </span>
+                                    )}
+                                    {customColor && (
+                                      <span className="rounded-md bg-[#EFF6FF] border border-[#93C5FD] px-2 py-0.5 text-[#1D4ED8]">
+                                        Color: {customColor}
+                                      </span>
+                                    )}
+                                    {customPlacement && (
+                                      <span className="rounded-md bg-[#EFF6FF] border border-[#93C5FD] px-2 py-0.5 text-[#1D4ED8]">
+                                        Print: {customPlacement}
+                                      </span>
+                                    )}
+                                    <span className="rounded-md bg-zinc-900 border border-zinc-700 px-2 py-0.5 text-white">
+                                      Qty: {qty}
+                                    </span>
+                                  </div>
+                                ) : (
+                                  <p className="text-xs text-zinc-400 font-medium">
+                                    Package/Size: <span className="text-zinc-200 font-bold">{item.package_name || "Standard"}</span> • Qty: <span className="text-white font-bold">{qty}</span>
+                                  </p>
+                                )}
                                 <div className="flex items-center gap-2 pt-1">
                                   <span className="text-base font-black text-white">₹{pPrice.toLocaleString("en-IN")}</span>
                                   {pMrp > pPrice && (
@@ -1023,14 +1092,23 @@ interface TimelineStep {
                                 <p className="text-base font-black text-white">₹{(pPrice * qty).toLocaleString("en-IN")}</p>
                               </div>
                               <div className="flex items-center gap-2">
-                                {pId && (
+                                {isCustomItem ? (
+                                  <Link
+                                    href="/customize"
+                                    data-photo-overlay="true"
+                                    style={{ color: "#FFFFFF" }}
+                                    className="px-3 py-1.5 rounded-xl bg-[#1A63F5] border border-[#1D4ED8] text-[11px] font-black uppercase tracking-wider hover:bg-[#1D4ED8] transition"
+                                  >
+                                    Design Another
+                                  </Link>
+                                ) : pId ? (
                                   <Link
                                     href={`/products/${pId}`}
                                     className="px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-800 text-[11px] font-black uppercase tracking-wider text-zinc-300 hover:bg-zinc-800 hover:text-white transition"
                                   >
                                     View Product
                                   </Link>
-                                )}
+                                ) : null}
                               </div>
                             </div>
                           </div>
@@ -1411,19 +1489,44 @@ interface TimelineStep {
 
               <div className="flex justify-between items-center text-sm font-black text-white pt-1">
                 <span>
-                  {String(order.payment_method).toUpperCase() === "COD" && !["delivered", "completed"].includes(String(order.order_status).toLowerCase())
-                    ? "Total Amount to Pay (COD)"
-                    : "Total Amount Paid"}
+                  {parsedNotes?.isCustomOrder || String(order.payment_method).toUpperCase().startsWith("CUSTOM_")
+                    ? "Total Order Value"
+                    : String(order.payment_method).toUpperCase() === "COD" && !["delivered", "completed"].includes(String(order.order_status).toLowerCase())
+                      ? "Total Amount to Pay (COD)"
+                      : "Total Amount Paid"}
                 </span>
                 <span className="text-base text-emerald-400 font-mono">
                   ₹{totalAmountToDisplay.toLocaleString("en-IN")}
                 </span>
               </div>
 
+              {(parsedNotes?.isCustomOrder || String(order.payment_method).toUpperCase().startsWith("CUSTOM_")) && (
+                <div className="rounded-2xl bg-[#EFF6FF] border border-[#93C5FD] p-3.5 space-y-1.5 text-xs">
+                  <div className="flex justify-between font-black text-[#15803D]">
+                    <span>✓ Paid Online via Razorpay</span>
+                    <span className="font-mono">
+                      ₹{Number(parsedNotes?.paidAmount ?? (String(order.payment_method).toUpperCase() === "CUSTOM_ADVANCE_79" ? 79 : totalAmountToDisplay)).toLocaleString("en-IN")}
+                    </span>
+                  </div>
+                  <div className="flex justify-between font-black text-[#1A63F5]">
+                    <span>Balance Payable on Delivery</span>
+                    <span className="font-mono">
+                      ₹{Number(parsedNotes?.balanceDue ?? Math.max(0, totalAmountToDisplay - Number(parsedNotes?.paidAmount ?? 79))).toLocaleString("en-IN")}
+                    </span>
+                  </div>
+                </div>
+              )}
+
               <div className="p-3.5 rounded-2xl bg-zinc-900/80 border border-zinc-800 text-xs space-y-1">
                 <p className="text-zinc-400 font-bold uppercase text-[10px]">Payment Method</p>
                 <p className="font-black text-white flex items-center gap-2">
-                  {String(order.payment_method).toUpperCase() === "COD" ? "Cash on Delivery (COD)" : "Prepaid (Online Payment)"}
+                  {String(order.payment_method).toUpperCase() === "CUSTOM_ADVANCE_79"
+                    ? "Custom Order — ₹79 Prepaid Advance (Razorpay) + Balance on Delivery"
+                    : String(order.payment_method).toUpperCase() === "CUSTOM_PREPAID_ONLINE"
+                      ? "Custom Order — 100% Full Prepaid (Razorpay)"
+                      : String(order.payment_method).toUpperCase() === "COD"
+                        ? "Cash on Delivery (COD)"
+                        : "Prepaid (Online Payment)"}
                 </p>
               </div>
 

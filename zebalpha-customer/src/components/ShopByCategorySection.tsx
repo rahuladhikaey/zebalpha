@@ -40,9 +40,9 @@ export function ShopByCategorySection({ initialCategories = [] }: { initialCateg
       {/* 1. Header with Verified Badge */}
       <div className="flex items-center justify-between gap-4 mb-5">
         <div className="flex items-center gap-2.5">
-          <h2 className={`text-xl sm:text-2xl font-black tracking-tight uppercase flex items-center gap-2 ${isNativeApp ? "text-[#14120F]" : "text-white"}`}>
+          <h2 className={`text-xl sm:text-2xl font-black tracking-tight uppercase flex items-center gap-2 ${isNativeApp ? "text-[#111827]" : "text-white"}`}>
             <span>Curated Collections</span>
-            <CheckCircle2 className={`w-5 h-5 ${isNativeApp ? "text-[#0284C7] fill-[#FDE68A]/40" : "text-violet-400 fill-violet-500/20"}`} />
+            <CheckCircle2 className={`w-5 h-5 ${isNativeApp ? "text-[#1A63F5] fill-[#E0F2FE]" : "text-violet-400 fill-violet-500/20"}`} />
           </h2>
         </div>
       </div>
@@ -100,17 +100,14 @@ export function ShopByCategorySection({ initialCategories = [] }: { initialCateg
                     href={`/products?category=${encodeURIComponent(cat.name)}`}
                     className={`group relative flex flex-col items-center rounded-3xl border transition-all duration-300 transform hover:-translate-y-1.5 active:scale-95 text-center overflow-hidden cursor-pointer p-3 ${
                       isNativeApp
-                        ? "bg-[#FFFFFF] border-[#BAE6FD]/85 hover:border-[#1A63F5] shadow-[0_8px_20px_rgba(26,99,245,0.09)]"
+                        ? "bg-[#FFFFFF] border-[#E2E8F0] hover:border-[#93C5FD] shadow-[0_8px_20px_rgba(15,23,42,0.06)]"
                         : "bg-neutral-900/90 border-neutral-800 hover:border-violet-500/50 hover:shadow-[0_12px_30px_rgba(139,92,246,0.18)] hover:bg-neutral-850 shadow-lg"
                     }`}
                   >
-                    {/* Clean Highlight Shimmer */}
-                    <div className={`absolute inset-0 opacity-0 group-hover:opacity-100 bg-gradient-to-b ${isNativeApp ? "from-[#38BDF8]/15" : "from-violet-500/10"} to-transparent transition-opacity duration-300 pointer-events-none rounded-3xl`} />
-
                     {/* Soft Curved Cover Image Box */}
-                    <div className={`relative w-full aspect-square rounded-2xl border flex items-center justify-center overflow-hidden transition-all duration-300 shadow-inner p-2 ${
+                    <div className={`relative w-full aspect-square rounded-2xl border flex items-center justify-center overflow-hidden transition-all duration-300 p-2 ${
                       isNativeApp
-                        ? "bg-[#EFF8FF] border-[#E0F2FE] group-hover:border-[#1A63F5]"
+                        ? "bg-[#FFFFFF] border-[#F1F5F9] group-hover:border-[#93C5FD]"
                         : "bg-gradient-to-b from-neutral-800/80 to-neutral-950/90 border-neutral-800/70 group-hover:border-violet-500/40"
                     }`}>
                       <Image

@@ -387,7 +387,7 @@ export default async function ProductDetailPage({ params, searchParams }: PagePr
     <NativePlatformProvider initialIsNativeApp={serverIsNative}>
       <main
         data-ssr-native={serverIsNative ? "true" : undefined}
-        className="min-h-screen bg-[#FFFFFF] text-[#111111] overflow-x-hidden selection:bg-[#1A63F5]/30 selection:text-[#111111]"
+        className="min-h-screen bg-[#FFFFFF] text-[#111827] overflow-x-hidden selection:bg-sky-200 selection:text-[#111827]"
       >
       <script
         type="application/ld+json"

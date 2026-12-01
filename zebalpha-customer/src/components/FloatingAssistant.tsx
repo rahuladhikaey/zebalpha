@@ -643,9 +643,10 @@ export default function FloatingAssistant() {
                 <button
                   type="submit"
                   disabled={loading || !prompt.trim()}
+                  data-photo-overlay={isOfficialTheme ? "true" : undefined}
                   className={`h-9 w-9 rounded-xl flex items-center justify-center shadow-md active:scale-95 disabled:opacity-40 disabled:grayscale transition shrink-0 cursor-pointer ${
                     isOfficialTheme
-                      ? "bg-gradient-to-br from-[#38BDF8] via-[#1A63F5] to-[#1A63F5] text-[#111111]"
+                      ? "bg-gradient-to-br from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white"
                       : "bg-white text-black hover:bg-neutral-200"
                   }`}
                   aria-label="Send Message"
