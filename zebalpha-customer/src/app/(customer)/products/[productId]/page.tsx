@@ -404,7 +404,7 @@ export default async function ProductDetailPage({ params, searchParams }: PagePr
           product={productWithRating}
           initialReviews={initialReviews}
           relatedProductsSlot={
-            <div className="mt-8 pt-6 border-t border-zinc-800/80 space-y-6">
+            <div className="mt-3 pt-3 border-t border-neutral-200/80 space-y-3">
               <Suspense fallback={<SimilarProductsSkeleton />}>
                 <SimilarProductsSection product={productWithRating} />
               </Suspense>
@@ -412,8 +412,8 @@ export default async function ProductDetailPage({ params, searchParams }: PagePr
           }
         />
 
-        {/* Separate Recently Viewed Module (never combined with Similar Products) */}
-        <div className="mt-8">
+        {/* Separate Recently Viewed Module (tight Flipkart spacing, zero giant gap) */}
+        <div className="mt-2">
           <RecentlyViewedSection excludeProductId={String(product.id)} />
         </div>
 
@@ -421,7 +421,7 @@ export default async function ProductDetailPage({ params, searchParams }: PagePr
         <PdpMoreForYouFeed seedProductId={String(product.id)} />
 
         {/* Customer Help & Dynamic FAQs (Clean E-Commerce Standard) */}
-        <div className="mt-12 space-y-8 pb-16">
+        <div className="mt-6 space-y-6 pb-12">
           <DynamicFaqSection
             title="Frequently Asked Questions"
             subtitle="Quick answers about materials, sizing accuracy, delivery and returns"

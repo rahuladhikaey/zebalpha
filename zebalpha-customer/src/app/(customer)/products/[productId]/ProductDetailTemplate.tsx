@@ -1395,12 +1395,45 @@ export default function ProductDetailTemplate({
               )}
             </div>
 
-            {/* Real Dynamic Delivery Estimation (Zero Hardcoded Data) */}
-            <div className="pt-2">
+            {/* Real Dynamic Delivery Estimation + Clean Horizontal Trust Pills (Video 00:09 Style) */}
+            <div className="pt-2 space-y-2.5">
               <DeliveryEstimateWidget
                 productId={product.id}
                 sellerId={product.seller_id}
               />
+
+              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+                <div
+                  className={`flex items-center gap-1.5 rounded-xl border px-3 py-2 text-[11.5px] font-bold shrink-0 ${
+                    isNativeApp
+                      ? "bg-[#FFFFFF] border-neutral-200 text-[#14120F]"
+                      : "bg-zinc-950 border-zinc-800 text-zinc-200"
+                  }`}
+                >
+                  <RefreshCcw className="h-3.5 w-3.5 text-[#2563EB] shrink-0" />
+                  <span>7-Day Return</span>
+                </div>
+                <div
+                  className={`flex items-center gap-1.5 rounded-xl border px-3 py-2 text-[11.5px] font-bold shrink-0 ${
+                    isNativeApp
+                      ? "bg-[#FFFFFF] border-neutral-200 text-[#14120F]"
+                      : "bg-zinc-950 border-zinc-800 text-zinc-200"
+                  }`}
+                >
+                  <Truck className="h-3.5 w-3.5 text-[#15803D] shrink-0" />
+                  <span>Cash on Delivery</span>
+                </div>
+                <div
+                  className={`flex items-center gap-1.5 rounded-xl border px-3 py-2 text-[11.5px] font-bold shrink-0 ${
+                    isNativeApp
+                      ? "bg-[#FFFFFF] border-neutral-200 text-[#14120F]"
+                      : "bg-zinc-950 border-zinc-800 text-zinc-200"
+                  }`}
+                >
+                  <ShieldCheck className="h-3.5 w-3.5 text-[#2563EB] shrink-0" />
+                  <span>ZebAlpha Assured</span>
+                </div>
+              </div>
             </div>
 
             {/* Available Offers */}
@@ -1418,146 +1451,267 @@ export default function ProductDetailTemplate({
               </div>
             )}
 
-            {/* Interactive Product Details Tabs */}
-            <div className="pt-3.5 sm:pt-5 border-t border-zinc-800 space-y-3 sm:space-y-4">
-              {/* Pill Tabs Header */}
-              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
-                {sanitizedSpecs.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => setActiveDetailTab("specifications")}
-                    className={`px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer shrink-0 select-none ${activeDetailTab === "specifications"
-                        ? "bg-zinc-900 border border-zinc-600 text-white shadow-md"
-                        : "bg-zinc-950/80 border border-zinc-800/80 text-zinc-400 hover:text-white hover:border-zinc-750"
+            {/* Flipkart-Style Collapsible Product Highlights & All Details Accordions (Video 00:14-00:17) */}
+            <div
+              className={`pt-2 border-t divide-y ${
+                isNativeApp
+                  ? "border-neutral-200 divide-neutral-200"
+                  : "border-zinc-800 divide-zinc-800"
+              }`}
+            >
+              {/* Accordion 1: Product highlights (2-column clean key/value grid) */}
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setIsHighlightsExpanded(!isHighlightsExpanded)}
+                  aria-expanded={isHighlightsExpanded}
+                  className="flex w-full items-center justify-between py-3.5 text-left cursor-pointer select-none"
+                >
+                  <div>
+                    <h3
+                      className={`text-[15px] sm:text-base font-extrabold leading-tight ${
+                        isNativeApp ? "text-[#14120F]" : "text-white"
                       }`}
-                  >
-                    Specifications
-                  </button>
-                )}
-
-                <button
-                  type="button"
-                  onClick={() => setActiveDetailTab("description")}
-                  className={`px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer shrink-0 select-none ${activeDetailTab === "description"
-                      ? "bg-zinc-900 border border-zinc-600 text-white shadow-md"
-                      : "bg-zinc-950/80 border border-zinc-800/80 text-zinc-400 hover:text-white hover:border-zinc-750"
-                    }`}
-                >
-                  Description
+                    >
+                      Product highlights
+                    </h3>
+                    <p
+                      className={`text-xs mt-0.5 ${
+                        isNativeApp ? "text-neutral-500" : "text-zinc-400"
+                      }`}
+                    >
+                      Key features, specifications and more
+                    </p>
+                  </div>
+                  <ChevronDown
+                    className={`h-5 w-5 shrink-0 transition-transform duration-200 ${
+                      isNativeApp ? "text-neutral-600" : "text-zinc-400"
+                    } ${isHighlightsExpanded ? "rotate-180" : ""}`}
+                  />
                 </button>
 
-                <button
-                  type="button"
-                  onClick={() => setActiveDetailTab("highlights")}
-                  className={`px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer shrink-0 select-none ${activeDetailTab === "highlights"
-                      ? "bg-zinc-900 border border-zinc-600 text-white shadow-md"
-                      : "bg-zinc-950/80 border border-zinc-800/80 text-zinc-400 hover:text-white hover:border-zinc-750"
-                    }`}
-                >
-                  Highlights
-                </button>
-              </div>
-
-              {/* Tab 1 Content: Specifications */}
-              {activeDetailTab === "specifications" && sanitizedSpecs.length > 0 && (
-                <div className="rounded-2xl bg-zinc-950/80 border border-zinc-850 overflow-hidden transition-all animate-in fade-in duration-200">
-                  <button
-                    type="button"
-                    onClick={() => setIsSpecsExpanded(!isSpecsExpanded)}
-                    className="flex w-full items-center justify-between p-4 text-left hover:bg-zinc-900/40 transition-colors cursor-pointer select-none"
-                    aria-expanded={isSpecsExpanded}
-                  >
-                    <div className="flex items-center gap-2">
-                      <Tag className="w-4 h-4 text-emerald-400" />
-                      <h3 className="text-sm sm:text-base font-bold text-white">Product Specifications</h3>
-                      <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider ml-1">
-                        Verified Quality
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-center h-8 w-8 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition-all shrink-0">
-                      <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${isSpecsExpanded ? "rotate-180 text-emerald-400" : ""}`} />
-                    </div>
-                  </button>
-
-                  {isSpecsExpanded && (
-                    <div className="p-4 pt-1 space-y-4 border-t border-zinc-850/60 animate-in fade-in duration-200">
-                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
-                        {sanitizedSpecs.map((item) => (
-                          <div
-                            key={item.key}
-                            className="p-3 rounded-xl bg-zinc-900/60 border border-zinc-850 flex flex-col gap-0.5"
-                          >
-                            <span className="text-[10px] uppercase font-bold text-zinc-400 tracking-wider">
-                              {item.label}
+                {isHighlightsExpanded && (
+                  <div className="pb-4 pt-1 animate-in fade-in duration-150">
+                    <div className="grid grid-cols-2 gap-x-4 gap-y-3.5">
+                      {selectedColor &&
+                        selectedColor !== "Default" &&
+                        selectedColor !== "Standard" && (
+                          <div className="flex flex-col">
+                            <span
+                              className={`text-[11.5px] font-medium ${
+                                isNativeApp ? "text-neutral-500" : "text-zinc-400"
+                              }`}
+                            >
+                              Color
                             </span>
-                            <span className="text-xs font-bold text-white capitalize">
-                              {item.value}
+                            <span
+                              className={`text-[13.5px] font-bold capitalize mt-0.5 ${
+                                isNativeApp ? "text-[#14120F]" : "text-white"
+                              }`}
+                            >
+                              {selectedColor}
                             </span>
                           </div>
-                        ))}
+                        )}
+                      {sanitizedSpecs.slice(0, 6).map((item) => (
+                        <div key={item.key} className="flex flex-col">
+                          <span
+                            className={`text-[11.5px] font-medium ${
+                              isNativeApp ? "text-neutral-500" : "text-zinc-400"
+                            }`}
+                          >
+                            {item.label}
+                          </span>
+                          <span
+                            className={`text-[13.5px] font-bold capitalize mt-0.5 ${
+                              isNativeApp ? "text-[#14120F]" : "text-white"
+                            }`}
+                          >
+                            {item.value}
+                          </span>
+                        </div>
+                      ))}
+                      {sanitizedSpecs.length === 0 && (
+                        <>
+                          <div className="flex flex-col">
+                            <span className="text-[11.5px] text-neutral-500">Quality</span>
+                            <span
+                              className={`text-[13.5px] font-bold mt-0.5 ${
+                                isNativeApp ? "text-[#14120F]" : "text-white"
+                              }`}
+                            >
+                              100% Genuine Verified
+                            </span>
+                          </div>
+                          <div className="flex flex-col">
+                            <span className="text-[11.5px] text-neutral-500">Origin</span>
+                            <span
+                              className={`text-[13.5px] font-bold mt-0.5 ${
+                                isNativeApp ? "text-[#14120F]" : "text-white"
+                              }`}
+                            >
+                              {originCountry}
+                            </span>
+                          </div>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Accordion 2: All details (Specifications | Description | Manufacturer Info sub-pills) */}
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setIsSpecsExpanded(!isSpecsExpanded)}
+                  aria-expanded={isSpecsExpanded}
+                  className="flex w-full items-center justify-between py-3.5 text-left cursor-pointer select-none"
+                >
+                  <div>
+                    <h3
+                      className={`text-[15px] sm:text-base font-extrabold leading-tight ${
+                        isNativeApp ? "text-[#14120F]" : "text-white"
+                      }`}
+                    >
+                      All details
+                    </h3>
+                    <p
+                      className={`text-xs mt-0.5 ${
+                        isNativeApp ? "text-neutral-500" : "text-zinc-400"
+                      }`}
+                    >
+                      Features, description and more
+                    </p>
+                  </div>
+                  <ChevronDown
+                    className={`h-5 w-5 shrink-0 transition-transform duration-200 ${
+                      isNativeApp ? "text-neutral-600" : "text-zinc-400"
+                    } ${isSpecsExpanded ? "rotate-180" : ""}`}
+                  />
+                </button>
+
+                {isSpecsExpanded && (
+                  <div className="pb-4 pt-1 space-y-3.5 animate-in fade-in duration-150">
+                    {/* Sub-Pills (Exact Video 00:17 Style) */}
+                    <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
+                      <button
+                        type="button"
+                        onClick={() => setActiveDetailTab("specifications")}
+                        data-photo-overlay={activeDetailTab === "specifications" ? "true" : undefined}
+                        className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer shrink-0 ${
+                          activeDetailTab === "specifications"
+                            ? "bg-[#14120F] text-white"
+                            : isNativeApp
+                              ? "bg-white border border-neutral-200 text-neutral-700"
+                              : "bg-zinc-900 border border-zinc-700 text-zinc-300"
+                        }`}
+                      >
+                        Specifications
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setActiveDetailTab("description")}
+                        data-photo-overlay={activeDetailTab === "description" ? "true" : undefined}
+                        className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer shrink-0 ${
+                          activeDetailTab === "description"
+                            ? "bg-[#14120F] text-white"
+                            : isNativeApp
+                              ? "bg-white border border-neutral-200 text-neutral-700"
+                              : "bg-zinc-900 border border-zinc-700 text-zinc-300"
+                        }`}
+                      >
+                        Description
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setActiveDetailTab("highlights")}
+                        data-photo-overlay={activeDetailTab === "highlights" ? "true" : undefined}
+                        className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer shrink-0 ${
+                          activeDetailTab === "highlights"
+                            ? "bg-[#14120F] text-white"
+                            : isNativeApp
+                              ? "bg-white border border-neutral-200 text-neutral-700"
+                              : "bg-zinc-900 border border-zinc-700 text-zinc-300"
+                        }`}
+                      >
+                        Manufacturer Info
+                      </button>
+                    </div>
+
+                    {activeDetailTab === "specifications" && (
+                      <div className="space-y-3">
+                        <h4
+                          className={`text-sm font-extrabold ${
+                            isNativeApp ? "text-[#14120F]" : "text-white"
+                          }`}
+                        >
+                          General
+                        </h4>
+                        <div className="grid grid-cols-2 gap-x-4 gap-y-3">
+                          <div className="flex flex-col">
+                            <span className="text-[11.5px] text-neutral-500">Brand</span>
+                            <span
+                              className={`text-[13px] font-semibold mt-0.5 ${
+                                isNativeApp ? "text-[#14120F]" : "text-white"
+                              }`}
+                            >
+                              {product.brand || "ZEBALPHA"}
+                            </span>
+                          </div>
+                          {sanitizedSpecs.map((item) => (
+                            <div key={item.key} className="flex flex-col">
+                              <span className="text-[11.5px] text-neutral-500">
+                                {item.label}
+                              </span>
+                              <span
+                                className={`text-[13px] font-semibold capitalize mt-0.5 ${
+                                  isNativeApp ? "text-[#14120F]" : "text-white"
+                                }`}
+                              >
+                                {item.value}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
                       </div>
+                    )}
 
-                      {/* Subtle Legal & Market Compliance Notice */}
-                      <p className="text-[10px] text-zinc-400 font-medium pt-1">
-                        Marketed By: <span className="text-zinc-300 font-semibold">{cleanSellerName}</span> • Country of Origin: <span className="text-zinc-300 font-semibold">{originCountry}</span> • Customer Care: <span className="text-zinc-300 font-semibold">support@zebalpha.shop</span>
-                      </p>
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {/* Tab 2 Content: Product Description (With right-side Up-Down Arrow) */}
-              {activeDetailTab === "description" && (
-                <div className="rounded-2xl bg-zinc-950/80 border border-zinc-850 overflow-hidden transition-all animate-in fade-in duration-200">
-                  <button
-                    type="button"
-                    onClick={() => setIsDescExpanded(!isDescExpanded)}
-                    className="flex w-full items-center justify-between p-4 text-left hover:bg-zinc-900/40 transition-colors cursor-pointer select-none"
-                    aria-expanded={isDescExpanded}
-                  >
-                    <h3 className="text-sm sm:text-base font-bold text-white">Product Description</h3>
-                    <div className="flex items-center justify-center h-8 w-8 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition-all shrink-0">
-                      <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${isDescExpanded ? "rotate-180 text-emerald-400" : ""}`} />
-                    </div>
-                  </button>
-
-                  {isDescExpanded && (
-                    <div className="p-4 pt-1 border-t border-zinc-850/60 animate-in fade-in duration-200">
-                      <p className="text-sm font-medium leading-relaxed text-zinc-300 whitespace-pre-line">
+                    {activeDetailTab === "description" && (
+                      <p
+                        className={`text-sm leading-relaxed whitespace-pre-line ${
+                          isNativeApp ? "text-neutral-700" : "text-zinc-300"
+                        }`}
+                      >
                         {product.description || "No description provided for this product."}
                       </p>
-                    </div>
-                  )}
-                </div>
-              )}
+                    )}
 
-              {/* Tab 3 Content: Highlights */}
-              {activeDetailTab === "highlights" && (
-                <div className="rounded-2xl bg-zinc-950/80 border border-zinc-850 overflow-hidden transition-all animate-in fade-in duration-200">
-                  <button
-                    type="button"
-                    onClick={() => setIsHighlightsExpanded(!isHighlightsExpanded)}
-                    className="flex w-full items-center justify-between p-4 text-left hover:bg-zinc-900/40 transition-colors cursor-pointer select-none"
-                    aria-expanded={isHighlightsExpanded}
-                  >
-                    <h3 className="text-sm sm:text-base font-bold text-white">Key Highlights</h3>
-                    <div className="flex items-center justify-center h-8 w-8 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition-all shrink-0">
-                      <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${isHighlightsExpanded ? "rotate-180 text-emerald-400" : ""}`} />
-                    </div>
-                  </button>
-
-                  {isHighlightsExpanded && (
-                    <div className="p-4 pt-1 border-t border-zinc-850/60 animate-in fade-in duration-200">
-                      <ul className="space-y-2.5 list-disc list-inside text-sm font-medium text-zinc-300">
-                        <li>100% Genuine & Certified Quality</li>
-                        <li>Exclusive Drop & Contemporary Fit</li>
-                        <li>Premium Durable Stitching & Fabric</li>
-                        <li>Dispatched in Tamper-Proof Packaging</li>
-                      </ul>
-                    </div>
-                  )}
-                </div>
-              )}
+                    {activeDetailTab === "highlights" && (
+                      <div className="space-y-2 text-xs leading-relaxed text-neutral-600">
+                        <p>
+                          <strong className={isNativeApp ? "text-[#14120F]" : "text-white"}>
+                            Marketed By:
+                          </strong>{" "}
+                          {cleanSellerName}
+                        </p>
+                        <p>
+                          <strong className={isNativeApp ? "text-[#14120F]" : "text-white"}>
+                            Country of Origin:
+                          </strong>{" "}
+                          {originCountry}
+                        </p>
+                        <p>
+                          <strong className={isNativeApp ? "text-[#14120F]" : "text-white"}>
+                            Customer Care:
+                          </strong>{" "}
+                          support@zebalpha.shop
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
             </div>
 
             {/* Seller / Retailer Info (Storefront Link Strictly Gated to Active Store Pass!) */}

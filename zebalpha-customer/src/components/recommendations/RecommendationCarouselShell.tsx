@@ -150,36 +150,23 @@ export function RecommendationCarouselShell({
       ref={sectionRef}
       id={sectionId}
       aria-label={title}
-      className={`relative my-8 sm:my-10 rounded-3xl p-4 sm:p-6 overflow-hidden border ${
+      className={`relative my-2 sm:my-4 py-3 border-t transition-colors ${
         isOfficialTheme
-          ? "bg-gradient-to-b from-[#FFFDFC] via-[#FFF8FA] to-[#FFF0F4] border-[#FCE7F0] shadow-[0_8px_24px_rgba(244,114,182,0.06)]"
-          : "bg-gradient-to-b from-[#0e070a] via-[#050505] to-black border-pink-500/20 shadow-[0_12px_45px_rgba(0,0,0,0.8),0_0_36px_rgba(255,30,111,0.08)]"
+          ? "bg-[#FFFFFF] border-neutral-200/80"
+          : "bg-transparent border-zinc-800/80"
       }`}
     >
-      {/* Subtle aura */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute -top-24 left-10 h-44 w-72 rounded-full blur-3xl ${
-          isOfficialTheme ? "bg-pink-300/15" : "bg-[#FF1E6F]/10"
-        }`}
-      />
-
-      {/* Section Heading Row */}
-      <div className="relative z-10 flex items-center justify-between gap-3 mb-5">
-        <div className="flex items-start gap-3 min-w-0">
-          <span
-            className="mt-1 h-6 w-1.5 shrink-0 rounded-full bg-gradient-to-b from-[#FF1E6F] to-[#E11D48] shadow-sm"
-          />
-          <div className="min-w-0">
-            <h2 className={`text-lg sm:text-xl md:text-2xl font-black tracking-tight truncate ${isOfficialTheme ? "text-[#14120F]" : "text-white"}`}>
-              {title}
-            </h2>
-            {subtitle && (
-              <p className={`text-xs sm:text-[13px] font-medium mt-0.5 line-clamp-1 ${isOfficialTheme ? "text-[#6E555C]" : "text-zinc-400"}`}>
-                {subtitle}
-              </p>
-            )}
-          </div>
+      {/* Section Heading Row — Clean Flipkart Header + Circular Arrow */}
+      <div className="relative z-10 flex items-center justify-between gap-3 mb-3">
+        <div className="min-w-0">
+          <h2 className={`text-[17px] sm:text-xl font-black tracking-tight truncate ${isOfficialTheme ? "text-[#14120F]" : "text-white"}`}>
+            {title}
+          </h2>
+          {subtitle && (
+            <p className={`text-[11.5px] sm:text-xs font-medium mt-0.5 line-clamp-1 ${isOfficialTheme ? "text-neutral-500" : "text-zinc-400"}`}>
+              {subtitle}
+            </p>
+          )}
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
@@ -194,10 +181,10 @@ export function RecommendationCarouselShell({
                 className={`flex h-8 w-8 items-center justify-center rounded-full border transition-all ${
                   canScrollLeft
                     ? isOfficialTheme
-                      ? "border-pink-200 bg-[#FFFDFC] text-[#14120F] hover:bg-[#FF1E6F] hover:text-white hover:border-[#FF1E6F] shadow-sm cursor-pointer"
-                      : "border-pink-500/40 bg-zinc-900 text-white hover:bg-[#FF1E6F] hover:text-white hover:border-[#FF1E6F] cursor-pointer"
+                      ? "border-neutral-300 bg-white text-[#14120F] hover:bg-[#14120F] hover:text-white cursor-pointer"
+                      : "border-zinc-700 bg-zinc-900 text-white hover:bg-white hover:text-black cursor-pointer"
                     : isOfficialTheme
-                      ? "border-pink-100 bg-pink-50/50 text-pink-300 cursor-not-allowed"
+                      ? "border-neutral-200 bg-neutral-50 text-neutral-300 cursor-not-allowed"
                       : "border-zinc-800 bg-zinc-950 text-zinc-600 cursor-not-allowed"
                 }`}
               >
@@ -211,10 +198,10 @@ export function RecommendationCarouselShell({
                 className={`flex h-8 w-8 items-center justify-center rounded-full border transition-all ${
                   canScrollRight
                     ? isOfficialTheme
-                      ? "border-pink-200 bg-[#FFFDFC] text-[#14120F] hover:bg-[#FF1E6F] hover:text-white hover:border-[#FF1E6F] shadow-sm cursor-pointer"
-                      : "border-pink-500/40 bg-zinc-900 text-white hover:bg-[#FF1E6F] hover:text-white hover:border-[#FF1E6F] cursor-pointer"
+                      ? "border-neutral-300 bg-white text-[#14120F] hover:bg-[#14120F] hover:text-white cursor-pointer"
+                      : "border-zinc-700 bg-zinc-900 text-white hover:bg-white hover:text-black cursor-pointer"
                     : isOfficialTheme
-                      ? "border-pink-100 bg-pink-50/50 text-pink-300 cursor-not-allowed"
+                      ? "border-neutral-200 bg-neutral-50 text-neutral-300 cursor-not-allowed"
                       : "border-zinc-800 bg-zinc-950 text-zinc-600 cursor-not-allowed"
                 }`}
               >
@@ -226,24 +213,25 @@ export function RecommendationCarouselShell({
           {seeAllHref && (
             <Link
               href={seeAllHref}
-              className={`group inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-extrabold transition-all ${
+              aria-label={seeAllLabel}
+              data-photo-overlay="true"
+              className={`flex h-8 w-8 items-center justify-center rounded-full transition-transform active:scale-90 ${
                 isOfficialTheme
-                  ? "border-pink-200 bg-pink-50/80 text-[#FF1E6F] hover:bg-[#FF1E6F] hover:text-white shadow-sm"
-                  : "border-pink-500/40 bg-pink-500/10 text-pink-300 hover:bg-[#FF1E6F] hover:text-white hover:border-[#FF1E6F] shadow-[0_0_16px_rgba(255,30,111,0.18)]"
+                  ? "bg-[#14120F] text-white hover:bg-neutral-800"
+                  : "bg-white text-black hover:bg-neutral-200"
               }`}
             >
-              <span>{seeAllLabel}</span>
-              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+              <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
             </Link>
           )}
         </div>
       </div>
 
-      {/* Horizontal Carousel Track (~5 cards desktop, smooth swipe Android with 2 columns visible on mobile) */}
+      {/* Horizontal Carousel Track */}
       <div
         ref={trackRef}
         onScroll={updateScrollButtons}
-        className="relative z-10 flex gap-3 sm:gap-4 overflow-x-auto pb-4 pt-1 scroll-smooth snap-x snap-mandatory touch-pan-x no-scrollbar"
+        className="relative z-10 flex gap-2.5 sm:gap-3.5 overflow-x-auto pb-1 pt-0.5 scroll-smooth snap-x snap-mandatory touch-pan-x no-scrollbar"
       >
         {items.map((prod, idx) => (
           <div
