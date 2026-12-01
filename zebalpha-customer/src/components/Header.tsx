@@ -11,7 +11,7 @@ import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
 import { useAuth } from "@/context/AuthContext";
 import { supabase } from "@/lib/supabaseClient";
-import { ShoppingBag, ShoppingCart, Menu, Heart, Coins } from "lucide-react";
+import { ShoppingBag, ShoppingCart, Menu, Heart, Coins, Palette } from "lucide-react";
 import { useIsNativeApp } from "@/lib/platform";
 import { useExperienceTheme } from "@/context/ExperienceThemeContext";
 import dynamicImport from "next/dynamic";
@@ -447,8 +447,8 @@ export function Header({
             <AndroidFestiveHeaderBackdrop />
 
             <div className="relative z-10 flex w-full items-center justify-between gap-2">
-              {/* Left: Hamburger Menu Icon */}
-              <div className="flex items-center min-w-0">
+              {/* Left: Hamburger Menu Icon + Flipkart-Style Royal Blue Customize Pill */}
+              <div className="flex items-center gap-2 min-w-0">
                 <button
                   type="button"
                   onClick={() => setIsDrawerOpen(true)}
@@ -458,6 +458,21 @@ export function Header({
                 >
                   <Menu style={headerIconTextStyle} className="h-5 w-5 stroke-[2.2] text-[#14120F]" />
                 </button>
+
+                <Link
+                  href="/customize"
+                  data-photo-overlay="true"
+                  aria-label="Open ZebAlpha Custom Studio"
+                  style={{
+                    background: "linear-gradient(135deg, #2874F0 0%, #1A63F5 60%, #1552D4 100%)",
+                    boxShadow:
+                      "0 4px 14px rgba(26, 99, 245, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.32)",
+                  }}
+                  className="inline-flex h-10 items-center gap-1.5 rounded-2xl border border-white/35 px-3.5 text-[12.5px] font-black tracking-tight text-white transition-all active:scale-95 hover:brightness-110 shrink-0"
+                >
+                  <Palette className="h-4 w-4 text-white shrink-0" strokeWidth={2.3} />
+                  <span>Customize</span>
+                </Link>
               </div>
 
               {/* Right: Cart */}

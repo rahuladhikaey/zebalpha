@@ -20,8 +20,8 @@ interface OurProductsBannerProps {
 export function OurProductsBanner({
   title = "Our Products",
   subtitle = "Streetwear, polos, hoodies & curated culture drops",
-  ctaLabel = "Create",
-  ctaHref = "/customize",
+  ctaLabel = "Explore",
+  ctaHref = "/products",
 }: OurProductsBannerProps = {}) {
   const isNativeApp = useOfficialTheme();
   const { experience, isFestivalOverride } = useExperienceTheme();

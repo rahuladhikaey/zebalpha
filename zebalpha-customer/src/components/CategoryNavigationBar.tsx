@@ -390,7 +390,7 @@ export function CategoryNavigationBar({
             isCollapsed ? "py-0.5" : "pt-2.5 pb-1.5"
           }`}
           style={{
-            touchAction: "pan-x",
+            touchAction: "pan-x pan-y",
             overscrollBehaviorX: "contain",
             WebkitOverflowScrolling: "touch",
           }}

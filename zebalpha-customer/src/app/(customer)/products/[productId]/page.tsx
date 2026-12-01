@@ -421,7 +421,7 @@ export default async function ProductDetailPage({ params, searchParams }: PagePr
         <PdpMoreForYouFeed seedProductId={String(product.id)} />
 
         {/* Customer Help & Dynamic FAQs (Clean E-Commerce Standard) */}
-        <div className="mt-6 space-y-6 pb-12">
+        <div className="mt-6 space-y-6 pb-24 lg:pb-12">
           <DynamicFaqSection
             title="Frequently Asked Questions"
             subtitle="Quick answers about materials, sizing accuracy, delivery and returns"

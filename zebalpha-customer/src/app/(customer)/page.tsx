@@ -425,8 +425,8 @@ export default async function HomePage(props: {
                     <OurProductsBanner
                       title={widget.title}
                       subtitle={widget.subtitle}
-                      ctaLabel={widget.config?.cta_label || "Create"}
-                      ctaHref={widget.config?.cta_href || "/customize"}
+                      ctaLabel="Explore"
+                      ctaHref="/products"
                     />
 
                     <Suspense
@@ -438,18 +438,6 @@ export default async function HomePage(props: {
                     >
                       <ProductFeedContainer brandParam={brandParam} />
                     </Suspense>
-
-                    <div className="mt-12 flex justify-center">
-                      <Link
-                        href="/products"
-                        className="group relative flex w-fit items-center gap-3 overflow-hidden rounded-full bg-white px-8 py-4 text-xs font-black uppercase tracking-[0.25em] text-black shadow-[0_0_25px_rgba(255,255,255,0.2)] transition-all hover:bg-neutral-200 hover:shadow-[0_0_35px_rgba(255,255,255,0.4)] active:scale-95 mx-auto"
-                      >
-                        <span>ALL COLLECTION</span>
-                        <span className="text-lg transition-transform group-hover:translate-x-1">
-                          →
-                        </span>
-                      </Link>
-                    </div>
                   </section>
                 </div>
               );

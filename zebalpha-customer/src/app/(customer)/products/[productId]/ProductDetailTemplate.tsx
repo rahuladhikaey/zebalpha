@@ -2081,9 +2081,6 @@ export default function ProductDetailTemplate({
           </div>
         )}
       </div>
-
-      {/*Padding for bottom bar on mobile*/}
-      <div className={isNativeApp ? "h-24 lg:hidden" : "h-20 lg:hidden"} />
     </div>
   );
 }

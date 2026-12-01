@@ -235,7 +235,7 @@ export default function SimilarProductsCarousel({
   };
 
   return (
-    <section className={`w-full py-4 ${className}`} aria-label={title}>
+    <section className={`w-full py-2 ${className}`} aria-label={title}>
       {/* Header */}
       <div className="flex items-center justify-between mb-3.5 px-1 sm:px-0">
         <div>
@@ -290,8 +290,9 @@ export default function SimilarProductsCarousel({
       <div
         ref={scrollContainerRef}
         onScroll={checkScroll}
-        className="flex gap-3 sm:gap-4 overflow-x-auto pb-4 pt-1 scroll-smooth no-scrollbar snap-x snap-mandatory touch-pan-x"
+        className="flex gap-3 sm:gap-4 overflow-x-auto pb-1.5 pt-1 scroll-smooth no-scrollbar snap-x snap-proximity"
         style={{
+          touchAction: "pan-x pan-y",
           WebkitOverflowScrolling: "touch",
           scrollbarWidth: "none",
           msOverflowStyle: "none",

@@ -231,7 +231,8 @@ export function RecommendationCarouselShell({
       <div
         ref={trackRef}
         onScroll={updateScrollButtons}
-        className="relative z-10 flex gap-2.5 sm:gap-3.5 overflow-x-auto pb-1 pt-0.5 scroll-smooth snap-x snap-mandatory touch-pan-x no-scrollbar"
+        style={{ touchAction: "pan-x pan-y", WebkitOverflowScrolling: "touch" }}
+        className="relative z-10 flex gap-2.5 sm:gap-3.5 overflow-x-auto pb-1 pt-0.5 scroll-smooth snap-x snap-proximity no-scrollbar"
       >
         {items.map((prod, idx) => (
           <div
