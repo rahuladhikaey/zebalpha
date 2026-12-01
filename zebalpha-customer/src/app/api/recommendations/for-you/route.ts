@@ -18,6 +18,11 @@ export async function GET(req: NextRequest) {
       .split(",")
       .map((s) => s.trim())
       .filter(Boolean);
+    const recentRaw = searchParams.get("recentIds") || "";
+    const recentProductIds = recentRaw
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
 
     const result = await getForYouRecommendations({
       userId: actor.userId,
@@ -25,6 +30,7 @@ export async function GET(req: NextRequest) {
       page: Number.isFinite(page) ? page : 1,
       limit: Number.isFinite(limit) ? limit : 12,
       excludeProductIds,
+      recentProductIds,
     });
 
     return NextResponse.json(

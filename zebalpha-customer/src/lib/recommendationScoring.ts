@@ -48,6 +48,7 @@ export interface SellerStatusRecord {
 export interface ProductReviewSummary {
   avg: number;
   count: number;
+  fiveStar?: number;
 }
 
 export interface PopularitySignal {
@@ -71,6 +72,8 @@ export interface RecommendedProductCard extends Product {
   discount_percentage?: number;
   rating?: number;
   review_count?: number;
+  five_star_count?: number;
+  color_count?: number;
   is_bestseller: boolean;
   badge_label?: string;
   smart_badge?: SmartBadgeType;
@@ -386,6 +389,8 @@ export function formatRecommendedProduct(
     discount_percentage: pricing.hasDiscount ? pricing.discountPercent : undefined,
     rating,
     review_count: reviewCount,
+    five_star_count: hasValidReview ? reviewSummary!.fiveStar ?? 0 : product.five_star_count,
+    color_count: product.color_count,
     is_bestseller: isBestseller,
     badge_label: smartBadge,
     smart_badge: smartBadge,
@@ -620,7 +625,13 @@ export function scoreAndRankRecommendations(params: {
     targetMedianPrice = sortedPrices[Math.floor(sortedPrices.length / 2)];
   }
 
-  const hasPersonalizationSignals = totalPersonalSignalWeight >= 10 || searchTerms.length > 0;
+  // Even 1 recent product view, search, wishlist, or cart action activates personalized ranking
+  const hasPersonalizationSignals =
+    totalPersonalSignalWeight >= 1 ||
+    searchTerms.length > 0 ||
+    events.length > 0 ||
+    wishlistProductIds.size > 0 ||
+    cartProductIds.size > 0;
   const strategyTotals: Record<RecommendationStrategy, number> = {
     search_intent: 0,
     browsing_affinity: 0,

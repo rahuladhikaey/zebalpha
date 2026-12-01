@@ -15,6 +15,7 @@ interface ProductCardImageSliderProps {
   isPremium?: boolean;
   className?: string;
   isAboveTheFold?: boolean;
+  dotAlign?: "center" | "right";
 }
 
 export function ProductCardImageSlider({
@@ -25,6 +26,7 @@ export function ProductCardImageSlider({
   isPremium,
   className = "",
   isAboveTheFold = false,
+  dotAlign = "center",
 }: ProductCardImageSliderProps) {
   const { experience, isFestivalOverride } = useExperienceTheme();
   const t = experience.themeTokens;
@@ -163,20 +165,32 @@ export function ProductCardImageSlider({
         </>
       )}
 
-      {/* Bottom E-commerce Slide Indicator Bars */}
+      {/* Bottom E-commerce Slide Indicator Dots */}
       {slideImages.length > 1 && (
         <div
           data-photo-overlay="true"
-          className="absolute bottom-2 inset-x-3 z-20 flex items-center justify-center gap-1.5 pointer-events-none"
+          className={
+            dotAlign === "right"
+              ? "absolute bottom-2 right-2 z-20 inline-flex items-center gap-1 rounded-full bg-black/45 px-2 py-1 backdrop-blur-sm pointer-events-none"
+              : "absolute bottom-2 inset-x-3 z-20 flex items-center justify-center gap-1.5 pointer-events-none"
+          }
         >
-          {slideImages.map((_, idx) => (
+          {slideImages.slice(0, 4).map((_, idx) => (
             <div
               key={idx}
-              className={`h-1 rounded-full transition-all duration-300 ${
-                idx === currentIndex
-                  ? "w-5 bg-white shadow-md"
-                  : "w-1.5 bg-white/40"
-              }`}
+              className={
+                dotAlign === "right"
+                  ? `rounded-full transition-all duration-300 ${
+                      idx === currentIndex
+                        ? "h-1.5 w-1.5 bg-white shadow-sm"
+                        : "h-1.5 w-1.5 bg-white/45"
+                    }`
+                  : `h-1 rounded-full transition-all duration-300 ${
+                      idx === currentIndex
+                        ? "w-5 bg-white shadow-md"
+                        : "w-1.5 bg-white/40"
+                    }`
+              }
             />
           ))}
         </div>

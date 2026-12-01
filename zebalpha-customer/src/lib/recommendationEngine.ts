@@ -22,7 +22,7 @@ import {
 } from "@/lib/recommendationScoring";
 
 const CATALOG_FIELDS =
-  "id, seller_id, category_id, name, price, mrp, image_url, images, brand, stock, low_stock_limit, is_active, status, is_approved, approval_status, created_at, specifications";
+  "id, seller_id, category_id, name, price, mrp, image_url, images, brand, stock, low_stock_limit, is_active, status, is_approved, approval_status, created_at, specifications, packages";
 
 const VALID_EVENT_TYPES = new Set<RecommendationEventType>([
   "product_viewed",
@@ -87,6 +87,22 @@ interface CachedCatalogSnapshot {
   coPurchases: Record<string, Record<string, number>>;
 }
 
+function countDistinctProductColors(raw: Product): number | undefined {
+  const pkgs = Array.isArray(raw.packages) ? raw.packages : [];
+  if (pkgs.length === 0) return raw.color_count;
+  const colorSet = new Set<string>();
+  for (const pkg of pkgs) {
+    let col = (pkg?.color || "").trim();
+    if (!col && pkg?.name?.includes(" / ")) col = pkg.name.split(" / ")[0].trim();
+    else if (!col && pkg?.name?.includes(" - ")) col = pkg.name.split(" - ")[0].trim();
+    const norm = col.toLowerCase();
+    if (norm && norm !== "default" && norm !== "standard" && norm !== "free size") {
+      colorSet.add(norm);
+    }
+  }
+  return colorSet.size > 1 ? colorSet.size : undefined;
+}
+
 function slimSnapshotProduct(raw: Product, catNameMap: Map<string, string>): Product {
   const specs = (raw.specifications || {}) as Record<string, unknown>;
   const slimSpecs: Record<string, unknown> = {};
@@ -111,14 +127,20 @@ function slimSnapshotProduct(raw: Product, catNameMap: Map<string, string>): Pro
   }
   if (specs.size_chart) slimSpecs.size_chart = true;
 
-  const trimmedImages = Array.isArray(raw.images) ? raw.images.filter(Boolean).slice(0, 3) : [];
+  const trimmedImages = Array.isArray(raw.images) ? raw.images.filter(Boolean).slice(0, 4) : [];
   const collectionVal =
     raw.collection || (typeof specs.collection === "string" ? specs.collection : undefined);
+  const colorCount = countDistinctProductColors(raw);
+
+  // Strip heavy packages JSON before Redis cache while preserving exact color_count
+  const { packages: _omittedPackages, ...rest } = raw;
+  void _omittedPackages;
 
   return {
-    ...raw,
+    ...rest,
     images: trimmedImages,
     collection: collectionVal,
+    color_count: colorCount,
     specifications: Object.keys(slimSpecs).length > 0 ? slimSpecs : undefined,
     category_name: raw.category_id
       ? catNameMap.get(String(raw.category_id)) || raw.category_name
@@ -140,7 +162,7 @@ async function getCatalogSnapshot(): Promise<{
   let snapshot: CachedCatalogSnapshot;
   try {
     snapshot = await getCachedOrFetch<CachedCatalogSnapshot>(
-      "rec:catalog-snapshot:v3",
+      "rec:catalog-snapshot:v4",
       async () => {
         const since30d = new Date(Date.now() - 30 * 86_400_000).toISOString();
 
@@ -204,16 +226,17 @@ async function getCatalogSnapshot(): Promise<{
         .map((p) => slimSnapshotProduct(p, catNameMap))
         .filter((p) => isProductEligibleForRecommendation(p, sellerMap));
 
-      // Aggregate real approved reviews
-      const revAcc = new Map<string, { sum: number; count: number }>();
+      // Aggregate real approved reviews (including exact 5-star count)
+      const revAcc = new Map<string, { sum: number; count: number; fiveStar: number }>();
       if (Array.isArray(revRes.data)) {
         for (const r of revRes.data as Array<{ product_id?: string | null; rating?: number | null }>) {
           const pid = r.product_id ? String(r.product_id) : "";
           const rating = Number(r.rating);
           if (!pid || !Number.isFinite(rating) || rating <= 0) continue;
-          const prev = revAcc.get(pid) || { sum: 0, count: 0 };
+          const prev = revAcc.get(pid) || { sum: 0, count: 0, fiveStar: 0 };
           prev.sum += rating;
           prev.count += 1;
+          if (rating >= 4.5) prev.fiveStar += 1;
           revAcc.set(pid, prev);
         }
       }
@@ -222,6 +245,7 @@ async function getCatalogSnapshot(): Promise<{
         reviews[pid] = {
           avg: Number((acc.sum / acc.count).toFixed(1)),
           count: acc.count,
+          fiveStar: acc.fiveStar,
         };
       }
 
@@ -429,6 +453,39 @@ async function loadActorSignals(userId: string | null, sessionId: string | null)
   };
 }
 
+function mergeClientRecentViewHints(
+  events: BehavioralEventRecord[],
+  recentProductIds?: string[]
+): BehavioralEventRecord[] {
+  const validRecent = (recentProductIds || [])
+    .map((id) => sanitizeUuid(id))
+    .filter((id): id is string => Boolean(id))
+    .slice(0, 8);
+
+  if (validRecent.length === 0) return events;
+
+  const existingViewed = new Set(
+    events
+      .filter((e) => e.event_type === "product_viewed" && e.product_id)
+      .slice(0, 12)
+      .map((e) => String(e.product_id))
+  );
+
+  const now = Date.now();
+  const synthetic: BehavioralEventRecord[] = [];
+  validRecent.forEach((pid, idx) => {
+    if (!existingViewed.has(pid)) {
+      synthetic.push({
+        product_id: pid,
+        event_type: "product_viewed",
+        created_at: new Date(now - idx * 30_000).toISOString(),
+      });
+    }
+  });
+
+  return synthetic.length > 0 ? [...synthetic, ...events] : events;
+}
+
 export interface PaginatedRecommendationsResponse {
   items: RecommendedProductCard[];
   total: number;
@@ -449,6 +506,7 @@ export async function getForYouRecommendations(params: {
   page?: number;
   limit?: number;
   excludeProductIds?: string[];
+  recentProductIds?: string[];
 }): Promise<PaginatedRecommendationsResponse> {
   const userId = sanitizeUuid(params.userId);
   const sessionId = sanitizeSessionId(params.sessionId);
@@ -456,9 +514,10 @@ export async function getForYouRecommendations(params: {
   const limit = Math.max(1, Math.min(40, Number(params.limit) || 12));
   const actorKey = userId ? `u:${userId}` : sessionId ? `s:${sessionId}` : "anon";
   const excludeKey = (params.excludeProductIds || []).slice(0, 10).join(",");
+  const recentKey = (params.recentProductIds || []).slice(0, 4).map((id) => id.slice(0, 8)).join(",");
 
   return getCachedOrFetch<PaginatedRecommendationsResponse>(
-    `rec:for-you:${actorKey}:p${page}:l${limit}:ex${excludeKey}`,
+    `rec:for-you:${actorKey}:p${page}:l${limit}:ex${excludeKey}:r${recentKey}`,
     async () => {
       try {
         const [{ products, reviewMap, popularityMap }, actorSignals] = await Promise.all([
@@ -482,9 +541,14 @@ export async function getForYouRecommendations(params: {
           (params.excludeProductIds || []).map((id) => String(id).trim()).filter(Boolean)
         );
 
+        const mergedEvents = mergeClientRecentViewHints(
+          actorSignals.events,
+          params.recentProductIds
+        );
+
         const ranked = scoreAndRankRecommendations({
           catalog: products,
-          events: actorSignals.events,
+          events: mergedEvents,
           purchasedProductIds: actorSignals.purchasedProductIds,
           purchasedCategoryIds: actorSignals.purchasedCategoryIds,
           wishlistProductIds: actorSignals.wishlistProductIds,
@@ -761,19 +825,24 @@ export async function getStillLookingClusters(params: {
   userId?: string | null;
   sessionId?: string | null;
   limit?: number;
+  recentProductIds?: string[];
 }): Promise<StillLookingResponse> {
   const userId = sanitizeUuid(params.userId);
   const sessionId = sanitizeSessionId(params.sessionId);
   const limit = Math.max(1, Math.min(12, Number(params.limit) || 8));
+  const recentClean = (params.recentProductIds || [])
+    .map((id) => sanitizeUuid(id))
+    .filter((id): id is string => Boolean(id));
 
-  if (!userId && !sessionId) {
+  if (!userId && !sessionId && recentClean.length === 0) {
     return { clusters: [], personalized: false };
   }
 
-  const actorKey = userId ? `u:${userId}` : `s:${sessionId}`;
+  const actorKey = userId ? `u:${userId}` : sessionId ? `s:${sessionId}` : "local";
+  const recentKey = recentClean.slice(0, 4).map((id) => id.slice(0, 8)).join(",");
 
   return getCachedOrFetch<StillLookingResponse>(
-    `rec:still-looking:${actorKey}:l${limit}`,
+    `rec:still-looking:${actorKey}:l${limit}:r${recentKey}`,
     async () => {
       try {
         const [{ products, categories }, actorSignals] = await Promise.all([
@@ -781,14 +850,16 @@ export async function getStillLookingClusters(params: {
           loadActorSignals(userId, sessionId),
         ]);
 
-        if (products.length === 0 || actorSignals.events.length === 0) {
+        const mergedEvents = mergeClientRecentViewHints(actorSignals.events, recentClean);
+
+        if (products.length === 0 || mergedEvents.length === 0) {
           return { clusters: [], personalized: false };
         }
 
         const clusters = buildStillLookingClusters({
           catalog: products,
           categories,
-          events: actorSignals.events,
+          events: mergedEvents,
           limit,
         });
 
@@ -817,6 +888,7 @@ export async function getPersonalizedFeedPage(params: {
   brandFilter?: string | null;
   seedProductId?: string | null;
   excludeProductIds?: string[];
+  recentProductIds?: string[];
 }): Promise<PaginatedRecommendationsResponse> {
   const userId = sanitizeUuid(params.userId);
   const sessionId = sanitizeSessionId(params.sessionId);
@@ -827,7 +899,8 @@ export async function getPersonalizedFeedPage(params: {
 
   const actorKey = userId ? `u:${userId}` : sessionId ? `s:${sessionId}` : "anon";
   const excludeKey = (params.excludeProductIds || []).slice(0, 8).join(",");
-  const cacheKey = `rec:feed:${actorKey}:p${page}:l${limit}:b${brandFilter.toLowerCase().slice(0, 24)}:seed${seedProductId || "none"}:ex${excludeKey}`;
+  const recentKey = (params.recentProductIds || []).slice(0, 4).map((id) => id.slice(0, 8)).join(",");
+  const cacheKey = `rec:feed:${actorKey}:p${page}:l${limit}:b${brandFilter.toLowerCase().slice(0, 24)}:seed${seedProductId || "none"}:ex${excludeKey}:r${recentKey}`;
 
   return getCachedOrFetch<PaginatedRecommendationsResponse>(
     cacheKey,
@@ -869,9 +942,14 @@ export async function getPersonalizedFeedPage(params: {
         );
         if (seedProductId) excludeSet.add(seedProductId);
 
+        const mergedFeedEvents = mergeClientRecentViewHints(
+          actorSignals.events,
+          params.recentProductIds
+        );
+
         const ranked = rankPersonalizedFeed({
           catalog: products,
-          events: actorSignals.events,
+          events: mergedFeedEvents,
           purchasedProductIds: actorSignals.purchasedProductIds,
           purchasedCategoryIds: actorSignals.purchasedCategoryIds,
           wishlistProductIds: actorSignals.wishlistProductIds,

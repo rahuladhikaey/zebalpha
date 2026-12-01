@@ -20,6 +20,11 @@ export async function GET(req: NextRequest) {
       .split(",")
       .map((s) => s.trim())
       .filter(Boolean);
+    const recentRaw = searchParams.get("recentIds") || "";
+    const recentProductIds = recentRaw
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
 
     const result = await getPersonalizedFeedPage({
       userId: actor.userId,
@@ -29,6 +34,7 @@ export async function GET(req: NextRequest) {
       brandFilter: brandFilter || null,
       seedProductId: seedProductId || null,
       excludeProductIds,
+      recentProductIds,
     });
 
     return NextResponse.json(

@@ -118,6 +118,8 @@ export function InfiniteProductFeed({
                 badge_label: rich.badge_label || p.badge_label,
                 rating: rich.rating ?? p.rating,
                 review_count: rich.review_count ?? p.review_count,
+                five_star_count: rich.five_star_count ?? p.five_star_count,
+                color_count: rich.color_count ?? p.color_count,
               };
             })
           );

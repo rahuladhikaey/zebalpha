@@ -64,6 +64,7 @@ export function SuggestedForYouGrid({
       if (
         !detail?.eventType ||
         detail.eventType === "product_viewed" ||
+        detail.eventType === "product_searched" ||
         detail.eventType === "wishlist_added" ||
         detail.eventType === "cart_added" ||
         detail.eventType === "session_merged"
@@ -71,8 +72,19 @@ export function SuggestedForYouGrid({
         void loadSuggestions();
       }
     };
+    const handleReturnToHome = () => {
+      if (document.visibilityState === "visible") {
+        void loadSuggestions();
+      }
+    };
     window.addEventListener("zebalpha:recommendations-updated", handleUpdated);
-    return () => window.removeEventListener("zebalpha:recommendations-updated", handleUpdated);
+    window.addEventListener("focus", handleReturnToHome);
+    document.addEventListener("visibilitychange", handleReturnToHome);
+    return () => {
+      window.removeEventListener("zebalpha:recommendations-updated", handleUpdated);
+      window.removeEventListener("focus", handleReturnToHome);
+      document.removeEventListener("visibilitychange", handleReturnToHome);
+    };
   }, [loadSuggestions]);
 
   if (items.length < 3) {
@@ -80,10 +92,11 @@ export function SuggestedForYouGrid({
   }
 
   const displayItems = items.length >= 6 ? items.slice(0, 6) : items.slice(0, 3);
+  const resolvedHeading = isPersonalized ? "Based on your recent views" : "Trending For You";
   const resolvedSubtitle =
     subtitle ||
     (isPersonalized
-      ? "Curated from your recent views, searches & style affinity"
+      ? "Picked from the products & styles you recently viewed"
       : "Top-rated & trending picks across ZebAlpha");
 
   return (
@@ -120,7 +133,7 @@ export function SuggestedForYouGrid({
                   isNativeApp ? "text-[#14120F]" : "text-white"
                 }`}
               >
-                {isPersonalized ? title : "Trending For You"}
+                {resolvedHeading}
               </h2>
             </div>
             <p

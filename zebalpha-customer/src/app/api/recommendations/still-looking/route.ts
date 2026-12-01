@@ -12,11 +12,17 @@ export async function GET(req: NextRequest) {
 
     const { searchParams } = new URL(req.url);
     const limit = parseInt(searchParams.get("limit") || "8", 10);
+    const recentRaw = searchParams.get("recentIds") || "";
+    const recentProductIds = recentRaw
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
 
     const result = await getStillLookingClusters({
       userId: actor.userId,
       sessionId: actor.sessionId,
       limit: Number.isFinite(limit) ? limit : 8,
+      recentProductIds,
     });
 
     return NextResponse.json(

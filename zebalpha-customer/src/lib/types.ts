@@ -65,6 +65,8 @@ export type Product = {
   packages?: ProductPackage[];
   rating?: number;
   review_count?: number;
+  five_star_count?: number;
+  color_count?: number;
   smart_badge?: SmartBadgeType | string;
   badge_label?: string;
   seller_id?: string;

@@ -14,7 +14,35 @@ import type {
 const VISITOR_STORAGE_KEY = "zebalpha_visitor_id";
 const LEGACY_SESSION_KEY = "zebalpha_client_session_id";
 const VISITOR_COOKIE_NAME = "zba_visitor_id";
+const RECENT_VIEWS_STORAGE_KEY = "zebalpha_recent_viewed_ids_v1";
 const SESSION_REGEX = /^[a-zA-Z0-9_\-\.]{8,128}$/;
+
+export function recordLocalRecentViewedProduct(productId?: string | number | null): void {
+  if (typeof window === "undefined" || productId == null) return;
+  const pid = String(productId).trim();
+  if (!pid) return;
+  try {
+    const raw = window.localStorage.getItem(RECENT_VIEWS_STORAGE_KEY);
+    const parsed: string[] = raw ? JSON.parse(raw) : [];
+    const next = [pid, ...parsed.filter((id) => id && id !== pid)].slice(0, 8);
+    window.localStorage.setItem(RECENT_VIEWS_STORAGE_KEY, JSON.stringify(next));
+  } catch {
+    // Ignore storage errors in restricted webviews
+  }
+}
+
+export function getLocalRecentViewedProductIds(): string[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(RECENT_VIEWS_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed)
+      ? parsed.map((id) => String(id).trim()).filter(Boolean).slice(0, 8)
+      : [];
+  } catch {
+    return [];
+  }
+}
 
 function generateVisitorId(): string {
   const rand =
@@ -96,6 +124,15 @@ export interface TrackEventInput {
  */
 export async function trackRecommendationEvent(input: TrackEventInput): Promise<void> {
   if (typeof window === "undefined") return;
+  if (
+    input.productId != null &&
+    (input.eventType === "product_viewed" ||
+      input.eventType === "wishlist_added" ||
+      input.eventType === "cart_added" ||
+      input.eventType === "recommendation_clicked")
+  ) {
+    recordLocalRecentViewedProduct(input.productId);
+  }
   const sessionId = getOrCreateRecommendationSessionId();
   if (!sessionId) return;
 
@@ -244,11 +281,13 @@ export async function fetchStillLookingClusters(limit = 8): Promise<{
   }
   try {
     const { sessionId, platform, headers } = await buildRecommendationActorHeaders();
+    const recentIds = getLocalRecentViewedProductIds();
     const qs = new URLSearchParams({
       limit: String(limit),
       platform,
     });
     if (sessionId) qs.set("sessionId", sessionId);
+    if (recentIds.length > 0) qs.set("recentIds", recentIds.join(","));
 
     const res = await fetch(`/api/recommendations/still-looking?${qs.toString()}`, {
       headers,
@@ -281,12 +320,14 @@ export async function fetchForYouRecommendations(params?: {
   }
   try {
     const { sessionId, platform, headers } = await buildRecommendationActorHeaders();
+    const recentIds = getLocalRecentViewedProductIds();
     const qs = new URLSearchParams({
       page: String(params?.page ?? 1),
       limit: String(params?.limit ?? 6),
       platform,
     });
     if (sessionId) qs.set("sessionId", sessionId);
+    if (recentIds.length > 0) qs.set("recentIds", recentIds.join(","));
     if (params?.excludeIds && params.excludeIds.length > 0) {
       qs.set("exclude", params.excludeIds.slice(0, 12).join(","));
     }
@@ -328,12 +369,14 @@ export async function fetchPersonalizedFeedPage(params?: {
   }
   try {
     const { sessionId, platform, headers } = await buildRecommendationActorHeaders();
+    const recentIds = getLocalRecentViewedProductIds();
     const qs = new URLSearchParams({
       page: String(params?.page ?? 1),
       limit: String(params?.limit ?? 20),
       platform,
     });
     if (sessionId) qs.set("sessionId", sessionId);
+    if (recentIds.length > 0) qs.set("recentIds", recentIds.join(","));
     if (params?.brandFilter) qs.set("brand", params.brandFilter);
     if (params?.seedProductId != null && String(params.seedProductId).trim()) {
       qs.set("seedProductId", String(params.seedProductId).trim());

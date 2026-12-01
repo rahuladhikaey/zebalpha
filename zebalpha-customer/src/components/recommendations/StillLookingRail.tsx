@@ -58,8 +58,19 @@ export function StillLookingRail({
         void loadClusters();
       }
     };
+    const handleReturnToHome = () => {
+      if (document.visibilityState === "visible") {
+        void loadClusters();
+      }
+    };
     window.addEventListener("zebalpha:recommendations-updated", handleUpdated);
-    return () => window.removeEventListener("zebalpha:recommendations-updated", handleUpdated);
+    window.addEventListener("focus", handleReturnToHome);
+    document.addEventListener("visibilitychange", handleReturnToHome);
+    return () => {
+      window.removeEventListener("zebalpha:recommendations-updated", handleUpdated);
+      window.removeEventListener("focus", handleReturnToHome);
+      document.removeEventListener("visibilitychange", handleReturnToHome);
+    };
   }, [loadClusters]);
 
   // Cold-start visitors with < 2 unfinished intents see zero empty space
