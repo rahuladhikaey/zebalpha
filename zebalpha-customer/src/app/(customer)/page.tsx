@@ -306,7 +306,7 @@ export default async function HomePage(props: {
             backgroundColor:
               activeDemsExperience?.themeTokens?.backgroundColor || "var(--dems-bg, #FFFFFF)",
           }}
-          className="relative z-20 -mt-5 rounded-t-[26px] sm:rounded-t-[30px] pt-2.5 pb-4 shadow-[0_-8px_24px_rgba(240,58,70,0.14)]"
+          className="relative z-20 -mt-5 rounded-t-[26px] sm:rounded-t-[30px] pt-2.5 pb-4 shadow-[0_-8px_24px_rgba(14,116,194,0.10)]"
         >
           {/* Subtle Centered Native-App Curved Sheet Grabber Pill */}
           <div

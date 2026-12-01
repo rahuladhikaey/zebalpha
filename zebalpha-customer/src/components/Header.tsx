@@ -11,7 +11,7 @@ import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
 import { useAuth } from "@/context/AuthContext";
 import { supabase } from "@/lib/supabaseClient";
-import { ShoppingBag, ShoppingCart, Menu, Heart, Coins, Palette } from "lucide-react";
+import { ShoppingBag, ShoppingCart, Menu, Heart, Coins } from "lucide-react";
 import { useIsNativeApp } from "@/lib/platform";
 import { useExperienceTheme } from "@/context/ExperienceThemeContext";
 import dynamicImport from "next/dynamic";
@@ -31,41 +31,25 @@ const GOLD_WEB_BTN_CLASS =
   "relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-b from-[#1c160d] to-[#0c0905] border border-amber-500/40 text-amber-400 hover:text-amber-300 hover:border-amber-400/70 transition-all active:scale-95 cursor-pointer shadow-[0_4px_14px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(253,230,138,0.2)]";
 
 const CREAM_GOLD_ICON_BTN_CLASS =
-  "flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-b from-[#FFFDF7] to-[#F5E4B7] border border-[#DFBC5E]/75 text-[#14120F] hover:border-[#C28D12] active:scale-95 transition-all shadow-[0_3px_10px_rgba(160,115,20,0.14),inset_0_1px_0_rgba(255,255,255,0.95)] cursor-pointer";
+  "flex h-10 w-10 items-center justify-center rounded-2xl bg-white/95 border border-[#BAE0FF] text-[#0B1F3A] hover:border-[#38BDF8] hover:bg-white active:scale-95 transition-all shadow-[0_3px_10px_rgba(14,116,194,0.12),inset_0_1px_0_rgba(255,255,255,0.98)] cursor-pointer";
 
 function AndroidFestiveHeaderBackdrop({ responsiveDesktop = false }: { responsiveDesktop?: boolean }) {
-  const { experience } = useExperienceTheme();
-  const t = experience.themeTokens;
-  const isCustomHeaderColor =
-    !experience.isDefault ||
-    (t.primaryColor && t.primaryColor.toUpperCase() !== "#F03A46");
-  const customHeaderArt =
-    experience.assets?.headerArtworkUrl &&
-    experience.assets.headerArtworkUrl !== "/festive-header-bg.jpg"
-      ? experience.assets.headerArtworkUrl
-      : null;
-
+  void responsiveDesktop;
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden select-none">
-      {/* Dynamic DEMS primary header background gradient */}
+      {/* Unified Light Sky Blue Header Gradient (Web + Android App) */}
       <div
         className="absolute inset-0 transition-colors duration-300"
         style={{
-          background: isCustomHeaderColor
-            ? `linear-gradient(135deg, ${t.primaryDark || t.primaryColor} 0%, ${t.primaryColor} 55%, ${t.primaryLight || t.secondaryColor} 100%)`
-            : "#f03a46",
+          background: "linear-gradient(180deg, #93D5FF 0%, #B3E0FF 100%)",
         }}
       />
-      {/* Festive traditional ornamental pattern image anchored to top center */}
+      {/* Subtle glossy sky-light shimmer */}
       <div
-        className={`absolute inset-0 ${
-          responsiveDesktop
-            ? "bg-no-repeat md:bg-repeat-x bg-[length:100%_auto] md:bg-[length:560px_auto]"
-            : "bg-no-repeat bg-[length:100%_auto]"
-        } ${isCustomHeaderColor && !customHeaderArt ? "mix-blend-luminosity opacity-30" : ""}`}
+        className="absolute inset-0"
         style={{
-          backgroundImage: `url('${customHeaderArt || "/festive-header-bg.jpg"}')`,
-          backgroundPosition: "center 0px",
+          background:
+            "radial-gradient(ellipse 75% 80% at 20% 0%, rgba(255,255,255,0.45), transparent 68%), radial-gradient(ellipse 65% 80% at 85% 15%, rgba(255,255,255,0.35), transparent 70%)",
         }}
       />
     </div>
@@ -234,21 +218,15 @@ function HeaderBrandLogo({
           </span>
         ) : lightTheme ? (
           <>
-            <span
-              data-photo-overlay="true"
-              className="text-[15px] sm:text-base font-black tracking-[0.18em] uppercase leading-tight text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)]"
-            >
+            <span className="text-[15px] sm:text-base font-black tracking-[0.18em] uppercase leading-tight text-[#0B1F3A]">
               ZEBALPHA
             </span>
             <span className="mt-0.5 flex items-center gap-1.5 leading-none">
-              <span className="h-[1px] w-3 bg-[#FFE68B]/90" />
-              <span
-                data-photo-overlay="true"
-                className="text-[7.5px] sm:text-[8.5px] font-black text-[#FFE68B] tracking-[0.13em] uppercase drop-shadow-[0_1px_1px_rgba(0,0,0,0.3)]"
-              >
+              <span className="h-[1px] w-3 bg-[#0284C7]/60" />
+              <span className="text-[7.5px] sm:text-[8.5px] font-black text-[#0369A1] tracking-[0.13em] uppercase">
                 {subtitleText}
               </span>
-              <span className="h-[1px] w-3 bg-[#FFE68B]/90" />
+              <span className="h-[1px] w-3 bg-[#0284C7]/60" />
             </span>
           </>
         ) : (
@@ -374,15 +352,11 @@ export function Header({
         <Link
           href="/wishlist"
           aria-label={`Wishlist (${wishlistCount})`}
-          style={headerIconBtnStyle}
           className={`relative ${CREAM_GOLD_ICON_BTN_CLASS}`}
         >
-          <Heart style={headerIconTextStyle} className="h-[19px] w-[19px] stroke-[2.15] text-[#14120F]" />
+          <Heart className="h-[19px] w-[19px] stroke-[2.15] text-[#0B1F3A]" />
           {wishlistCount > 0 && (
-            <span
-              style={headerBadgeStyle}
-              className="absolute -top-1 -right-1 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-gradient-to-br from-[#FDE047] via-[#EAB308] to-[#B45309] px-1 text-[9px] font-black leading-none text-[#111111] ring-1 ring-[#FCF9F2] shadow-sm"
-            >
+            <span className="absolute -top-1 -right-1 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-gradient-to-br from-[#FDE047] via-[#EAB308] to-[#B45309] px-1 text-[9px] font-black leading-none text-[#111111] ring-1 ring-white shadow-sm">
               {wishlistCount > 99 ? "99+" : wishlistCount}
             </span>
           )}
@@ -390,32 +364,21 @@ export function Header({
         <Link
           href="/profile/cards"
           aria-label={`Super Coins (${superCoins})`}
-          style={headerIconBtnStyle}
-          className="flex h-10 items-center justify-center gap-1 rounded-2xl bg-gradient-to-b from-[#FFFDF7] to-[#F5E4B7] border border-[#DFBC5E]/75 px-2.5 text-[#14120F] hover:border-[#C28D12] active:scale-95 transition-all shadow-[0_3px_10px_rgba(160,115,20,0.14),inset_0_1px_0_rgba(255,255,255,0.95)] cursor-pointer shrink-0"
+          className="flex h-10 items-center justify-center gap-1 rounded-2xl bg-white/95 border border-[#BAE0FF] px-2.5 text-[#0B1F3A] hover:border-[#38BDF8] hover:bg-white active:scale-95 transition-all shadow-[0_3px_10px_rgba(14,116,194,0.12),inset_0_1px_0_rgba(255,255,255,0.98)] cursor-pointer shrink-0"
         >
-          <Coins
-            style={isFestivalOverride ? { color: t.primaryColor || "#B45309" } : undefined}
-            className="h-[17px] w-[17px] stroke-[2.2] text-[#B45309] shrink-0"
-          />
-          <span
-            style={headerIconTextStyle}
-            className="text-xs font-black tracking-tight text-[#14120F] leading-none"
-          >
+          <Coins className="h-[17px] w-[17px] stroke-[2.2] text-[#D97706] shrink-0" />
+          <span className="text-xs font-black tracking-tight text-[#0B1F3A] leading-none">
             {superCoins}
           </span>
         </Link>
         <Link
           href="/cart"
           aria-label={`Cart (${totalItems})`}
-          style={headerIconBtnStyle}
           className={`relative ${CREAM_GOLD_ICON_BTN_CLASS}`}
         >
-          <ShoppingCart style={headerIconTextStyle} className="h-[19px] w-[19px] stroke-[2.15] text-[#14120F]" />
+          <ShoppingCart className="h-[19px] w-[19px] stroke-[2.15] text-[#0B1F3A]" />
           {totalItems > 0 && (
-            <span
-              style={headerBadgeStyle}
-              className="absolute -top-1 -right-1 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-gradient-to-br from-[#FDE047] via-[#EAB308] to-[#B45309] px-1 text-[9px] font-black leading-none text-[#111111] ring-1 ring-[#FCF9F2] shadow-sm"
-            >
+            <span className="absolute -top-1 -right-1 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-gradient-to-br from-[#FDE047] via-[#EAB308] to-[#B45309] px-1 text-[9px] font-black leading-none text-[#111111] ring-1 ring-white shadow-sm">
               {totalItems > 99 ? "99+" : totalItems}
             </span>
           )}
@@ -426,52 +389,72 @@ export function Header({
     if (isHome) {
       return (
         <>
-          {/* Status bar background filler matching top of festive pattern */}
+          {/* Status bar background filler matching top of Light Sky Blue header */}
           <div
             className="fixed top-0 left-0 right-0 z-50 pointer-events-none transition-colors duration-300"
             style={{
               height: "env(safe-area-inset-top, 0px)",
-              backgroundColor: "var(--dems-primary, #f03a46)",
+              backgroundColor: "#93D5FF",
             }}
             aria-hidden="true"
           />
 
           {/* =================================================================== */}
-          {/* ANDROID ZEBALPHA HEADER (NORMAL SCROLL - NOT STICKY)                */}
-          {/* Festive Traditional Red Floral Lattice Pattern                      */}
+          {/* ANDROID ZEBALPHA HEADER — LIGHT SKY BLUE + JIOHOTSTAR CUSTOMIZE     */}
           {/* =================================================================== */}
           <header
-            className="relative z-20 w-full overflow-hidden px-3.5 py-2.5 text-[#14120F] select-none pt-[max(env(safe-area-inset-top),0.625rem)] transition-colors duration-300"
-            style={{ backgroundColor: "var(--dems-primary, #f03a46)" }}
+            className="relative z-20 w-full overflow-hidden px-3.5 py-2.5 text-[#0B1F3A] select-none pt-[max(env(safe-area-inset-top),0.625rem)] transition-colors duration-300"
+            style={{ backgroundColor: "#93D5FF" }}
           >
             <AndroidFestiveHeaderBackdrop />
 
             <div className="relative z-10 flex w-full items-center justify-between gap-2">
-              {/* Left: Hamburger Menu Icon + Flipkart-Style Royal Blue Customize Pill */}
+              {/* Left: Hamburger Menu Icon + JioHotstar-Style Blue->Magenta Neon Customize Pill */}
               <div className="flex items-center gap-2 min-w-0">
                 <button
                   type="button"
                   onClick={() => setIsDrawerOpen(true)}
-                  style={headerIconBtnStyle}
                   className={CREAM_GOLD_ICON_BTN_CLASS}
                   aria-label="Open Navigation Menu"
                 >
-                  <Menu style={headerIconTextStyle} className="h-5 w-5 stroke-[2.2] text-[#14120F]" />
+                  <Menu className="h-5 w-5 stroke-[2.2] text-[#0B1F3A]" />
                 </button>
 
                 <Link
                   href="/customize"
                   data-photo-overlay="true"
+                  data-keep-dark="true"
                   aria-label="Open ZebAlpha Custom Studio"
                   style={{
-                    background: "linear-gradient(135deg, #2874F0 0%, #1A63F5 60%, #1552D4 100%)",
+                    background:
+                      "linear-gradient(90deg, #1DA1F2 0%, #3B82F6 44%, #D946EF 76%, #F43F5E 100%)",
                     boxShadow:
-                      "0 4px 14px rgba(26, 99, 245, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.32)",
+                      "0 4px 16px rgba(37, 99, 235, 0.30), 0 2px 10px rgba(236, 72, 153, 0.28)",
                   }}
-                  className="inline-flex h-10 items-center gap-1.5 rounded-2xl border border-white/35 px-3.5 text-[12.5px] font-black tracking-tight text-white transition-all active:scale-95 hover:brightness-110 shrink-0"
+                  className="inline-flex h-10 rounded-xl p-[2px] transition-all active:scale-95 hover:brightness-110 shrink-0"
                 >
-                  <Palette className="h-4 w-4 text-white shrink-0" strokeWidth={2.3} />
-                  <span>Customize</span>
+                  <span
+                    data-photo-overlay="true"
+                    data-keep-dark="true"
+                    style={{
+                      background:
+                        "linear-gradient(90deg, #064292 0%, #12368F 44%, #4A1C76 74%, #8B0F5A 100%)",
+                    }}
+                    className="inline-flex h-full items-center gap-1.5 rounded-[10px] px-3 text-[12.5px] font-extrabold tracking-tight text-white"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      className="h-4 w-4 shrink-0 drop-shadow-[0_0_6px_rgba(255,255,255,0.85)]"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M12 2L13.8 9.2L21 5L15.4 11.4L22 14L14.5 14.3L15.8 21.5L11.8 15.3L6 20L9.2 13.4L2 11.5L9.5 10.4L12 2Z"
+                        fill="#FFFDF5"
+                      />
+                    </svg>
+                    <span className="text-white">Customize</span>
+                  </span>
                 </Link>
               </div>
 
@@ -493,8 +476,8 @@ export function Header({
     return (
       <>
         <header
-          className="sticky top-0 z-40 overflow-hidden border-b border-rose-950/20 px-3.5 py-2.5 backdrop-blur-xl text-[#14120F] transition-all select-none pt-[max(env(safe-area-inset-top),0.625rem)]"
-          style={{ backgroundColor: "var(--dems-primary, #f03a46)" }}
+          className="sticky top-0 z-40 overflow-hidden border-b border-[#BAE0FF]/80 px-3.5 py-2.5 backdrop-blur-xl text-[#0B1F3A] transition-all select-none pt-[max(env(safe-area-inset-top),0.625rem)]"
+          style={{ backgroundColor: "#93D5FF" }}
         >
           <AndroidFestiveHeaderBackdrop />
 
@@ -534,8 +517,8 @@ export function Header({
   return (
     <>
       <header
-        className="sticky top-0 z-50 overflow-visible border-b border-rose-950/20 px-3.5 py-2.5 md:px-8 text-[#14120F] transition-all shadow-[0_6px_22px_rgba(240,58,70,0.22)]"
-        style={{ backgroundColor: "var(--dems-primary, #f03a46)" }}
+        className="sticky top-0 z-50 overflow-visible border-b border-[#BAE0FF]/70 px-3.5 py-2.5 md:px-8 text-[#0B1F3A] transition-all shadow-[0_4px_18px_rgba(14,116,194,0.10)]"
+        style={{ backgroundColor: "#93D5FF" }}
       >
         <AndroidFestiveHeaderBackdrop responsiveDesktop />
 
@@ -569,8 +552,8 @@ export function Header({
             <HeaderBrandLogo compact lightTheme />
           </div>
 
-          {/* Desktop Navigation Links (Crisp White & Warm Gold on Festive Red Header) */}
-          <nav className="hidden xl:flex items-center gap-6" data-photo-overlay="true">
+          {/* Desktop Navigation Links (Crisp Deep Navy on Light Sky Blue Header) */}
+          <nav className="hidden xl:flex items-center gap-6">
             {[
               { name: "Shop", href: "/products" },
               { name: "Custom Studio", href: "/customize" },
@@ -581,10 +564,10 @@ export function Header({
               <Link
                 key={link.name}
                 href={link.href}
-                className="relative text-[11px] font-black uppercase tracking-[0.18em] text-white hover:text-[#FFE68B] transition-all hover:-translate-y-0.5 active:scale-95 group drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)] whitespace-nowrap"
+                className="relative text-[11px] font-black uppercase tracking-[0.18em] text-[#0B1F3A] hover:text-[#1A63F5] transition-all hover:-translate-y-0.5 active:scale-95 group whitespace-nowrap"
               >
                 {link.name}
-                <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-gradient-to-r from-[#FFF3C4] via-[#FDE047] to-[#EAB308] transition-all duration-300 group-hover:w-full" />
+                <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-gradient-to-r from-[#0284C7] via-[#1A63F5] to-[#2563EB] transition-all duration-300 group-hover:w-full" />
               </Link>
             ))}
           </nav>

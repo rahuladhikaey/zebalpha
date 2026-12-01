@@ -102,46 +102,22 @@ function LuxuryGoldCurvesBackdrop() {
 }
 
 function AndroidFestiveCurvesBackdrop({ responsiveDesktop = false }: { responsiveDesktop?: boolean }) {
-  const { experience } = useExperienceTheme();
-  const t = experience.themeTokens;
-  const isCustomHeaderColor =
-    !experience.isDefault ||
-    (t.primaryColor && t.primaryColor.toUpperCase() !== "#F03A46");
-  const customHeaderArt =
-    experience.assets?.headerArtworkUrl &&
-    experience.assets.headerArtworkUrl !== "/festive-header-bg.jpg"
-      ? experience.assets.headerArtworkUrl
-      : null;
-
+  void responsiveDesktop;
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden z-0 select-none" aria-hidden="true">
-      {/* Continuous ZebAlpha Festive Coral/Red (or active DEMS theme) gradient canvas */}
+      {/* Seamless Light Sky Blue Top Gradient (Web + Android App) */}
       <div
         className="absolute inset-0 transition-colors duration-300"
         style={{
-          background: isCustomHeaderColor
-            ? `linear-gradient(180deg, ${t.primaryColor} 0%, ${t.primaryDark || t.primaryColor} 52%, ${t.primaryLight || t.secondaryColor || t.primaryColor} 100%)`
-            : "linear-gradient(180deg, #F03A46 0%, #E52E3F 50%, #F45549 100%)",
+          background: "linear-gradient(180deg, #B3E0FF 0%, #CAE9FF 55%, #DCF2FF 100%)",
         }}
       />
-      {/* Continuing festive ornamental pattern from Header */}
-      <div
-        className={`absolute inset-0 ${
-          responsiveDesktop
-            ? "bg-no-repeat md:bg-repeat-x bg-[length:100%_auto] md:bg-[length:560px_auto]"
-            : "bg-no-repeat bg-[length:100%_auto]"
-        } ${isCustomHeaderColor && !customHeaderArt ? "mix-blend-luminosity opacity-25" : "opacity-85"}`}
-        style={{
-          backgroundImage: `url('${customHeaderArt || "/festive-header-bg.jpg"}')`,
-          backgroundPosition: "center -60px",
-        }}
-      />
-      {/* Subtle warm radial glow for Flipkart-grade festive depth */}
+      {/* Soft luminous cloud-light ambient glow */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255,214,153,0.18), transparent 70%), radial-gradient(ellipse 60% 50% at 50% 100%, rgba(255,140,105,0.2), transparent 75%)",
+            "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255,255,255,0.45), transparent 72%), radial-gradient(ellipse 65% 55% at 50% 100%, rgba(186,230,253,0.45), transparent 75%)",
         }}
       />
     </div>
@@ -152,16 +128,16 @@ export function HomeHero({ initialCategories = [], stickyNavOnly = false }: Home
   const isNativeApp = useIsNativeApp();
 
   // When in Android App:
-  // Continuous Festive Coral/Red top unit (Search Bar + Transparent White Category Tabs)
-  // that flows seamlessly into the overlapping curved white storefront sheet below.
+  // Continuous Light Sky Blue top unit (Search Bar + Transparent Category Tabs)
+  // flowing seamlessly into the overlapping curved white storefront sheet below.
   if (isNativeApp) {
     return (
       <>
         <div
-          className="sticky z-40 w-full pb-1.5 select-none shadow-[0_6px_22px_rgba(240,58,70,0.18)]"
+          className="sticky z-40 w-full pb-1.5 select-none shadow-[0_6px_18px_rgba(14,116,194,0.10)]"
           style={{
             top: "env(safe-area-inset-top, 0px)",
-            backgroundColor: "var(--dems-primary, #F03A46)",
+            backgroundColor: "#B3E0FF",
           }}
         >
           <AndroidFestiveCurvesBackdrop />
@@ -173,7 +149,7 @@ export function HomeHero({ initialCategories = [], stickyNavOnly = false }: Home
             </Suspense>
           </div>
 
-          {/* 2. Transparent White-Text Horizontal Category Navigation Bar */}
+          {/* 2. Transparent Horizontal Category Navigation Bar on Light Sky Blue */}
           <CategoryNavigationBar
             initialCategories={initialCategories}
             isNativeApp={true}
@@ -182,12 +158,12 @@ export function HomeHero({ initialCategories = [], stickyNavOnly = false }: Home
           />
         </div>
 
-        {/* Non-sticky Festive Coral/Red extension strip (z-10) so the z-20 Curved White Sheet overlaps it cleanly */}
+        {/* Non-sticky Light Sky Blue extension strip (z-10) so the z-20 Curved White Sheet overlaps it cleanly */}
         <div
           aria-hidden="true"
           className="relative z-10 h-6 w-full pointer-events-none"
           style={{
-            background: "linear-gradient(180deg, var(--dems-primary, #F45549) 0%, var(--dems-primary-light, #F45549) 100%)",
+            background: "linear-gradient(180deg, #DCF2FF 0%, #E6F5FF 100%)",
           }}
         />
 
@@ -209,12 +185,12 @@ export function HomeHero({ initialCategories = [], stickyNavOnly = false }: Home
   }
 
   // Website / Mobile Browser:
-  // Identical continuous ZebAlpha Festive Coral/Red top canvas flowing behind the curved white sheet!
+  // Identical continuous Light Sky Blue top canvas flowing behind the curved white sheet!
   return (
     <>
       <div
-        className="relative z-10 w-full pb-6 sm:pb-7 select-none shadow-[0_6px_22px_rgba(240,58,70,0.16)]"
-        style={{ backgroundColor: "var(--dems-primary, #F03A46)" }}
+        className="relative z-10 w-full pb-6 sm:pb-7 select-none shadow-[0_6px_18px_rgba(14,116,194,0.08)]"
+        style={{ backgroundColor: "#B3E0FF" }}
       >
         <AndroidFestiveCurvesBackdrop responsiveDesktop />
 

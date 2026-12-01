@@ -354,7 +354,6 @@ export function CategoryNavigationBar({
   return (
     <nav
       aria-label="Category Navigation"
-      data-photo-overlay={onColoredBackdrop ? "true" : undefined}
       style={
         !onColoredBackdrop && isNativeApp && isFestivalOverride
           ? {
@@ -410,8 +409,8 @@ export function CategoryNavigationBar({
             } ${
               onColoredBackdrop
                 ? isForYouActive
-                  ? "text-white"
-                  : "text-white/85 hover:text-white"
+                  ? "text-[#0B1F3A]"
+                  : "text-[#1E3A5F] hover:text-[#0B1F3A]"
                 : isNativeApp
                   ? isForYouActive
                     ? "text-[#14120F]"
@@ -428,12 +427,12 @@ export function CategoryNavigationBar({
                 ...iconBoxStyle,
                 ...(!onColoredBackdrop ? (isForYouActive ? activeBoxDynamicStyle : inactiveBoxDynamicStyle) : {}),
               }}
-              data-photo-overlay={onColoredBackdrop || (isForYouActive && isFestivalOverride) ? "true" : undefined}
+              data-photo-overlay={isForYouActive && isFestivalOverride && !onColoredBackdrop ? "true" : undefined}
               className={`relative items-center justify-center rounded-2xl shrink-0 transition-all duration-200 ${
                 onColoredBackdrop
                   ? isForYouActive
-                    ? "bg-white/25 text-white border border-white/60 shadow-[0_4px_14px_rgba(0,0,0,0.16)] backdrop-blur-sm"
-                    : "bg-white/12 text-white border border-white/25 group-hover:bg-white/20 backdrop-blur-sm"
+                    ? "bg-white text-[#1A63F5] border border-[#38BDF8] ring-2 ring-[#38BDF8]/30 shadow-[0_4px_12px_rgba(14,116,194,0.16)]"
+                    : "bg-white/80 text-[#0B1F3A] border border-white/95 group-hover:bg-white shadow-[0_2px_8px_rgba(14,116,194,0.10)]"
                   : isNativeApp
                     ? isForYouActive
                       ? ANDROID_ACTIVE_GOLD_BOX_CLASS
@@ -447,7 +446,9 @@ export function CategoryNavigationBar({
                 size={isNativeApp ? 20 : 21}
                 className={`transition-transform stroke-[2.2] ${
                   onColoredBackdrop
-                    ? "text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.22)]"
+                    ? isForYouActive
+                      ? "text-[#1A63F5]"
+                      : "text-[#0B1F3A]"
                     : isNativeApp
                       ? isForYouActive && isFestivalOverride
                         ? "text-white"
@@ -461,12 +462,11 @@ export function CategoryNavigationBar({
 
             {/* Category Name - ALWAYS VISIBLE in both Expanded and Collapsed states */}
             <span
-              data-photo-overlay={onColoredBackdrop ? "true" : undefined}
               className={`text-[10.5px] sm:text-[11px] text-center tracking-tight truncate w-full px-0.5 leading-tight transition-colors ${
                 onColoredBackdrop
                   ? isForYouActive
-                    ? "text-white font-extrabold drop-shadow-[0_1px_2px_rgba(0,0,0,0.28)]"
-                    : "text-white/90 font-semibold drop-shadow-[0_1px_1px_rgba(0,0,0,0.2)]"
+                    ? "text-[#0B1F3A] font-extrabold"
+                    : "text-[#1E3A5F] font-semibold"
                   : isNativeApp
                     ? isForYouActive
                       ? "text-[#14120F] font-extrabold"
@@ -482,11 +482,10 @@ export function CategoryNavigationBar({
             {/* Active Indicator Underline - ALWAYS VISIBLE */}
             {isForYouActive && (
               <span
-                data-photo-overlay={onColoredBackdrop ? "true" : undefined}
                 style={!onColoredBackdrop ? activeUnderlineDynamicStyle : undefined}
                 className={
                   onColoredBackdrop
-                    ? "absolute bottom-0 w-9 h-[3px] rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.8)]"
+                    ? "absolute bottom-0 w-9 h-[3px] rounded-full bg-[#1A63F5] shadow-[0_2px_8px_rgba(26,99,245,0.45)]"
                     : isNativeApp
                       ? ANDROID_GOLD_ACTIVE_UNDERLINE_CLASS
                       : GOLD_ACTIVE_UNDERLINE_CLASS
@@ -526,8 +525,8 @@ export function CategoryNavigationBar({
                 } ${
                   onColoredBackdrop
                     ? isSelected
-                      ? "text-white"
-                      : "text-white/85 hover:text-white"
+                      ? "text-[#0B1F3A]"
+                      : "text-[#1E3A5F] hover:text-[#0B1F3A]"
                     : isNativeApp
                       ? isSelected
                         ? "text-[#14120F]"
@@ -544,12 +543,12 @@ export function CategoryNavigationBar({
                     ...iconBoxStyle,
                     ...(!onColoredBackdrop ? (isSelected ? activeBoxDynamicStyle : inactiveBoxDynamicStyle) : {}),
                   }}
-                  data-photo-overlay={onColoredBackdrop || (isSelected && isFestivalOverride) ? "true" : undefined}
+                  data-photo-overlay={isSelected && isFestivalOverride && !onColoredBackdrop ? "true" : undefined}
                   className={`relative items-center justify-center rounded-2xl shrink-0 transition-all duration-200 overflow-hidden ${
                     onColoredBackdrop
                       ? isSelected
-                        ? "bg-white/25 text-white border border-white/60 shadow-[0_4px_14px_rgba(0,0,0,0.16)] backdrop-blur-sm"
-                        : "bg-white/12 text-white border border-white/25 group-hover:bg-white/20 backdrop-blur-sm"
+                        ? "bg-white text-[#1A63F5] border border-[#38BDF8] ring-2 ring-[#38BDF8]/30 shadow-[0_4px_12px_rgba(14,116,194,0.16)]"
+                        : "bg-white/80 text-[#0B1F3A] border border-white/95 group-hover:bg-white shadow-[0_2px_8px_rgba(14,116,194,0.10)]"
                       : isNativeApp
                         ? isSelected
                           ? ANDROID_ACTIVE_GOLD_BOX_CLASS
@@ -573,7 +572,9 @@ export function CategoryNavigationBar({
                       size={isNativeApp ? 19 : 20}
                       className={
                         onColoredBackdrop
-                          ? "text-white stroke-[2.2] drop-shadow-[0_1px_2px_rgba(0,0,0,0.22)]"
+                          ? isSelected
+                            ? "text-[#1A63F5] stroke-[2.2]"
+                            : "text-[#0B1F3A] stroke-[2.15]"
                           : isNativeApp
                             ? "text-[#14120F] stroke-[2.15]"
                             : isSelected
@@ -587,12 +588,11 @@ export function CategoryNavigationBar({
                 {/* Category Name - ALWAYS VISIBLE in both Expanded and Collapsed states */}
                 <span
                   title={localizedName}
-                  data-photo-overlay={onColoredBackdrop ? "true" : undefined}
                   className={`text-[10.5px] sm:text-[11px] text-center tracking-tight truncate w-full px-0.5 leading-tight transition-colors ${
                     onColoredBackdrop
                       ? isSelected
-                        ? "text-white font-extrabold drop-shadow-[0_1px_2px_rgba(0,0,0,0.28)]"
-                        : "text-white/90 font-semibold drop-shadow-[0_1px_1px_rgba(0,0,0,0.2)]"
+                        ? "text-[#0B1F3A] font-extrabold"
+                        : "text-[#1E3A5F] font-semibold"
                       : isNativeApp
                         ? isSelected
                           ? "text-[#14120F] font-extrabold"
@@ -608,11 +608,10 @@ export function CategoryNavigationBar({
                 {/* Active Indicator Underline - ALWAYS VISIBLE */}
                 {isSelected && (
                   <span
-                    data-photo-overlay={onColoredBackdrop ? "true" : undefined}
                     style={!onColoredBackdrop ? activeUnderlineDynamicStyle : undefined}
                     className={
                       onColoredBackdrop
-                        ? "absolute bottom-0 w-9 h-[3px] rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.8)]"
+                        ? "absolute bottom-0 w-9 h-[3px] rounded-full bg-[#1A63F5] shadow-[0_2px_8px_rgba(26,99,245,0.45)]"
                         : isNativeApp
                           ? ANDROID_GOLD_ACTIVE_UNDERLINE_CLASS
                           : GOLD_ACTIVE_UNDERLINE_CLASS
