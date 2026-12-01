@@ -92,6 +92,7 @@ const SettlementDashboard = dynamic(() => import("@/components/admin/SettlementD
 const RevenueDashboard = dynamic(() => import("@/components/admin/RevenueDashboard"), { ssr: false, loading: () => <AdminTabSkeleton /> });
 const ReturnsClaimsView = dynamic(() => import("@/components/admin/ReturnsClaimsView"), { ssr: false, loading: () => <AdminTabSkeleton /> });
 const CuratedCollectionsView = dynamic(() => import("@/components/admin/CuratedCollectionsView"), { ssr: false, loading: () => <AdminTabSkeleton /> });
+const PartnerBrandsAdminView = dynamic(() => import("@/components/admin/PartnerBrandsAdminView"), { ssr: false, loading: () => <AdminTabSkeleton /> });
 const SupportDeskView = dynamic(() => import("@/components/admin/SupportDeskView"), { ssr: false, loading: () => <AdminTabSkeleton /> });
 const SellerMarketingView = dynamic(() => import("@/components/admin/SellerMarketingView"), { ssr: false, loading: () => <AdminTabSkeleton /> });
 const AeoGeoManagementView = dynamic(() => import("@/components/admin/AeoGeoManagementView"), { ssr: false, loading: () => <AdminTabSkeleton /> });
@@ -142,6 +143,7 @@ export default function AdminPage() {
     "categories",
     "category-storefront",
     "curated-collections",
+    "partner-brands",
     "editorial-cards",
     "inventory",
     "alerts",
@@ -333,6 +335,7 @@ export default function AdminPage() {
     { id: 'categories', label: 'Categories & Taxonomy', badge: 'DYNAMIC', icon: 'M4 6h16M4 10h16M4 14h16M4 18h16' },
     { id: 'category-storefront', label: 'Category Storefront Studio', badge: 'SDUI', icon: 'M4 5a1 1 0 011-1h14a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM14 13a1 1 0 011-1h4a1 1 0 011 1v6a1 1 0 01-1 1h-4a1 1 0 01-1-1v-6z' },
     { id: 'curated-collections', label: 'Curated Collections', badge: 'HOMEPAGE', icon: 'M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z' },
+    { id: 'partner-brands', label: 'Official Partner Brands', badge: 'ICONS', icon: 'M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z' },
     { id: 'custom-studio', label: 'Custom Studio & Showcase', badge: 'CDN SYNC', icon: 'M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01' },
     { id: 'inventory', label: 'Inventory Monitoring', icon: 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4' },
     { id: 'alerts', label: 'Stock Alerts & Notify', icon: 'M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9' },
@@ -576,6 +579,7 @@ export default function AdminPage() {
               {tab === "categories" && <CategoryManagementView onRefresh={fetchData} />}
               {tab === "category-storefront" && <CategoryStorefrontStudioView />}
               {tab === "curated-collections" && <CuratedCollectionsView />}
+              {tab === "partner-brands" && <PartnerBrandsAdminView />}
               {(tab === "custom-studio" || tab === "editorial-cards") && <CustomStudioAdminView />}
               {tab === "inventory" && (
                 <InventoryMonitoringView

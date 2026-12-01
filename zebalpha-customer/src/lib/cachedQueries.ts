@@ -72,6 +72,71 @@ export async function getCachedCuratedCollections(): Promise<CuratedCollection[]
   );
 }
 
+export interface OfficialPartnerBrandItem {
+  id: string;
+  name: string;
+  icon_url: string;
+  href: string;
+  tile_color?: string;
+  badge?: string;
+  display_order: number;
+  is_active: boolean;
+}
+
+export interface OfficialPartnerBrandsConfig {
+  enabled: boolean;
+  title: string;
+  show_title: boolean;
+  items: OfficialPartnerBrandItem[];
+}
+
+export async function getCachedOfficialPartnerBrands(): Promise<OfficialPartnerBrandsConfig | null> {
+  return getCachedOrFetch<OfficialPartnerBrandsConfig | null>(
+    'homepage:section:partner_brands',
+    async () => {
+      try {
+        const { data, error } = await supabaseServer
+          .from('store_settings')
+          .select('value')
+          .eq('key', 'homepage_official_partner_brands')
+          .maybeSingle();
+
+        let raw: any = !error && data ? data.value : null;
+
+        if (!raw) {
+          const { data: mkt } = await supabaseServer
+            .from('marketplace_settings')
+            .select('setting_value')
+            .eq('setting_key', 'homepage_official_partner_brands')
+            .maybeSingle();
+          raw = mkt?.setting_value ?? null;
+        }
+
+        if (!raw) return null;
+        const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
+        if (!parsed || typeof parsed !== 'object') return null;
+
+        const items = Array.isArray(parsed.items)
+          ? parsed.items
+              .filter((x: any) => x && x.is_active !== false && x.name && x.icon_url)
+              .sort((a: any, b: any) => (a.display_order ?? 0) - (b.display_order ?? 0))
+          : [];
+
+        return {
+          enabled: parsed.enabled !== false,
+          title: String(parsed.title || 'Official Partner Brands'),
+          show_title: Boolean(parsed.show_title),
+          items,
+        };
+      } catch (err) {
+        console.warn('[PartnerBrands] fetch fallback:', err);
+        return null;
+      }
+    },
+    300 // 5 min TTL in L1 RAM + Upstash Redis (instantly invalidated by SuperAdmin publish)
+  );
+}
+
 export interface NavigationCategoryItem {
   id: string;
   name: string;
@@ -482,6 +547,7 @@ export async function invalidateProductCache(productId?: string, categoryId?: st
  */
 export async function invalidateHomepageEditorialCache() {
   await invalidateCacheKey('homepage:section:curated_collections');
+  await invalidateCacheKey('homepage:section:partner_brands');
   await invalidateCacheKey('homepage:section:editorial_cards');
   await invalidateCacheKey('homepage:section:hero_banners');
   await invalidateCacheKey('homepage:section:promotional_campaigns');

@@ -13,6 +13,7 @@ import {
 import { FlashDealStripSection } from "@/components/home/FlashDealStripSection";
 import { PromotionalGridSection } from "@/components/home/PromotionalGridSection";
 import { ZebalphaEditorial } from "@/components/home/ZebalphaEditorial";
+import { OfficialPartnerBrandsStrip } from "@/components/home/OfficialPartnerBrandsStrip";
 import { BrandSpotlightSection } from "@/components/home/BrandSpotlightSection";
 import { OurProductsBanner } from "@/components/home/OurProductsBanner";
 import { Footer } from "@/components/Footer";
@@ -27,6 +28,7 @@ import {
 } from "@/components/skeletons";
 import {
   getCachedCuratedCollections,
+  getCachedOfficialPartnerBrands,
   getCachedHomeProducts,
   getCachedEditorialCards,
   getCachedNavigationCategories,
@@ -179,27 +181,28 @@ export default async function HomePage(props: {
   const resolvedParams = await props.searchParams;
   const brandParam = typeof resolvedParams?.brand === "string" ? resolvedParams.brand : undefined;
 
-  const [navigationCategories, serverIsNative, sduiLayout, activeDemsExperience] = await Promise.all([
+  const [navigationCategories, serverIsNative, sduiLayout, activeDemsExperience, partnerBrandsConfig] = await Promise.all([
     getCachedNavigationCategories().catch(() => []),
     detectNativeAppOnServer(resolvedParams),
     getCachedHomepageLayout(),
     getCachedActiveCustomerExperience(),
+    getCachedOfficialPartnerBrands().catch(() => null),
   ]);
 
   // Merge active DEMS homeSections override if present, otherwise fallback to sduiLayout.widgets
   const rawWidgets: SduiWidgetConfig[] =
     Array.isArray(activeDemsExperience?.homeSections) && activeDemsExperience.homeSections.length > 0
       ? activeDemsExperience.homeSections.map((sec) => ({
-          id: sec.id,
-          widget_type: sec.widget_type as any,
-          title: sec.title,
-          subtitle: sec.subtitle,
-          enabled: sec.is_visible !== false,
-          app_enabled: sec.app_enabled !== false,
-          web_enabled: sec.web_enabled !== false,
-          display_order: sec.display_order,
-          config: sec.settings_json || {},
-        }))
+        id: sec.id,
+        widget_type: sec.widget_type as any,
+        title: sec.title,
+        subtitle: sec.subtitle,
+        enabled: sec.is_visible !== false,
+        app_enabled: sec.app_enabled !== false,
+        web_enabled: sec.web_enabled !== false,
+        display_order: sec.display_order,
+        config: sec.settings_json || {},
+      }))
       : sduiLayout.widgets || [];
 
   // Ensure legacy saved blueprints automatically include STILL_LOOKING_RAIL & SUGGESTED_FOR_YOU_GRID
@@ -318,141 +321,150 @@ export default async function HomePage(props: {
           {/* DYNAMIC SDUI WIDGET STREAM (Flipkart / Meesho Multi-Widget Engine)  */}
           {/* =================================================================== */}
           {activeWidgets.map((widget) => {
-          switch (widget.widget_type) {
-            case "HERO_CAROUSEL":
-              return (
-                <div
-                  key={widget.id}
-                  className="mx-auto w-full max-w-[1400px] px-3.5 md:px-8 pt-3"
-                >
-                  <BannerCarousel />
-                </div>
-              );
+            switch (widget.widget_type) {
+              case "HERO_CAROUSEL":
+                return (
+                  <div
+                    key={widget.id}
+                    className="mx-auto w-full max-w-[1400px] px-3.5 md:px-8 pt-3"
+                  >
+                    <BannerCarousel />
+                  </div>
+                );
 
-            case "TRUST_BADGE_STRIP":
-              if (sduiLayout.global_theme?.trust_bar_enabled === false) return null;
-              return (
-                <AndroidHomeTrustBar
-                  key={widget.id}
-                  badges={sduiLayout.global_theme?.trust_badges}
-                  freeShippingThreshold={sduiLayout.global_theme?.free_shipping_threshold}
-                />
-              );
-
-            case "STILL_LOOKING_RAIL":
-              return (
-                <div key={widget.id} className="mx-auto w-full max-w-[1400px] px-3.5 md:px-8">
-                  <StillLookingRail title={widget.title || "Still looking for these?"} />
-                </div>
-              );
-
-            case "MARQUEE_TICKER":
-              if (sduiLayout.global_theme?.announcement_bar_enabled === false) return null;
-              return (
-                <div key={widget.id} className="mt-3">
-                  <MovingOfferBanner initialItems={sduiLayout.global_theme?.marquee_items} />
-                </div>
-              );
-
-            case "CURATED_COLLECTIONS":
-              return (
-                <div key={widget.id} className="mx-auto w-full max-w-[1400px] px-4 md:px-8">
-                  <Suspense fallback={<CollectionSkeleton />}>
-                    <CategoriesContainer title={widget.title} subtitle={widget.subtitle} />
-                  </Suspense>
-                </div>
-              );
-
-            case "PROMO_DROP_CAROUSEL":
-              return (
-                <div key={widget.id} className="mx-auto w-full max-w-[1400px] px-4 md:px-8">
-                  <AndroidNewSeasonDropBanner
-                    showFirstOrderSlideConfig={widget.config?.show_first_order_slide !== false}
-                    showNewDropSlideConfig={widget.config?.show_new_drop_slide !== false}
+              case "TRUST_BADGE_STRIP":
+                if (sduiLayout.global_theme?.trust_bar_enabled === false) return null;
+                return (
+                  <AndroidHomeTrustBar
+                    key={widget.id}
+                    badges={sduiLayout.global_theme?.trust_badges}
+                    freeShippingThreshold={sduiLayout.global_theme?.free_shipping_threshold}
                   />
-                </div>
-              );
+                );
 
-            case "FLASH_DEAL_STRIP":
-              return (
-                <div key={widget.id} className="mx-auto w-full max-w-[1400px] px-4 md:px-8">
-                  <Suspense fallback={null}>
-                    <FlashDealContainer widget={widget} />
-                  </Suspense>
-                </div>
-              );
+              case "STILL_LOOKING_RAIL":
+                return (
+                  <div key={widget.id} className="mx-auto w-full max-w-[1400px] px-3.5 md:px-8">
+                    <StillLookingRail title={widget.title || "Still looking for these?"} />
+                  </div>
+                );
 
-            case "FESTIVE_16_SLOT_GRID":
-              return (
-                <div key={widget.id} className="mx-auto w-full max-w-[1400px] px-4 md:px-8">
-                  <Suspense fallback={null}>
-                    <FestiveGridContainer widget={widget} />
-                  </Suspense>
-                </div>
-              );
+              case "MARQUEE_TICKER":
+                if (sduiLayout.global_theme?.announcement_bar_enabled === false) return null;
+                return (
+                  <div key={widget.id} className="mt-3">
+                    <MovingOfferBanner initialItems={sduiLayout.global_theme?.marquee_items} />
+                  </div>
+                );
 
-            case "CUSTOM_STUDIO_EDITORIAL":
-              return (
-                <div key={widget.id} className="mx-auto w-full max-w-[1400px] px-4 md:px-8">
-                  <Suspense fallback={<EditorialSkeleton />}>
-                    <EditorialContainer
-                      title={widget.title}
-                      subtitle={widget.subtitle}
-                      config={widget.config}
-                    />
-                  </Suspense>
-                </div>
-              );
-
-            case "SELLER_BRAND_SPOTLIGHT":
-              return (
-                <div key={widget.id} className="mx-auto w-full max-w-[1400px] px-4 md:px-8">
-                  <BrandSpotlightSection title={widget.title} subtitle={widget.subtitle} />
-                </div>
-              );
-
-            case "SUGGESTED_FOR_YOU_GRID":
-              return (
-                <div key={widget.id} className="mx-auto w-full max-w-[1400px] px-3.5 md:px-8">
-                  <HomePromoAdCarousel />
-                </div>
-              );
-
-            case "FEATURED_PRODUCT_FEED":
-              return (
-                <div key={widget.id} className="mx-auto w-full max-w-[1400px] px-4 md:px-8">
-                  <section className="mt-10 sm:mt-14 mb-14">
-                    <OurProductsBanner
-                      title={widget.title}
-                      subtitle={widget.subtitle}
-                      ctaLabel="Explore"
-                      ctaHref="/products"
-                    />
-
-                    <Suspense
-                      fallback={
-                        <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 min-[1920px]:grid-cols-6 lg:gap-5">
-                          <ProductCardSkeleton count={10} />
-                        </div>
-                      }
-                    >
-                      <ProductFeedContainer brandParam={brandParam} />
+              case "CURATED_COLLECTIONS":
+                return (
+                  <div key={widget.id} className="mx-auto w-full max-w-[1400px] px-4 md:px-8">
+                    <Suspense fallback={<CollectionSkeleton />}>
+                      <CategoriesContainer title={widget.title} subtitle={widget.subtitle} />
                     </Suspense>
-                  </section>
-                </div>
-              );
+                  </div>
+                );
 
-            case "RECENTLY_VIEWED":
-              return (
-                <div key={widget.id} className="mx-auto w-full max-w-[1400px] px-4 md:px-8">
-                  <RecentlyViewedSection />
-                </div>
-              );
+              case "PROMO_DROP_CAROUSEL":
+                return (
+                  <div key={widget.id} className="mx-auto w-full max-w-[1400px] px-4 md:px-8">
+                    <AndroidNewSeasonDropBanner
+                      showFirstOrderSlideConfig={widget.config?.show_first_order_slide !== false}
+                      showNewDropSlideConfig={widget.config?.show_new_drop_slide !== false}
+                    />
+                    {/* Official Partner Brands Icon Rail — directly below 1st Order Banner & above Custom Studio */}
+                    <OfficialPartnerBrandsStrip config={partnerBrandsConfig} />
+                  </div>
+                );
 
-            default:
-              return null;
-          }
-        })}
+              case "FLASH_DEAL_STRIP":
+                return (
+                  <div key={widget.id} className="mx-auto w-full max-w-[1400px] px-4 md:px-8">
+                    <Suspense fallback={null}>
+                      <FlashDealContainer widget={widget} />
+                    </Suspense>
+                  </div>
+                );
+
+              case "FESTIVE_16_SLOT_GRID":
+                return (
+                  <div key={widget.id} className="mx-auto w-full max-w-[1400px] px-4 md:px-8">
+                    <Suspense fallback={null}>
+                      <FestiveGridContainer widget={widget} />
+                    </Suspense>
+                  </div>
+                );
+
+              case "CUSTOM_STUDIO_EDITORIAL": {
+                const hasPromoDropCarousel = activeWidgets.some(
+                  (w) => w.widget_type === "PROMO_DROP_CAROUSEL"
+                );
+                return (
+                  <div key={widget.id} className="mx-auto w-full max-w-[1400px] px-4 md:px-8">
+                    {!hasPromoDropCarousel && (
+                      <OfficialPartnerBrandsStrip config={partnerBrandsConfig} />
+                    )}
+                    <Suspense fallback={<EditorialSkeleton />}>
+                      <EditorialContainer
+                        title={widget.title}
+                        subtitle={widget.subtitle}
+                        config={widget.config}
+                      />
+                    </Suspense>
+                  </div>
+                );
+              }
+
+              case "SELLER_BRAND_SPOTLIGHT":
+                return (
+                  <div key={widget.id} className="mx-auto w-full max-w-[1400px] px-4 md:px-8">
+                    <BrandSpotlightSection title={widget.title} subtitle={widget.subtitle} />
+                  </div>
+                );
+
+              case "SUGGESTED_FOR_YOU_GRID":
+                return (
+                  <div key={widget.id} className="mx-auto w-full max-w-[1400px] px-3.5 md:px-8">
+                    <HomePromoAdCarousel />
+                  </div>
+                );
+
+              case "FEATURED_PRODUCT_FEED":
+                return (
+                  <div key={widget.id} className="mx-auto w-full max-w-[1400px] px-4 md:px-8">
+                    <section className="mt-10 sm:mt-14 mb-14">
+                      <OurProductsBanner
+                        title={widget.title}
+                        subtitle={widget.subtitle}
+                        ctaLabel="Explore"
+                        ctaHref="/products"
+                      />
+
+                      <Suspense
+                        fallback={
+                          <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 min-[1920px]:grid-cols-6 lg:gap-5">
+                            <ProductCardSkeleton count={10} />
+                          </div>
+                        }
+                      >
+                        <ProductFeedContainer brandParam={brandParam} />
+                      </Suspense>
+                    </section>
+                  </div>
+                );
+
+              case "RECENTLY_VIEWED":
+                return (
+                  <div key={widget.id} className="mx-auto w-full max-w-[1400px] px-4 md:px-8">
+                    <RecentlyViewedSection />
+                  </div>
+                );
+
+              default:
+                return null;
+            }
+          })}
         </div>
       </main>
       <Footer />
