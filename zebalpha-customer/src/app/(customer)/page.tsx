@@ -19,7 +19,7 @@ import { Footer } from "@/components/Footer";
 import { InfiniteProductFeed } from "@/components/InfiniteProductFeed";
 import { RecentlyViewedSection } from "@/components/recommendations/RecentlyViewedSection";
 import { StillLookingRail } from "@/components/recommendations/StillLookingRail";
-import { SuggestedForYouGrid } from "@/components/recommendations/SuggestedForYouGrid";
+import { HomePromoAdCarousel } from "@/components/home/HomePromoAdCarousel";
 import {
   CollectionSkeleton,
   EditorialSkeleton,
@@ -414,10 +414,7 @@ export default async function HomePage(props: {
             case "SUGGESTED_FOR_YOU_GRID":
               return (
                 <div key={widget.id} className="mx-auto w-full max-w-[1400px] px-3.5 md:px-8">
-                  <SuggestedForYouGrid
-                    title={widget.title || "Suggested For You"}
-                    subtitle={widget.subtitle}
-                  />
+                  <HomePromoAdCarousel />
                 </div>
               );
 

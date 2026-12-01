@@ -585,7 +585,7 @@ export const PREBUILT_EXPERIENCE_PRESETS: ExperienceRecord[] = [
     assets: { ...DEFAULT_ASSETS },
     home_sections: DEFAULT_HOME_SECTIONS.map((s) =>
       s.section_key === "curated_collections"
-        ? { ...s, title: "Sharodiya Pujo Collections", subtitle: "Festive streetwear & ethnic drops for Pujo" }
+        ? { ...s, title: "Collection", subtitle: "Curated streetwear, ethnic & festive drops" }
         : s.section_key === "festive_16_slot_grid"
         ? { ...s, title: "PUJO MAHA DEALS", subtitle: "Shubho Sharodiya • Up to 70% OFF across categories" }
         : { ...s }

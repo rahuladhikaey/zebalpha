@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/context/AuthContext";
 import {
+  getLocalRecentViewedProductIds,
   getOrCreateRecommendationSessionId,
   getRecommendationPlatform,
 } from "@/lib/recommendationClient";
@@ -25,7 +26,8 @@ export function RecentlyViewedSection({
     try {
       const sessionId = getOrCreateRecommendationSessionId();
       const platform = getRecommendationPlatform();
-      if (!sessionId && !userId) return;
+      const recentIds = getLocalRecentViewedProductIds();
+      if (!sessionId && !userId && recentIds.length === 0) return;
 
       const params = new URLSearchParams({
         page: "1",
@@ -34,8 +36,10 @@ export function RecentlyViewedSection({
       });
       if (sessionId) params.set("sessionId", sessionId);
       if (excludeProductId) params.set("exclude", String(excludeProductId));
+      if (recentIds.length > 0) params.set("recentIds", recentIds.join(","));
 
       const headers: Record<string, string> = {};
+      if (sessionId) headers["x-zebalpha-session-id"] = sessionId;
       if (accessToken) {
         headers.Authorization = `Bearer ${accessToken}`;
       }
@@ -73,9 +77,19 @@ export function RecentlyViewedSection({
         fetchRecentlyViewed();
       }
     };
+    const handleVisible = () => {
+      if (document.visibilityState === "visible") {
+        void fetchRecentlyViewed();
+      }
+    };
     window.addEventListener("zebalpha:recommendations-updated", handler);
-    return () =>
+    window.addEventListener("focus", handleVisible);
+    document.addEventListener("visibilitychange", handleVisible);
+    return () => {
       window.removeEventListener("zebalpha:recommendations-updated", handler);
+      window.removeEventListener("focus", handleVisible);
+      document.removeEventListener("visibilitychange", handleVisible);
+    };
   }, [fetchRecentlyViewed]);
 
   if (!items || items.length === 0) {

@@ -19,10 +19,12 @@ interface CuratedCollectionsSectionProps {
 
 export function CuratedCollectionsSection({
   initialCollections = [],
-  title = "Curated Collections",
+  title = "Collection",
   subtitle,
   hidePromoDropBanner = false,
 }: CuratedCollectionsSectionProps) {
+  const displayTitle =
+    !title || /sharodiya|puj[ao]\s*collection/i.test(title) ? "Collection" : title;
   const isNativeApp = useOfficialTheme();
   const { experience, isFestivalOverride } = useExperienceTheme();
   const t = experience.themeTokens;
@@ -113,11 +115,11 @@ export function CuratedCollectionsSection({
           <div className="flex items-center gap-2">
             {isNativeApp ? (
               <h2 className="text-base sm:text-lg font-black text-[#14120F] tracking-tight uppercase">
-                {title}
+                {displayTitle}
               </h2>
             ) : (
               <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight uppercase flex items-center gap-2">
-                <span>{title}</span>
+                <span>{displayTitle}</span>
                 <CheckCircle2 className="w-5 h-5 text-violet-400 fill-violet-500/20" />
               </h2>
             )}

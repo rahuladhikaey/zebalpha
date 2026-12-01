@@ -14,6 +14,11 @@ export async function GET(req: NextRequest) {
     const page = parseInt(searchParams.get("page") || "1", 10);
     const limit = parseInt(searchParams.get("limit") || "12", 10);
     const excludeProductId = searchParams.get("exclude");
+    const recentRaw = searchParams.get("recentIds") || "";
+    const recentProductIds = recentRaw
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
 
     const result = await getRecentlyViewedProducts({
       userId: actor.userId,
@@ -21,6 +26,7 @@ export async function GET(req: NextRequest) {
       page: Number.isFinite(page) ? page : 1,
       limit: Number.isFinite(limit) ? limit : 12,
       excludeProductId,
+      recentProductIds,
     });
 
     return NextResponse.json(

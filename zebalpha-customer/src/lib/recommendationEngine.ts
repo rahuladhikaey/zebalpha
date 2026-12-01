@@ -663,14 +663,18 @@ export async function getRecentlyViewedProducts(params: {
   page?: number;
   limit?: number;
   excludeProductId?: string | null;
+  recentProductIds?: string[];
 }): Promise<PaginatedRecommendationsResponse> {
   const userId = sanitizeUuid(params.userId);
   const sessionId = sanitizeSessionId(params.sessionId);
   const excludeId = sanitizeUuid(params.excludeProductId);
   const page = Math.max(1, Math.min(10, Number(params.page) || 1));
   const limit = Math.max(1, Math.min(30, Number(params.limit) || 12));
+  const recentClean = (params.recentProductIds || [])
+    .map((id) => sanitizeUuid(id))
+    .filter((id): id is string => Boolean(id));
 
-  if (!userId && !sessionId) {
+  if (!userId && !sessionId && recentClean.length === 0) {
     return {
       items: [],
       total: 0,
@@ -684,22 +688,34 @@ export async function getRecentlyViewedProducts(params: {
 
   try {
     const [evRes, { products, reviewMap, popularityMap }] = await Promise.all([
-      (() => {
-        const q = supabaseServer
-          .from("customer_product_events")
-          .select("product_id, created_at")
-          .eq("event_type", "product_viewed")
-          .not("product_id", "is", null)
-          .order("created_at", { ascending: false })
-          .limit(80);
-        if (userId && sessionId) return q.or(`user_id.eq.${userId},session_id.eq.${sessionId}`);
-        if (userId) return q.eq("user_id", userId);
-        return q.eq("session_id", sessionId!);
-      })(),
+      userId || sessionId
+        ? (() => {
+            const q = supabaseServer
+              .from("customer_product_events")
+              .select("product_id, created_at")
+              .eq("event_type", "product_viewed")
+              .not("product_id", "is", null)
+              .order("created_at", { ascending: false })
+              .limit(80);
+            if (userId && sessionId) return q.or(`user_id.eq.${userId},session_id.eq.${sessionId}`);
+            if (userId) return q.eq("user_id", userId);
+            return q.eq("session_id", sessionId!);
+          })()
+        : Promise.resolve({ data: [], error: null }),
       getCatalogSnapshot(),
     ]);
 
-    if (evRes.error || !Array.isArray(evRes.data) || evRes.data.length === 0) {
+    const dbViewedIds =
+      !evRes.error && Array.isArray(evRes.data)
+        ? (evRes.data as Array<{ product_id?: string | null }>)
+            .map((r) => (r.product_id ? String(r.product_id) : ""))
+            .filter(Boolean)
+        : [];
+
+    // Merge client localStorage recent views FIRST (instant WebView continuity) + DB history
+    const mergedOrderedIds = [...recentClean, ...dbViewedIds];
+
+    if (mergedOrderedIds.length === 0) {
       return {
         items: [],
         total: 0,
@@ -716,8 +732,7 @@ export async function getRecentlyViewedProducts(params: {
     const orderedUnique: RecommendedProductCard[] = [];
     const seen = new Set<string>();
 
-    for (const row of evRes.data as Array<{ product_id?: string | null }>) {
-      const pid = row.product_id ? String(row.product_id) : "";
+    for (const pid of mergedOrderedIds) {
       if (!pid || seen.has(pid) || (excludeId && pid === excludeId)) continue;
       const prod = catalogById.get(pid);
       if (!prod) continue;
