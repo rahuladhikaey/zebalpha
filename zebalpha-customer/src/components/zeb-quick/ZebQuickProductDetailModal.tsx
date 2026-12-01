@@ -262,7 +262,7 @@ export function ZebQuickProductDetailModal() {
                 </p>
               </div>
             </div>
-            <Zap className="h-4 w-4 text-amber-500" />
+            <Zap className="h-4 w-4 text-[#1A63F5]" />
           </div>
 
           {/* Similar Products Section */}

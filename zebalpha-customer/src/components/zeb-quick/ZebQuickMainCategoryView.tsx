@@ -86,19 +86,19 @@ export function ZebQuickMainCategoryView({
                 key={sub.slug}
                 type="button"
                 onClick={() => onOpenSplit(sub.slug)}
-                className="relative flex w-28 shrink-0 flex-col items-center justify-between overflow-hidden rounded-2xl border-2 border-emerald-300/80 bg-gradient-to-br from-[#ECFDF5] via-[#FEF9C3] to-[#D1FAE5] p-2 text-center shadow-xs transition active:scale-95 cursor-pointer"
+                className="relative flex w-28 shrink-0 flex-col items-center justify-between overflow-hidden rounded-2xl border-2 border-[#93C5FD]/80 bg-gradient-to-br from-[#E0F2FE] via-white to-[#DCFCE7] p-2 text-center shadow-xs transition active:scale-95 cursor-pointer"
               >
-                <span className="rounded-b-lg bg-white px-2 py-0.5 text-[9px] font-black uppercase tracking-wide text-emerald-700 shadow-xs">
+                <span className="rounded-b-lg bg-[#DCFCE7] border border-[#86EFAC]/70 px-2 py-0.5 text-[9px] font-black uppercase tracking-wide text-[#15803D] shadow-2xs">
                   Featured
                 </span>
-                <p className="mt-1.5 line-clamp-2 text-[11px] font-black text-neutral-950 leading-tight">
+                <p className="mt-1.5 line-clamp-2 text-[11px] font-black text-[#0B1F3A] leading-tight">
                   {sub.name}
                 </p>
                 <div className="mt-2 h-16 w-16 overflow-hidden rounded-xl bg-white p-1 shadow-xs">
                   {sub.image_url ? (
                     <img src={sub.image_url} alt={sub.name} className="h-full w-full object-cover rounded-lg" />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center text-xs font-black text-emerald-800">
+                    <div className="flex h-full w-full items-center justify-center text-xs font-black text-[#1A63F5]">
                       {sub.name.slice(0, 2).toUpperCase()}
                     </div>
                   )}
@@ -129,12 +129,12 @@ export function ZebQuickMainCategoryView({
             ))}
           </div>
         ) : products.length === 0 ? (
-          <div className="rounded-3xl border border-amber-200 bg-amber-50/60 p-6 text-center">
-            <Zap className="mx-auto h-6 w-6 text-amber-500" />
-            <p className="mt-2 text-sm font-black text-neutral-900">
+          <div className="rounded-3xl border border-[#BAE6FD] bg-gradient-to-b from-[#F0F9FF] to-white p-6 text-center">
+            <Zap className="mx-auto h-6 w-6 fill-[#38BDF8] text-[#1A63F5]" />
+            <p className="mt-2 text-sm font-black text-[#0B1F3A]">
               No live items in {mainCategory} for {pincode} yet
             </p>
-            <p className="mt-1 text-xs text-neutral-600">
+            <p className="mt-1 text-xs text-slate-600">
               Check back soon or browse all subcategories below.
             </p>
           </div>

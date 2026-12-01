@@ -49,7 +49,7 @@ export default function ZebQuickCategoriesPage() {
                   }
                   className="flex flex-col items-center text-center group cursor-pointer active:scale-95 transition"
                 >
-                  <div className="aspect-square w-full overflow-hidden rounded-2xl bg-[#EEF6F6] p-2 flex items-center justify-center border border-neutral-200/50 group-hover:border-emerald-400 transition">
+                  <div className="aspect-square w-full overflow-hidden rounded-2xl bg-[#EFF8FF] p-2 flex items-center justify-center border border-[#DBEAFE]/80 group-hover:border-[#16A34A] transition">
                     {sub.image_url ? (
                       <img
                         src={sub.image_url}
@@ -58,12 +58,12 @@ export default function ZebQuickCategoriesPage() {
                         className="h-full w-full object-contain rounded-xl"
                       />
                     ) : (
-                      <span className="text-sm font-black text-emerald-800">
+                      <span className="text-sm font-black text-[#1A63F5]">
                         {sub.name.slice(0, 2).toUpperCase()}
                       </span>
                     )}
                   </div>
-                  <span className="mt-1.5 line-clamp-2 text-[11px] font-bold text-neutral-900 leading-tight">
+                  <span className="mt-1.5 line-clamp-2 text-[11px] font-bold text-[#0B1F3A] leading-tight">
                     {sub.name}
                   </span>
                 </button>

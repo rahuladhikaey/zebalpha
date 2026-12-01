@@ -156,12 +156,14 @@ export default function ZebQuickOrdersPage() {
       </div>
 
       {!user ? (
-        <div className="rounded-3xl border border-orange-200 bg-white p-8 text-center">
-          <p className="text-sm font-black text-neutral-900">Sign in to view your ZebQuick orders</p>
-          <p className="mt-1 text-xs text-neutral-500">Use your existing ZebAlpha account—no extra signup needed.</p>
+        <div className="rounded-3xl border border-[#BAE6FD] bg-gradient-to-b from-[#F0F9FF] to-white p-8 text-center">
+          <p className="text-sm font-black text-[#0B1F3A]">Sign in to view your ZebQuick orders</p>
+          <p className="mt-1 text-xs text-slate-500">Use your existing ZebAlpha account—no extra signup needed.</p>
           <Link
             href="/login"
-            className="mt-4 inline-flex rounded-2xl bg-[#EE2B00] px-5 py-2.5 text-xs font-extrabold text-white"
+            data-photo-overlay="true"
+            style={{ color: "#FFFFFF" }}
+            className="mt-4 inline-flex rounded-2xl bg-[#1A63F5] hover:bg-[#1552D6] px-5 py-2.5 text-xs font-extrabold text-white"
           >
             Sign In
           </Link>
@@ -169,16 +171,18 @@ export default function ZebQuickOrdersPage() {
       ) : loading ? (
         <div className="space-y-3">
           {Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className="h-32 animate-pulse rounded-2xl bg-orange-100/50" />
+            <div key={i} className="h-32 animate-pulse rounded-2xl bg-[#E0F2FE]/60" />
           ))}
         </div>
       ) : orders.length === 0 ? (
-        <div className="rounded-3xl border border-orange-200 bg-white p-10 text-center">
-          <Package className="mx-auto h-10 w-10 text-orange-300" />
-          <p className="mt-3 text-sm font-black text-neutral-900">No ZebQuick orders yet</p>
+        <div className="rounded-3xl border border-[#BAE6FD] bg-gradient-to-b from-[#F0F9FF] to-white p-10 text-center">
+          <Package className="mx-auto h-10 w-10 text-[#38BDF8]" />
+          <p className="mt-3 text-sm font-black text-[#0B1F3A]">No ZebQuick orders yet</p>
           <Link
             href="/zeb-quick"
-            className="mt-4 inline-flex rounded-2xl bg-[#EE2B00] px-5 py-2.5 text-xs font-extrabold text-white"
+            data-photo-overlay="true"
+            style={{ color: "#FFFFFF" }}
+            className="mt-4 inline-flex rounded-2xl bg-[#0C831F] hover:bg-[#096b18] px-5 py-2.5 text-xs font-extrabold text-white"
           >
             Start Shopping
           </Link>
@@ -197,12 +201,12 @@ export default function ZebQuickOrdersPage() {
             return (
               <div
                 key={order.id}
-                className="rounded-2xl border border-orange-200 bg-white p-4 shadow-xs space-y-3"
+                className="rounded-2xl border border-[#BAE6FD] bg-white p-4 shadow-[0_4px_16px_rgba(26,99,245,0.04)] space-y-3"
               >
                 <div className="flex items-center justify-between gap-2">
                   <div>
-                    <p className="text-xs font-black text-neutral-900">{order.order_number}</p>
-                    <p className="text-[11px] text-neutral-500">
+                    <p className="text-xs font-black text-[#0B1F3A]">{order.order_number}</p>
+                    <p className="text-[11px] text-slate-500">
                       Pincode {order.delivery_pincode} • ₹{order.total_amount} ({order.payment_method})
                     </p>
                   </div>
@@ -211,8 +215,8 @@ export default function ZebQuickOrdersPage() {
                       isCancelled
                         ? "bg-rose-100 text-rose-700"
                         : statusUpper === "DELIVERED"
-                          ? "bg-emerald-100 text-emerald-700"
-                          : "bg-orange-100 text-[#EE2B00]"
+                          ? "bg-[#DCFCE7] text-[#15803D]"
+                          : "bg-[#E0F2FE] text-[#1A63F5]"
                     }`}
                   >
                     <Zap className="h-3 w-3" />

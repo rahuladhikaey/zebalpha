@@ -81,17 +81,17 @@ export default function ZebQuickHomePage() {
   if (serviceability.checked && !serviceability.serviceable) {
     return (
       <div className="mx-auto max-w-5xl px-3.5 py-6">
-        <div className="rounded-3xl border border-amber-200 bg-gradient-to-b from-amber-50 to-white p-6 text-center shadow-xs">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-100 text-amber-700">
+        <div className="rounded-3xl border border-[#BAE6FD] bg-gradient-to-b from-[#F0F9FF] via-white to-[#F0FDF4]/60 p-6 text-center shadow-[0_6px_24px_rgba(26,99,245,0.06)]">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#DBEAFE] text-[#1A63F5]">
             <MapPinOff className="h-7 w-7" />
           </div>
-          <span className="mt-3 inline-block rounded-full bg-amber-100 px-3 py-0.5 text-[10px] font-black uppercase tracking-wider text-amber-800">
+          <span className="mt-3 inline-block rounded-full border border-[#93C5FD]/80 bg-[#E0F2FE] px-3 py-0.5 text-[10px] font-black uppercase tracking-wider text-[#1D4ED8]">
             Services Coming Soon
           </span>
-          <h2 className="mt-2 text-lg font-black text-neutral-900">
+          <h2 className="mt-2 text-lg font-black text-[#0B1F3A]">
             ZebQuick is Coming Soon to {pincode}!
           </h2>
-          <p className="mt-1.5 text-xs text-neutral-600 max-w-md mx-auto leading-relaxed">
+          <p className="mt-1.5 text-xs text-slate-600 max-w-md mx-auto leading-relaxed">
             Our 5–6 Hour Express Delivery is currently live on the <strong>Sealdah → Krishnanagar</strong> corridor.
             We&apos;re expanding rapidly to your area!
           </p>
@@ -99,13 +99,17 @@ export default function ZebQuickHomePage() {
             <button
               type="button"
               onClick={() => setLocationModalOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-2xl bg-emerald-600 px-4 py-2.5 text-xs font-extrabold text-white cursor-pointer"
+              data-photo-overlay="true"
+              style={{ color: "#FFFFFF" }}
+              className="inline-flex items-center gap-1.5 rounded-2xl bg-[#0C831F] hover:bg-[#096b18] px-4 py-2.5 text-xs font-extrabold text-white shadow-sm cursor-pointer transition"
             >
               Change Location / Pincode
             </button>
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 rounded-2xl bg-neutral-900 px-4 py-2.5 text-xs font-extrabold text-white"
+              data-photo-overlay="true"
+              style={{ color: "#FFFFFF" }}
+              className="inline-flex items-center gap-1.5 rounded-2xl bg-[#1A63F5] hover:bg-[#1552D6] px-4 py-2.5 text-xs font-extrabold text-white shadow-sm transition"
             >
               Switch to ZebAlpha <ArrowRight className="h-3.5 w-3.5" />
             </Link>
@@ -222,7 +226,7 @@ export default function ZebQuickHomePage() {
                       }}
                       className="flex flex-col items-center text-center group cursor-pointer active:scale-95 transition"
                     >
-                      <div className="aspect-square w-full overflow-hidden rounded-2xl bg-[#EEF6F6] p-2 flex items-center justify-center border border-neutral-200/50 group-hover:border-emerald-400 transition">
+                      <div className="aspect-square w-full overflow-hidden rounded-2xl bg-[#EFF8FF] p-2 flex items-center justify-center border border-[#DBEAFE]/80 group-hover:border-[#16A34A] transition">
                         {sub.image_url ? (
                           <img
                             src={sub.image_url}
@@ -231,12 +235,12 @@ export default function ZebQuickHomePage() {
                             className="h-full w-full object-contain rounded-xl"
                           />
                         ) : (
-                          <span className="text-xs font-black text-emerald-800">
+                          <span className="text-xs font-black text-[#1A63F5]">
                             {sub.name.slice(0, 2).toUpperCase()}
                           </span>
                         )}
                       </div>
-                      <span className="mt-1.5 line-clamp-2 text-[11px] font-bold text-neutral-900 leading-tight">
+                      <span className="mt-1.5 line-clamp-2 text-[11px] font-bold text-[#0B1F3A] leading-tight">
                         {sub.name}
                       </span>
                     </button>
@@ -248,35 +252,39 @@ export default function ZebQuickHomePage() {
         </div>
       )}
 
-      {/* Product Grid (only shown while searching, or Coming Soon when empty; Home stays pure Blinkit Bestsellers + 4-col Categories) */}
+      {/* Product Grid (only shown while searching, or Coming Soon when empty) */}
       {loading ? (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
           {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="h-56 animate-pulse rounded-2xl bg-neutral-100" />
+            <div key={i} className="h-56 animate-pulse rounded-2xl bg-[#F0F9FF]" />
           ))}
         </div>
       ) : products.length === 0 ? (
-        <div className="rounded-3xl border border-amber-200 bg-gradient-to-b from-amber-50/60 to-white p-8 text-center shadow-xs">
-          <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-amber-800">
-            <Zap className="h-3 w-3 fill-amber-600" />
+        <div className="rounded-3xl border border-[#BAE6FD] bg-gradient-to-b from-[#F0F9FF] via-white to-[#F0FDF4]/65 p-8 text-center shadow-[0_6px_24px_rgba(26,99,245,0.06)]">
+          <span className="inline-flex items-center gap-1 rounded-full border border-[#93C5FD]/80 bg-[#E0F2FE] px-3 py-1 text-[10px] font-black uppercase tracking-wider text-[#1D4ED8]">
+            <Zap className="h-3 w-3 fill-[#38BDF8] text-[#1A63F5]" />
             Products Coming Soon
           </span>
-          <h2 className="mt-3 text-base font-black text-neutral-900">
+          <h2 className="mt-3 text-base font-black text-[#0B1F3A]">
             Products Coming Soon in {pincode}!
           </h2>
-          <p className="mt-1.5 text-xs text-neutral-600 max-w-md mx-auto leading-relaxed">
+          <p className="mt-1.5 text-xs text-slate-600 max-w-md mx-auto leading-relaxed">
             ZebQuick 5–6 Hr delivery service is active in your area. Local verified sellers are listing fresh innerwear &amp; dailywear inventory soon!
           </p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
             <Link
               href="/zeb-quick/categories"
-              className="inline-flex items-center gap-1.5 rounded-2xl bg-emerald-600 px-4 py-2.5 text-xs font-extrabold text-white"
+              data-photo-overlay="true"
+              style={{ color: "#FFFFFF" }}
+              className="inline-flex items-center gap-1.5 rounded-2xl bg-[#0C831F] hover:bg-[#096b18] px-4 py-2.5 text-xs font-extrabold text-white shadow-sm transition"
             >
               Browse Categories
             </Link>
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 rounded-2xl bg-neutral-900 px-4 py-2.5 text-xs font-extrabold text-white"
+              data-photo-overlay="true"
+              style={{ color: "#FFFFFF" }}
+              className="inline-flex items-center gap-1.5 rounded-2xl bg-[#1A63F5] hover:bg-[#1552D6] px-4 py-2.5 text-xs font-extrabold text-white shadow-sm transition"
             >
               Shop on ZebAlpha <ArrowRight className="h-3.5 w-3.5" />
             </Link>

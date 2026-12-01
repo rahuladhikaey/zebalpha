@@ -486,7 +486,7 @@ export default function ZebQuickCartPage() {
           {savedAddress && (
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-50 text-amber-700 shrink-0">
+                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E0F2FE] text-[#1A63F5] shrink-0">
                   <MapPin className="h-4 w-4" />
                 </div>
                 <div className="min-w-0">
@@ -637,7 +637,7 @@ export default function ZebQuickCartPage() {
                 className="flex w-full items-center justify-between rounded-2xl border border-neutral-200 p-3.5 text-left hover:bg-neutral-50 cursor-pointer disabled:opacity-60"
               >
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E0F2FE] text-[#1A63F5]">
                     <Zap className="h-5 w-5" />
                   </div>
                   <div>

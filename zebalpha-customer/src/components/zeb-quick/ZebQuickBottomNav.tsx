@@ -1,77 +1,206 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Home, LayoutGrid, ShoppingCart, Package } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { LayoutGrid, ShoppingCart, Package } from "lucide-react";
 import { useZebQuick } from "@/context/ZebQuickContext";
+
+function FloatingHomeIcon({
+  filled = false,
+  className = "",
+}: {
+  filled?: boolean;
+  className?: string;
+}) {
+  if (filled) {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        className={className}
+        aria-hidden="true"
+      >
+        <path d="M11.3 2.55a1.1 1.1 0 0 1 1.4 0l8.1 6.75a1.2 1.2 0 0 1 .43.92V19.6A1.9 1.9 0 0 1 19.33 21.5h-4.18a1.15 1.15 0 0 1-1.15-1.15v-4.6a1.5 1.5 0 0 0-1.5-1.5h-1a1.5 1.5 0 0 0-1.5 1.5v4.6a1.15 1.15 0 0 1-1.15 1.15H4.67A1.9 1.9 0 0 1 2.77 19.6v-9.38c0-.35.16-.69.43-.92l8.1-6.75Z" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.9}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M3 10.5 12 3.2l9 7.3" />
+      <path d="M5 9.5V19a1.5 1.5 0 0 0 1.5 1.5H10v-5a1.5 1.5 0 0 1 1.5-1.5h1A1.5 1.5 0 0 1 14 15.5v5h3.5A1.5 1.5 0 0 0 19 19V9.5" />
+    </svg>
+  );
+}
 
 export function ZebQuickBottomNav() {
   const pathname = usePathname();
+  const router = useRouter();
   const { cartCount } = useZebQuick();
 
-  const tabs = [
-    { label: "Home", href: "/zeb-quick", icon: Home, active: pathname === "/zeb-quick" },
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      [
+        "/",
+        "/zeb-quick",
+        "/zeb-quick/categories",
+        "/zeb-quick/cart",
+        "/zeb-quick/orders",
+      ].forEach((route) => {
+        try {
+          router.prefetch(route);
+        } catch {}
+      });
+    }, 800);
+    return () => window.clearTimeout(timer);
+  }, [router]);
+
+  const tabs: Array<{
+    id: "home" | "categories" | "cart" | "orders";
+    label: string;
+    href: string;
+    active: boolean;
+    badge?: number;
+  }> = [
     {
+      id: "home",
+      label: "Home",
+      href: "/zeb-quick",
+      active: pathname === "/zeb-quick",
+    },
+    {
+      id: "categories",
       label: "Categories",
       href: "/zeb-quick/categories",
-      icon: LayoutGrid,
       active: pathname.startsWith("/zeb-quick/categories"),
     },
     {
+      id: "cart",
       label: "Cart",
       href: "/zeb-quick/cart",
-      icon: ShoppingCart,
       active: pathname.startsWith("/zeb-quick/cart"),
       badge: cartCount,
     },
     {
+      id: "orders",
       label: "Orders",
       href: "/zeb-quick/orders",
-      icon: Package,
       active: pathname.startsWith("/zeb-quick/orders"),
     },
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-40 border-t border-orange-200/70 bg-white/95 backdrop-blur-md pb-[env(safe-area-inset-bottom,0px)] shadow-[0_-6px_24px_rgba(0,0,0,0.06)]">
-      <div className="mx-auto flex h-16 max-w-lg items-center justify-between pl-2">
-        <div className="grid flex-1 grid-cols-4 items-center">
+    <nav
+      aria-label="ZebQuick Bottom Navigation"
+      className="fixed bottom-0 left-0 right-0 z-50 pointer-events-none select-none px-3 pb-[max(env(safe-area-inset-bottom),10px)] pt-1"
+    >
+      <div className="pointer-events-auto mx-auto flex max-w-[440px] items-center justify-between gap-2.5">
+        {/* LEFT: Separate Detached Floating Circular ZebAlpha Orb */}
+        <Link
+          href="/"
+          aria-label="Switch to ZebAlpha"
+          data-photo-overlay="true"
+          style={{
+            background:
+              "linear-gradient(135deg, #F43F5E 0%, #E23744 52%, #CB202D 100%)",
+            boxShadow:
+              "0 8px 22px rgba(226, 55, 68, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.35)",
+          }}
+          className="flex h-[64px] w-[64px] shrink-0 items-center justify-center rounded-full text-white transition-transform duration-150 active:scale-90 hover:scale-105"
+        >
+          <span
+            style={{ color: "#FFFFFF" }}
+            className="text-[11.5px] font-black tracking-tight text-white leading-none drop-shadow-[0_1px_2px_rgba(0,0,0,0.18)]"
+          >
+            ZebAlpha
+          </span>
+        </Link>
+
+        {/* RIGHT: Separate Detached Floating Frosted-White Capsule (Home · Categories · Cart · Orders) */}
+        <div
+          data-keep-dark="false"
+          className="grid h-[64px] flex-1 grid-cols-4 items-center rounded-full bg-white/[0.96] backdrop-blur-2xl border border-[#DCE3EE] px-1.5 shadow-[0_8px_28px_rgba(15,23,42,0.12),0_2px_6px_rgba(15,23,42,0.06)]"
+        >
           {tabs.map((tab) => {
-            const Icon = tab.icon;
+            const active = tab.active;
             return (
               <Link
-                key={tab.href}
+                key={tab.id}
                 href={tab.href}
-                className={`relative flex flex-col items-center justify-center gap-1 py-1.5 rounded-2xl transition ${
-                  tab.active ? "text-[#EE2B00]" : "text-neutral-600 hover:text-neutral-900"
-                }`}
+                aria-current={active ? "page" : undefined}
+                className="group relative flex h-[54px] flex-col items-center justify-center rounded-full transition-transform duration-150 active:scale-95"
               >
-                <div className="relative">
-                  <Icon className={`h-5 w-5 ${tab.active ? "stroke-[2.4]" : "stroke-[1.9]"}`} />
+                {/* Active Cool-Slate Rounded Capsule Highlight (Exact Floating Nav Style) */}
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 rounded-full bg-[#E5EBF5]"
+                  />
+                )}
+
+                <div className="relative z-10 flex items-center justify-center">
+                  {tab.id === "home" ? (
+                    <FloatingHomeIcon
+                      filled={active}
+                      className={`h-[22px] w-[22px] transition-colors ${
+                        active ? "text-[#1A63F5]" : "text-[#1E293B]"
+                      }`}
+                    />
+                  ) : tab.id === "categories" ? (
+                    <LayoutGrid
+                      strokeWidth={active ? 2.2 : 1.85}
+                      className={`h-[21px] w-[21px] transition-colors ${
+                        active ? "text-[#1A63F5]" : "text-[#1E293B]"
+                      }`}
+                    />
+                  ) : tab.id === "cart" ? (
+                    <ShoppingCart
+                      strokeWidth={active ? 2.2 : 1.85}
+                      className={`h-[21px] w-[21px] transition-colors ${
+                        active ? "text-[#1A63F5]" : "text-[#1E293B]"
+                      }`}
+                    />
+                  ) : (
+                    <Package
+                      strokeWidth={active ? 2.2 : 1.85}
+                      className={`h-[21px] w-[21px] transition-colors ${
+                        active ? "text-[#1A63F5]" : "text-[#1E293B]"
+                      }`}
+                    />
+                  )}
+
                   {tab.badge !== undefined && tab.badge > 0 && (
-                    <span className="absolute -top-1.5 -right-2 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#EE2B00] px-1 text-[9px] font-black text-white">
+                    <span
+                      data-photo-overlay="true"
+                      style={{ color: "#FFFFFF" }}
+                      className="absolute -top-1.5 -right-2.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#0C831F] px-1 text-[9px] font-black text-white ring-2 ring-white shadow-xs"
+                    >
                       {tab.badge > 99 ? "99+" : tab.badge}
                     </span>
                   )}
                 </div>
-                <span className={`text-[10.5px] leading-none ${tab.active ? "font-extrabold" : "font-semibold"}`}>
+
+                <span
+                  className={`relative z-10 mt-1 text-[10.5px] leading-none tracking-tight transition-colors ${
+                    active ? "font-extrabold text-[#1A63F5]" : "font-medium text-[#1E293B]"
+                  }`}
+                >
                   {tab.label}
                 </span>
               </Link>
             );
           })}
         </div>
-
-        {/* Right-edge Blinkit/Zomato-style Switch to ZebAlpha Pill */}
-        <Link
-          href="/"
-          aria-label="Switch to Zebalpha"
-          className="ml-1 flex h-11 items-center justify-center rounded-l-2xl bg-gradient-to-r from-[#E23744] to-[#CB202D] px-3.5 shadow-[0_4px_14px_rgba(226,55,68,0.35)] transition active:scale-95 shrink-0"
-        >
-          <span className="font-serif italic font-black text-[15px] tracking-tight text-white leading-none select-none">
-            Zebalpha
-          </span>
-        </Link>
       </div>
     </nav>
   );

@@ -74,29 +74,31 @@ export function ZebQuickSplitCategoryView({
             type="button"
             onClick={onClose}
             aria-label="Close category view"
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-neutral-900 text-white shadow-sm hover:bg-neutral-800 cursor-pointer"
+            data-photo-overlay="true"
+            style={{ color: "#FFFFFF" }}
+            className="flex h-8 w-8 items-center justify-center rounded-full bg-[#1A63F5] text-white shadow-sm hover:bg-[#1552D6] cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
         )}
       </div>
 
-      {/* Blinkit Split Layout: Left Vertical Subcategory Rail + Right Product Grid */}
+      {/* Split Layout: Left Vertical Subcategory Rail + Right Product Grid */}
       <div className="flex flex-1 min-h-0">
         {/* Left Subcategory Rail */}
-        <aside className="w-[86px] sm:w-28 shrink-0 border-r border-neutral-200/80 bg-neutral-50/70 overflow-y-auto py-2 space-y-1">
+        <aside className="w-[86px] sm:w-28 shrink-0 border-r border-[#DBEAFE] bg-[#F5FAFF] overflow-y-auto py-2 space-y-1">
           <button
             type="button"
             onClick={() => setSelectedSubSlug("__ALL__")}
             className={`relative flex w-full flex-col items-center gap-1 px-1.5 py-2.5 text-center transition cursor-pointer ${
-              selectedSubSlug === "__ALL__" ? "bg-white text-neutral-950" : "text-neutral-600 hover:bg-white/60"
+              selectedSubSlug === "__ALL__" ? "bg-white text-[#1A63F5]" : "text-slate-600 hover:bg-white/70"
             }`}
           >
             {selectedSubSlug === "__ALL__" && (
-              <span className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-emerald-600" />
+              <span className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-[#0C831F]" />
             )}
-            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-amber-100 text-neutral-900 shadow-xs">
-              <Zap className="h-5 w-5 fill-amber-500 text-amber-600" />
+            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#DBEAFE] text-[#1A63F5] shadow-xs">
+              <Zap className="h-5 w-5 fill-[#38BDF8] text-[#1A63F5]" />
             </div>
             <span className={`text-[10.5px] leading-tight ${selectedSubSlug === "__ALL__" ? "font-black" : "font-semibold"}`}>
               All
@@ -143,14 +145,14 @@ export function ZebQuickSplitCategoryView({
               ))}
             </div>
           ) : products.length === 0 ? (
-            <div className="rounded-3xl border border-amber-200/80 bg-amber-50/40 p-6 text-center mt-4">
-              <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-3 py-1 text-[10px] font-black uppercase text-amber-800">
+            <div className="rounded-3xl border border-[#BAE6FD] bg-gradient-to-b from-[#F0F9FF] to-white p-6 text-center mt-4">
+              <span className="inline-flex items-center gap-1 rounded-full border border-[#93C5FD]/80 bg-[#E0F2FE] px-3 py-1 text-[10px] font-black uppercase text-[#1D4ED8]">
                 Products Coming Soon
               </span>
-              <p className="mt-2.5 text-sm font-black text-neutral-900">
+              <p className="mt-2.5 text-sm font-black text-[#0B1F3A]">
                 No items live in {selectedSubSlug === "__ALL__" ? mainCategory : groupSubs.find((s) => s.slug === selectedSubSlug)?.name} yet
               </p>
-              <p className="mt-1 text-xs text-neutral-500">
+              <p className="mt-1 text-xs text-slate-500">
                 Local sellers in pincode {pincode} are adding fresh stock soon!
               </p>
             </div>

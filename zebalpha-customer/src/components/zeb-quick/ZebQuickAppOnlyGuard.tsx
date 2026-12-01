@@ -19,25 +19,27 @@ export function ZebQuickAppOnlyGuard({ children }: { children: React.ReactNode }
   }, []);
 
   if (!mounted) {
-    return <div className="min-h-screen bg-[#FFFDF9]" />;
+    return <div className="min-h-screen bg-white" />;
   }
 
   if (!isNativeApp) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-neutral-50 px-4 py-12 text-neutral-900">
-        <div className="w-full max-w-md rounded-3xl border border-orange-200 bg-white p-8 text-center shadow-lg">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-orange-50 text-[#EE2B00]">
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-[#F0F9FF] to-white px-4 py-12 text-[#0B1F3A]">
+        <div className="w-full max-w-md rounded-3xl border border-[#BAE6FD] bg-white p-8 text-center shadow-[0_8px_28px_rgba(26,99,245,0.08)]">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#E0F2FE] text-[#1A63F5]">
             <Smartphone className="h-8 w-8" />
           </div>
-          <h1 className="text-xl font-black tracking-tight text-neutral-900">
+          <h1 className="text-xl font-black tracking-tight text-[#0B1F3A]">
             ZebQuick is Android App Exclusive
           </h1>
-          <p className="mt-2 text-xs text-neutral-600 leading-relaxed">
+          <p className="mt-2 text-xs text-slate-600 leading-relaxed">
             ZebQuick 5–6 Hour Express Delivery is only available inside the ZebAlpha Android App, not on the website.
           </p>
           <Link
             href="/"
-            className="mt-6 inline-flex items-center justify-center gap-2 rounded-2xl bg-neutral-900 px-5 py-3 text-xs font-extrabold text-white transition hover:bg-neutral-800"
+            data-photo-overlay="true"
+            style={{ color: "#FFFFFF" }}
+            className="mt-6 inline-flex items-center justify-center gap-2 rounded-2xl bg-[#1A63F5] px-5 py-3 text-xs font-extrabold text-white transition hover:bg-[#1552D6]"
           >
             <ArrowLeft className="h-4 w-4" />
             Return to ZebAlpha Website
@@ -48,9 +50,9 @@ export function ZebQuickAppOnlyGuard({ children }: { children: React.ReactNode }
   }
 
   return (
-    <div className="min-h-screen bg-[#FFFDF9] text-neutral-900 flex flex-col">
+    <div className="min-h-screen bg-white text-[#0B1F3A] flex flex-col">
       {!isCheckoutRoute && <ZebQuickHeader />}
-      <main className={`flex-1 ${isCheckoutRoute ? "" : "pb-24"}`}>{children}</main>
+      <main className={`flex-1 bg-white ${isCheckoutRoute ? "" : "pb-24"}`}>{children}</main>
       {!isCheckoutRoute && <ZebQuickBottomNav />}
     </div>
   );

@@ -18,12 +18,13 @@ export function ZebQuickFloatingCartPill() {
     return null;
   }
 
-  const latestThumb = cart[cart.length - 1]?.image_url || "/zeb-quick-icon.png";
+  const latestThumb = cart[cart.length - 1]?.image_url || "/official-logo-sm.png";
 
   return (
-    <div className="fixed bottom-[78px] left-1/2 z-40 -translate-x-1/2 pointer-events-none">
+    <div className="fixed bottom-[calc(max(env(safe-area-inset-bottom),10px)+76px)] left-1/2 z-40 -translate-x-1/2 pointer-events-none">
       <Link
         href="/zeb-quick/cart"
+        data-photo-overlay="true"
         className="pointer-events-auto flex items-center gap-2.5 rounded-full bg-[#0C831F] py-1.5 pl-1.5 pr-3 text-white shadow-[0_8px_24px_rgba(12,131,31,0.38)] ring-2 ring-white transition hover:bg-[#096b18] active:scale-95"
       >
         <div className="h-8 w-8 overflow-hidden rounded-full bg-white p-0.5 shrink-0">
