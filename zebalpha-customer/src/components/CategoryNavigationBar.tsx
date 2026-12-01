@@ -57,6 +57,7 @@ export interface NavigationCategory {
 interface CategoryNavigationBarProps {
   initialCategories?: NavigationCategory[];
   isNativeApp?: boolean;
+  onColoredBackdrop?: boolean;
   className?: string;
 }
 
@@ -150,6 +151,7 @@ function LuxuryGoldWaveBackdrop() {
 export function CategoryNavigationBar({
   initialCategories = [],
   isNativeApp = true,
+  onColoredBackdrop = false,
   className = "",
 }: CategoryNavigationBarProps) {
   const pathname = usePathname();
@@ -352,8 +354,9 @@ export function CategoryNavigationBar({
   return (
     <nav
       aria-label="Category Navigation"
+      data-photo-overlay={onColoredBackdrop ? "true" : undefined}
       style={
-        isNativeApp && isFestivalOverride
+        !onColoredBackdrop && isNativeApp && isFestivalOverride
           ? {
               backgroundColor: demsTokens.categoryBarBg || demsTokens.surfaceColor,
               borderColor: isCollapsed ? demsTokens.borderColor : undefined,
@@ -361,19 +364,23 @@ export function CategoryNavigationBar({
           : undefined
       }
       className={`relative w-full transition-all duration-200 select-none overflow-hidden ${
-        isNativeApp
-          ? "bg-[#FCF9F2]"
-          : "bg-[#050402]/95 backdrop-blur-xl border-b border-amber-500/20"
+        onColoredBackdrop
+          ? "bg-transparent border-b-0"
+          : isNativeApp
+            ? "bg-[#FCF9F2]"
+            : "bg-[#050402]/95 backdrop-blur-xl border-b border-amber-500/20"
       } ${
-        isCollapsed
-          ? isNativeApp
-            ? "py-1.5 border-b border-[#E5C882] shadow-sm"
-            : "py-1.5 border-b border-amber-500/25 shadow-md"
-          : "py-1.5"
+        onColoredBackdrop
+          ? "py-1"
+          : isCollapsed
+            ? isNativeApp
+              ? "py-1.5 border-b border-[#E5C882] shadow-sm"
+              : "py-1.5 border-b border-amber-500/25 shadow-md"
+            : "py-1.5"
       } ${className}`}
     >
-      {/* Ambient Metallic Gold Silk Wave & Stardust Background */}
-      {isNativeApp ? <AndroidCreamWaveBackdrop /> : <LuxuryGoldWaveBackdrop />}
+      {/* Ambient Metallic Gold Silk Wave & Stardust Background (skipped on transparent coral-red canvas) */}
+      {!onColoredBackdrop && (isNativeApp ? <AndroidCreamWaveBackdrop /> : <LuxuryGoldWaveBackdrop />)}
 
       <div className="relative z-10 mx-auto w-full max-w-[1400px]">
         <div
@@ -401,13 +408,17 @@ export function CategoryNavigationBar({
                 ? "min-w-[56px] sm:min-w-[64px] px-2 py-1.5"
                 : "w-[62px] sm:w-[70px] md:w-[80px] pt-1 pb-2"
             } ${
-              isNativeApp
+              onColoredBackdrop
                 ? isForYouActive
-                  ? "text-[#14120F]"
-                  : "text-[#3B3326] hover:text-[#14120F]"
-                : isForYouActive
                   ? "text-white"
-                  : "text-zinc-100 hover:text-amber-200"
+                  : "text-white/85 hover:text-white"
+                : isNativeApp
+                  ? isForYouActive
+                    ? "text-[#14120F]"
+                    : "text-[#3B3326] hover:text-[#14120F]"
+                  : isForYouActive
+                    ? "text-white"
+                    : "text-zinc-100 hover:text-amber-200"
             }`}
           >
             {/* Collapsible Icon Box */}
@@ -415,43 +426,54 @@ export function CategoryNavigationBar({
               aria-hidden={isCollapsed}
               style={{
                 ...iconBoxStyle,
-                ...(isForYouActive ? activeBoxDynamicStyle : inactiveBoxDynamicStyle),
+                ...(!onColoredBackdrop ? (isForYouActive ? activeBoxDynamicStyle : inactiveBoxDynamicStyle) : {}),
               }}
-              data-photo-overlay={isForYouActive && isFestivalOverride ? "true" : undefined}
+              data-photo-overlay={onColoredBackdrop || (isForYouActive && isFestivalOverride) ? "true" : undefined}
               className={`relative items-center justify-center rounded-2xl shrink-0 transition-all duration-200 ${
-                isNativeApp
+                onColoredBackdrop
                   ? isForYouActive
-                    ? ANDROID_ACTIVE_GOLD_BOX_CLASS
-                    : ANDROID_INACTIVE_GOLD_BOX_CLASS
-                  : isForYouActive
-                    ? ACTIVE_GOLD_BOX_CLASS
-                    : INACTIVE_GOLD_BOX_CLASS
+                    ? "bg-white/25 text-white border border-white/60 shadow-[0_4px_14px_rgba(0,0,0,0.16)] backdrop-blur-sm"
+                    : "bg-white/12 text-white border border-white/25 group-hover:bg-white/20 backdrop-blur-sm"
+                  : isNativeApp
+                    ? isForYouActive
+                      ? ANDROID_ACTIVE_GOLD_BOX_CLASS
+                      : ANDROID_INACTIVE_GOLD_BOX_CLASS
+                    : isForYouActive
+                      ? ACTIVE_GOLD_BOX_CLASS
+                      : INACTIVE_GOLD_BOX_CLASS
               }`}
             >
               <ShoppingBag
                 size={isNativeApp ? 20 : 21}
                 className={`transition-transform stroke-[2.2] ${
-                  isNativeApp
-                    ? isForYouActive && isFestivalOverride
-                      ? "text-white"
-                      : "text-[#14120F]"
-                    : isForYouActive
-                      ? "text-white scale-105 drop-shadow-[0_0_6px_rgba(255,255,255,0.4)]"
-                      : "text-white group-hover:text-amber-100"
+                  onColoredBackdrop
+                    ? "text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.22)]"
+                    : isNativeApp
+                      ? isForYouActive && isFestivalOverride
+                        ? "text-white"
+                        : "text-[#14120F]"
+                      : isForYouActive
+                        ? "text-white scale-105 drop-shadow-[0_0_6px_rgba(255,255,255,0.4)]"
+                        : "text-white group-hover:text-amber-100"
                 }`}
               />
             </div>
 
             {/* Category Name - ALWAYS VISIBLE in both Expanded and Collapsed states */}
             <span
-              className={`text-[10px] sm:text-[11px] text-center tracking-tight truncate w-full px-0.5 leading-tight transition-colors ${
-                isNativeApp
+              data-photo-overlay={onColoredBackdrop ? "true" : undefined}
+              className={`text-[10.5px] sm:text-[11px] text-center tracking-tight truncate w-full px-0.5 leading-tight transition-colors ${
+                onColoredBackdrop
                   ? isForYouActive
-                    ? "text-[#14120F] font-extrabold"
-                    : "text-[#3B3326] font-semibold"
-                  : isForYouActive
-                    ? "text-white font-extrabold"
-                    : "text-zinc-100 font-semibold group-hover:text-amber-200"
+                    ? "text-white font-extrabold drop-shadow-[0_1px_2px_rgba(0,0,0,0.28)]"
+                    : "text-white/90 font-semibold drop-shadow-[0_1px_1px_rgba(0,0,0,0.2)]"
+                  : isNativeApp
+                    ? isForYouActive
+                      ? "text-[#14120F] font-extrabold"
+                      : "text-[#3B3326] font-semibold"
+                    : isForYouActive
+                      ? "text-white font-extrabold"
+                      : "text-zinc-100 font-semibold group-hover:text-amber-200"
               }`}
             >
               {forYouLabel}
@@ -460,8 +482,15 @@ export function CategoryNavigationBar({
             {/* Active Indicator Underline - ALWAYS VISIBLE */}
             {isForYouActive && (
               <span
-                style={activeUnderlineDynamicStyle}
-                className={isNativeApp ? ANDROID_GOLD_ACTIVE_UNDERLINE_CLASS : GOLD_ACTIVE_UNDERLINE_CLASS}
+                data-photo-overlay={onColoredBackdrop ? "true" : undefined}
+                style={!onColoredBackdrop ? activeUnderlineDynamicStyle : undefined}
+                className={
+                  onColoredBackdrop
+                    ? "absolute bottom-0 w-9 h-[3px] rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.8)]"
+                    : isNativeApp
+                      ? ANDROID_GOLD_ACTIVE_UNDERLINE_CLASS
+                      : GOLD_ACTIVE_UNDERLINE_CLASS
+                }
               />
             )}
           </Link>
@@ -495,13 +524,17 @@ export function CategoryNavigationBar({
                     ? "min-w-[56px] sm:min-w-[64px] px-2 py-1.5"
                     : "w-[62px] sm:w-[70px] md:w-[80px] pt-1 pb-2"
                 } ${
-                  isNativeApp
+                  onColoredBackdrop
                     ? isSelected
-                      ? "text-[#14120F]"
-                      : "text-[#3B3326] hover:text-[#14120F]"
-                    : isSelected
                       ? "text-white"
-                      : "text-zinc-100 hover:text-amber-200"
+                      : "text-white/85 hover:text-white"
+                    : isNativeApp
+                      ? isSelected
+                        ? "text-[#14120F]"
+                        : "text-[#3B3326] hover:text-[#14120F]"
+                      : isSelected
+                        ? "text-white"
+                        : "text-zinc-100 hover:text-amber-200"
                 }`}
               >
                 {/* Collapsible Icon Box */}
@@ -509,17 +542,21 @@ export function CategoryNavigationBar({
                   aria-hidden={isCollapsed}
                   style={{
                     ...iconBoxStyle,
-                    ...(isSelected ? activeBoxDynamicStyle : inactiveBoxDynamicStyle),
+                    ...(!onColoredBackdrop ? (isSelected ? activeBoxDynamicStyle : inactiveBoxDynamicStyle) : {}),
                   }}
-                  data-photo-overlay={isSelected && isFestivalOverride ? "true" : undefined}
+                  data-photo-overlay={onColoredBackdrop || (isSelected && isFestivalOverride) ? "true" : undefined}
                   className={`relative items-center justify-center rounded-2xl shrink-0 transition-all duration-200 overflow-hidden ${
-                    isNativeApp
+                    onColoredBackdrop
                       ? isSelected
-                        ? ANDROID_ACTIVE_GOLD_BOX_CLASS
-                        : ANDROID_INACTIVE_GOLD_BOX_CLASS
-                      : isSelected
-                        ? ACTIVE_GOLD_BOX_CLASS
-                        : INACTIVE_GOLD_BOX_CLASS
+                        ? "bg-white/25 text-white border border-white/60 shadow-[0_4px_14px_rgba(0,0,0,0.16)] backdrop-blur-sm"
+                        : "bg-white/12 text-white border border-white/25 group-hover:bg-white/20 backdrop-blur-sm"
+                      : isNativeApp
+                        ? isSelected
+                          ? ANDROID_ACTIVE_GOLD_BOX_CLASS
+                          : ANDROID_INACTIVE_GOLD_BOX_CLASS
+                        : isSelected
+                          ? ACTIVE_GOLD_BOX_CLASS
+                          : INACTIVE_GOLD_BOX_CLASS
                   }`}
                 >
                   {cat.image_url ? (
@@ -535,11 +572,13 @@ export function CategoryNavigationBar({
                       iconUrl={cat.icon_url}
                       size={isNativeApp ? 19 : 20}
                       className={
-                        isNativeApp
-                          ? "text-[#14120F] stroke-[2.15]"
-                          : isSelected
-                            ? "text-white stroke-[2.3] drop-shadow-[0_0_6px_rgba(255,255,255,0.4)]"
-                            : "text-white stroke-[2.1] group-hover:text-amber-100"
+                        onColoredBackdrop
+                          ? "text-white stroke-[2.2] drop-shadow-[0_1px_2px_rgba(0,0,0,0.22)]"
+                          : isNativeApp
+                            ? "text-[#14120F] stroke-[2.15]"
+                            : isSelected
+                              ? "text-white stroke-[2.3] drop-shadow-[0_0_6px_rgba(255,255,255,0.4)]"
+                              : "text-white stroke-[2.1] group-hover:text-amber-100"
                       }
                     />
                   )}
@@ -548,14 +587,19 @@ export function CategoryNavigationBar({
                 {/* Category Name - ALWAYS VISIBLE in both Expanded and Collapsed states */}
                 <span
                   title={localizedName}
-                  className={`text-[10px] sm:text-[11px] text-center tracking-tight truncate w-full px-0.5 leading-tight transition-colors ${
-                    isNativeApp
+                  data-photo-overlay={onColoredBackdrop ? "true" : undefined}
+                  className={`text-[10.5px] sm:text-[11px] text-center tracking-tight truncate w-full px-0.5 leading-tight transition-colors ${
+                    onColoredBackdrop
                       ? isSelected
-                        ? "text-[#14120F] font-extrabold"
-                        : "text-[#3B3326] font-semibold"
-                      : isSelected
-                        ? "text-white font-extrabold"
-                        : "text-zinc-100 font-semibold group-hover:text-amber-200"
+                        ? "text-white font-extrabold drop-shadow-[0_1px_2px_rgba(0,0,0,0.28)]"
+                        : "text-white/90 font-semibold drop-shadow-[0_1px_1px_rgba(0,0,0,0.2)]"
+                      : isNativeApp
+                        ? isSelected
+                          ? "text-[#14120F] font-extrabold"
+                          : "text-[#3B3326] font-semibold"
+                        : isSelected
+                          ? "text-white font-extrabold"
+                          : "text-zinc-100 font-semibold group-hover:text-amber-200"
                   }`}
                 >
                   {localizedName}
@@ -564,8 +608,15 @@ export function CategoryNavigationBar({
                 {/* Active Indicator Underline - ALWAYS VISIBLE */}
                 {isSelected && (
                   <span
-                    style={activeUnderlineDynamicStyle}
-                    className={isNativeApp ? ANDROID_GOLD_ACTIVE_UNDERLINE_CLASS : GOLD_ACTIVE_UNDERLINE_CLASS}
+                    data-photo-overlay={onColoredBackdrop ? "true" : undefined}
+                    style={!onColoredBackdrop ? activeUnderlineDynamicStyle : undefined}
+                    className={
+                      onColoredBackdrop
+                        ? "absolute bottom-0 w-9 h-[3px] rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.8)]"
+                        : isNativeApp
+                          ? ANDROID_GOLD_ACTIVE_UNDERLINE_CLASS
+                          : GOLD_ACTIVE_UNDERLINE_CLASS
+                    }
                   />
                 )}
               </Link>

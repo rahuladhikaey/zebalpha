@@ -115,7 +115,7 @@ export function SuggestedForYouGrid({
         }
         className={`rounded-2xl sm:rounded-3xl border p-3.5 sm:p-5 ${
           isNativeApp
-            ? "bg-gradient-to-b from-[#FFFBF0] to-[#FAF2DD] border-[#E5C882]/85 shadow-[0_8px_24px_rgba(166,124,28,0.08)]"
+            ? "bg-[#FFFFFF] border-[#E2E8F0] shadow-[0_4px_16px_rgba(15,23,42,0.05)]"
             : "bg-neutral-900/70 border-neutral-800/90 shadow-xl"
         }`}
       >

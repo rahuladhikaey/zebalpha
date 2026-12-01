@@ -179,7 +179,7 @@ export function SmartFeedProductCard({
       }
       className={`group relative flex flex-col overflow-hidden rounded-2xl border transition-all duration-300 isolate ${
         isNativeApp
-          ? "bg-[#FFFFFF] border-[#E8D8B0]/85 shadow-[0_4px_14px_rgba(166,124,28,0.08)] hover:border-[#C28D12]"
+          ? "bg-[#FFFFFF] border-[#E5E7EB] shadow-[0_2px_10px_rgba(15,23,42,0.05)] hover:border-[#CBD5E1]"
           : "bg-neutral-900/95 border-neutral-800 shadow-lg hover:-translate-y-0.5 hover:border-white/30"
       }`}
     >

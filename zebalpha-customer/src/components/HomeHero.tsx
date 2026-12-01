@@ -115,40 +115,33 @@ function AndroidFestiveCurvesBackdrop({ responsiveDesktop = false }: { responsiv
 
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden z-0 select-none" aria-hidden="true">
-      {/* Dynamic DEMS gradient foundation */}
+      {/* Continuous ZebAlpha Festive Coral/Red (or active DEMS theme) gradient canvas */}
       <div
         className="absolute inset-0 transition-colors duration-300"
         style={{
           background: isCustomHeaderColor
-            ? `linear-gradient(180deg, ${t.primaryLight || t.primaryColor} 0%, ${t.secondaryColor} 45%, ${t.categoryBarBg || t.surfaceColor} 78%, ${t.backgroundColor} 100%)`
-            : "linear-gradient(180deg, #fd5852 0%, #feaa90 40%, #ffd0be 75%, #FFFFFF 100%)",
+            ? `linear-gradient(180deg, ${t.primaryColor} 0%, ${t.primaryDark || t.primaryColor} 52%, ${t.primaryLight || t.secondaryColor || t.primaryColor} 100%)`
+            : "linear-gradient(180deg, #F03A46 0%, #E52E3F 50%, #F45549 100%)",
         }}
       />
-      {/* Continuing festive floral lattice pattern from image */}
+      {/* Continuing festive ornamental pattern from Header */}
       <div
         className={`absolute inset-0 ${
           responsiveDesktop
             ? "bg-no-repeat md:bg-repeat-x bg-[length:100%_auto] md:bg-[length:560px_auto]"
             : "bg-no-repeat bg-[length:100%_auto]"
-        } ${isCustomHeaderColor && !customHeaderArt ? "mix-blend-luminosity opacity-25" : ""}`}
+        } ${isCustomHeaderColor && !customHeaderArt ? "mix-blend-luminosity opacity-25" : "opacity-85"}`}
         style={{
           backgroundImage: `url('${customHeaderArt || "/festive-header-bg.jpg"}')`,
           backgroundPosition: "center -60px",
-          ...(responsiveDesktop
-            ? {
-                WebkitMaskImage:
-                  "linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.72) 55%, rgba(0,0,0,0) 100%)",
-                maskImage:
-                  "linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.72) 55%, rgba(0,0,0,0) 100%)",
-              }
-            : {}),
         }}
       />
-      {/* Seamless bottom fade so categories flow organically into the page */}
+      {/* Subtle warm radial glow for Flipkart-grade festive depth */}
       <div
-        className="absolute inset-x-0 bottom-0 h-12 pointer-events-none"
+        className="absolute inset-0 pointer-events-none"
         style={{
-          background: `linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.85) 60%, ${t.backgroundColor || "#FFFFFF"} 100%)`,
+          background:
+            "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255,214,153,0.18), transparent 70%), radial-gradient(ellipse 60% 50% at 50% 100%, rgba(255,140,105,0.2), transparent 75%)",
         }}
       />
     </div>
@@ -159,50 +152,53 @@ export function HomeHero({ initialCategories = [], stickyNavOnly = false }: Home
   const isNativeApp = useIsNativeApp();
 
   // When in Android App:
-  // Order:
-  // 1. Sticky Unit (Search Bar + Category Navigation Bar moving together)
-  //    Stops immediately below Android status bar during downward scroll.
-  // 2. Hero Banner (BannerCarousel)
-  // 3. Promotional Announcement / Marquee (MovingOfferBanner)
+  // Continuous Festive Coral/Red top unit (Search Bar + Transparent White Category Tabs)
+  // that flows seamlessly into the overlapping curved white storefront sheet below.
   if (isNativeApp) {
     return (
       <>
-        {/* =================================================================== */}
-        {/* ANDROID APP: STICKY SEARCH BAR + HORIZONTAL CATEGORY NAVIGATION     */}
-        {/* Festive Red & Peach Coral Pattern Top Unit                          */}
-        {/* =================================================================== */}
         <div
-          className="sticky z-40 w-full bg-[#FFFFFF] border-b border-[#feece2]/60 shadow-[0_6px_20px_rgba(240,58,70,0.08)] select-none"
-          style={{ top: "env(safe-area-inset-top, 0px)" }}
+          className="sticky z-40 w-full pb-1.5 select-none shadow-[0_6px_22px_rgba(240,58,70,0.18)]"
+          style={{
+            top: "env(safe-area-inset-top, 0px)",
+            backgroundColor: "var(--dems-primary, #F03A46)",
+          }}
         >
           <AndroidFestiveCurvesBackdrop />
 
-          {/* 1. Sticky Search Bar */}
+          {/* 1. Floating White Sticky Search Bar */}
           <div className="relative z-30 w-full px-3.5 pt-2 pb-1">
-            <Suspense fallback={<div className="h-[50px] w-full rounded-full bg-[#F5E8C3] animate-pulse" />}>
+            <Suspense fallback={<div className="h-[50px] w-full rounded-full bg-white/85 animate-pulse" />}>
               <MobileSearch className="relative flex w-full flex-col min-h-[50px]" />
             </Suspense>
           </div>
 
-          {/* 2. Sticky Horizontal Category Navigation Bar */}
+          {/* 2. Transparent White-Text Horizontal Category Navigation Bar */}
           <CategoryNavigationBar
             initialCategories={initialCategories}
             isNativeApp={true}
+            onColoredBackdrop={true}
             className="relative z-10 !bg-transparent !border-b-0"
           />
         </div>
 
+        {/* Non-sticky Festive Coral/Red extension strip (z-10) so the z-20 Curved White Sheet overlaps it cleanly */}
+        <div
+          aria-hidden="true"
+          className="relative z-10 h-6 w-full pointer-events-none"
+          style={{
+            background: "linear-gradient(180deg, var(--dems-primary, #F45549) 0%, var(--dems-primary-light, #F45549) 100%)",
+          }}
+        />
+
         {!stickyNavOnly && (
           <>
-            {/* 1. Hero Banner: Starts with clean separation below category bar */}
             <div className="mx-auto w-full max-w-[1400px] px-3.5 md:px-8 pt-3">
               <BannerCarousel />
             </div>
 
-            {/* 2. 3-Column Trust & Free Delivery Strip */}
             <AndroidHomeTrustBar />
 
-            {/* 3. Promotional Announcement / Marquee Banner */}
             <div className="mt-3">
               <MovingOfferBanner />
             </div>
@@ -212,25 +208,29 @@ export function HomeHero({ initialCategories = [], stickyNavOnly = false }: Home
     );
   }
 
-  // Website / Browser (Desktop, Tablet, Mobile Browser):
-  // Uses the EXACT Official ZebAlpha App Festive Peach-Coral -> Pure White + Champagne Gold Theme!
+  // Website / Mobile Browser:
+  // Identical continuous ZebAlpha Festive Coral/Red top canvas flowing behind the curved white sheet!
   return (
     <>
-      <div className="relative w-full bg-[#FFFFFF] border-b border-[#feece2]/70 shadow-[0_6px_20px_rgba(240,58,70,0.08)] select-none">
+      <div
+        className="relative z-10 w-full pb-6 sm:pb-7 select-none shadow-[0_6px_22px_rgba(240,58,70,0.16)]"
+        style={{ backgroundColor: "var(--dems-primary, #F03A46)" }}
+      >
         <AndroidFestiveCurvesBackdrop responsiveDesktop />
 
         <div className="mx-auto w-full max-w-[1400px]">
-          {/* Mobile Search - sits directly above Category Navigation Bar on mobile/tablet web */}
+          {/* Mobile Search - floats cleanly on Festive Coral/Red on mobile/tablet web */}
           <div className="lg:hidden relative z-30 w-full px-3.5 pt-2.5 pb-1">
-            <Suspense fallback={<div className="h-[50px] w-full rounded-full bg-[#F5E8C3] animate-pulse" />}>
+            <Suspense fallback={<div className="h-[50px] w-full rounded-full bg-white/85 animate-pulse" />}>
               <MobileSearch className="relative flex w-full flex-col min-h-[50px]" />
             </Suspense>
           </div>
 
-          {/* Category Navigation Bar (Official Warm White + Gold Underline styling) */}
+          {/* Transparent White-Text Category Navigation Bar */}
           <CategoryNavigationBar
             initialCategories={initialCategories}
             isNativeApp={true}
+            onColoredBackdrop={true}
             className="relative z-10 !bg-transparent !border-b-0"
           />
         </div>

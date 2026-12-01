@@ -9,30 +9,39 @@ import { useIsNativeApp } from "@/lib/platform";
 import { useLanguage } from "@/context/LanguageContext";
 import { useExperienceTheme } from "@/context/ExperienceThemeContext";
 
-function HomeStoreIcon({
+function FloatingHomeIcon({
+  filled = false,
   className = "",
-  strokeWidth = 1.9,
 }: {
+  filled?: boolean;
   className?: string;
-  strokeWidth?: number;
 }) {
+  if (filled) {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        className={className}
+        aria-hidden="true"
+      >
+        <path d="M11.3 2.55a1.1 1.1 0 0 1 1.4 0l8.1 6.75a1.2 1.2 0 0 1 .43.92V19.6A1.9 1.9 0 0 1 19.33 21.5h-4.18a1.15 1.15 0 0 1-1.15-1.15v-4.6a1.5 1.5 0 0 0-1.5-1.5h-1a1.5 1.5 0 0 0-1.5 1.5v4.6a1.15 1.15 0 0 1-1.15 1.15H4.67A1.9 1.9 0 0 1 2.77 19.6v-9.38c0-.35.16-.69.43-.92l8.1-6.75Z" />
+      </svg>
+    );
+  }
+
   return (
     <svg
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={strokeWidth}
+      strokeWidth={1.9}
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
       aria-hidden="true"
     >
-      {/* Roof + house outer walls matching luxury storefront icon */}
-      <path d="M3 10.5L12 3.5L21 10.5" />
-      <path d="M5.5 9V19.5C5.5 20.05 5.95 20.5 6.5 20.5H17.5C18.05 20.5 18.5 20.05 18.5 19.5V9" />
-      {/* Inner doorway / boutique arch */}
-      <path d="M9.5 20.5V14.2C9.5 13.65 9.95 13.2 10.5 13.2H13.5C14.05 13.2 14.5 13.65 14.5 14.2V20.5" />
-      <path d="M8.75 11.25L12 9.5L15.25 11.25" />
+      <path d="M3 10.5 12 3.2l9 7.3" />
+      <path d="M5 9.5V19a1.5 1.5 0 0 0 1.5 1.5H10v-5a1.5 1.5 0 0 1 1.5-1.5h1A1.5 1.5 0 0 1 14 15.5v5h3.5A1.5 1.5 0 0 0 19 19V9.5" />
     </svg>
   );
 }
@@ -41,6 +50,9 @@ export function AndroidBottomNav() {
   const isNativeApp = useIsNativeApp();
   const pathname = usePathname();
   const router = useRouter();
+  const { user } = useAuth();
+  const { t } = useLanguage();
+  const { experience } = useExperienceTheme();
 
   // Background-prefetch core bottom nav routes so tab switching is instant
   useEffect(() => {
@@ -54,16 +66,6 @@ export function AndroidBottomNav() {
     }, 800);
     return () => window.clearTimeout(timer);
   }, [isNativeApp, router]);
-  const { user } = useAuth();
-  const { t } = useLanguage();
-  const { experience, isFestivalOverride } = useExperienceTheme();
-  const theme = experience.themeTokens;
-  const activeTabBg = theme.accentColor || theme.primaryColor;
-  const isLightActiveTab =
-    activeTabBg.toUpperCase() === "#F2C34B" ||
-    activeTabBg.toUpperCase() === "#F5B922" ||
-    activeTabBg.toUpperCase() === "#FBBF24" ||
-    activeTabBg.toUpperCase() === "#EAB308";
 
   // Only render on native Capacitor Android app shell or preview mode
   if (!isNativeApp) return null;
@@ -71,232 +73,178 @@ export function AndroidBottomNav() {
   // Isolate ZebQuick Quick Commerce sub-app from ZebAlpha's bottom nav
   if (pathname?.startsWith("/zeb-quick")) return null;
 
-  // Hide global bottom bar on product detail routes where the sticky Cart / Buy Now bar owns the bottom dock
+  // Hide global bottom bar on product detail routes where sticky Cart / Buy Now owns the dock
   if (pathname && /^\/products\/[^/]+/.test(pathname)) return null;
 
-  // Active route checking
   const isHomeActive = pathname === "/";
-  const isCategoriesActive = pathname.startsWith("/categories") || pathname.startsWith("/category");
+  const isCategoriesActive =
+    pathname.startsWith("/categories") || pathname.startsWith("/category");
   const isAlphaAiActive = pathname.startsWith("/assistant");
-  const isZebQuickActive = pathname.startsWith("/zeb-quick");
   const isAccountActive =
-    pathname.startsWith("/profile") || pathname === "/login" || pathname === "/signup" || pathname.startsWith("/orders");
+    pathname.startsWith("/profile") ||
+    pathname === "/login" ||
+    pathname === "/signup" ||
+    pathname.startsWith("/orders");
 
   const navItems: Array<{
     id: string;
     label: string;
     href: string;
-    icon: typeof LayoutGrid | typeof HomeStoreIcon;
     isActive: boolean;
     isCenterAi?: boolean;
-    imageSrc?: string;
   }> = [
     {
       id: "home",
-      label: t("nav_home"),
+      label: t("nav_home") || "Home",
       href: "/",
-      icon: HomeStoreIcon,
       isActive: isHomeActive,
     },
     {
       id: "categories",
-      label: t("nav_categories"),
+      label: t("nav_categories") || "Categories",
       href: "/categories",
-      icon: LayoutGrid,
       isActive: isCategoriesActive,
     },
     {
       id: "alpha_ai",
-      label: t("nav_alpha_ai"),
+      label: t("nav_alpha_ai") || "Alpha AI",
       href: "/assistant",
-      icon: LayoutGrid,
       isActive: isAlphaAiActive,
       isCenterAi: true,
     },
     {
       id: "account",
-      label: t("nav_account"),
+      label: t("nav_account") || "Account",
       href: user ? "/profile" : "/profile",
-      icon: User,
       isActive: isAccountActive,
     },
   ];
 
   return (
     <>
-      {/* Safe bottom spacer so page content is never hidden behind fixed navigation */}
-      <div className="h-[78px] w-full shrink-0 pointer-events-none" aria-hidden="true" />
+      {/* Safe bottom spacer so page content is never hidden behind floating pill navigation */}
+      <div className="h-[88px] w-full shrink-0 pointer-events-none" aria-hidden="true" />
 
       <nav
         aria-label="Android Bottom Navigation"
-        style={
-          isFestivalOverride
-            ? {
-                backgroundColor: theme.navBarBg || "#FFFFFF",
-                borderColor: theme.borderColor,
-              }
-            : undefined
-        }
-        className="fixed bottom-0 left-0 right-0 z-50 overflow-visible bg-[#FFFDF8]/[0.97] backdrop-blur-2xl select-none border-t border-[#E6CA7D]/55 shadow-[0_-10px_28px_rgba(166,124,28,0.12)] pb-[env(safe-area-inset-bottom,0px)]"
+        className="fixed bottom-0 left-0 right-0 z-50 pointer-events-none select-none px-3 pb-[max(env(safe-area-inset-bottom),10px)] pt-1"
       >
-        {/* Top metallic champagne gold hairline accent */}
-        <div
-          style={
-            isFestivalOverride
-              ? {
-                  background: `linear-gradient(90deg, transparent, ${theme.primaryColor}, transparent)`,
-                }
-              : undefined
-          }
-          className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#EAB308]/80 to-transparent"
-          aria-hidden="true"
-        />
+        <div className="pointer-events-auto mx-auto flex max-w-[440px] items-center justify-between gap-2.5">
+          {/* LEFT: Floating Frosted-White Capsule (Home · Categories · Alpha AI · Account) */}
+          <div
+            data-keep-dark="false"
+            className="grid h-[64px] flex-1 grid-cols-4 items-center rounded-full bg-white/[0.96] backdrop-blur-2xl border border-[#DCE3EE] px-1.5 shadow-[0_8px_28px_rgba(15,23,42,0.12),0_2px_6px_rgba(15,23,42,0.06)]"
+          >
+            {navItems.map((item) => {
+              const active = item.isActive;
 
-        <div className="relative mx-auto flex h-[68px] max-w-lg items-center justify-between pl-2">
-          <div className="grid h-full flex-1 grid-cols-4 items-center gap-0.5">
-          {navItems.map((item) => {
-            const IconComponent = item.icon;
-            const active = item.isActive;
+              if (item.isCenterAi) {
+                return (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    aria-label="Open Alpha AI Shopping Assistant"
+                    className="group relative flex h-[54px] flex-col items-center justify-center rounded-full transition-transform duration-150 active:scale-95"
+                  >
+                    {active && (
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 rounded-full bg-[#E5EBF5]"
+                      />
+                    )}
+                    <span
+                      data-photo-overlay="true"
+                      className="relative z-10 flex h-[31px] w-[31px] items-center justify-center rounded-full bg-[#0C1D3A] p-[1.5px] ring-1 ring-slate-200/90 shadow-sm transition-transform duration-200 group-hover:scale-105"
+                    >
+                      <img
+                        src={experience.assets?.festivalLogoUrl || "/official-logo-sm.png"}
+                        alt="Alpha AI"
+                        className="h-full w-full rounded-full object-cover"
+                      />
+                      {/* Bright Green Live Status Dot */}
+                      <span
+                        aria-hidden="true"
+                        className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-[#22C55E] ring-[2px] ring-white shadow-sm"
+                      />
+                    </span>
+                    <span
+                      className={`relative z-10 mt-1 text-[10.5px] leading-none tracking-tight ${
+                        active ? "font-extrabold text-[#1A63F5]" : "font-bold text-[#0F172A]"
+                      }`}
+                    >
+                      {item.label}
+                    </span>
+                  </Link>
+                );
+              }
 
-            if (item.isCenterAi) {
-              const aiRingBg = theme.accentColor || theme.primaryButtonBg || "#F2C34B";
-              const aiRingBorder = active ? (theme.primaryColor || "#D97706") : (theme.borderColor || "#EAB308");
               return (
                 <Link
                   key={item.id}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  aria-label="Open Alpha AI Shopping Assistant"
-                  className="group relative flex h-full flex-col items-center justify-end pb-1.5 transition-transform duration-150 active:scale-95"
+                  className="group relative flex h-[54px] flex-col items-center justify-center rounded-full transition-transform duration-150 active:scale-95"
                 >
-                  <span
-                    style={{
-                      borderColor: aiRingBorder,
-                      background: `linear-gradient(135deg, ${theme.surfaceColor || "#FFFDF8"} 0%, ${aiRingBg} 60%, ${theme.primaryButtonBg || aiRingBg} 100%)`,
-                      boxShadow: active
-                        ? `0 6px 22px ${aiRingBorder}66, 0 0 0 3px ${aiRingBg}44`
-                        : `0 6px 18px ${aiRingBg}44`,
-                    }}
-                    className={`relative -mt-5 flex h-[50px] w-[50px] items-center justify-center rounded-full border-2 p-[2.5px] transition-all duration-300 ${
-                      active ? "scale-105" : "group-hover:scale-105"
-                    }`}
-                  >
+                  {/* Active Cool-Slate Rounded Capsule Highlight (Exact Mockup Style) */}
+                  {active && (
                     <span
-                      className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-white border border-[#111111]/15 p-0.5"
-                    >
-                      <img
-                        src={experience.assets?.festivalLogoUrl || "/official-logo-sm.png"}
-                        alt="Alpha AI"
-                        className="h-full w-full object-cover rounded-full"
-                      />
-                    </span>
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 rounded-full bg-[#E5EBF5]"
+                    />
+                  )}
 
-                    {/* Live AI status dot */}
-                    <span className="pointer-events-none absolute -top-0.5 -right-0.5 z-10 flex h-3.5 w-3.5">
-                      <span
-                        className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-75"
-                        style={{ backgroundColor: theme.successColor || "#10B981" }}
+                  <div className="relative z-10 flex items-center justify-center">
+                    {item.id === "home" ? (
+                      <FloatingHomeIcon
+                        filled={active}
+                        className={`h-[22px] w-[22px] transition-colors ${
+                          active ? "text-[#1A63F5]" : "text-[#1E293B]"
+                        }`}
                       />
-                      <span
-                        className="relative inline-flex h-3.5 w-3.5 rounded-full border-2"
-                        style={{
-                          backgroundColor: theme.successColor || "#10B981",
-                          borderColor: theme.navBarBg || "#FFFDF8",
-                        }}
+                    ) : item.id === "categories" ? (
+                      <LayoutGrid
+                        strokeWidth={active ? 2.2 : 1.85}
+                        className={`h-[21px] w-[21px] transition-colors ${
+                          active ? "text-[#1A63F5]" : "text-[#1E293B]"
+                        }`}
                       />
-                    </span>
-                  </span>
+                    ) : (
+                      <User
+                        strokeWidth={active ? 2.2 : 1.85}
+                        className={`h-[21px] w-[21px] transition-colors ${
+                          active ? "text-[#1A63F5]" : "text-[#1E293B]"
+                        }`}
+                      />
+                    )}
+                  </div>
 
                   <span
-                    style={{
-                      color: active
-                        ? theme.primaryColor || "#9A6503"
-                        : theme.primaryText || "#111111",
-                    }}
-                    className={`mt-1 text-[10.5px] leading-none tracking-tight transition-colors ${
-                      active ? "font-black" : "font-extrabold"
+                    className={`relative z-10 mt-1 text-[10.5px] leading-none tracking-tight transition-colors ${
+                      active ? "font-extrabold text-[#1A63F5]" : "font-medium text-[#1E293B]"
                     }`}
                   >
                     {item.label}
                   </span>
                 </Link>
               );
-            }
-
-            return (
-              <Link
-                key={item.id}
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className="group relative flex h-full flex-col items-center justify-center py-1.5 transition-transform duration-150 active:scale-95"
-              >
-                {/* Active rounded Champagne Gold pill capsule */}
-                <span
-                  aria-hidden="true"
-                  style={
-                    active && isFestivalOverride
-                      ? {
-                          background: `linear-gradient(180deg, ${activeTabBg}, ${theme.primaryButtonBg || activeTabBg})`,
-                        }
-                      : undefined
-                  }
-                  className={`pointer-events-none absolute inset-x-0.5 top-1.5 bottom-1.5 rounded-2xl transition-all duration-300 ${
-                    active
-                      ? "opacity-100 bg-gradient-to-b from-[#FCE89C] via-[#F4C954] to-[#E2AA23] shadow-[0_4px_14px_rgba(217,155,22,0.28),inset_0_1px_0_rgba(255,255,255,0.75)]"
-                      : "opacity-0 scale-95"
-                  }`}
-                />
-
-                {/* Icon Container */}
-                <div
-                  data-photo-overlay={active && isFestivalOverride && !isLightActiveTab ? "true" : undefined}
-                  className="relative z-10 flex items-center justify-center"
-                >
-                  {item.imageSrc ? (
-                    <img
-                      src={item.imageSrc}
-                      alt={item.label}
-                      className="h-[23px] w-[34px] object-contain transition-transform duration-200 group-hover:scale-105"
-                    />
-                  ) : (
-                    <IconComponent
-                      strokeWidth={active ? 2.2 : 1.85}
-                      className={`h-[21px] w-[21px] transition-all duration-200 ${
-                        active
-                          ? isFestivalOverride && !isLightActiveTab
-                            ? "text-white"
-                            : "text-[#14120F]"
-                          : "text-[#292319] group-hover:text-[#000000]"
-                      }`}
-                    />
-                  )}
-                </div>
-
-                {/* Label */}
-                <span
-                  data-photo-overlay={active && isFestivalOverride && !isLightActiveTab ? "true" : undefined}
-                  className={`relative z-10 mt-1 text-[10.5px] leading-none tracking-tight transition-all duration-200 ${
-                    active
-                      ? isFestivalOverride && !isLightActiveTab
-                        ? "font-extrabold text-white"
-                        : "font-extrabold text-[#14120F]"
-                      : "font-semibold text-[#3B3326] group-hover:text-[#14120F]"
-                  }`}
-                >
-                  {item.label}
-                </span>
-              </Link>
-            );
-          })}
+            })}
           </div>
 
-          {/* Right-edge Blinkit/Zomato-style Switch to ZebQuick Pill */}
+          {/* RIGHT: Separate Detached Floating Circular Orange ZebQuick Orb */}
           <Link
             href="/zeb-quick"
-            aria-label="Switch to ZebQuick"
-            className="ml-1 flex h-11 items-center justify-center rounded-l-2xl bg-gradient-to-r from-[#FF6A00] to-[#EE2B00] px-3.5 shadow-[0_4px_14px_rgba(238,43,0,0.35)] transition active:scale-95 shrink-0"
+            aria-label="Open ZebQuick Express Delivery"
+            data-photo-overlay="true"
+            style={{
+              background:
+                "linear-gradient(135deg, #FF7B00 0%, #FF5500 55%, #E63900 100%)",
+              boxShadow:
+                "0 8px 22px rgba(255, 85, 0, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.35)",
+            }}
+            className="flex h-[64px] w-[64px] shrink-0 items-center justify-center rounded-full text-white transition-transform duration-150 active:scale-90 hover:scale-105"
           >
-            <span className="font-sans font-black text-[13.5px] tracking-tight text-white leading-none select-none">
+            <span className="text-[12px] font-black tracking-tight text-white leading-none drop-shadow-[0_1px_2px_rgba(0,0,0,0.18)]">
               ZebQuick
             </span>
           </Link>

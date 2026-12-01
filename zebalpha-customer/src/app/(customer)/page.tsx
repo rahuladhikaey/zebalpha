@@ -299,9 +299,25 @@ export default async function HomePage(props: {
         <HomeHero initialCategories={navigationCategories} stickyNavOnly={true} />
 
         {/* =================================================================== */}
-        {/* DYNAMIC SDUI WIDGET STREAM (Flipkart / Meesho Multi-Widget Engine)  */}
+        {/* CURVED WHITE STOREFRONT SHEET (Flipkart-Style Overlapping Curve)   */}
         {/* =================================================================== */}
-        {activeWidgets.map((widget) => {
+        <div
+          style={{
+            backgroundColor:
+              activeDemsExperience?.themeTokens?.backgroundColor || "var(--dems-bg, #FFFFFF)",
+          }}
+          className="relative z-20 -mt-5 rounded-t-[26px] sm:rounded-t-[30px] pt-2.5 pb-4 shadow-[0_-8px_24px_rgba(240,58,70,0.14)]"
+        >
+          {/* Subtle Centered Native-App Curved Sheet Grabber Pill */}
+          <div
+            aria-hidden="true"
+            className="mx-auto mb-1.5 h-1 w-9 rounded-full bg-neutral-300/85"
+          />
+
+          {/* =================================================================== */}
+          {/* DYNAMIC SDUI WIDGET STREAM (Flipkart / Meesho Multi-Widget Engine)  */}
+          {/* =================================================================== */}
+          {activeWidgets.map((widget) => {
           switch (widget.widget_type) {
             case "HERO_CAROUSEL":
               return (
@@ -452,6 +468,7 @@ export default async function HomePage(props: {
               return null;
           }
         })}
+        </div>
       </main>
       <Footer />
     </NativePlatformProvider>

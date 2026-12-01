@@ -94,7 +94,7 @@ export function StillLookingRail({
         }
         className={`rounded-2xl sm:rounded-3xl border p-3 sm:p-4 ${
           isNativeApp
-            ? "bg-gradient-to-r from-[#F9F3E3] via-[#FDF9EE] to-[#F6EED8] border-[#E5CFA0] shadow-[0_6px_20px_rgba(166,124,28,0.07)]"
+            ? "bg-[#F4F7FB] border-[#E2E8F0] shadow-[0_4px_14px_rgba(15,23,42,0.05)]"
             : "bg-neutral-900/75 border-neutral-800/90 shadow-lg"
         }`}
       >
