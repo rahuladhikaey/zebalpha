@@ -200,6 +200,27 @@ export default function PrivacyPolicyPage() {
             <div>
               <h2 className="text-xl font-bold text-white flex items-center gap-3">
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-sm font-black text-black">10</span>
+                Device Permissions (Camera, Microphone &amp; Location)
+              </h2>
+              <div className="mt-6 pl-11 space-y-3 text-sm leading-7 text-zinc-300">
+                <p>
+                  <strong className="text-white">Camera Permission:</strong> Used strictly when you open the in-app QR Scanner to scan verified ZEBALPHA Seller Shop QR codes and enter a seller&apos;s storefront directly. Camera frames are decoded locally on your device in real time and are never recorded, transmitted, or stored on our servers.
+                </p>
+                <p>
+                  <strong className="text-white">Microphone Permission:</strong> Used strictly when you tap the optional Voice Search feature to convert speech into product search queries.
+                </p>
+                <p>
+                  <strong className="text-white">Location Permission:</strong> Used optionally to check delivery serviceability and simplify delivery address entry.
+                </p>
+              </div>
+            </div>
+
+            <hr className="border-zinc-800" />
+
+            {/* Section 11 */}
+            <div>
+              <h2 className="text-xl font-bold text-white flex items-center gap-3">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-sm font-black text-black">11</span>
                 Contact
               </h2>
               <div className="mt-6 pl-11 space-y-3 text-sm text-zinc-300">
