@@ -8,7 +8,7 @@ import { loadCategoryStorefrontData } from "@/lib/categoryStorefrontLoader";
 import { CategoryStorefrontClient } from "@/components/category-storefront/CategoryStorefrontClient";
 import { ShieldCheck } from "lucide-react";
 
-export const revalidate = 60; // 1 min ISR so Superadmin SDUI updates go live rapidly
+export const revalidate = 300; // 5 min ISR (on-demand revalidated instantly on Superadmin publish)
 
 type PageProps = {
   params: Promise<{ slug: string }>;

@@ -31,6 +31,7 @@ import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
 import android.webkit.GeolocationPermissions;
+import android.webkit.PermissionRequest;
 import android.webkit.SslErrorHandler;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
@@ -123,6 +124,8 @@ public class MainActivity extends BridgeActivity {
     private ConnectivityManager.NetworkCallback networkCallback;
     private ActivityResultLauncher<String> notificationPermissionLauncher;
     private ActivityResultLauncher<String> micPermissionLauncher;
+    private ActivityResultLauncher<String> cameraPermissionLauncher;
+    private PermissionRequest pendingWebViewPermissionRequest;
     private ActivityResultLauncher<String[]> locationPermissionLauncher;
     private ActivityResultLauncher<Intent> voiceRecognizerIntentLauncher;
     private SpeechRecognizer voiceSpeechRecognizer;
@@ -403,14 +406,7 @@ public class MainActivity extends BridgeActivity {
             Bridge bridge = getBridge();
             if (bridge != null && bridge.getWebView() != null) {
                 bridge.setWebViewClient(new ZebAlphaWebViewClient(bridge));
-                bridge.getWebView().setWebChromeClient(new BridgeWebChromeClient(bridge) {
-                    @Override
-                    public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback callback) {
-                        boolean hasLoc = ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
-                            || ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED;
-                        callback.invoke(origin, hasLoc, false);
-                    }
-                });
+                bridge.getWebView().setWebChromeClient(createZebAlphaWebChromeClient(bridge));
                 bridge.getWebView().addJavascriptInterface(new ZebAlphaNativeInterface(), "ZebAlphaNative");
             }
         } catch (Exception e) {
@@ -446,6 +442,11 @@ public class MainActivity extends BridgeActivity {
         micPermissionLauncher = registerForActivityResult(
             new ActivityResultContracts.RequestPermission(),
             this::handleMicPermissionResult
+        );
+
+        cameraPermissionLauncher = registerForActivityResult(
+            new ActivityResultContracts.RequestPermission(),
+            this::handleCameraPermissionResult
         );
 
         locationPermissionLauncher = registerForActivityResult(
@@ -491,14 +492,7 @@ public class MainActivity extends BridgeActivity {
             Bridge bridge = getBridge();
             if (bridge != null && bridge.getWebView() != null) {
                 bridge.setWebViewClient(new ZebAlphaWebViewClient(bridge));
-                bridge.getWebView().setWebChromeClient(new BridgeWebChromeClient(bridge) {
-                    @Override
-                    public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback callback) {
-                        boolean hasLoc = ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
-                            || ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED;
-                        callback.invoke(origin, hasLoc, false);
-                    }
-                });
+                bridge.getWebView().setWebChromeClient(createZebAlphaWebChromeClient(bridge));
                 bridge.getWebView().addJavascriptInterface(new ZebAlphaNativeInterface(), "ZebAlphaNative");
             }
         } catch (Exception e) {
@@ -948,6 +942,25 @@ public class MainActivity extends BridgeActivity {
         }
 
         @JavascriptInterface
+        public boolean hasCameraPermission() {
+            return ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.CAMERA)
+                == PackageManager.PERMISSION_GRANTED;
+        }
+
+        @JavascriptInterface
+        public void requestCameraPermission() {
+            runOnUiThread(() -> {
+                if (cameraPermissionLauncher != null) {
+                    try {
+                        cameraPermissionLauncher.launch(Manifest.permission.CAMERA);
+                    } catch (Exception e) {
+                        Log.w(TAG, "Failed launching CAMERA permission request", e);
+                    }
+                }
+            });
+        }
+
+        @JavascriptInterface
         public void requestMicPermission() {
             runOnUiThread(() -> {
                 if (micPermissionLauncher != null) {
@@ -1237,6 +1250,79 @@ public class MainActivity extends BridgeActivity {
             startInlineSpeechOrFallback(pendingVoiceLangTag);
         } else {
             dispatchVoiceError("permission_denied", "Please allow microphone permission to search by voice.", true);
+        }
+    }
+
+    private BridgeWebChromeClient createZebAlphaWebChromeClient(Bridge bridge) {
+        return new BridgeWebChromeClient(bridge) {
+            @Override
+            public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback callback) {
+                boolean hasLoc = ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+                    || ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED;
+                callback.invoke(origin, hasLoc, false);
+            }
+
+            @Override
+            public void onPermissionRequest(final PermissionRequest request) {
+                if (request == null) return;
+                runOnUiThread(() -> {
+                    String[] resources = request.getResources();
+                    boolean wantsVideo = false;
+                    if (resources != null) {
+                        for (String res : resources) {
+                            if (PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(res)) {
+                                wantsVideo = true;
+                                break;
+                            }
+                        }
+                    }
+
+                    if (wantsVideo) {
+                        boolean hasCam = ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.CAMERA)
+                            == PackageManager.PERMISSION_GRANTED;
+                        if (hasCam) {
+                            request.grant(resources);
+                        } else {
+                            if (pendingWebViewPermissionRequest != null) {
+                                try {
+                                    pendingWebViewPermissionRequest.deny();
+                                } catch (Exception ignored) {}
+                            }
+                            pendingWebViewPermissionRequest = request;
+                            if (cameraPermissionLauncher != null) {
+                                try {
+                                    cameraPermissionLauncher.launch(Manifest.permission.CAMERA);
+                                } catch (Exception e) {
+                                    Log.w(TAG, "Failed launching CAMERA permission for WebView", e);
+                                    pendingWebViewPermissionRequest = null;
+                                    request.deny();
+                                }
+                            } else {
+                                pendingWebViewPermissionRequest = null;
+                                request.deny();
+                            }
+                        }
+                        return;
+                    }
+
+                    super.onPermissionRequest(request);
+                });
+            }
+        };
+    }
+
+    private void handleCameraPermissionResult(Boolean isGranted) {
+        PermissionRequest pending = pendingWebViewPermissionRequest;
+        pendingWebViewPermissionRequest = null;
+        if (pending == null) return;
+        try {
+            if (Boolean.TRUE.equals(isGranted)) {
+                pending.grant(pending.getResources());
+            } else {
+                pending.deny();
+            }
+        } catch (Exception e) {
+            Log.w(TAG, "Error resolving pending WebView camera permission", e);
         }
     }
 

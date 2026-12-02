@@ -77,10 +77,16 @@ export function InAppBroadcastToast() {
     window.dispatchEvent(new CustomEvent("zebalpha:new-broadcast"));
   }, []);
 
-  const checkLatestBroadcast = useCallback(async () => {
+  const lastCheckAtRef = useRef<number>(0);
+
+  const checkLatestBroadcast = useCallback(async (force = false) => {
     if (typeof document !== "undefined" && document.hidden) return;
+    const now = Date.now();
+    // Throttle focus/visibility checks to at most once every 2 minutes to save Vercel Fluid CPU
+    if (!force && now - lastCheckAtRef.current < 120_000) return;
+    lastCheckAtRef.current = now;
     try {
-      const res = await fetch("/api/notifications/latest", { cache: "no-store" });
+      const res = await fetch("/api/notifications/latest");
       if (!res.ok) return;
       const data = await res.json();
 
@@ -117,26 +123,26 @@ export function InAppBroadcastToast() {
     if (typeof window === "undefined") return;
 
     // Initial check
-    checkLatestBroadcast();
+    checkLatestBroadcast(true);
 
-    // Check on tab focus / visibility change (e.g. user unlocks phone or switches back to app)
+    // Check on tab focus / visibility change (throttled to at most once every 2 minutes)
     const handleVisibilityChange = () => {
       if (document.visibilityState === "visible") {
-        checkLatestBroadcast();
+        checkLatestBroadcast(false);
       }
     };
     const handleFocus = () => {
-      checkLatestBroadcast();
+      checkLatestBroadcast(false);
     };
     document.addEventListener("visibilitychange", handleVisibilityChange);
     window.addEventListener("focus", handleFocus);
 
-    // Responsive 20s foreground sync (background/closed-app alerts arrive instantaneously via FCM HTTP v1)
+    // 5-minute foreground sync (real-time push alerts arrive instantaneously via FCM HTTP v1)
     const interval = setInterval(() => {
       if (typeof document !== "undefined" && !document.hidden) {
-        checkLatestBroadcast();
+        checkLatestBroadcast(false);
       }
-    }, 20000);
+    }, 300_000);
 
     return () => {
       document.removeEventListener("visibilitychange", handleVisibilityChange);

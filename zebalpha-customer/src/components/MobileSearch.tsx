@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
+import dynamicImport from "next/dynamic";
 import { Search, ArrowRight, Mic, Store, ShieldCheck } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,6 +11,40 @@ import { trackRecommendationEvent } from "@/lib/recommendationClient";
 import { useOfficialTheme } from "@/lib/platform";
 import { useVoiceSearch, VoiceSearchSheet } from "@/components/VoiceSearchSheet";
 import { useExperienceTheme } from "@/context/ExperienceThemeContext";
+
+const ShopQrScannerModal = dynamicImport(
+  () => import("@/components/ShopQrScannerModal").then((mod) => mod.ShopQrScannerModal),
+  { ssr: false }
+);
+
+function QrScannerGlyph({ className = "h-6 w-6" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      {/* 4 Rounded Viewfinder Corners */}
+      <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+      <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+      <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+      <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+      {/* Mini QR Squares Inside */}
+      <rect x="7" y="7" width="4" height="4" rx="0.8" />
+      <rect x="13" y="7" width="4" height="4" rx="0.8" />
+      <rect x="7" y="13" width="4" height="4" rx="0.8" />
+      <path d="M13 13h1.5v1.5H13z" fill="currentColor" stroke="none" />
+      <path d="M15.5 13H17v1.5h-1.5z" fill="currentColor" stroke="none" />
+      <path d="M13 15.5h1.5V17H13z" fill="currentColor" stroke="none" />
+      <path d="M15.5 15.5H17V17h-1.5z" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
 
 const searchItems = ["T-Shirts, Hoodies, Shoes", "Oversized Tees", "Polos", "Streetwear", "Joggers"];
 
@@ -21,6 +56,7 @@ export function MobileSearch({ className }: { className?: string } = {}) {
   const [index, setIndex] = useState(0);
   const [inputValue, setInputValue] = useState("");
   const [isOpen, setIsOpen] = useState(false);
+  const [isQrScannerOpen, setIsQrScannerOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -88,99 +124,130 @@ export function MobileSearch({ className }: { className?: string } = {}) {
   if (isNativeApp) {
     return (
       <div ref={containerRef} className={className || "relative flex w-full flex-col min-h-[50px]"}>
-        <div
-          style={
-            isFestivalOverride
-              ? {
-                  backgroundColor: t.searchBarBg || "#FFFFFF",
-                  borderColor: t.borderColor || t.accentColor,
-                }
-              : undefined
-          }
-          className="relative flex w-full h-[50px] items-center rounded-full border-[1.5px] border-[#93C5FD] bg-[#FFFFFF] pl-4 pr-2.5 shadow-[0_6px_18px_rgba(26,99,245,0.10),inset_0_1px_0_rgba(255,255,255,0.95)] transition-all focus-within:border-[#0284C7] focus-within:shadow-[0_6px_22px_rgba(184,128,12,0.2)]"
-        >
-          <Search
-            style={isFestivalOverride ? { color: t.primaryColor } : undefined}
-            className="mr-2.5 h-5 w-5 text-[#14120F] flex-shrink-0 stroke-[2.2]"
-          />
-
-          <div className="relative flex-1 h-7 overflow-hidden flex items-center">
-            {!inputValue &&
-              searchItems.map((item, i) => {
-                const isActive = i === index;
-                const isPrev = i === (index - 1 + searchItems.length) % searchItems.length;
-
-                return (
-                  <div
-                    key={item}
-                    className={`absolute left-0 w-full transition-all duration-500 ease-in-out pointer-events-none truncate ${
-                      isActive
-                        ? "opacity-100 translate-y-0"
-                        : isPrev
-                          ? "opacity-0 -translate-y-4"
-                          : "opacity-0 translate-y-4"
-                    }`}
-                  >
-                    <span className="text-[#475569] text-[13.5px] font-medium tracking-tight">
-                      Search for {item}...
-                    </span>
-                  </div>
-                );
-              })}
-
-            <input
-              ref={inputRef}
-              id="mobile-search"
-              aria-label="Search clothing items"
-              type="text"
-              value={inputValue}
-              onChange={(e) => {
-                setInputValue(e.target.value);
-                setIsOpen(true);
-              }}
-              onFocus={() => setIsOpen(true)}
-              onKeyDown={handleSearch}
-              className="w-full bg-transparent text-[14px] font-semibold text-[#14120F] outline-none relative z-10 pr-2"
+        <div className="flex w-full items-center gap-2">
+          <div
+            style={
+              isFestivalOverride
+                ? {
+                    backgroundColor: t.searchBarBg || "#FFFFFF",
+                    borderColor: t.borderColor || t.accentColor,
+                  }
+                : undefined
+            }
+            className="relative flex flex-1 min-w-0 h-[50px] items-center rounded-full border-[1.5px] border-[#93C5FD] bg-[#FFFFFF] pl-4 pr-2 shadow-[0_6px_18px_rgba(26,99,245,0.10),inset_0_1px_0_rgba(255,255,255,0.95)] transition-all focus-within:border-[#0284C7] focus-within:shadow-[0_6px_22px_rgba(184,128,12,0.2)]"
+          >
+            <Search
+              style={isFestivalOverride ? { color: t.primaryColor } : undefined}
+              className="mr-2.5 h-5 w-5 text-[#14120F] flex-shrink-0 stroke-[2.2]"
             />
-          </div>
 
-          {/* Right Action: Go + Voice Search Mic */}
-          <div className="flex items-center gap-1 shrink-0 pl-1">
-            {inputValue.trim().length > 0 && (
+            <div className="relative flex-1 h-7 overflow-hidden flex items-center">
+              {!inputValue &&
+                searchItems.map((item, i) => {
+                  const isActive = i === index;
+                  const isPrev = i === (index - 1 + searchItems.length) % searchItems.length;
+
+                  return (
+                    <div
+                      key={item}
+                      className={`absolute left-0 w-full transition-all duration-500 ease-in-out pointer-events-none truncate ${
+                        isActive
+                          ? "opacity-100 translate-y-0"
+                          : isPrev
+                            ? "opacity-0 -translate-y-4"
+                            : "opacity-0 translate-y-4"
+                      }`}
+                    >
+                      <span className="text-[#475569] text-[13.5px] font-medium tracking-tight">
+                        Search for {item}...
+                      </span>
+                    </div>
+                  );
+                })}
+
+              <input
+                ref={inputRef}
+                id="mobile-search"
+                aria-label="Search clothing items"
+                type="text"
+                value={inputValue}
+                onChange={(e) => {
+                  setInputValue(e.target.value);
+                  setIsOpen(true);
+                }}
+                onFocus={() => setIsOpen(true)}
+                onKeyDown={handleSearch}
+                className="w-full bg-transparent text-[14px] font-semibold text-[#14120F] outline-none relative z-10 pr-2"
+              />
+            </div>
+
+            {/* Right Action: Go + Voice Search Mic */}
+            <div className="flex items-center gap-1 shrink-0 pl-1">
+              {inputValue.trim().length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => handleSearch()}
+                  data-photo-overlay={isFestivalOverride ? "true" : undefined}
+                  style={
+                    isFestivalOverride
+                      ? {
+                          backgroundColor: t.primaryButtonBg,
+                          color: t.primaryButtonText,
+                        }
+                      : undefined
+                  }
+                  className="mr-1 px-3 py-1 rounded-full bg-gradient-to-r from-[#DBEAFE] to-[#1A63F5] text-[11px] font-black text-[#111111] shadow-sm active:scale-95 cursor-pointer"
+                >
+                  Go
+                </button>
+              )}
               <button
                 type="button"
-                onClick={() => handleSearch()}
-                data-photo-overlay={isFestivalOverride ? "true" : undefined}
-                style={
-                  isFestivalOverride
-                    ? {
-                        backgroundColor: t.primaryButtonBg,
-                        color: t.primaryButtonText,
-                      }
-                    : undefined
-                }
-                className="mr-1 px-3 py-1 rounded-full bg-gradient-to-r from-[#DBEAFE] to-[#1A63F5] text-[11px] font-black text-[#111111] shadow-sm active:scale-95 cursor-pointer"
+                onClick={voiceSearch.openVoiceSearch}
+                aria-label={isListening ? "Listening for voice search" : "Voice Search"}
+                style={isFestivalOverride && !isListening ? { color: t.primaryColor } : undefined}
+                className={`flex h-9 w-9 items-center justify-center rounded-full transition-all active:scale-90 cursor-pointer ${
+                  isListening
+                    ? "bg-gradient-to-br from-[#38BDF8] to-[#1A63F5] text-[#111111] animate-pulse shadow-sm"
+                    : "text-[#14120F] hover:bg-[#EFF8FF]"
+                }`}
               >
-                Go
+                <Mic className="h-[19px] w-[19px] stroke-[2.1]" />
               </button>
-            )}
-            <button
-              type="button"
-              onClick={voiceSearch.openVoiceSearch}
-              aria-label={isListening ? "Listening for voice search" : "Voice Search"}
-              style={isFestivalOverride && !isListening ? { color: t.primaryColor } : undefined}
-              className={`flex h-9 w-9 items-center justify-center rounded-full transition-all active:scale-90 cursor-pointer ${
-                isListening
-                  ? "bg-gradient-to-br from-[#38BDF8] to-[#1A63F5] text-[#111111] animate-pulse shadow-sm"
-                  : "text-[#14120F] hover:bg-[#EFF8FF]"
-              }`}
-            >
-              <Mic className="h-[19px] w-[19px] stroke-[2.1]" />
-            </button>
+            </div>
           </div>
+
+          {/* Seller Shop QR Scanner Button beside Search Bar */}
+          <button
+            type="button"
+            onClick={() => setIsQrScannerOpen(true)}
+            aria-label="Scan Seller Shop QR Code"
+            title="Scan Seller Shop QR"
+            data-photo-overlay="true"
+            style={
+              isFestivalOverride
+                ? {
+                    backgroundColor: t.primaryButtonBg || "#1A63F5",
+                    color: t.primaryButtonText || "#FFFFFF",
+                  }
+                : {
+                    background: "linear-gradient(135deg, #2563EB 0%, #1A63F5 55%, #1D4ED8 100%)",
+                    color: "#FFFFFF",
+                  }
+            }
+            className="flex h-[50px] w-[50px] shrink-0 items-center justify-center rounded-2xl border border-white/80 text-white shadow-[0_6px_16px_rgba(26,99,245,0.28)] transition-all hover:brightness-105 active:scale-95 cursor-pointer"
+          >
+            <QrScannerGlyph className="h-[23px] w-[23px] text-white" />
+          </button>
         </div>
 
         <VoiceSearchSheet controller={voiceSearch} isNativeApp={true} />
+        {isQrScannerOpen && (
+          <ShopQrScannerModal
+            isOpen={isQrScannerOpen}
+            onClose={() => setIsQrScannerOpen(false)}
+          />
+        )}
 
         {isOpen && inputValue.trim().length > 0 && (
           <div className="absolute top-full left-0 right-0 mt-2 bg-[#FFFFFF] border border-[#93C5FD] rounded-2xl shadow-[0_18px_40px_rgba(140,95,12,0.18)] overflow-hidden z-50 animate-in fade-in slide-in-from-top-2 duration-200">
@@ -267,7 +334,8 @@ export function MobileSearch({ className }: { className?: string } = {}) {
 
   return (
     <div ref={containerRef} className={className || "relative flex w-full flex-col min-h-[54px]"}>
-      <div className="relative flex w-full h-[56px] sm:h-[58px] items-center rounded-full border-[2px] border-amber-400/95 bg-black/95 pl-4 pr-2 shadow-[0_0_24px_rgba(251,191,36,0.5),inset_0_0_14px_rgba(245,158,11,0.18)] transition-all focus-within:border-amber-300 focus-within:shadow-[0_0_30px_rgba(251,191,36,0.7)]">
+      <div className="flex w-full items-center gap-2">
+        <div className="relative flex flex-1 min-w-0 h-[56px] sm:h-[58px] items-center rounded-full border-[2px] border-amber-400/95 bg-black/95 pl-4 pr-2 shadow-[0_0_24px_rgba(251,191,36,0.5),inset_0_0_14px_rgba(245,158,11,0.18)] transition-all focus-within:border-amber-300 focus-within:shadow-[0_0_30px_rgba(251,191,36,0.7)]">
         {/* Specular golden edge highlights */}
         <div className="absolute inset-x-8 -top-[1px] h-[1.5px] bg-gradient-to-r from-transparent via-amber-200 to-transparent pointer-events-none" />
         <div className="absolute inset-x-12 -bottom-[1px] h-[1px] bg-gradient-to-r from-transparent via-amber-400/50 to-transparent pointer-events-none" />
@@ -335,7 +403,24 @@ export function MobileSearch({ className }: { className?: string } = {}) {
         </button>
       </div>
 
+        <button
+          type="button"
+          onClick={() => setIsQrScannerOpen(true)}
+          aria-label="Scan Seller Shop QR Code"
+          title="Scan Seller Shop QR"
+          className="flex h-[56px] w-[56px] sm:h-[58px] sm:w-[58px] shrink-0 items-center justify-center rounded-2xl border-2 border-amber-400/90 bg-black/95 text-amber-300 hover:text-amber-200 active:scale-95 transition-all cursor-pointer"
+        >
+          <QrScannerGlyph className="h-6 w-6" />
+        </button>
+      </div>
+
       <VoiceSearchSheet controller={voiceSearch} isNativeApp={false} />
+      {isQrScannerOpen && (
+        <ShopQrScannerModal
+          isOpen={isQrScannerOpen}
+          onClose={() => setIsQrScannerOpen(false)}
+        />
+      )}
 
       {/* Live Debounced Search Autocomplete & Preview (Section 11) */}
       {isOpen && inputValue.trim().length > 0 && (

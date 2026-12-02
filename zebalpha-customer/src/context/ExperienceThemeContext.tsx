@@ -294,6 +294,8 @@ export function ExperienceThemeProvider({
     applyThemeCssVariables(experience);
   }, [experience]);
 
+  const lastSyncAtRef = React.useRef<number>(0);
+
   const syncRemoteExperience = useCallback(
     async (forceFull = false) => {
       if (isPreviewMode) return;
@@ -301,11 +303,16 @@ export function ExperienceThemeProvider({
         return;
       }
 
+      const now = Date.now();
+      // Throttle non-forced syncs to at most once every 3 minutes to save Vercel Fluid CPU
+      if (!forceFull && now - lastSyncAtRef.current < 180_000) {
+        return;
+      }
+      lastSyncAtRef.current = now;
+
       try {
         if (!forceFull) {
-          const verRes = await fetch(`/api/v1/app/experience/version?t=${Date.now()}`, {
-            cache: "no-store",
-          });
+          const verRes = await fetch("/api/v1/app/experience/version");
           if (verRes.ok) {
             const verJson = await verRes.json();
             if (
@@ -318,9 +325,7 @@ export function ExperienceThemeProvider({
           }
         }
 
-        const fullRes = await fetch(`/api/v1/app/experience/current?t=${Date.now()}`, {
-          cache: "no-store",
-        });
+        const fullRes = await fetch("/api/v1/app/experience/current");
         if (!fullRes.ok) return;
         const fullJson = await fullRes.json();
         if (fullJson?.success && validateExperiencePayload(fullJson.data)) {
@@ -345,14 +350,15 @@ export function ExperienceThemeProvider({
 
   useEffect(() => {
     if (isPreviewMode) return;
-    syncRemoteExperience(true);
+    // Check lightweight Edge-cached version first on boot instead of unconditional full fetch
+    syncRemoteExperience(false);
 
-    // Live poll every 15 seconds while tab/app is visible so published themes apply live without app restart
+    // Poll every 10 minutes while visible (Edge CDN serves 99%+ of version checks at 0ms CPU)
     const pollTimer = window.setInterval(() => {
       if (typeof document !== "undefined" && document.visibilityState === "visible") {
         syncRemoteExperience(false);
       }
-    }, 15000);
+    }, 600_000);
 
     const handleOnline = () => syncRemoteExperience(true);
     const handleVisibility = () => {

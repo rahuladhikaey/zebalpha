@@ -1,12 +1,45 @@
 "use client";
 
 import { useState, useEffect, useRef, Suspense } from "react";
+import dynamicImport from "next/dynamic";
 import { Search, ArrowRight, Store, ShieldCheck } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchProducts, useStoreSearch } from "@/hooks/useCatalogQueries";
 import { trackRecommendationEvent } from "@/lib/recommendationClient";
+
+const ShopQrScannerModal = dynamicImport(
+  () => import("@/components/ShopQrScannerModal").then((mod) => mod.ShopQrScannerModal),
+  { ssr: false }
+);
+
+function DesktopQrGlyph({ className = "h-5 w-5" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+      <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+      <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+      <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+      <rect x="7" y="7" width="4" height="4" rx="0.8" />
+      <rect x="13" y="7" width="4" height="4" rx="0.8" />
+      <rect x="7" y="13" width="4" height="4" rx="0.8" />
+      <path d="M13 13h1.5v1.5H13z" fill="currentColor" stroke="none" />
+      <path d="M15.5 13H17v1.5h-1.5z" fill="currentColor" stroke="none" />
+      <path d="M13 15.5h1.5V17H13z" fill="currentColor" stroke="none" />
+      <path d="M15.5 15.5H17V17h-1.5z" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
 
 const searchItems = [
   "Premium Polos",
@@ -32,6 +65,7 @@ function AnimatedSearchBarContent() {
   const [isDeleting, setIsDeleting] = useState(false);
   const [inputValue, setInputValue] = useState("");
   const [isOpen, setIsOpen] = useState(false);
+  const [isQrScannerOpen, setIsQrScannerOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   // TanStack Query L1 + Redis L2 debounced live search hook (300ms debounce)
@@ -96,45 +130,69 @@ function AnimatedSearchBarContent() {
 
   return (
     <div ref={containerRef} className="relative w-full max-w-md">
-      <div className="relative flex items-center w-full bg-[#FFFFFF] rounded-full border-[1.5px] border-[#93C5FD] p-1.5 focus-within:border-[#0284C7] focus-within:shadow-[0_0_20px_rgba(250,204,21,0.4)] transition-all duration-300 shadow-[0_4px_14px_rgba(120,20,25,0.22),inset_0_1px_0_rgba(255,255,255,0.95)]">
-        <div className="pl-3 pr-2 flex items-center justify-center">
-          <Search strokeWidth={2.3} className="w-4 h-4 text-[#1A63F5]" />
-        </div>
-        
-        <div className="flex-1 relative h-8 flex items-center">
-          {!inputValue && (
-            <div className="absolute inset-0 flex items-center pointer-events-none text-[#475569] text-sm font-semibold tracking-wide truncate">
-              Search &quot;{displayText}&quot;<span className="animate-pulse text-[#0284C7] font-bold">|</span>
-            </div>
-          )}
-          <input 
-            id="desktop-search"
-            aria-label="Search clothing items"
-            type="text"
-            value={inputValue}
-            onChange={(e) => {
-              setInputValue(e.target.value);
-              setIsOpen(true);
-            }}
-            onFocus={() => setIsOpen(true)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') {
-                handleSearch();
-              }
-            }}
-            className="w-full h-full bg-transparent border-none outline-none text-[#14120F] text-sm z-10 pr-2 font-semibold"
-          />
+      <div className="flex items-center gap-2 w-full">
+        <div className="relative flex items-center flex-1 min-w-0 bg-[#FFFFFF] rounded-full border-[1.5px] border-[#93C5FD] p-1.5 focus-within:border-[#0284C7] focus-within:shadow-[0_0_20px_rgba(250,204,21,0.4)] transition-all duration-300 shadow-[0_4px_14px_rgba(120,20,25,0.22),inset_0_1px_0_rgba(255,255,255,0.95)]">
+          <div className="pl-3 pr-2 flex items-center justify-center">
+            <Search strokeWidth={2.3} className="w-4 h-4 text-[#1A63F5]" />
+          </div>
+          
+          <div className="flex-1 relative h-8 flex items-center">
+            {!inputValue && (
+              <div className="absolute inset-0 flex items-center pointer-events-none text-[#475569] text-sm font-semibold tracking-wide truncate">
+                Search &quot;{displayText}&quot;<span className="animate-pulse text-[#0284C7] font-bold">|</span>
+              </div>
+            )}
+            <input 
+              id="desktop-search"
+              aria-label="Search clothing items"
+              type="text"
+              value={inputValue}
+              onChange={(e) => {
+                setInputValue(e.target.value);
+                setIsOpen(true);
+              }}
+              onFocus={() => setIsOpen(true)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  handleSearch();
+                }
+              }}
+              className="w-full h-full bg-transparent border-none outline-none text-[#14120F] text-sm z-10 pr-2 font-semibold"
+            />
+          </div>
+
+          <button 
+            type="button"
+            onClick={handleSearch}
+            aria-label="Submit Search"
+            className="flex items-center justify-center px-4 py-1.5 rounded-full bg-gradient-to-b from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] border border-[#1A63F5]/70 text-white text-xs font-black uppercase tracking-wider hover:brightness-105 transition-all active:scale-95 shadow-[0_2px_10px_rgba(26,99,245,0.3)] shrink-0 cursor-pointer"
+          >
+            GO
+          </button>
         </div>
 
-        <button 
+        <button
           type="button"
-          onClick={handleSearch}
-          aria-label="Submit Search"
-          className="flex items-center justify-center px-4 py-1.5 rounded-full bg-gradient-to-b from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] border border-[#1A63F5]/70 text-white text-xs font-black uppercase tracking-wider hover:brightness-105 transition-all active:scale-95 shadow-[0_2px_10px_rgba(26,99,245,0.3)] shrink-0 cursor-pointer"
+          onClick={() => setIsQrScannerOpen(true)}
+          aria-label="Scan Seller Shop QR Code"
+          title="Scan Seller Shop QR"
+          data-photo-overlay="true"
+          style={{
+            background: "linear-gradient(135deg, #2563EB 0%, #1A63F5 55%, #1D4ED8 100%)",
+            color: "#FFFFFF",
+          }}
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/80 text-white shadow-[0_4px_14px_rgba(26,99,245,0.28)] transition-all hover:brightness-105 active:scale-95 cursor-pointer"
         >
-          GO
+          <DesktopQrGlyph className="h-[21px] w-[21px] text-white" />
         </button>
       </div>
+
+      {isQrScannerOpen && (
+        <ShopQrScannerModal
+          isOpen={isQrScannerOpen}
+          onClose={() => setIsQrScannerOpen(false)}
+        />
+      )}
 
       {/* Live Debounced Search Autocomplete & Preview (Section 11) */}
       {isOpen && inputValue.trim().length > 0 && (

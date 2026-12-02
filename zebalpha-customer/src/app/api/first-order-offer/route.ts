@@ -17,6 +17,8 @@ export async function GET(req: Request) {
       paymentMethod,
     });
 
+    const isAnonymousGuest = !userId && !phone;
+
     return NextResponse.json(
       {
         success: true,
@@ -24,7 +26,9 @@ export async function GET(req: Request) {
       },
       {
         headers: {
-          "Cache-Control": "no-store, max-age=0",
+          "Cache-Control": isAnonymousGuest
+            ? "public, s-maxage=300, stale-while-revalidate=600"
+            : "private, max-age=30",
         },
       }
     );

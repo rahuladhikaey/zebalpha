@@ -29,7 +29,7 @@ type PageProps = {
   searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
 };
 
-export const revalidate = 30;
+export const revalidate = 300;
 
 // Explicit minimal projection of fields genuinely required by the PDP
 const SLIM_PDP_FIELDS = "id, name, brand, price, mrp, stock, status, is_active, image_url, images, category_id, seller_id, description, packages, offers, specifications, created_at";

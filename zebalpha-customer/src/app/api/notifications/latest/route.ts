@@ -1,29 +1,38 @@
 import { NextResponse } from "next/server";
 import { supabaseServer } from "@/lib/supabaseServer";
+import { getCachedOrFetch } from "@/lib/cacheHelper";
 
 export const dynamic = "force-dynamic";
-export const revalidate = 0;
 
 export async function GET() {
   try {
-    const { data: setting } = await supabaseServer
-      .from("store_settings")
-      .select("value")
-      .eq("key", "broadcast_messages")
-      .maybeSingle();
+    const payload = await getCachedOrFetch(
+      "notifications:latest_broadcast:v1",
+      async () => {
+        const { data: setting } = await supabaseServer
+          .from("store_settings")
+          .select("value")
+          .eq("key", "broadcast_messages")
+          .maybeSingle();
 
-    const messages = Array.isArray(setting?.value) ? setting.value : [];
-    const latest = messages.length > 0 ? messages[0] : null;
+        const messages = Array.isArray(setting?.value) ? setting.value : [];
+        const latest = messages.length > 0 ? messages[0] : null;
+        return { latest, total: messages.length };
+      },
+      90
+    );
 
     return NextResponse.json(
       {
         success: true,
-        latest,
-        total: messages.length,
+        latest: payload.latest,
+        total: payload.total,
       },
       {
         headers: {
-          "Cache-Control": "no-store, max-age=0",
+          "Cache-Control": "public, s-maxage=120, stale-while-revalidate=300",
+          "CDN-Cache-Control": "public, s-maxage=120, stale-while-revalidate=300",
+          "Vercel-CDN-Cache-Control": "public, s-maxage=120, stale-while-revalidate=300",
         },
       }
     );

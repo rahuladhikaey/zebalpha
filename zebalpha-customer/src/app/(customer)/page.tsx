@@ -46,7 +46,7 @@ import {
 import { NativePlatformProvider } from "@/lib/platform";
 import { detectNativeAppOnServer } from "@/lib/platformServer";
 
-export const revalidate = 30;
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "ZebAlpha | Oversized T-Shirts, Custom Print Studio & Indian Streetwear Marketplace",

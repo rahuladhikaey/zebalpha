@@ -68,8 +68,19 @@ async function sendEmailJsOtp(email: string, otp: string): Promise<boolean> {
   }
 }
 
+function cleanupExpiredOtps() {
+  if (otpStore.size === 0) return;
+  const now = Date.now();
+  for (const [email, data] of otpStore.entries()) {
+    if (data.expiresAt < now) {
+      otpStore.delete(email);
+    }
+  }
+}
+
 export async function POST(request: NextRequest) {
   try {
+    cleanupExpiredOtps();
     const body = await request.json();
     const { action, email } = body;
 
@@ -258,13 +269,3 @@ export async function POST(request: NextRequest) {
     );
   }
 }
-
-// Cleanup expired OTPs periodically
-setInterval(() => {
-  const now = Date.now();
-  for (const [email, data] of otpStore.entries()) {
-    if (data.expiresAt < now) {
-      otpStore.delete(email);
-    }
-  }
-}, 60000);
