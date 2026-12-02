@@ -5,6 +5,7 @@ import { createMasterOrder } from "@/lib/orderRouter";
 import { recordOrderPurchaseEvents } from "@/lib/recommendationEngine";
 import { recordOrderMarketingAttribution } from "@/lib/marketingAttributionServer";
 import { verifyCheckoutPricingServer } from "@/lib/firstOrderOfferServer";
+import { commitOrderReferralAndWallet } from "@/lib/referralWalletServer";
 import { sendFcmPushServer } from "@/lib/fcmPushServer";
 import crypto from "crypto";
 
@@ -43,7 +44,11 @@ export async function POST(req: Request) {
       items,
       total,
       user_id,
+      user_email,
       couponCode,
+      preferManualCoupon,
+      useWalletCash,
+      useAlphaCoins,
       discount,
       delivery_fee,
       shipping_charge,
@@ -170,10 +175,14 @@ export async function POST(req: Request) {
 
     const verifiedPricing = await verifyCheckoutPricingServer({
       userId: user_id,
+      userEmail: user_email || null,
       phone,
       computedSubtotal,
       paymentMethod: "ONLINE",
       couponCode,
+      preferManualCoupon: Boolean(preferManualCoupon),
+      useWalletCash: Boolean(useWalletCash),
+      useAlphaCoins: Boolean(useAlphaCoins),
       fallbackDeliveryFee: Number(delivery_fee ?? shipping_charge ?? 0),
       fallbackPlatformFee: Number(platform_fee ?? handling_fee ?? 0),
       fallbackTax: Number(clientTax ?? 0),
@@ -189,8 +198,15 @@ export async function POST(req: Request) {
     const breakdownNotes = JSON.stringify({
       subtotal: computedSubtotal,
       discount: verifiedDiscount,
+      sellerFundedDiscount: verifiedPricing.sellerFundedDiscount,
+      platformSubsidyDiscount: verifiedPricing.platformSubsidyDiscount,
       firstOrderApplied: verifiedPricing.firstOrderApplied,
       firstOrderDiscount: verifiedPricing.firstOrderDiscount,
+      referralCouponApplied: verifiedPricing.isReferralCouponApplied,
+      referralCouponCode: verifiedPricing.isReferralCouponApplied ? effectiveCouponCode : null,
+      walletCashUsed: verifiedPricing.walletCashUsed,
+      alphaCoinsUsed: verifiedPricing.alphaCoinsUsed,
+      alphaCoinsDiscount: verifiedPricing.alphaCoinsDiscountRupees,
       deliveryFee: effectiveDeliveryFee,
       shippingCharge: effectiveDeliveryFee,
       platformFee: platformFee,
@@ -200,7 +216,7 @@ export async function POST(req: Request) {
       couponCode: effectiveCouponCode,
     });
 
-    // 2. Create Master Order (splits per seller, decrements stock, creates notifications)
+    // 2. Create Master Order (splits per seller with ₹0 seller loss, decrements stock, creates notifications)
     let createdOrder: any = null;
     let isMasterOrderCreated = false;
     try {
@@ -219,7 +235,8 @@ export async function POST(req: Request) {
         tax: tax,
         payment_method: "ONLINE",
         coupon_code: effectiveCouponCode || undefined,
-        discount_amount: verifiedDiscount,
+        discount_amount: verifiedPricing.sellerFundedDiscount,
+        platform_subsidy_discount: verifiedPricing.platformSubsidyDiscount,
         notes: breakdownNotes,
         razorpay_order_id,
         razorpay_payment_id,
@@ -289,6 +306,28 @@ export async function POST(req: Request) {
     }
 
     const orderIdToReturn = createdOrder?.id || createdOrder?.order_number || `ORD-${Date.now()}`;
+
+    // 3.5 Atomically commit wallet/coin spend + referrer's PENDING reward (unlocks 7 days post-delivery)
+    if (createdOrder?.id) {
+      await commitOrderReferralAndWallet({
+        orderId: createdOrder.id,
+        orderNumber: createdOrder.order_number || orderIdToReturn,
+        buyerUserId: user_id,
+        buyerPhone: phone,
+        buyerEmail: user_email || null,
+        orderSubtotal: computedSubtotal,
+        orderNetPaid: verifiedPricing.discountedSubtotal,
+        referralCouponId: verifiedPricing.referralCouponId,
+        referralCouponCode: verifiedPricing.isReferralCouponApplied ? effectiveCouponCode : null,
+        referralCreatorUserId: verifiedPricing.referralCreatorUserId,
+        referralDiscountGiven: verifiedPricing.isReferralCouponApplied
+          ? verifiedPricing.manualCouponDiscount
+          : 0,
+        walletCashUsed: verifiedPricing.walletCashUsed,
+        alphaCoinsUsed: verifiedPricing.alphaCoinsUsed,
+        alphaCoinsDiscountRupees: verifiedPricing.alphaCoinsDiscountRupees,
+      });
+    }
 
     // 4. Send WhatsApp confirmation in background (non-blocking for fast client response)
     if (phone && sendWhatsAppOrderConfirmation) {

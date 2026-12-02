@@ -1,6 +1,7 @@
 "use client";
 
 import { useCart } from "@/context/CartContext";
+import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
@@ -11,9 +12,17 @@ import { useIsNativeApp, useOfficialTheme } from "@/lib/platform";
 import { IMAGE_VARIANTS } from "@/services/imageOptimizationService";
 import { useFirstOrderOffer } from "@/hooks/useFirstOrderOffer";
 import { resolveOrderDiscounts } from "@/lib/firstOrderOffer";
+import {
+  DEFAULT_REFERRAL_WALLET_CONFIG,
+  ReferralWalletConfig,
+  computeWalletAndCoinRedemptionMath,
+} from "@/lib/referralWalletTypes";
+import { getStoredFriendReferralCode } from "@/components/marketing/FriendReferralTracker";
+import { WalletAndCoinsCheckoutPanel } from "@/components/checkout/WalletAndCoinsCheckoutPanel";
 
 export default function CartPage() {
   const router = useRouter();
+  const { user } = useAuth();
   const isNativeApp = useIsNativeApp();
   const isOfficialTheme = useOfficialTheme();
   const { cart, updateQuantity, removeFromCart, clearCart, totalValue, addToCart } = useCart();
@@ -32,7 +41,7 @@ export default function CartPage() {
   });
   const [cartOffer, setCartOffer] = useState<{ threshold: number; percentage: number; isActive: boolean } | null>(null);
 
-  // Promotional Coupon State
+  // Promotional & Friend Referral Coupon State
   const [couponInput, setCouponInput] = useState("");
   const [appliedCoupon, setAppliedCoupon] = useState<any>(null);
   const [couponDiscount, setCouponDiscount] = useState(0);
@@ -40,6 +49,14 @@ export default function CartPage() {
   const [couponSuccess, setCouponSuccess] = useState("");
   const [availableCoupons, setAvailableCoupons] = useState<any[]>([]);
   const [isValidatingCoupon, setIsValidatingCoupon] = useState(false);
+  const [preferManualCoupon, setPreferManualCoupon] = useState(false);
+
+  // ZebAlpha Wallet Cash & Alpha Coins State
+  const [walletConfig, setWalletConfig] = useState<ReferralWalletConfig>(DEFAULT_REFERRAL_WALLET_CONFIG);
+  const [walletCashAvail, setWalletCashAvail] = useState(0);
+  const [alphaCoinsAvail, setAlphaCoinsAvail] = useState(0);
+  const [useWalletCash, setUseWalletCash] = useState(false);
+  const [useAlphaCoins, setUseAlphaCoins] = useState(false);
   
   useEffect(() => {
     const fetchSettings = async () => {
@@ -106,7 +123,7 @@ export default function CartPage() {
         setAvailableCoupons(couponList);
 
         if (typeof window !== "undefined") {
-          const cached = sessionStorage.getItem("applied_coupon");
+          const cached = sessionStorage.getItem("applied_coupon") || getStoredFriendReferralCode();
           if (cached) {
             setCouponInput(cached.toUpperCase());
           }
@@ -116,6 +133,26 @@ export default function CartPage() {
       }
     };
     fetchCoupons();
+
+    // Load user's live Wallet Cash & Alpha Coins balance
+    const fetchWallet = async () => {
+      try {
+        const { data: sessionData } = await supabase.auth.getSession();
+        const token = sessionData?.session?.access_token;
+        if (!token) return;
+        const res = await fetch("/api/referral/wallet", {
+          headers: { Authorization: `Bearer ${token}` },
+          cache: "no-store",
+        });
+        const json = await res.json();
+        if (res.ok && json.success && json.data) {
+          setWalletCashAvail(Number(json.data.availableCash || 0));
+          setAlphaCoinsAvail(Number(json.data.availableCoins || 0));
+          if (json.data.config) setWalletConfig(json.data.config);
+        }
+      } catch {}
+    };
+    fetchWallet();
 
     const fetchCrossSells = async () => {
       const { data } = await supabase
@@ -135,7 +172,7 @@ export default function CartPage() {
     if (cart.length > 0) fetchCrossSells();
   }, [cart]);
 
-  const applyCouponCode = (codeToApply?: string, couponList = availableCoupons) => {
+  const applyCouponCode = async (codeToApply?: string, couponList = availableCoupons) => {
     const rawCode = (codeToApply || couponInput).trim().toUpperCase();
     setCouponError("");
     setCouponSuccess("");
@@ -153,6 +190,57 @@ export default function CartPage() {
       );
 
       if (!matched) {
+        // Check Customer Friend Referral Coupon via server API (8-day validity, max 5 accounts, self-use blocked, min ₹449)
+        const { data: sessionData } = await supabase.auth.getSession();
+        const token = sessionData?.session?.access_token;
+        const refRes = await fetch("/api/referral/validate", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+          },
+          body: JSON.stringify({
+            code: rawCode,
+            subtotal: totalValue,
+            userId: user?.id || null,
+            userEmail: user?.email || null,
+          }),
+        });
+        const refJson = await refRes.json().catch(() => null);
+        if (refJson?.config) setWalletConfig(refJson.config);
+
+        if (refJson?.coupon?.isReferralCoupon) {
+          if (!refJson.coupon.valid) {
+            setCouponError(refJson.coupon.reason || `Friend coupon "${rawCode}" cannot be applied.`);
+            setAppliedCoupon(null);
+            setCouponDiscount(0);
+            setIsValidatingCoupon(false);
+            return;
+          }
+
+          const refDisc = Number(refJson.coupon.discountAmount || 50);
+          setAppliedCoupon({
+            code: rawCode,
+            discount: `₹${refDisc} OFF`,
+            type: "Flat",
+            isReferralCoupon: true,
+            minOrderAmount: refJson.config?.min_order_value || 449,
+            creatorName: refJson.coupon.creatorName || null,
+          });
+          setCouponDiscount(refDisc);
+          setPreferManualCoupon(true);
+          setUseWalletCash(false); // Strictly cannot stack Wallet Cash with Friend Coupon
+          setCouponSuccess(
+            `🤝 Friend Coupon "${rawCode}" applied! Flat ₹${refDisc} OFF (Alpha Coins can still be stacked!).`
+          );
+          setCouponInput(rawCode);
+          if (typeof window !== "undefined") {
+            sessionStorage.setItem("applied_coupon", rawCode);
+          }
+          setIsValidatingCoupon(false);
+          return;
+        }
+
         setCouponError(`Coupon code "${rawCode}" is invalid or inactive.`);
         setAppliedCoupon(null);
         setCouponDiscount(0);
@@ -211,6 +299,7 @@ export default function CartPage() {
   const handleRemoveCoupon = () => {
     setAppliedCoupon(null);
     setCouponDiscount(0);
+    setPreferManualCoupon(false);
     setCouponInput("");
     setCouponError("");
     setCouponSuccess("");
@@ -221,6 +310,13 @@ export default function CartPage() {
 
   useEffect(() => {
     if (appliedCoupon) {
+      const minAmt = Number(appliedCoupon.minOrderAmount || (appliedCoupon.isReferralCoupon ? walletConfig.min_order_value : 0));
+      if (minAmt > 0 && totalValue < minAmt) {
+        setCouponDiscount(0);
+        setCouponError(`Add ₹${Math.ceil(minAmt - totalValue)} more (min ₹${minAmt}) to keep "${appliedCoupon.code}" active.`);
+        return;
+      }
+      setCouponError("");
       const discountStr = String(appliedCoupon.discount || "");
       if (appliedCoupon.type === "Percentage" || discountStr.includes("%")) {
         const pct = parseFloat(discountStr.replace(/[^0-9.]/g, "")) || 0;
@@ -232,7 +328,7 @@ export default function CartPage() {
         setCouponDiscount(Math.min(totalValue, flatVal));
       }
     }
-  }, [totalValue, appliedCoupon, billingSettings.deliveryFee]);
+  }, [totalValue, appliedCoupon, billingSettings.deliveryFee, walletConfig.min_order_value]);
 
   if (cart.length === 0) {
     return (
@@ -264,9 +360,32 @@ export default function CartPage() {
     manualCouponDiscount: appliedCoupon ? couponDiscount : 0,
     manualCouponCode: appliedCoupon?.code || null,
     manualCouponFreeShipping: appliedCoupon?.type === "Flat Shipping Off",
+    preferManualCoupon,
   });
 
-  const totalDiscount = discountResolution.totalDiscount;
+  const isReferralCouponApplied = Boolean(
+    appliedCoupon?.isReferralCoupon &&
+      !discountResolution.firstOrderApplied &&
+      discountResolution.effectiveCouponDiscount > 0
+  );
+  const subtotalAfterCoupon = Math.max(0, totalValue - discountResolution.totalDiscount);
+
+  const walletRedemption = computeWalletAndCoinRedemptionMath({
+    subtotal: totalValue,
+    subtotalAfterCoupon,
+    availableCash: walletCashAvail,
+    availableCoins: alphaCoinsAvail,
+    hasReferralCoupon: isReferralCouponApplied,
+    hasFirstOrderOffer: discountResolution.firstOrderApplied,
+    useWalletCash,
+    useAlphaCoins,
+    config: walletConfig,
+  });
+
+  const totalDiscount = Math.min(
+    totalValue,
+    discountResolution.totalDiscount + walletRedemption.totalWalletAndCoinDiscount
+  );
   const discountedSubtotal = Math.max(0, totalValue - totalDiscount);
 
   const isFreeDeliveryByThreshold = billingSettings.freeDeliveryThreshold > 0 && discountedSubtotal >= billingSettings.freeDeliveryThreshold;
@@ -539,7 +658,7 @@ export default function CartPage() {
             <div className="flex items-center justify-between mb-2">
               <span className="text-[11px] font-black uppercase tracking-wider text-zinc-300 flex items-center gap-1.5">
                 <Tag className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Promo / Coupon Code</span>
+                <span>Promo / Friend Referral Code</span>
               </span>
               {appliedCoupon && (
                 <button
@@ -629,6 +748,30 @@ export default function CartPage() {
               </div>
             )}
           </div>
+
+          <WalletAndCoinsCheckoutPanel
+            isLoggedIn={Boolean(user)}
+            walletCash={walletCashAvail}
+            alphaCoins={alphaCoinsAvail}
+            coinsPerRupee={walletConfig.coins_per_rupee}
+            redemption={walletRedemption}
+            useWalletCash={useWalletCash}
+            onToggleWalletCash={setUseWalletCash}
+            useAlphaCoins={useAlphaCoins}
+            onToggleAlphaCoins={setUseAlphaCoins}
+            showFirstOrderVsFriendSwitch={Boolean(
+              discountResolution.firstOrderQualified && appliedCoupon?.isReferralCoupon
+            )}
+            firstOrderCode={firstOrderConfig.code}
+            firstOrderAmount={firstOrderConfig.discountAmount}
+            friendCouponCode={appliedCoupon?.code || null}
+            friendCouponAmount={couponDiscount}
+            preferManualCoupon={preferManualCoupon}
+            onSelectOfferMode={(useFriend) => {
+              setPreferManualCoupon(useFriend);
+              if (useFriend) setUseWalletCash(false);
+            }}
+          />
           
           <div className="space-y-3">
             <div className="flex items-center justify-between text-sm">
@@ -658,9 +801,27 @@ export default function CartPage() {
             {appliedCoupon && discountResolution.effectiveCouponDiscount > 0 && (
               <div className="flex items-center justify-between text-sm text-emerald-400">
                 <span className="font-bold flex items-center gap-1.5">
-                  🏷️ Coupon ({appliedCoupon.code})
+                  {appliedCoupon.isReferralCoupon ? "🤝 Friend Coupon" : "🏷️ Coupon"} ({appliedCoupon.code})
                 </span>
                 <span className="font-black">-₹{discountResolution.effectiveCouponDiscount}</span>
+              </div>
+            )}
+
+            {walletRedemption.walletCashUsed > 0 && (
+              <div className="flex items-center justify-between text-sm text-[#1A63F5]">
+                <span className="font-bold flex items-center gap-1.5">
+                  💳 ZebAlpha Wallet Cash
+                </span>
+                <span className="font-black">-₹{walletRedemption.walletCashUsed}</span>
+              </div>
+            )}
+
+            {walletRedemption.alphaCoinsDiscountRupees > 0 && (
+              <div className="flex items-center justify-between text-sm text-[#15803D]">
+                <span className="font-bold flex items-center gap-1.5">
+                  🪙 Alpha Coins ({walletRedemption.alphaCoinsUsed} Coins)
+                </span>
+                <span className="font-black">-₹{walletRedemption.alphaCoinsDiscountRupees}</span>
               </div>
             )}
             
@@ -731,7 +892,15 @@ export default function CartPage() {
           </div>
           <button 
             disabled={cart.filter(item => (item.stock ?? Infinity) > 0).length === 0}
-            onClick={() => router.push(appliedCoupon ? `/checkout?coupon=${appliedCoupon.code}` : '/checkout')}
+            onClick={() => {
+              const qp = new URLSearchParams();
+              if (appliedCoupon?.code) qp.set("coupon", appliedCoupon.code);
+              if (preferManualCoupon) qp.set("preferCoupon", "1");
+              if (useWalletCash && walletRedemption.walletCashEligible) qp.set("useWallet", "1");
+              if (useAlphaCoins && walletRedemption.alphaCoinsEligible) qp.set("useCoins", "1");
+              const qs = qp.toString();
+              router.push(qs ? `/checkout?${qs}` : "/checkout");
+            }}
             data-photo-overlay={isOfficialTheme ? "true" : undefined}
             style={
               isOfficialTheme && cart.filter(item => (item.stock ?? Infinity) > 0).length > 0

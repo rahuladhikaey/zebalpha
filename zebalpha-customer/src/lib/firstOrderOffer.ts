@@ -87,6 +87,7 @@ export interface DiscountResolutionInput {
   manualCouponDiscount?: number;
   manualCouponCode?: string | null;
   manualCouponFreeShipping?: boolean;
+  preferManualCoupon?: boolean;
 }
 
 export interface DiscountResolutionOutput {
@@ -160,7 +161,17 @@ export function resolveOrderDiscounts(
   let supersededByBetterCoupon = false;
   let freeShippingByCoupon = false;
 
-  if (potentialFirstOrderDiscount > 0 && (!hasManualCoupon || potentialFirstOrderDiscount >= manualCouponDiscount)) {
+  if (input.preferManualCoupon && hasManualCoupon) {
+    effectiveCouponDiscount = manualCouponDiscount;
+    effectiveCouponCode = manualCode;
+    freeShippingByCoupon = Boolean(input.manualCouponFreeShipping);
+    if (potentialFirstOrderDiscount > 0) {
+      supersededByBetterCoupon = true;
+    }
+  } else if (
+    potentialFirstOrderDiscount > 0 &&
+    (!hasManualCoupon || potentialFirstOrderDiscount >= manualCouponDiscount)
+  ) {
     firstOrderApplied = true;
     firstOrderDiscount = potentialFirstOrderDiscount;
     effectiveCouponCode = cfg ? cfg.code : DEFAULT_FIRST_ORDER_OFFER.code;

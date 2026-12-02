@@ -18,7 +18,9 @@ import {
   ChevronRight, 
   Coins,
   Globe,
-  Trash2
+  Trash2,
+  Gift,
+  Wallet
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useIsNativeApp, useOfficialTheme } from "@/lib/platform";
@@ -26,7 +28,10 @@ import { buildAppInviteSharePayload, shareProfessionally } from "@/lib/shareServ
 
 export default function ProfileDashboard() {
   const { user, profile, loading, signOut } = useAuth();
-  const [hasApprovedCard, setHasApprovedCard] = useState(false);
+  const [totalRewardCoins, setTotalRewardCoins] = useState<number>(0);
+  const [walletCashBalance, setWalletCashBalance] = useState<number>(0);
+  const [isVerifiedCustomer, setIsVerifiedCustomer] = useState<boolean>(false);
+  const [remainingCouponsMonth, setRemainingCouponsMonth] = useState<number>(2);
   const { language, openLanguageModal } = useLanguage();
   const isNativeApp = useIsNativeApp();
   const isOfficialTheme = useOfficialTheme();
@@ -35,26 +40,46 @@ export default function ProfileDashboard() {
   useEffect(() => {
     if (typeof window === "undefined" || !user) return;
 
-    const checkCardStatus = async () => {
+    const loadUnifiedRewardCoins = async () => {
+      try {
+        const { data: sessionData } = await supabase.auth.getSession();
+        const token = sessionData?.session?.access_token;
+        const res = await fetch("/api/referral/wallet", {
+          headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+          cache: "no-store",
+        });
+        const json = await res.json();
+        if (res.ok && json.success && json.data) {
+          setTotalRewardCoins(Math.max(0, Math.round(Number(json.data.availableCoins || 0))));
+          setWalletCashBalance(Math.max(0, Number(json.data.availableCash || 0)));
+          setIsVerifiedCustomer(Boolean(json.data.isVerifiedCustomer));
+          setRemainingCouponsMonth(Math.max(0, Number(json.data.remainingCouponsThisMonth ?? 2)));
+          return;
+        }
+      } catch {}
+
       try {
         const userEmail = (user.email || "").trim().toLowerCase();
         const { data } = await supabase
           .from("card_applications")
-          .select("status")
+          .select("status, coins")
           .or(`user_email.ilike.${userEmail},email.ilike.${userEmail}`)
           .order("applied_at", { ascending: false })
           .limit(1)
           .maybeSingle();
 
-        if (data && data.status === "APPROVED") {
-          setHasApprovedCard(true);
-        }
+        const cardCoins =
+          data && data.status === "APPROVED"
+            ? Number((data as any).coins ?? 0)
+            : Number((data as any)?.coins ?? 0);
+
+        setTotalRewardCoins(Math.max(0, Math.round(cardCoins || 0)));
       } catch (e) {
-        console.error("Error checking card status:", e);
+        console.error("Error loading unified reward coins:", e);
       }
     };
 
-    checkCardStatus();
+    loadUnifiedRewardCoins();
   }, [user]);
 
   const handleLogout = async () => {
@@ -147,11 +172,12 @@ export default function ProfileDashboard() {
               }}
             />
 
-            {/* Gold Coins Badge */}
-            <div
-              className={`absolute top-4 right-4 z-10 flex items-center gap-2 rounded-2xl backdrop-blur-md px-3.5 py-1.5 border shadow-lg select-none ${
+            {/* Unified Single Reward Coins Badge (links directly to Wallet & Referral Studio) */}
+            <Link
+              href="/profile/wallet"
+              className={`absolute top-4 right-4 z-10 flex items-center gap-2 rounded-2xl backdrop-blur-md px-3.5 py-1.5 border shadow-lg select-none active:scale-95 transition ${
                 isOfficialTheme
-                  ? "bg-[#FFFFFF]/95 border-[#93C5FD]"
+                  ? "bg-[#FFFFFF]/95 border-[#93C5FD] hover:border-[#1A63F5]"
                   : "bg-zinc-950/90 border-zinc-700"
               }`}
             >
@@ -169,10 +195,10 @@ export default function ProfileDashboard() {
                     isOfficialTheme ? "text-[#111111]" : "text-white"
                   }`}
                 >
-                  {hasApprovedCard ? "100 Coins" : "0 Coins"}
+                  {totalRewardCoins.toLocaleString("en-IN")} Coins
                 </span>
               </div>
-            </div>
+            </Link>
           </div>
 
           <div className="px-6 pb-6 md:px-8">
@@ -215,12 +241,66 @@ export default function ProfileDashboard() {
           </div>
         </div>
 
+        {/* Highlighted Referral Coupon & Wallet Banner */}
+        <Link
+          href="/profile/wallet"
+          data-photo-overlay="true"
+          style={{
+            background: "linear-gradient(135deg, #2563EB 0%, #1A63F5 55%, #1D4ED8 100%)",
+            color: "#FFFFFF",
+          }}
+          className="mb-6 flex items-center justify-between gap-3 rounded-3xl p-4 sm:p-5 shadow-[0_12px_28px_rgba(26,99,245,0.26)] border border-[#60A5FA]/50 active:scale-[0.99] transition"
+        >
+          <div className="flex items-center gap-3.5 min-w-0">
+            <div className="h-11 w-11 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
+              <Gift className="h-5 w-5 text-white" />
+            </div>
+            <div className="min-w-0">
+              <p style={{ color: "#FFFFFF" }} className="text-sm font-black leading-tight">
+                {isVerifiedCustomer
+                  ? `Create ₹50 OFF Friend Coupon (${remainingCouponsMonth} left)`
+                  : "Refer Friends & Earn 3% Cash + 100 Coins"}
+              </p>
+              <p style={{ color: "#DBEAFE" }} className="text-[11px] font-semibold mt-0.5 truncate">
+                Wallet: ₹{walletCashBalance.toLocaleString("en-IN")} • {totalRewardCoins.toLocaleString("en-IN")} Coins
+              </p>
+            </div>
+          </div>
+          <span
+            style={{ color: "#1D4ED8" }}
+            className="shrink-0 rounded-xl bg-white px-3 py-1.5 text-[11px] font-black uppercase tracking-wider shadow-sm"
+          >
+            {isVerifiedCustomer ? "Create →" : "Open →"}
+          </span>
+        </Link>
+
         {/* Account Quick Navigation List */}
         <div className="mb-6">
           <h2 className="text-xs font-black uppercase tracking-[0.25em] text-zinc-400 mb-3 px-2">
             Account Management
           </h2>
           <ul className="space-y-2.5">
+            {/* My Wallet & Referral Coupons */}
+            <li>
+              <Link
+                href="/profile/wallet"
+                className="flex items-center justify-between p-4 bg-zinc-950 rounded-2xl border border-zinc-800/80 hover:border-zinc-600 transition-all group active:scale-[0.98]"
+              >
+                <div className="flex items-center gap-3.5">
+                  <div className="flex h-10 w-10 items-center justify-center bg-[#EFF6FF] rounded-xl text-[#1A63F5] border border-[#BFDBFE]">
+                    <Wallet size={18} />
+                  </div>
+                  <div>
+                    <span className="font-bold text-white text-sm block">My Wallet &amp; Referral Coupons</span>
+                    <span className="text-[10px] text-zinc-400 font-medium">
+                      ₹{walletCashBalance.toLocaleString("en-IN")} Cash · {totalRewardCoins.toLocaleString("en-IN")} Coins · Create 8-day ₹50 coupons
+                    </span>
+                  </div>
+                </div>
+                <ChevronRight size={18} className="text-zinc-500 group-hover:text-white transition-colors" />
+              </Link>
+            </li>
+
             {/* My Orders */}
             <li>
               <Link

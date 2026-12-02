@@ -7,6 +7,12 @@ import {
   normalizeIndianPhone,
   resolveOrderDiscounts,
 } from "@/lib/firstOrderOffer";
+import {
+  getReferralWalletConfigServer,
+  syncAndGetUserWalletSummary,
+  validateReferralCouponForBuyer,
+} from "@/lib/referralWalletServer";
+import { computeWalletAndCoinRedemptionMath } from "@/lib/referralWalletTypes";
 
 const CANCELLED_OR_FAILED_STATUSES = new Set([
   "cancelled",
@@ -178,11 +184,20 @@ export async function checkFirstOrderEligibilityServer(params: {
 
 export interface VerifiedCheckoutPricing {
   totalDiscount: number;
+  sellerFundedDiscount: number;
+  platformSubsidyDiscount: number;
   firstOrderApplied: boolean;
   firstOrderDiscount: number;
   manualCouponDiscount: number;
   cartOfferDiscount: number;
   effectiveCouponCode: string | null;
+  isReferralCouponApplied: boolean;
+  referralCouponId: string | null;
+  referralCreatorUserId: string | null;
+  referralValidationError: string | null;
+  walletCashUsed: number;
+  alphaCoinsUsed: number;
+  alphaCoinsDiscountRupees: number;
   effectiveDeliveryFee: number;
   platformFee: number;
   tax: number;
@@ -195,15 +210,21 @@ export interface VerifiedCheckoutPricing {
  * Verifies:
  *  - New user 1st order eligibility (user_id + normalized 10-digit phone)
  *  - Manual promotional coupons from store_settings.promotional_coupons
+ *  - Customer Friend Referral Coupons (8-day validity, max 5 accounts, 1 use/account, self-use blocked, min Rs 449)
+ *  - Customer Wallet Cash & Alpha Coins (strictly enforcing non-stacking matrix)
  *  - Global cart offer from store_settings.global_cart_offer
  *  - Billing / shipping fees from store_settings.billing & marketplace_rules
  */
 export async function verifyCheckoutPricingServer(params: {
   userId?: string | null;
+  userEmail?: string | null;
   phone?: string | null;
   computedSubtotal: number;
   paymentMethod: "COD" | "ONLINE";
   couponCode?: string | null;
+  preferManualCoupon?: boolean;
+  useWalletCash?: boolean;
+  useAlphaCoins?: boolean;
   fallbackDeliveryFee?: number;
   fallbackPlatformFee?: number;
   fallbackTax?: number;
@@ -218,12 +239,16 @@ export async function verifyCheckoutPricingServer(params: {
   let manualCouponDiscount = 0;
   let manualCouponFreeShipping = false;
   let validatedManualCode: string | null = null;
+  let referralCouponId: string | null = null;
+  let referralCreatorUserId: string | null = null;
+  let isReferralCandidate = false;
+  let referralValidationError: string | null = null;
 
   const rawRequestedCode = params.couponCode
     ? String(params.couponCode).trim().toUpperCase()
     : "";
 
-  const [settingsResult, firstOrderResult] = await Promise.all([
+  const [settingsResult, firstOrderResult, referralConfig] = await Promise.all([
     supabaseServer
       .from("store_settings")
       .select("key, value")
@@ -238,6 +263,7 @@ export async function verifyCheckoutPricingServer(params: {
       phone: params.phone,
       paymentMethod: params.paymentMethod,
     }),
+    getReferralWalletConfigServer(),
   ]);
 
   const map: Record<string, any> = {};
@@ -277,7 +303,7 @@ export async function verifyCheckoutPricingServer(params: {
     );
   }
 
-  // 2. Manual Promotional Coupon verification (skip if it's just the auto FIRST100 code)
+  // 2. Manual Promotional Coupon OR Customer Friend Referral Coupon verification
   const firstOrderCode = firstOrderResult.config.code.toUpperCase();
   if (rawRequestedCode && rawRequestedCode !== firstOrderCode) {
     const couponList: any[] = Array.isArray(map.promotional_coupons)
@@ -313,10 +339,31 @@ export async function verifyCheckoutPricingServer(params: {
         }
         validatedManualCode = rawRequestedCode;
       }
+    } else {
+      // Check Customer Friend Referral Coupons table
+      const refCheck = await validateReferralCouponForBuyer({
+        code: rawRequestedCode,
+        buyerUserId: params.userId,
+        buyerPhone: params.phone,
+        buyerEmail: params.userEmail,
+        subtotal: computedSubtotal,
+      });
+
+      if (refCheck.isReferralCoupon) {
+        if (refCheck.valid && refCheck.couponId && refCheck.creatorUserId) {
+          isReferralCandidate = true;
+          referralCouponId = refCheck.couponId;
+          referralCreatorUserId = refCheck.creatorUserId;
+          manualCouponDiscount = refCheck.discountAmount;
+          validatedManualCode = rawRequestedCode;
+        } else {
+          referralValidationError = refCheck.reason || "Referral coupon is not eligible.";
+        }
+      }
     }
   }
 
-  // 3. Resolve best discount (First Order Offer vs Manual Coupon, no double-stacking)
+  // 3. Resolve best discount (First Order Offer vs Friend/Manual Coupon — strictly NO double-stacking)
   const resolved = resolveOrderDiscounts({
     subtotal: computedSubtotal,
     firstOrderEligible: firstOrderResult.eligible,
@@ -326,9 +373,71 @@ export async function verifyCheckoutPricingServer(params: {
     manualCouponDiscount,
     manualCouponCode: validatedManualCode,
     manualCouponFreeShipping,
+    preferManualCoupon: Boolean(params.preferManualCoupon),
   });
 
-  const discountedSubtotal = Math.max(0, computedSubtotal - resolved.totalDiscount);
+  const isReferralCouponApplied = Boolean(
+    isReferralCandidate &&
+      !resolved.firstOrderApplied &&
+      resolved.effectiveCouponCode &&
+      resolved.effectiveCouponCode === validatedManualCode &&
+      resolved.effectiveCouponDiscount > 0
+  );
+
+  const subtotalAfterCoupon = Math.max(0, computedSubtotal - resolved.totalDiscount);
+
+  // 4. Customer Wallet Cash & Alpha Coins Redemption (Strict Non-Stacking Matrix)
+  let walletCashUsed = 0;
+  let alphaCoinsUsed = 0;
+  let alphaCoinsDiscountRupees = 0;
+
+  if (params.userId && (params.useWalletCash || params.useAlphaCoins)) {
+    const walletSummary = await syncAndGetUserWalletSummary(
+      params.userId,
+      params.userEmail
+    );
+    const redemption = computeWalletAndCoinRedemptionMath({
+      subtotal: computedSubtotal,
+      subtotalAfterCoupon,
+      availableCash: walletSummary.availableCash,
+      availableCoins: walletSummary.availableCoins,
+      hasReferralCoupon: isReferralCouponApplied,
+      hasFirstOrderOffer: resolved.firstOrderApplied,
+      useWalletCash: Boolean(params.useWalletCash),
+      useAlphaCoins: Boolean(params.useAlphaCoins),
+      config: walletSummary.config || referralConfig,
+    });
+
+    walletCashUsed = redemption.walletCashUsed;
+    alphaCoinsUsed = redemption.alphaCoinsUsed;
+    alphaCoinsDiscountRupees = redemption.alphaCoinsDiscountRupees;
+  }
+
+  // 5. Split discounts into Seller-Funded vs Platform-Subsidized so Sellers ALWAYS receive 100% payout (₹0 Seller Loss!)
+  const referralCouponDiscount = isReferralCouponApplied
+    ? resolved.effectiveCouponDiscount
+    : 0;
+  const nonReferralManualDiscount = !isReferralCouponApplied
+    ? resolved.effectiveCouponDiscount
+    : 0;
+
+  const platformSubsidyDiscount = Math.min(
+    computedSubtotal,
+    resolved.firstOrderDiscount +
+      referralCouponDiscount +
+      walletCashUsed +
+      alphaCoinsDiscountRupees
+  );
+  const sellerFundedDiscount = Math.min(
+    Math.max(0, computedSubtotal - platformSubsidyDiscount),
+    resolved.cartOfferDiscount + nonReferralManualDiscount
+  );
+  const totalDiscount = Math.min(
+    computedSubtotal,
+    sellerFundedDiscount + platformSubsidyDiscount
+  );
+
+  const discountedSubtotal = Math.max(0, computedSubtotal - totalDiscount);
   const isFreeByThreshold =
     freeShippingThreshold > 0 && discountedSubtotal >= freeShippingThreshold;
   const effectiveDeliveryFee =
@@ -337,12 +446,21 @@ export async function verifyCheckoutPricingServer(params: {
     discountedSubtotal + effectiveDeliveryFee + platformFee + tax;
 
   return {
-    totalDiscount: resolved.totalDiscount,
+    totalDiscount,
+    sellerFundedDiscount,
+    platformSubsidyDiscount,
     firstOrderApplied: resolved.firstOrderApplied,
     firstOrderDiscount: resolved.firstOrderDiscount,
     manualCouponDiscount: resolved.effectiveCouponDiscount,
     cartOfferDiscount: resolved.cartOfferDiscount,
     effectiveCouponCode: resolved.effectiveCouponCode,
+    isReferralCouponApplied,
+    referralCouponId: isReferralCouponApplied ? referralCouponId : null,
+    referralCreatorUserId: isReferralCouponApplied ? referralCreatorUserId : null,
+    referralValidationError,
+    walletCashUsed,
+    alphaCoinsUsed,
+    alphaCoinsDiscountRupees,
     effectiveDeliveryFee,
     platformFee,
     tax,

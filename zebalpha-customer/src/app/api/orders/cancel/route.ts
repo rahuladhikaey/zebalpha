@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { supabaseServer } from "@/shared/utils/supabaseServer";
+import { reverseOrderReferralAndWallet } from "@/lib/referralWalletServer";
 
 export const dynamic = "force-dynamic";
 
@@ -149,6 +150,12 @@ export async function POST(req: Request) {
         }
       }
     }
+
+    // 2.5 Reverse pending referral reward & refund buyer's spent wallet/coins automatically
+    await reverseOrderReferralAndWallet(
+      orderData.id,
+      reason || "Order Cancelled by Customer"
+    );
 
     // 3. Notify seller if seller_id present
     if (orderData.seller_id) {

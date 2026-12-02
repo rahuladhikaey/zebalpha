@@ -5,6 +5,7 @@ import { createMasterOrder } from "@/lib/orderRouter";
 import { recordOrderPurchaseEvents } from "@/lib/recommendationEngine";
 import { recordOrderMarketingAttribution } from "@/lib/marketingAttributionServer";
 import { verifyCheckoutPricingServer } from "@/lib/firstOrderOfferServer";
+import { commitOrderReferralAndWallet } from "@/lib/referralWalletServer";
 import { sendFcmPushServer } from "@/lib/fcmPushServer";
 
 
@@ -21,7 +22,11 @@ export async function POST(req: Request) {
       items,
       total,
       user_id,
+      user_email,
       couponCode,
+      preferManualCoupon,
+      useWalletCash,
+      useAlphaCoins,
       discount,
       delivery_fee,
       shipping_charge,
@@ -151,10 +156,14 @@ export async function POST(req: Request) {
 
     const verifiedPricing = await verifyCheckoutPricingServer({
       userId: user_id,
+      userEmail: user_email || null,
       phone,
       computedSubtotal,
       paymentMethod: "COD",
       couponCode,
+      preferManualCoupon: Boolean(preferManualCoupon),
+      useWalletCash: Boolean(useWalletCash),
+      useAlphaCoins: Boolean(useAlphaCoins),
       fallbackDeliveryFee: Number(delivery_fee ?? shipping_charge ?? 0),
       fallbackPlatformFee: Number(platform_fee ?? handling_fee ?? 0),
       fallbackTax: Number(clientTax ?? 0),
@@ -170,8 +179,15 @@ export async function POST(req: Request) {
     const breakdownNotes = JSON.stringify({
       subtotal: computedSubtotal,
       discount: verifiedDiscount,
+      sellerFundedDiscount: verifiedPricing.sellerFundedDiscount,
+      platformSubsidyDiscount: verifiedPricing.platformSubsidyDiscount,
       firstOrderApplied: verifiedPricing.firstOrderApplied,
       firstOrderDiscount: verifiedPricing.firstOrderDiscount,
+      referralCouponApplied: verifiedPricing.isReferralCouponApplied,
+      referralCouponCode: verifiedPricing.isReferralCouponApplied ? effectiveCouponCode : null,
+      walletCashUsed: verifiedPricing.walletCashUsed,
+      alphaCoinsUsed: verifiedPricing.alphaCoinsUsed,
+      alphaCoinsDiscount: verifiedPricing.alphaCoinsDiscountRupees,
       deliveryFee: effectiveDeliveryFee,
       shippingCharge: effectiveDeliveryFee,
       platformFee: platformFee,
@@ -182,6 +198,7 @@ export async function POST(req: Request) {
     });
 
     // Delegate to master order creation which handles splitting, reservation and notifications
+    // Platform-subsidized discounts (FIRST100, Friend ₹50, Wallet Cash, Alpha Coins) do NOT reduce seller payouts!
     const parentOrder = await createMasterOrder({
       user_id,
       customer_name,
@@ -197,10 +214,33 @@ export async function POST(req: Request) {
       tax: tax,
       payment_method: 'COD',
       coupon_code: effectiveCouponCode || undefined,
-      discount_amount: verifiedDiscount,
+      discount_amount: verifiedPricing.sellerFundedDiscount,
+      platform_subsidy_discount: verifiedPricing.platformSubsidyDiscount,
       notes: breakdownNotes,
       verifiedProductsMap: dbProductsMap,
     });
+
+    // Atomically commit wallet/coin spend + referrer's PENDING reward (unlocks 7 days post-delivery)
+    if (parentOrder?.id) {
+      await commitOrderReferralAndWallet({
+        orderId: parentOrder.id,
+        orderNumber: parentOrder.order_number,
+        buyerUserId: user_id,
+        buyerPhone: phone,
+        buyerEmail: user_email || null,
+        orderSubtotal: computedSubtotal,
+        orderNetPaid: verifiedPricing.discountedSubtotal,
+        referralCouponId: verifiedPricing.referralCouponId,
+        referralCouponCode: verifiedPricing.isReferralCouponApplied ? effectiveCouponCode : null,
+        referralCreatorUserId: verifiedPricing.referralCreatorUserId,
+        referralDiscountGiven: verifiedPricing.isReferralCouponApplied
+          ? verifiedPricing.manualCouponDiscount
+          : 0,
+        walletCashUsed: verifiedPricing.walletCashUsed,
+        alphaCoinsUsed: verifiedPricing.alphaCoinsUsed,
+        alphaCoinsDiscountRupees: verifiedPricing.alphaCoinsDiscountRupees,
+      });
+    }
 
     // Send WhatsApp Order Confirmation asynchronously in background (non-blocking for fast COD confirmation)
     if (phone && sendWhatsAppOrderConfirmation) {

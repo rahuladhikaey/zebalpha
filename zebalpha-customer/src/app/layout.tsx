@@ -49,6 +49,7 @@ export const metadata = {
 import { QueryProvider } from "@/providers/QueryProvider";
 import { AppLaunchSplashController } from "@/components/AppLaunchSplashController";
 import { InfluencerRefTracker } from "@/components/marketing/InfluencerRefTracker";
+import { FriendReferralTracker } from "@/components/marketing/FriendReferralTracker";
 
 export default function RootLayout({
   children,
@@ -137,6 +138,7 @@ export default function RootLayout({
 
         <QueryProvider>
           <InfluencerRefTracker />
+          <FriendReferralTracker />
           <AppLaunchSplashController />
           {children}
         </QueryProvider>

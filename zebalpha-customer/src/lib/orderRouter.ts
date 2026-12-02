@@ -25,6 +25,7 @@ export type MasterOrderPayload = {
   tax?: number;
   payment_method: string;
   discount_amount?: number;
+  platform_subsidy_discount?: number;
   coupon_code?: string;
   notes?: string;
   razorpay_order_id?: string;
@@ -143,13 +144,20 @@ export async function createMasterOrder(payload: MasterOrderPayload) {
   const isCodOrder = normPaymentMethod === 'COD' || normPaymentMethod.includes('CASH');
 
   // Authoritative server-side total verification
+  // Seller-funded discount reduces seller_orders.total_amount; platform_subsidy_discount (FIRST100, Referral ₹50, Wallet, Alpha Coins)
+  // reduces ONLY the customer payable total — GUARANTEEING ₹0 seller payout loss!
   const computedSubtotal = items.reduce((acc, it) => acc + (Number(it.price) || 0) * (Math.max(1, Number(it.quantity) || 1)), 0);
   const validDiscount = Math.max(0, Math.min(Number(discount_amount) || 0, computedSubtotal));
+  const platformSubsidy = Math.max(
+    0,
+    Math.min(Number(payload.platform_subsidy_discount) || 0, Math.max(0, computedSubtotal - validDiscount))
+  );
+  const totalCustomerDiscount = Math.min(computedSubtotal, validDiscount + platformSubsidy);
   const effectiveDelivery = Number(payload.delivery_fee ?? payload.shipping_charge ?? 0);
   const effectivePlatform = Number(payload.platform_fee ?? (payload as any).handling_fee ?? 0);
   const effectiveTax = Number(payload.tax ?? 0);
 
-  const computedTotalWithFees = Math.max(0, computedSubtotal - validDiscount + effectiveDelivery + effectivePlatform + effectiveTax);
+  const computedTotalWithFees = Math.max(0, computedSubtotal - totalCustomerDiscount + effectiveDelivery + effectivePlatform + effectiveTax);
   const finalTotal = computedTotalWithFees > 0 ? computedTotalWithFees : (Number(total) || 0);
 
   // Build transparent financial breakdown notes
@@ -157,7 +165,9 @@ export async function createMasterOrder(payload: MasterOrderPayload) {
   if (!finalNotes || !String(finalNotes).trim().startsWith('{')) {
     finalNotes = JSON.stringify({
       subtotal: computedSubtotal,
-      discount: validDiscount,
+      discount: totalCustomerDiscount,
+      sellerFundedDiscount: validDiscount,
+      platformSubsidyDiscount: platformSubsidy,
       deliveryFee: effectiveDelivery,
       shippingCharge: effectiveDelivery,
       platformFee: effectivePlatform,
@@ -169,11 +179,11 @@ export async function createMasterOrder(payload: MasterOrderPayload) {
     });
   }
 
-  // Distribute order discount proportionally across items
+  // Distribute customer-facing order discount proportionally across parent order items
   const enrichedItems = items.map((it) => {
     const itemQty = Math.max(1, Number(it.quantity) || 1);
     const itemGross = (Number(it.price) || 0) * itemQty;
-    const itemDiscount = computedSubtotal > 0 ? Math.round((itemGross / computedSubtotal) * validDiscount) : 0;
+    const itemDiscount = computedSubtotal > 0 ? Math.round((itemGross / computedSubtotal) * totalCustomerDiscount) : 0;
     const itemSubtotal = Math.max(0, itemGross - itemDiscount);
     return {
       ...it,
@@ -194,7 +204,7 @@ export async function createMasterOrder(payload: MasterOrderPayload) {
     items: enrichedItems,
     product_details: enrichedItems,
     total_amount: finalTotal,
-    discount_amount: validDiscount,
+    discount_amount: totalCustomerDiscount,
     shipping_charge: effectiveDelivery,
     notes: finalNotes,
     payment_method: isCodOrder ? 'COD' : normPaymentMethod,

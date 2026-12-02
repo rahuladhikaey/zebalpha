@@ -61,10 +61,14 @@ export async function POST(req: Request) {
       if (computedSubtotal > 0) {
         const verified = await verifyCheckoutPricingServer({
           userId: body.user_id || null,
+          userEmail: body.user_email || null,
           phone: body.phone || null,
           computedSubtotal,
           paymentMethod: "ONLINE",
           couponCode: body.couponCode || null,
+          preferManualCoupon: Boolean(body.preferManualCoupon),
+          useWalletCash: Boolean(body.useWalletCash),
+          useAlphaCoins: Boolean(body.useAlphaCoins),
           fallbackDeliveryFee: Number(body.delivery_fee ?? body.shipping_charge ?? 0),
           fallbackPlatformFee: Number(body.platform_fee ?? body.handling_fee ?? 0),
           fallbackTax: Number(body.tax ?? 0),

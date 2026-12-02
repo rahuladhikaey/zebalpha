@@ -9,9 +9,7 @@ import NotificationBell from "./NotificationBell";
 import AnimatedSearchBar from "./AnimatedSearchBar";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
-import { useAuth } from "@/context/AuthContext";
-import { supabase } from "@/lib/supabaseClient";
-import { ShoppingBag, ShoppingCart, Menu, Heart, Coins } from "lucide-react";
+import { ShoppingBag, ShoppingCart, Menu, Heart, Gift } from "lucide-react";
 import { useIsNativeApp } from "@/lib/platform";
 import { useExperienceTheme } from "@/context/ExperienceThemeContext";
 import dynamicImport from "next/dynamic";
@@ -254,15 +252,13 @@ export function Header({
   const pathname = usePathname();
   const { totalItems } = useCart();
   const { wishlist } = useWishlist();
-  const { user } = useAuth();
   const isNativeApp = useIsNativeApp();
-  const [superCoins, setSuperCoins] = useState<number>(0);
 
   // Background-prefetch header destinations for instant navigation on Android
   useEffect(() => {
     if (!isNativeApp) return;
     const timer = window.setTimeout(() => {
-      ["/wishlist", "/profile/cards", "/cart", "/notifications"].forEach((route) => {
+      ["/wishlist", "/profile", "/cart", "/notifications"].forEach((route) => {
         try {
           router.prefetch(route);
         } catch {}
@@ -270,54 +266,6 @@ export function Header({
     }, 1000);
     return () => window.clearTimeout(timer);
   }, [isNativeApp, router]);
-
-  // Fetch user's Super Coin balance once per session for Android App header pill
-  useEffect(() => {
-    if (!isNativeApp || !user?.email) {
-      setSuperCoins(0);
-      return;
-    }
-    const cacheKey = `zebalpha_super_coins_${user.email.toLowerCase()}`;
-    try {
-      const cached = window.sessionStorage.getItem(cacheKey);
-      if (cached !== null && !Number.isNaN(Number(cached))) {
-        setSuperCoins(Number(cached));
-        return;
-      }
-    } catch {}
-
-    let active = true;
-    (async () => {
-      try {
-        const userEmail = (user.email || "").trim().toLowerCase();
-        const { data } = await supabase
-          .from("card_applications")
-          .select("status, coins")
-          .or(`user_email.ilike.${userEmail},email.ilike.${userEmail}`)
-          .order("applied_at", { ascending: false })
-          .limit(1)
-          .maybeSingle();
-
-        const resolvedCoins =
-          data && data.status === "APPROVED"
-            ? Number((data as any).coins ?? 100)
-            : Number((data as any)?.coins ?? 0);
-
-        if (active) {
-          setSuperCoins(resolvedCoins);
-          try {
-            window.sessionStorage.setItem(cacheKey, String(resolvedCoins));
-          } catch {}
-        }
-      } catch {
-        // Keep 0 silently
-      }
-    })();
-
-    return () => {
-      active = false;
-    };
-  }, [isNativeApp, user?.email]);
   const { experience, isFestivalOverride } = useExperienceTheme();
   const t = experience.themeTokens;
   const headerIconBtnStyle: React.CSSProperties | undefined = isFestivalOverride
@@ -366,16 +314,6 @@ export function Header({
           )}
         </Link>
         <Link
-          href="/profile/cards"
-          aria-label={`Super Coins (${superCoins})`}
-          className="flex h-10 items-center justify-center gap-1 rounded-2xl bg-white/95 border border-[#BAE0FF] px-2.5 text-[#0B1F3A] hover:border-[#38BDF8] hover:bg-white active:scale-95 transition-all shadow-[0_3px_10px_rgba(14,116,194,0.12),inset_0_1px_0_rgba(255,255,255,0.98)] cursor-pointer shrink-0"
-        >
-          <Coins className="h-[17px] w-[17px] stroke-[2.2] text-[#1A63F5] shrink-0" />
-          <span className="text-xs font-black tracking-tight text-[#0B1F3A] leading-none">
-            {superCoins}
-          </span>
-        </Link>
-        <Link
           href="/cart"
           aria-label={`Cart (${totalItems})`}
           className={`relative ${CREAM_GOLD_ICON_BTN_CLASS}`}
@@ -416,9 +354,9 @@ export function Header({
           >
             <AndroidFestiveHeaderBackdrop />
 
-            <div className="relative z-10 flex w-full items-center justify-between gap-2">
-              {/* Left: Hamburger Menu Icon + JioHotstar-Style Blue->Magenta Neon Customize Pill */}
-              <div className="flex items-center gap-2 min-w-0">
+            <div className="relative z-10 flex w-full items-center justify-between gap-1.5">
+              {/* Left: Hamburger Menu Icon + Compact Customize Pill + Compact Refer ₹50 Pill */}
+              <div className="flex items-center gap-1.5 min-w-0">
                 <button
                   type="button"
                   onClick={() => setIsDrawerOpen(true)}
@@ -437,9 +375,9 @@ export function Header({
                     background:
                       "linear-gradient(90deg, #1DA1F2 0%, #3B82F6 44%, #D946EF 76%, #F43F5E 100%)",
                     boxShadow:
-                      "0 4px 16px rgba(37, 99, 235, 0.30), 0 2px 10px rgba(236, 72, 153, 0.28)",
+                      "0 3px 12px rgba(37, 99, 235, 0.28), 0 2px 8px rgba(236, 72, 153, 0.24)",
                   }}
-                  className="inline-flex h-10 rounded-xl p-[2px] transition-all active:scale-95 hover:brightness-110 shrink-0"
+                  className="inline-flex h-9 rounded-xl p-[1.5px] transition-all active:scale-95 hover:brightness-110 shrink-0"
                 >
                   <span
                     data-photo-overlay="true"
@@ -448,11 +386,11 @@ export function Header({
                       background:
                         "linear-gradient(90deg, #064292 0%, #12368F 44%, #4A1C76 74%, #8B0F5A 100%)",
                     }}
-                    className="inline-flex h-full items-center gap-1.5 rounded-[10px] px-3 text-[12.5px] font-extrabold tracking-tight text-white"
+                    className="inline-flex h-full items-center gap-1 rounded-[10px] px-2.5 text-[11px] font-extrabold tracking-tight text-white"
                   >
                     <svg
                       viewBox="0 0 24 24"
-                      className="h-4 w-4 shrink-0 drop-shadow-[0_0_6px_rgba(255,255,255,0.85)]"
+                      className="h-3.5 w-3.5 shrink-0 drop-shadow-[0_0_5px_rgba(255,255,255,0.85)]"
                       fill="none"
                       aria-hidden="true"
                     >
@@ -461,12 +399,29 @@ export function Header({
                         fill="#FFFDF5"
                       />
                     </svg>
-                    <span className="text-white">Customize</span>
+                    <span className="text-white whitespace-nowrap">Customize</span>
+                  </span>
+                </Link>
+
+                <Link
+                  href="/profile/wallet"
+                  data-photo-overlay="true"
+                  aria-label="Refer Friends & Create ₹50 OFF Coupon"
+                  style={{
+                    background: "linear-gradient(135deg, #2563EB 0%, #1A63F5 55%, #1D4ED8 100%)",
+                    boxShadow: "0 3px 12px rgba(26, 99, 245, 0.30)",
+                    color: "#FFFFFF",
+                  }}
+                  className="inline-flex h-9 items-center gap-1 rounded-xl border border-white/75 px-2.5 text-[11px] font-black tracking-tight text-white transition-all active:scale-95 hover:brightness-110 shrink-0"
+                >
+                  <Gift className="h-3.5 w-3.5 shrink-0 text-white" />
+                  <span style={{ color: "#FFFFFF" }} className="text-white whitespace-nowrap">
+                    Refer ₹50
                   </span>
                 </Link>
               </div>
 
-              {/* Right: Cart */}
+              {/* Right: Wishlist & Cart */}
               {RightActionsCreamGold}
             </div>
           </header>
@@ -565,6 +520,7 @@ export function Header({
             {[
               { name: "Shop", href: "/products" },
               { name: "Custom Studio", href: "/customize" },
+              { name: "Refer & Earn", href: "/profile/wallet" },
               { name: "About", href: "/about" },
               { name: "Sell", href: "/seller" },
               { name: "Blogs", href: "/blogs" },

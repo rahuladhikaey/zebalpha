@@ -971,6 +971,28 @@ export default function MyOrdersPage() {
                         </div>
                       )}
 
+                      {/* Post-Delivery Referral Nudge */}
+                      {isDelivered && (
+                        <div className="rounded-2xl border-2 border-[#93C5FD] bg-gradient-to-r from-[#EFF6FF] via-white to-[#E0F2FE] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                          <div className="min-w-0">
+                            <p className="text-xs font-black text-[#111827]">
+                              🎉 Order delivered! Unlock your Personal ₹50 OFF Friend Coupon
+                            </p>
+                            <p className="text-[11px] font-semibold text-[#475569] mt-0.5">
+                              Share with up to 5 friends &amp; earn 3% Wallet Cash + 100 Alpha Coins on every order!
+                            </p>
+                          </div>
+                          <Link
+                            href="/profile/wallet"
+                            data-photo-overlay="true"
+                            style={{ color: "#FFFFFF" }}
+                            className="shrink-0 inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] px-4 py-2 text-[11px] font-black uppercase tracking-wider text-white shadow-sm"
+                          >
+                            Create Coupon →
+                          </Link>
+                        </div>
+                      )}
+
                       {/* Recipient info */}
                       <div className="grid md:grid-cols-2 gap-4 bg-zinc-900 p-4 rounded-2xl border border-zinc-800">
                         <div className="space-y-1">
