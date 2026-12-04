@@ -185,36 +185,38 @@ export function BrandSpotlightGridWidget({
       </div>
 
       <div className="grid grid-cols-3 md:grid-cols-6 gap-2.5 md:gap-4">
-        {items.slice(0, maxItems).map((b) => (
-          <Link
-            key={b.id}
-            href={b.destination_url}
-            className="group relative bg-white rounded-2xl border border-zinc-200 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col justify-between pt-4"
-          >
-            {/* Cute Top-Center Tape Strip */}
-            <span className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-8 h-2.5 rounded-b bg-zinc-200/90" />
-
-            <div className="px-2.5 pb-2 flex flex-col items-center text-center gap-1.5">
-              {b.product_image_url && (
-                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden bg-zinc-50 border border-zinc-100">
-                  <SmartFitImage src={b.product_image_url} alt={b.brand_name} imgClassName="group-hover:scale-105" />
-                </div>
-              )}
-              <span className="text-[11px] sm:text-xs font-black uppercase tracking-tight text-zinc-950 line-clamp-1">
-                {b.brand_name}
-              </span>
-            </div>
-
-            {/* Bold Black + Accent Bottom Offer Strip */}
-            <div
-              data-keep-dark="true"
-              className="w-full py-1.5 px-1.5 text-center text-[10px] sm:text-[11px] font-black border-t-2"
-              style={{ backgroundColor: "#111111", color: "#FFFFFF", borderTopColor: tokens.accentBg }}
+        {items.slice(0, maxItems).map((b, idx) => {
+          const brandPastels = ["#F2F8FF", "#FFF2F7", "#F0FBF7", "#FFF8EC", "#F4F2FF", "#F0FAFB"];
+          const cardBg = brandPastels[idx % brandPastels.length];
+          return (
+            <Link
+              key={b.id}
+              href={b.destination_url}
+              className="group relative rounded-2xl border shadow-xs hover:shadow-md transition-all overflow-hidden flex flex-col justify-between pt-2.5"
+              style={{ backgroundColor: cardBg, borderColor: tokens.borderColor }}
             >
-              {b.offer_text}
-            </div>
-          </Link>
-        ))}
+              <div className="px-2 pb-2 flex flex-col items-center text-center gap-1.5">
+                {b.product_image_url && (
+                  <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden bg-white border border-white shadow-xs p-0.5">
+                    <SmartFitImage src={b.product_image_url} alt={b.brand_name} imgClassName="group-hover:scale-105" />
+                  </div>
+                )}
+                <span className="rounded-full bg-white px-2 py-0.5 text-[10px] sm:text-[11px] font-black uppercase tracking-tight text-zinc-900 line-clamp-1 shadow-xs max-w-full">
+                  {b.brand_name}
+                </span>
+              </div>
+
+              {/* Clean Theme Offer Strip (Video 01:28 & 01:58 signature) */}
+              <div
+                data-photo-overlay="true"
+                className="w-full py-1.5 px-1.5 text-center text-[10px] sm:text-[11px] font-black"
+                style={{ backgroundColor: tokens.pillBg, color: tokens.pillText }}
+              >
+                {b.offer_text}
+              </div>
+            </Link>
+          );
+        })}
       </div>
     </section>
   );
@@ -334,6 +336,7 @@ export function FullSpotlightBannerWidget({
   const isLuxeGold = variant === "luxe_noir_gold";
   const isBridal = variant === "bridal_pastel";
   const isAquaBeauty = isAquaSplashBeautyTheme(tokens);
+  const useEditorialLightBanner = isAquaBeauty || variant === "brand_ticker_banner";
 
   return (
     <section
@@ -342,10 +345,10 @@ export function FullSpotlightBannerWidget({
     >
       <Link
         href={href}
-        data-keep-dark={isAquaBeauty ? undefined : "true"}
+        data-keep-dark={useEditorialLightBanner ? undefined : "true"}
         className={`group relative block rounded-[24px] overflow-hidden transition-all ${
-          isAquaBeauty
-            ? "border border-[#85CED1] shadow-[0_10px_28px_rgba(13,110,115,0.12)] hover:shadow-[0_14px_34px_rgba(13,110,115,0.18)]"
+          useEditorialLightBanner
+            ? "border shadow-[0_10px_28px_rgba(15,23,42,0.08)] hover:shadow-[0_14px_34px_rgba(15,23,42,0.13)]"
             : "shadow-md hover:shadow-xl"
         } ${
           hasBannerH ? "cs-h-responsive flex items-center" : ""
@@ -353,11 +356,14 @@ export function FullSpotlightBannerWidget({
         style={{
           background: isAquaBeauty
             ? "linear-gradient(125deg, #FFFFFF 0%, #E7F7F7 48%, #85CED1 100%)"
-            : isLuxeGold
-              ? "linear-gradient(125deg, #0b0907 0%, #3a2711 50%, #120d08 100%)"
-              : isBridal
-                ? "linear-gradient(125deg, #4a0e2e 0%, #be185d 55%, #831843 100%)"
-                : "linear-gradient(125deg, #111315 0%, #23272b 55%, #0c0e10 100%)",
+            : useEditorialLightBanner
+              ? `linear-gradient(125deg, #FFFFFF 0%, ${tokens.softTintBg} 46%, ${tokens.accentBg} 100%)`
+              : isLuxeGold
+                ? "linear-gradient(125deg, #0b0907 0%, #3a2711 50%, #120d08 100%)"
+                : isBridal
+                  ? "linear-gradient(125deg, #4a0e2e 0%, #be185d 55%, #831843 100%)"
+                  : "linear-gradient(125deg, #111315 0%, #23272b 55%, #0c0e10 100%)",
+          borderColor: isAquaBeauty ? "#85CED1" : useEditorialLightBanner ? tokens.borderColor : undefined,
           ...(typeof wStyle.borderRadius === "number" ? { borderRadius: `${wStyle.borderRadius}px` } : {}),
           ...bannerHVars,
         }}
@@ -366,21 +372,49 @@ export function FullSpotlightBannerWidget({
           <div className="text-center sm:text-left space-y-2 max-w-xl">
             <h2
               className="text-2xl md:text-4xl font-black tracking-tight leading-tight"
-              style={{ color: isAquaBeauty ? "#0B2E33" : isLuxeGold ? "#FDE68A" : "#FFFFFF" }}
+              style={{
+                color: isAquaBeauty
+                  ? "#0B2E33"
+                  : useEditorialLightBanner
+                    ? "#0F172A"
+                    : isLuxeGold
+                      ? "#FDE68A"
+                      : "#FFFFFF",
+              }}
             >
               {widget.title}
             </h2>
             {widget.subtitle && (
-              <p className={`text-xs md:text-sm font-medium ${isAquaBeauty ? "text-[#295157]" : "text-white/80"}`}>
+              <p
+                className={`text-xs md:text-sm font-medium ${
+                  isAquaBeauty
+                    ? "text-[#295157]"
+                    : useEditorialLightBanner
+                      ? "text-zinc-600"
+                      : "text-white/80"
+                }`}
+              >
                 {widget.subtitle}
               </p>
             )}
             <span
-              data-photo-overlay={isAquaBeauty ? "true" : undefined}
-              className="inline-flex items-center gap-2 mt-2 rounded-full px-5 py-2 text-xs md:text-sm font-black shadow-lg group-hover:gap-3 transition-all"
+              data-photo-overlay={useEditorialLightBanner ? "true" : undefined}
+              className="inline-flex items-center gap-2 mt-2 rounded-full px-5 py-2 text-xs md:text-sm font-black shadow-md group-hover:gap-3 transition-all"
               style={{
-                backgroundColor: isAquaBeauty ? "#0D6E73" : isLuxeGold ? "#FDE68A" : tokens.accentBg,
-                color: isAquaBeauty ? "#FFFFFF" : isLuxeGold ? "#140E05" : tokens.accentText,
+                backgroundColor: isAquaBeauty
+                  ? "#0D6E73"
+                  : useEditorialLightBanner
+                    ? tokens.pillBg
+                    : isLuxeGold
+                      ? "#FDE68A"
+                      : tokens.accentBg,
+                color: isAquaBeauty
+                  ? "#FFFFFF"
+                  : useEditorialLightBanner
+                    ? tokens.pillText
+                    : isLuxeGold
+                      ? "#140E05"
+                      : tokens.accentText,
               }}
             >
               {cfg.cta_label || "Explore now"}
@@ -391,15 +425,15 @@ export function FullSpotlightBannerWidget({
           {bannerImg && (
             <div
               className={`w-32 h-32 sm:w-36 sm:h-36 md:w-44 md:h-44 rounded-2xl overflow-hidden shrink-0 ${
-                isAquaBeauty
-                  ? "bg-white border-2 border-white shadow-[0_12px_28px_rgba(13,110,115,0.18)] p-1"
+                useEditorialLightBanner
+                  ? "bg-white border-2 border-white shadow-[0_12px_28px_rgba(15,23,42,0.14)] p-1"
                   : "border border-white/20 shadow-2xl"
               }`}
             >
               <SmartFitImage
                 src={bannerImg}
                 alt={widget.title}
-                roundedClass={isAquaBeauty ? "rounded-xl" : undefined}
+                roundedClass={useEditorialLightBanner ? "rounded-xl" : undefined}
                 imgClassName="group-hover:scale-[1.04]"
               />
             </div>
@@ -604,8 +638,14 @@ export function ExploreStores3x3Widget({
   const stores: MicroStoreTile[] = Array.isArray(widget.config?.stores) ? widget.config.stores : [];
   if (stores.length === 0) return null;
 
-  const isBlush = widget.style_variant === "blush_frame_arrow";
-  const frameBg = isBlush ? "#4A0E2E" : "#111214";
+  const storePalettes = [
+    { bg: "#E0F2FE", border: "#BAE6FD", ink: "#0C3B5E" },
+    { bg: "#FCE7F3", border: "#FBCFE8", ink: "#5B1336" },
+    { bg: "#DCFCE7", border: "#BBF7D0", ink: "#0E4A2F" },
+    { bg: "#EDE9FE", border: "#DDD6FE", ink: "#341B6A" },
+    { bg: "#FEF3C7", border: "#FDE68A", ink: "#4A2F05" },
+    { bg: "#FFEDD5", border: "#FED7AA", ink: "#5A260A" },
+  ];
 
   return (
     <section
@@ -636,26 +676,30 @@ export function ExploreStores3x3Widget({
             products[idx];
           const imgUrl = st.image_url || taggedProd?.image_url || "";
           const href = st.destination_url || `/products?category=${catParam}&tag=${encodeURIComponent(st.tag_filter || st.title)}`;
+          const pal = storePalettes[idx % storePalettes.length];
 
           return (
             <Link
               key={st.id || idx}
               href={href}
-              data-keep-dark="true"
-              className={`group relative rounded-2xl overflow-hidden p-2 sm:p-2.5 flex flex-col justify-between shadow-sm hover:shadow-lg transition-all ${
+              className={`group relative rounded-2xl overflow-hidden border p-2 sm:p-2.5 flex flex-col justify-between shadow-xs hover:shadow-md transition-all ${
                 hasCustomH ? "cs-h-responsive" : "aspect-[4/4.4]"
               }`}
               style={{
-                backgroundColor: frameBg,
+                backgroundColor: pal.bg,
+                borderColor: pal.border,
                 ...(typeof wStyle.borderRadius === "number" ? { borderRadius: `${wStyle.borderRadius}px` } : {}),
                 ...cardHVars,
               }}
             >
-              <p className="relative z-10 text-[10px] sm:text-[11px] font-black uppercase leading-tight text-white line-clamp-2 pr-1">
+              <p
+                className="relative z-10 text-[10px] sm:text-[11px] font-black uppercase leading-tight line-clamp-2 pr-1"
+                style={{ color: pal.ink }}
+              >
                 {st.title}
               </p>
 
-              <div className="relative mt-1.5 flex-1 w-full rounded-xl overflow-hidden bg-white/10">
+              <div className="relative mt-1.5 flex-1 w-full rounded-xl overflow-hidden bg-white shadow-xs">
                 {imgUrl ? (
                   <SmartFitImage
                     src={imgUrl}
@@ -667,17 +711,20 @@ export function ExploreStores3x3Widget({
                   <div
                     className="w-full h-full flex flex-col items-center justify-center gap-1 p-2 text-center"
                     style={{
-                      background: `radial-gradient(circle at 30% 25%, ${tokens.accentBg}30 0%, rgba(255,255,255,0.04) 75%)`,
+                      background: `radial-gradient(circle at 30% 25%, ${pal.border}66 0%, #FFFFFF 80%)`,
                     }}
                   >
-                    <Sparkles className="h-5 w-5 opacity-75" style={{ color: tokens.accentBg }} />
-                    <span className="text-[9px] font-extrabold uppercase tracking-wider text-white/65">
+                    <Sparkles className="h-5 w-5 opacity-75" style={{ color: pal.ink }} />
+                    <span
+                      className="text-[9px] font-extrabold uppercase tracking-wider opacity-75"
+                      style={{ color: pal.ink }}
+                    >
                       Shop Edit
                     </span>
                   </div>
                 )}
-                {/* Signature Circular White Arrow Badge Bottom-Right */}
-                <span className="absolute bottom-1.5 right-1.5 h-5 w-5 sm:h-6 sm:w-6 rounded-full bg-white text-zinc-950 flex items-center justify-center shadow group-hover:scale-110 transition-transform">
+                {/* Signature Circular White Arrow Badge Bottom-Right (Video 00:51 & 01:36) */}
+                <span className="absolute bottom-1.5 right-1.5 h-5 w-5 sm:h-6 sm:w-6 rounded-full bg-white text-zinc-950 border border-zinc-200 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
                   <ArrowRight className="h-3 w-3" />
                 </span>
               </div>

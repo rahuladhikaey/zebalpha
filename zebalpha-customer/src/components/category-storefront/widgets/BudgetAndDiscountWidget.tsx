@@ -248,30 +248,42 @@ export function BudgetAndDiscountWidget({
         )}
       </div>
 
-      {/* Dynamic Ticket-Style Price Cards */}
+      {/* Dynamic Clean White "PRICE STEALS" Cards (Video 00:42 signature!) */}
       {priceSlabs.length > 0 && (
         <div
           className={`grid ${customPriceGrid} gap-2.5 md:gap-4 max-w-4xl mx-auto`}
           style={gapStyle}
         >
-          {priceSlabs.map((price) => {
+          {priceSlabs.map((price, idx) => {
             const matchCnt = countUnderPrice(price);
+            const cardPalettes = [
+              { bg: "linear-gradient(135deg, #FFFFFF 0%, #EEF7FF 100%)", border: "#93C5FD", ink: "#1E3A5F" },
+              { bg: "linear-gradient(135deg, #FFFFFF 0%, #ECFDF5 100%)", border: "#6EE7B7", ink: "#114B3C" },
+              { bg: "linear-gradient(135deg, #FFFFFF 0%, #FFF7ED 100%)", border: "#FCD34D", ink: "#4A2E05" },
+            ];
+            const pal = cardPalettes[idx % cardPalettes.length];
             return (
               <Link
                 key={`ticket-${price}`}
                 href={`/products?category=${catParam}&maxPrice=${price}&sort=price_asc`}
-                className="group relative rounded-2xl p-3 sm:p-5 text-center border-2 border-dashed border-zinc-900 shadow-sm hover:-translate-y-0.5 transition-all overflow-hidden"
-                style={{ backgroundColor: tokens.accentBg, color: tokens.accentText, ...radiusStyle }}
+                className="group relative rounded-2xl p-3 sm:p-5 text-center border-2 shadow-[0_6px_16px_rgba(15,23,42,0.06)] hover:-translate-y-0.5 hover:shadow-md transition-all overflow-hidden"
+                style={{
+                  background: pal.bg,
+                  borderColor: pal.border,
+                  color: pal.ink,
+                  ...radiusStyle,
+                }}
               >
-                <span className="pointer-events-none absolute -left-2.5 top-1/2 -translate-y-1/2 h-5 w-5 rounded-full bg-white border-r-2 border-zinc-900" />
-                <span className="pointer-events-none absolute -right-2.5 top-1/2 -translate-y-1/2 h-5 w-5 rounded-full bg-white border-l-2 border-zinc-900" />
-
                 <p className="text-[10px] sm:text-xs font-black uppercase tracking-widest opacity-80">UNDER</p>
-                <p className="text-xl sm:text-3xl font-black tracking-tight leading-tight mt-0.5">₹{price}</p>
+                <p className="text-xl sm:text-3xl font-black italic tracking-tight leading-tight mt-0.5">₹{price}</p>
                 {matchCnt > 0 && (
                   <p className="text-[10px] font-extrabold opacity-75 mt-0.5">{matchCnt} live picks</p>
                 )}
-                <div className="mt-2 inline-flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-full bg-zinc-950 text-white group-hover:translate-x-0.5 transition-transform">
+                <div
+                  data-photo-overlay="true"
+                  className="mt-2 inline-flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-full text-white shadow-sm group-hover:translate-x-0.5 transition-transform"
+                  style={{ backgroundColor: pal.ink, color: "#FFFFFF" }}
+                >
                   <ArrowRight className="h-3.5 w-3.5" />
                 </div>
               </Link>
@@ -287,11 +299,11 @@ export function BudgetAndDiscountWidget({
             <Link
               key={`min-disc-${disc}`}
               href={`/products?category=${catParam}&minDiscount=${disc}&sort=discount_desc`}
-              data-keep-dark="true"
-              className="rounded-xl bg-zinc-950 text-white py-2 px-3 text-center text-xs sm:text-sm font-black tracking-tight hover:bg-zinc-800 transition flex items-center justify-center gap-1"
+              className="rounded-xl border py-2 px-3 text-center text-xs sm:text-sm font-black tracking-tight shadow-xs hover:shadow-sm transition flex items-center justify-center gap-1 bg-white"
+              style={{ borderColor: tokens.borderColor, color: tokens.accentText }}
             >
               <span>Min. {disc}% Off</span>
-              <ArrowRight className="h-3.5 w-3.5" style={{ color: tokens.accentBg }} />
+              <ArrowRight className="h-3.5 w-3.5" style={{ color: tokens.pillBg }} />
             </Link>
           ))}
         </div>

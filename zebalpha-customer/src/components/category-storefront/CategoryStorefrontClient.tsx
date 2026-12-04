@@ -2,9 +2,42 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import dynamicImport from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { Search, ShoppingCart, ArrowLeft, ChevronDown, Sparkles } from "lucide-react";
 import { useCart } from "@/context/CartContext";
+
+const ShopQrScannerModal = dynamicImport(
+  () => import("@/components/ShopQrScannerModal").then((mod) => mod.ShopQrScannerModal),
+  { ssr: false }
+);
+
+function CategoryQrGlyph({ className = "h-[19px] w-[19px]" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+      <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+      <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+      <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+      <rect x="7" y="7" width="4" height="4" rx="0.8" />
+      <rect x="13" y="7" width="4" height="4" rx="0.8" />
+      <rect x="7" y="13" width="4" height="4" rx="0.8" />
+      <path d="M13 13h1.5v1.5H13z" fill="currentColor" stroke="none" />
+      <path d="M15.5 13H17v1.5h-1.5z" fill="currentColor" stroke="none" />
+      <path d="M13 15.5h1.5V17H13z" fill="currentColor" stroke="none" />
+      <path d="M15.5 15.5H17V17h-1.5z" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
 import { useIsNativeApp } from "@/lib/platform";
 import { CategoryIconRenderer } from "@/lib/categoryIcons";
 import type { CategoryStorefrontPayload } from "@/lib/categoryStorefrontLoader";
@@ -41,9 +74,12 @@ interface CategoryStorefrontClientProps {
 const HINTS_BY_ARCHETYPE: Record<string, string[]> = {
   beauty: ["skincare", "face serum", "lipstick", "sunscreen", "hair oil", "perfume"],
   women: ["kurtis", "sarees", "dresses", "korean tops", "ethnic sets", "handbags"],
+  kids: ["kids tees", "ethnic wear", "jackets", "casual sets", "shoes"],
+  footwear: ["sneakers", "clogs", "loafers", "sandals", "sports shoes"],
+  accessories: ["watches", "belts", "wallets", "sunglasses", "tote bags"],
   electronics: ["earbuds", "smartwatch", "powerbank", "headphones", "chargers"],
-  luxe: ["necklaces", "handbags", "home decor", "gifting sets", "watches"],
-  fashion: ["oversized tees", "hoodies", "jackets", "cargo pants", "sneakers", "polos"],
+  luxe: ["home decor", "bedsheets", "cookware", "lighting", "gifting sets"],
+  fashion: ["oversized tees", "shirts", "hoodies", "cargo pants", "sneakers", "polos"],
 };
 
 export function CategoryStorefrontClient({ data, seoGuideSlot }: CategoryStorefrontClientProps) {
@@ -61,6 +97,7 @@ export function CategoryStorefrontClient({ data, seoGuideSlot }: CategoryStorefr
   const [searchText, setSearchText] = useState("");
   const [hintIdx, setHintIdx] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isQrScannerOpen, setIsQrScannerOpen] = useState(false);
 
   // Rotating Flipkart-style search placeholder (category-aware!)
   useEffect(() => {
@@ -279,10 +316,16 @@ export function CategoryStorefrontClient({ data, seoGuideSlot }: CategoryStorefr
                 color: tokens.headerText,
                 borderBottom: "1px solid #75C4C8",
               }
-            : { backgroundColor: tokens.headerBg, color: tokens.headerText }
+            : isLightHeader
+              ? {
+                  background: `linear-gradient(180deg, ${tokens.headerBg} 0%, ${tokens.softTintBg} 100%)`,
+                  color: tokens.headerText,
+                  borderBottom: `1px solid ${tokens.borderColor}`,
+                }
+              : { backgroundColor: tokens.headerBg, color: tokens.headerText }
         }
       >
-        {/* Single Sleek Top Row: Back + Search Bar + Cart */}
+        {/* Single Sleek Top Row: Back + Search Bar + QR Scanner + Cart */}
         <div className="max-w-[1440px] mx-auto px-3 md:px-6 pt-2.5 pb-2">
           <form onSubmit={handleSearchSubmit} className="flex items-center gap-2">
             <Link
@@ -290,18 +333,18 @@ export function CategoryStorefrontClient({ data, seoGuideSlot }: CategoryStorefr
               aria-label="Back to Home"
               className={
                 isLightHeader
-                  ? "h-10 w-10 rounded-xl bg-white/95 hover:bg-white border border-white flex items-center justify-center text-[#0B2E33] shrink-0 shadow-sm transition active:scale-95"
-                  : "h-10 w-10 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white shrink-0 transition"
+                  ? "h-10 w-10 rounded-xl bg-white/95 hover:bg-white border border-white flex items-center justify-center shrink-0 shadow-sm transition active:scale-95"
+                  : "h-10 w-10 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 flex items-center justify-center text-white shrink-0 transition"
               }
+              style={isLightHeader ? { color: tokens.headerText } : undefined}
             >
               <ArrowLeft className="h-4 w-4" />
             </Link>
 
             <div className="relative flex-1">
               <Search
-                className={`pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 ${
-                  isLightHeader ? "text-[#0D6E73]" : "text-zinc-500"
-                }`}
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4"
+                style={{ color: isLightHeader ? tokens.pillBg : "#52525B" }}
               />
               <input
                 type="text"
@@ -310,21 +353,37 @@ export function CategoryStorefrontClient({ data, seoGuideSlot }: CategoryStorefr
                 placeholder={`Search ${category.name} — try "${rotatingHints[hintIdx % rotatingHints.length]}"`}
                 className={`w-full h-10 rounded-xl bg-white pl-9 pr-4 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 ${
                   isLightHeader
-                    ? "text-[#0B2E33] placeholder:text-[#557B80] border border-white shadow-sm"
-                    : "text-zinc-900 placeholder:text-zinc-400"
+                    ? "text-zinc-900 placeholder:text-zinc-500 border border-white shadow-sm"
+                    : "text-zinc-900 placeholder:text-zinc-400 shadow-sm"
                 }`}
-                style={{ ["--tw-ring-color" as any]: isLightHeader ? "#0D6E73" : tokens.accentBg }}
+                style={{ ["--tw-ring-color" as any]: isLightHeader ? tokens.pillBg : tokens.accentBg }}
               />
             </div>
+
+            <button
+              type="button"
+              onClick={() => setIsQrScannerOpen(true)}
+              aria-label="Scan Seller Shop QR Code"
+              title="Scan Seller Shop QR"
+              className={
+                isLightHeader
+                  ? "h-10 w-10 rounded-xl bg-white/95 hover:bg-white border border-white flex items-center justify-center shrink-0 shadow-sm transition active:scale-95 cursor-pointer"
+                  : "h-10 w-10 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 flex items-center justify-center text-white shrink-0 transition active:scale-95 cursor-pointer"
+              }
+              style={isLightHeader ? { color: tokens.headerText } : undefined}
+            >
+              <CategoryQrGlyph />
+            </button>
 
             <Link
               href="/cart"
               aria-label="Cart"
               className={
                 isLightHeader
-                  ? "relative h-10 px-3 rounded-xl bg-white/95 hover:bg-white border border-white flex items-center gap-1.5 text-[#0B2E33] shrink-0 shadow-sm transition active:scale-95"
-                  : "relative h-10 px-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 flex items-center gap-1.5 text-white shrink-0 transition"
+                  ? "relative h-10 px-3 rounded-xl bg-white/95 hover:bg-white border border-white flex items-center gap-1.5 shrink-0 shadow-sm transition active:scale-95"
+                  : "relative h-10 px-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 flex items-center gap-1.5 text-white shrink-0 transition"
               }
+              style={isLightHeader ? { color: tokens.headerText } : undefined}
             >
               <ShoppingCart className="h-4 w-4" />
               <span className="hidden sm:inline text-xs font-extrabold">Cart</span>
@@ -335,7 +394,7 @@ export function CategoryStorefrontClient({ data, seoGuideSlot }: CategoryStorefr
                   style={
                     isLightHeader
                       ? { backgroundColor: tokens.pillBg, color: tokens.pillText }
-                      : { backgroundColor: tokens.accentBg, color: tokens.accentText }
+                      : { backgroundColor: "#FFFFFF", color: "#0F172A" }
                   }
                 >
                   {cartCount}
@@ -345,27 +404,27 @@ export function CategoryStorefrontClient({ data, seoGuideSlot }: CategoryStorefr
           </form>
         </div>
 
-        {/* Collapsible Horizontal Category Tab Bar (Video 1 & Video 2) */}
+        {/* Collapsible Horizontal Category Tab Bar */}
         <nav
           aria-label="Category Switcher"
-          className={isLightHeader ? "border-t border-white/40" : "border-t border-white/10"}
+          className={isLightHeader ? "border-t border-white/50" : "border-t border-white/15"}
         >
           <div className="max-w-[1440px] mx-auto px-3 md:px-6 flex items-end gap-4 md:gap-6 overflow-x-auto no-scrollbar py-1.5">
             <Link
               href="/"
               className={`group shrink-0 flex flex-col items-center gap-1 pb-1 transition ${
-                isLightHeader
-                  ? "text-[#0B2E33]/80 hover:text-[#0B2E33]"
-                  : "text-white/75 hover:text-white"
+                isLightHeader ? "opacity-80 hover:opacity-100" : "text-white/80 hover:text-white"
               }`}
+              style={isLightHeader ? { color: tokens.headerText } : undefined}
             >
               {!isScrolled && (
                 <div
                   className={`h-8 w-8 rounded-xl flex items-center justify-center ${
                     isLightHeader
-                      ? "bg-white/75 text-[#0D6E73] border border-white/80 shadow-xs"
-                      : "bg-white/10"
+                      ? "bg-white/80 border border-white/90 shadow-xs"
+                      : "bg-white/15"
                   }`}
+                  style={isLightHeader ? { color: tokens.pillBg } : undefined}
                 >
                   <Sparkles className="h-4 w-4" />
                 </div>
@@ -385,12 +444,13 @@ export function CategoryStorefrontClient({ data, seoGuideSlot }: CategoryStorefr
                   className={`group relative shrink-0 flex flex-col items-center gap-1 pb-1.5 transition ${
                     isLightHeader
                       ? isActive
-                        ? "text-[#0B2E33]"
-                        : "text-[#0B2E33]/75 hover:text-[#0B2E33]"
+                        ? "opacity-100"
+                        : "opacity-75 hover:opacity-100"
                       : isActive
                         ? "text-white"
-                        : "text-white/70 hover:text-white"
+                        : "text-white/75 hover:text-white"
                   }`}
+                  style={isLightHeader ? { color: tokens.headerText } : undefined}
                 >
                   {!isScrolled && (
                     <div
@@ -401,10 +461,10 @@ export function CategoryStorefrontClient({ data, seoGuideSlot }: CategoryStorefr
                         isLightHeader
                           ? isActive
                             ? { backgroundColor: "#FFFFFF", color: tokens.pillBg }
-                            : { backgroundColor: "rgba(255,255,255,0.68)", color: "#0B2E33" }
+                            : { backgroundColor: "rgba(255,255,255,0.72)", color: tokens.headerText }
                           : isActive
-                            ? { backgroundColor: tokens.accentBg, color: tokens.accentText }
-                            : { backgroundColor: "rgba(255,255,255,0.12)", color: "#FFFFFF" }
+                            ? { backgroundColor: "#FFFFFF", color: tokens.headerBg }
+                            : { backgroundColor: "rgba(255,255,255,0.16)", color: "#FFFFFF" }
                       }
                     >
                       {nc.image_url ? (
@@ -420,7 +480,7 @@ export function CategoryStorefrontClient({ data, seoGuideSlot }: CategoryStorefr
                   {isActive && (
                     <span
                       className="absolute bottom-0 inset-x-0 h-[3px] rounded-full"
-                      style={{ backgroundColor: isLightHeader ? "#0B2E33" : tokens.accentBg }}
+                      style={{ backgroundColor: isLightHeader ? tokens.headerText : "#FFFFFF" }}
                     />
                   )}
                 </Link>
@@ -429,6 +489,13 @@ export function CategoryStorefrontClient({ data, seoGuideSlot }: CategoryStorefr
           </div>
         </nav>
       </header>
+
+      {isQrScannerOpen && (
+        <ShopQrScannerModal
+          isOpen={isQrScannerOpen}
+          onClose={() => setIsQrScannerOpen(false)}
+        />
+      )}
 
       {/* MODULAR SDUI WIDGET STACK */}
       <main className="pb-20 md:pb-12">

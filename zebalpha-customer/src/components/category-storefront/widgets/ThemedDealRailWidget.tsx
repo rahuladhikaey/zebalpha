@@ -178,62 +178,85 @@ export function ThemedDealRailWidget({
     );
   }
 
-  // VARIANT 2 & 3: Color-Blocked Neon Lime Box ("Back to black") OR Pure Black Box ("Clearance deals") (Video 2: 00:05, 00:09)
+  // VARIANT 2 & 3: Modern Flipkart Video Editorial Tinted Boxes
+  // - neon_lime_box -> Ice-Sky Frost Editorial ("Winter Edits" / "First time on discount")
+  // - noir_black_box -> Soft Blush/Peach Editorial ("Unmissable deals" / "Korean Trends")
   const isLime = variant === "neon_lime_box";
   const isBlack = variant === "noir_black_box";
 
   if (isLime || isBlack) {
-    const boxBg = isLime ? tokens.accentBg : tokens.secondaryBoxBg;
-    const boxText = isLime ? tokens.accentText : tokens.secondaryBoxText;
-    const pillBg = isLime ? "#111111" : tokens.accentBg;
-    const pillText = isLime ? "#FFFFFF" : tokens.accentText;
+    const containerBg = isLime
+      ? "linear-gradient(135deg, #E3F2FD 0%, #F3F9FF 55%, #D9EEFF 100%)"
+      : "linear-gradient(135deg, #FFF1EA 0%, #FFF7F4 52%, #FFE4EF 100%)";
+    const containerBorder = isLime ? "#C4E2FC" : "#F9D6E3";
+    const headingColor = isLime ? "#0B2545" : "#2D1020";
+    const subColor = isLime ? "#2C5282" : "#7B2D50";
+    const ctaBg = isLime ? "#1A63F5" : "#111827";
+    const pillBg = isLime ? "#1D4ED8" : "#111827";
 
     return (
       <section className="max-w-[1440px] mx-auto px-3 md:px-6 py-2.5" style={padStyle}>
         <div
-          data-keep-dark={isBlack ? "true" : undefined}
-          className="relative rounded-[24px] p-4 md:p-5 overflow-hidden shadow-sm"
-          style={{ backgroundColor: boxBg, color: boxText, ...radiusStyle }}
+          className="relative rounded-[24px] p-4 md:p-5 overflow-hidden border shadow-[0_6px_22px_rgba(15,23,42,0.06)]"
+          style={{
+            background: containerBg,
+            borderColor: containerBorder,
+            color: headingColor,
+            ...radiusStyle,
+          }}
         >
+          {/* Decorative soft % / sparkle ambient watermark (Video 00:20 signature) */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute -top-3 right-3 text-6xl sm:text-7xl font-black opacity-[0.10]"
+            style={{ color: ctaBg }}
+          >
+            {isLime ? "%" : "✦"}
+          </span>
+
           {/* Header Row */}
-          <div className="flex items-start justify-between gap-3 mb-3.5">
+          <div className="relative z-10 flex items-start justify-between gap-3 mb-3.5">
             <div className={getTitleAlignClass(wStyle.titleAlign, "text-left")}>
               {!wStyle.hideTitle && (
                 <h2
                   className={`font-black tracking-tight leading-none ${getTitleSizeClass(wStyle.titleSize, "text-lg md:text-2xl")}`}
-                  style={wStyle.titleColor ? { color: wStyle.titleColor } : undefined}
+                  style={{ color: wStyle.titleColor || headingColor }}
                 >
                   {widget.title}
                 </h2>
               )}
               {!wStyle.hideSubtitle && widget.subtitle && (
-                <p className="text-[11px] md:text-xs font-extrabold uppercase tracking-wider mt-1 opacity-75">
+                <p
+                  className="text-[11px] md:text-xs font-extrabold uppercase tracking-wider mt-1"
+                  style={{ color: subColor }}
+                >
                   {widget.subtitle}
                 </p>
               )}
             </div>
             <Link
               href={`/products?category=${catParam}&sort=discount_desc`}
-              className="shrink-0 inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-black transition hover:opacity-90"
-              style={{ backgroundColor: pillBg, color: pillText }}
+              data-photo-overlay="true"
+              className="shrink-0 inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-black text-white shadow-xs transition hover:opacity-90"
+              style={{ backgroundColor: ctaBg, color: "#FFFFFF" }}
             >
               View All <ArrowRight className="h-3 w-3" />
             </Link>
           </div>
 
-          {/* Horizontal Scroll Cards */}
-          <div className="flex gap-3 overflow-x-auto no-scrollbar scroll-smooth pb-1" style={gapStyle}>
+          {/* Horizontal Scroll White Editorial Cards */}
+          <div className="relative z-10 flex gap-3 overflow-x-auto no-scrollbar scroll-smooth pb-1" style={gapStyle}>
             {cards.map((card) => (
               <Link
                 key={card.id}
                 href={card.destination_url}
-                className="group shrink-0 w-[138px] sm:w-[164px] md:w-[188px] flex flex-col"
+                className="group shrink-0 w-[138px] sm:w-[164px] md:w-[188px] rounded-2xl bg-white border border-white/90 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col"
               >
                 <div
-                  className={`relative w-full rounded-2xl overflow-hidden bg-white shadow-sm ${
-                    hasCustomH ? "cs-h-responsive" : "aspect-[4/4.6]"
+                  className={`relative w-full overflow-hidden bg-zinc-50 ${
+                    hasCustomH ? "cs-h-responsive" : "aspect-[4/4.4]"
                   }`}
-                  style={{ ...radiusStyle, ...cardHVars }}
+                  style={{ ...cardHVars }}
                 >
                   {card.image_url ? (
                     <SmartFitImage
@@ -243,20 +266,23 @@ export function ThemedDealRailWidget({
                       imgClassName="group-hover:scale-[1.04]"
                     />
                   ) : (
-                    <div className="w-full h-full bg-zinc-200 flex items-center justify-center text-xs font-bold text-zinc-500">
+                    <div className="w-full h-full bg-zinc-100 flex items-center justify-center text-xs font-bold text-zinc-400">
                       Zebalpha
                     </div>
                   )}
+                </div>
+                <div className="p-2 text-center space-y-1 bg-white">
                   <div
-                    className="absolute bottom-2 inset-x-2 rounded-lg py-1 px-2 text-center text-[11px] font-black shadow"
-                    style={{ backgroundColor: pillBg, color: pillText }}
+                    data-photo-overlay="true"
+                    className="rounded-lg py-1 px-2 text-center text-[11px] font-black shadow-xs truncate"
+                    style={{ backgroundColor: pillBg, color: "#FFFFFF" }}
                   >
                     {card.offer_pill}
                   </div>
+                  <p className="text-[11px] font-bold text-zinc-800 truncate px-0.5">
+                    {card.title}
+                  </p>
                 </div>
-                <p className="mt-1.5 text-xs font-bold truncate px-0.5" style={{ color: boxText }}>
-                  {card.title}
-                </p>
               </Link>
             ))}
           </div>
@@ -265,50 +291,63 @@ export function ThemedDealRailWidget({
     );
   }
 
-  // VARIANT 4: Clean White Steal Deals Rail (Video 2: 00:11)
+  // VARIANT 4: Clean Soft-Tinted Editorial Shelf (Video 02:06 Home & Living / Steal Deals)
   return (
     <section className="max-w-[1440px] mx-auto px-3 md:px-6 py-3">
-      <div className="flex items-end justify-between mb-3">
-        <div>
-          <h2 className="text-base md:text-xl font-black text-zinc-900 tracking-tight">{widget.title}</h2>
-          {widget.subtitle && (
-            <p className="text-xs font-medium text-zinc-500 mt-0.5">{widget.subtitle}</p>
-          )}
-        </div>
-        <Link
-          href={`/products?category=${catParam}`}
-          className="text-xs font-extrabold text-zinc-900 inline-flex items-center gap-0.5 hover:underline"
-        >
-          See all <ArrowRight className="h-3.5 w-3.5" />
-        </Link>
-      </div>
-
-      <div className="flex gap-3 overflow-x-auto no-scrollbar scroll-smooth pb-1">
-        {cards.map((card) => (
+      <div
+        className="rounded-[24px] border p-3.5 md:p-5"
+        style={{ backgroundColor: tokens.softTintBg, borderColor: tokens.borderColor }}
+      >
+        <div className="flex items-end justify-between mb-3">
+          <div>
+            <h2 className="text-base md:text-xl font-black text-zinc-900 tracking-tight">{widget.title}</h2>
+            {widget.subtitle && (
+              <p className="text-xs font-medium text-zinc-600 mt-0.5">{widget.subtitle}</p>
+            )}
+          </div>
           <Link
-            key={card.id}
-            href={card.destination_url}
-            className="group shrink-0 w-[142px] sm:w-[168px] md:w-[196px] flex flex-col"
+            href={`/products?category=${catParam}`}
+            className="text-xs font-extrabold inline-flex items-center gap-0.5 hover:underline"
+            style={{ color: tokens.pillBg }}
           >
-            <div className="relative aspect-[4/4.7] w-full rounded-2xl overflow-hidden bg-zinc-100 border border-zinc-200/80">
-              {card.image_url ? (
-                <SmartFitImage
-                  src={card.image_url}
-                  alt={card.title}
-                  imgClassName="group-hover:scale-[1.04]"
-                />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center text-xs font-bold text-zinc-400">
-                  Zebalpha
-                </div>
-              )}
-              <div data-keep-dark="true" className="absolute bottom-2 inset-x-2 rounded-lg bg-zinc-950 text-white text-center py-1 px-2 text-[11px] font-black shadow">
+            See all <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+
+        <div className="flex gap-3 overflow-x-auto no-scrollbar scroll-smooth pb-1">
+          {cards.map((card) => (
+            <Link
+              key={card.id}
+              href={card.destination_url}
+              className="group shrink-0 w-[142px] sm:w-[168px] md:w-[196px] rounded-2xl bg-white border overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col"
+              style={{ borderColor: tokens.borderColor }}
+            >
+              <div className="relative aspect-[4/4.4] w-full bg-zinc-50 overflow-hidden">
+                {card.image_url ? (
+                  <SmartFitImage
+                    src={card.image_url}
+                    alt={card.title}
+                    imgClassName="group-hover:scale-[1.04]"
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center text-xs font-bold text-zinc-400">
+                    Zebalpha
+                  </div>
+                )}
+              </div>
+              <div
+                data-photo-overlay="true"
+                className="py-1.5 px-2 text-center text-[11px] font-black truncate"
+                style={{ backgroundColor: tokens.pillBg, color: tokens.pillText }}
+              >
                 {card.offer_pill}
               </div>
-            </div>
-            <p className="mt-1.5 text-xs font-bold text-zinc-800 truncate">{card.title}</p>
-          </Link>
-        ))}
+              <p className="px-2 py-1.5 text-center text-[11px] font-bold text-zinc-800 truncate bg-white">
+                {card.title}
+              </p>
+            </Link>
+          ))}
+        </div>
       </div>
     </section>
   );

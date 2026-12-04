@@ -7,6 +7,9 @@ export type CategoryThemePresetKey =
   | "fashion_streetwear_lime"
   | "beauty_glam_rose"
   | "women_editorial_blush"
+  | "kids_playful_sky"
+  | "footwear_cobalt_ice"
+  | "accessories_champagne_sand"
   | "luxe_champagne_gold"
   | "electronics_slate_blue"
   | "custom";
@@ -153,22 +156,22 @@ export const CATEGORY_THEME_PRESETS: Record<
   { label: string; description: string; tokens: CategoryThemeTokens }
 > = {
   fashion_streetwear_lime: {
-    label: "Fashion Streetwear (Neon Lime + Noir)",
-    description: "Flipkart Fashion style: Crisp white surface, charcoal header, electric lime & black deal blocks",
+    label: "Fashion — Warm Coral & Crisp White (2027 Editorial)",
+    description: "Modern Flipkart Fashion aesthetic: Vibrant coral header, pure white canvas, ice-sky & soft blush deal rails",
     tokens: {
       pageBg: "#FFFFFF",
-      headerBg: "#111815",
+      headerBg: "#F9632B",
       headerText: "#FFFFFF",
-      accentBg: "#D8FF3A",
-      accentText: "#0E110E",
-      secondaryBoxBg: "#0D0F10",
-      secondaryBoxText: "#FFFFFF",
-      pillBg: "#111111",
+      accentBg: "#DDF0FF",
+      accentText: "#0F2942",
+      secondaryBoxBg: "#FFF1EA",
+      secondaryBoxText: "#1E1B18",
+      pillBg: "#0F172A",
       pillText: "#FFFFFF",
-      softTintBg: "#F4F6F4",
-      borderColor: "#E5E7EB",
-      marqueeBg: "#111111",
-      marqueeText: "#D8FF3A",
+      softTintBg: "#F4F8FD",
+      borderColor: "#DCE8F5",
+      marqueeBg: "#0F172A",
+      marqueeText: "#FFFFFF",
     },
   },
   beauty_glam_rose: {
@@ -191,60 +194,117 @@ export const CATEGORY_THEME_PRESETS: Record<
     },
   },
   women_editorial_blush: {
-    label: "Women's Fashion (Berry Blush + Champagne)",
-    description: "Editorial pastel cream & rose-berry blocks with festive ethnic & trendy western styling",
+    label: "Women's Fashion — Blush Rose Petal & Pure White",
+    description: "Airy pastel rose-blush light header, crisp white canvas, berry-ink typography & soft editorial cards",
     tokens: {
       pageBg: "#FFFFFF",
-      headerBg: "#2D1123",
-      headerText: "#FFFFFF",
-      accentBg: "#FFE4EC",
+      headerBg: "#FADCE8",
+      headerText: "#4A0E2E",
+      accentBg: "#FFE2EE",
       accentText: "#5B1336",
-      secondaryBoxBg: "#1D0E18",
-      secondaryBoxText: "#FFFFFF",
-      pillBg: "#1F121A",
+      secondaryBoxBg: "#FFF2F7",
+      secondaryBoxText: "#3B0D24",
+      pillBg: "#BE185D",
       pillText: "#FFFFFF",
-      softTintBg: "#FFF5F7",
-      borderColor: "#F3D1DC",
-      marqueeBg: "#1F121A",
-      marqueeText: "#FBCFE8",
+      softTintBg: "#FFF7FA",
+      borderColor: "#F6CCE0",
+      marqueeBg: "#F9C6DC",
+      marqueeText: "#4A0E2E",
+    },
+  },
+  kids_playful_sky: {
+    label: "Kids — Sky Breeze & Sunshine White",
+    description: "Cheerful bright sky-blue header with crisp white cards, royal-blue accents & playful pastel rails",
+    tokens: {
+      pageBg: "#FFFFFF",
+      headerBg: "#BCE4FF",
+      headerText: "#0B2948",
+      accentBg: "#DDF2FF",
+      accentText: "#0B2948",
+      secondaryBoxBg: "#FFF6E0",
+      secondaryBoxText: "#2C1D04",
+      pillBg: "#1A63F5",
+      pillText: "#FFFFFF",
+      softTintBg: "#F2F9FF",
+      borderColor: "#C5E3FA",
+      marqueeBg: "#BCE4FF",
+      marqueeText: "#0B2948",
+    },
+  },
+  footwear_cobalt_ice: {
+    label: "Footwear — Ice Cobalt & Pure White",
+    description: "Clean sneaker-drop editorial: Frosted ice-blue header, crisp white gallery cards & bold cobalt pills",
+    tokens: {
+      pageBg: "#FFFFFF",
+      headerBg: "#D9ECFF",
+      headerText: "#0F223D",
+      accentBg: "#DBEAFE",
+      accentText: "#1E3A8A",
+      secondaryBoxBg: "#F1F5FD",
+      secondaryBoxText: "#0F172A",
+      pillBg: "#1A63F5",
+      pillText: "#FFFFFF",
+      softTintBg: "#F5F9FF",
+      borderColor: "#C7DFF8",
+      marqueeBg: "#1A63F5",
+      marqueeText: "#FFFFFF",
+    },
+  },
+  accessories_champagne_sand: {
+    label: "Fashion Accessories — Champagne Sand & Pure White",
+    description: "Refined luxury accessories gallery: Warm champagne-sand header, pure white frames & espresso typography",
+    tokens: {
+      pageBg: "#FFFFFF",
+      headerBg: "#F5E5C8",
+      headerText: "#2B1D0E",
+      accentBg: "#FBF0DA",
+      accentText: "#3B260E",
+      secondaryBoxBg: "#FAF4EA",
+      secondaryBoxText: "#2B1D0E",
+      pillBg: "#2B1D0E",
+      pillText: "#FFFFFF",
+      softTintBg: "#FDF9F2",
+      borderColor: "#EBD6B3",
+      marqueeBg: "#F5E5C8",
+      marqueeText: "#2B1D0E",
     },
   },
   luxe_champagne_gold: {
-    label: "Luxe Gold & Ivory (Zebalpha Signature)",
-    description: "Warm ivory surface paired with deep obsidian & metallic champagne-gold highlight cards",
+    label: "Home & Living — Sky Breeze, Champagne & Pure White",
+    description: "Flipkart Home & Living editorial: Light sky-blue header, warm golden accents & pastel decor shelves",
     tokens: {
-      pageBg: "#FFFDF9",
-      headerBg: "#16120B",
-      headerText: "#FFFFFF",
-      accentBg: "#FDE68A",
-      accentText: "#1C1406",
-      secondaryBoxBg: "#14110C",
-      secondaryBoxText: "#FFFFFF",
-      pillBg: "#16120B",
-      pillText: "#FDE68A",
-      softTintBg: "#FAF4E6",
-      borderColor: "#E8D7B0",
-      marqueeBg: "#16120B",
-      marqueeText: "#FBBF24",
+      pageBg: "#FFFFFF",
+      headerBg: "#D6ECFF",
+      headerText: "#0B2545",
+      accentBg: "#FCE8B2",
+      accentText: "#3B2804",
+      secondaryBoxBg: "#EDF5FF",
+      secondaryBoxText: "#0B2545",
+      pillBg: "#1D4ED8",
+      pillText: "#FFFFFF",
+      softTintBg: "#F3F8FF",
+      borderColor: "#C8E1FA",
+      marqueeBg: "#FCE8B2",
+      marqueeText: "#3B2804",
     },
   },
   electronics_slate_blue: {
-    label: "Tech & Electronics (Midnight Slate + Electric Cyan)",
-    description: "Modern crisp light grid with high-contrast dark tech panels and electric sky accents",
+    label: "Tech & Electronics — Ice Sky & Royal Blue",
+    description: "Crisp modern electronics storefront: Light tech-blue header, pure white cards & royal-blue deal strips",
     tokens: {
       pageBg: "#FFFFFF",
-      headerBg: "#0B1220",
-      headerText: "#FFFFFF",
-      accentBg: "#38BDF8",
-      accentText: "#061322",
-      secondaryBoxBg: "#0F172A",
-      secondaryBoxText: "#FFFFFF",
-      pillBg: "#0F172A",
+      headerBg: "#D8EBFF",
+      headerText: "#0A1E3D",
+      accentBg: "#DBEAFE",
+      accentText: "#0B295E",
+      secondaryBoxBg: "#EFF6FF",
+      secondaryBoxText: "#0A1E3D",
+      pillBg: "#1A63F5",
       pillText: "#FFFFFF",
-      softTintBg: "#F1F5F9",
-      borderColor: "#E2E8F0",
-      marqueeBg: "#0F172A",
-      marqueeText: "#38BDF8",
+      softTintBg: "#F4F8FF",
+      borderColor: "#C7DDF8",
+      marqueeBg: "#1A63F5",
+      marqueeText: "#FFFFFF",
     },
   },
 };
@@ -368,10 +428,21 @@ export const WIDGET_CATALOG_META: Record<
   },
 };
 
-export function inferCategoryArchetype(slugOrName: string): "beauty" | "women" | "electronics" | "luxe" | "fashion" {
+export function inferCategoryArchetype(
+  slugOrName: string
+): "beauty" | "women" | "kids" | "footwear" | "accessories" | "electronics" | "luxe" | "fashion" {
   const s = (slugOrName || "").toLowerCase();
   if (s.includes("beauty") || s.includes("skin") || s.includes("cosmetic") || s.includes("care") || s.includes("groom")) {
     return "beauty";
+  }
+  if (s.includes("accessor") || s.includes("belt") || s.includes("wallet") || s.includes("watch") || s.includes("jewel") || s.includes("bag")) {
+    return "accessories";
+  }
+  if (s.includes("footwear") || s.includes("shoe") || s.includes("sneaker") || s.includes("sandal") || s.includes("clog")) {
+    return "footwear";
+  }
+  if (s.includes("kid") || s.includes("baby") || s.includes("boy") || s.includes("toddler")) {
+    return "kids";
   }
   if (s.includes("women") || s.includes("girl") || s.includes("kurti") || s.includes("saree") || s.includes("ethnic")) {
     return "women";
@@ -379,7 +450,7 @@ export function inferCategoryArchetype(slugOrName: string): "beauty" | "women" |
   if (s.includes("electronic") || s.includes("mobile") || s.includes("gadget") || s.includes("tech") || s.includes("audio")) {
     return "electronics";
   }
-  if (s.includes("jewel") || s.includes("home") || s.includes("kitchen") || s.includes("bag")) {
+  if (s.includes("home") || s.includes("kitchen") || s.includes("decor") || s.includes("living") || s.includes("furniture")) {
     return "luxe";
   }
   return "fashion";
@@ -393,13 +464,33 @@ function isLegacyRoseBeautyTokens(overrides?: Partial<CategoryThemeTokens> | nul
   return h === "#2B1020" || a === "#FBCFE8" || s === "#FFF1F5";
 }
 
+const LEGACY_DARK_DEFAULT_HEADERS = new Set([
+  "#111815",
+  "#2B1020",
+  "#2D1123",
+  "#16120B",
+  "#0B1220",
+]);
+
+function isLegacyDefaultDarkTokens(overrides?: Partial<CategoryThemeTokens> | null): boolean {
+  if (!overrides) return false;
+  const h = String(overrides.headerBg || "").trim().toUpperCase();
+  const a = String(overrides.accentBg || "").trim().toUpperCase();
+  if (LEGACY_DARK_DEFAULT_HEADERS.has(h)) return true;
+  if (a === "#D8FF3A" || a === "#FBCFE8") return true;
+  return false;
+}
+
 export function resolveThemeTokens(
   preset: CategoryThemePresetKey,
   customOverrides?: Partial<CategoryThemeTokens> | null
 ): CategoryThemeTokens {
   const baseKey: Exclude<CategoryThemePresetKey, "custom"> =
     preset === "custom" ? "fashion_streetwear_lime" : preset in CATEGORY_THEME_PRESETS ? preset : "fashion_streetwear_lime";
-  if ((baseKey === "beauty_glam_rose" || preset === "custom") && isLegacyRoseBeautyTokens(customOverrides)) {
+  if (preset !== "custom" && isLegacyDefaultDarkTokens(customOverrides)) {
+    return { ...CATEGORY_THEME_PRESETS[baseKey].tokens };
+  }
+  if (preset === "custom" && isLegacyRoseBeautyTokens(customOverrides)) {
     return { ...CATEGORY_THEME_PRESETS.beauty_glam_rose.tokens };
   }
   return {
@@ -593,11 +684,17 @@ export function buildDefaultCategoryBlueprint(
   const themeKey: CategoryThemePresetKey =
     arch === "women"
       ? "women_editorial_blush"
-      : arch === "electronics"
-        ? "electronics_slate_blue"
-        : arch === "luxe"
-          ? "luxe_champagne_gold"
-          : "fashion_streetwear_lime";
+      : arch === "kids"
+        ? "kids_playful_sky"
+        : arch === "footwear"
+          ? "footwear_cobalt_ice"
+          : arch === "accessories"
+            ? "accessories_champagne_sand"
+            : arch === "electronics"
+              ? "electronics_slate_blue"
+              : arch === "luxe"
+                ? "luxe_champagne_gold"
+                : "fashion_streetwear_lime";
 
   const isWomen = arch === "women";
   const isTech = arch === "electronics";

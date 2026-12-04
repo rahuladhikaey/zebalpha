@@ -4,6 +4,7 @@ import { attachRatingsToProducts, fetchProductRatingSummaries } from "@/lib/prod
 import { getProductDisplayPricing } from "@/lib/productPricing";
 import {
   buildDefaultCategoryBlueprint,
+  isLegacyDefaultDarkTokens,
   resolveThemeTokens,
   type CategoryStorefrontBlueprint,
   type CategorySubcatItem,
@@ -319,8 +320,18 @@ export async function loadCategoryStorefrontData(
 
   const defaultBp = buildDefaultCategoryBlueprint(category, subcatBase);
   const savedWidgets = Array.isArray(savedLayout?.widgets) ? (savedLayout.widgets as CategoryWidgetConfig[]) : [];
-  const themePreset = (savedLayout?.theme_preset as CategoryThemePresetKey) || defaultBp.theme_preset;
-  const themeTokens = resolveThemeTokens(themePreset, savedLayout?.theme_tokens || null);
+  const rawSavedPreset = savedLayout?.theme_preset as CategoryThemePresetKey | undefined;
+  const savedTokens = savedLayout?.theme_tokens || null;
+  const shouldUpgradeLegacyTheme =
+    Boolean(rawSavedPreset) &&
+    rawSavedPreset !== "custom" &&
+    isLegacyDefaultDarkTokens(savedTokens);
+  const themePreset: CategoryThemePresetKey = shouldUpgradeLegacyTheme
+    ? defaultBp.theme_preset
+    : rawSavedPreset || defaultBp.theme_preset;
+  const themeTokens = shouldUpgradeLegacyTheme
+    ? resolveThemeTokens(defaultBp.theme_preset, null)
+    : resolveThemeTokens(themePreset, savedTokens);
 
   const blueprint: CategoryStorefrontBlueprint = {
     category_id: category.id,

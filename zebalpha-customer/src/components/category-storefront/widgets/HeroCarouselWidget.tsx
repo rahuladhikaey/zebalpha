@@ -6,6 +6,7 @@ import { ChevronLeft, ChevronRight, Sparkles, ArrowRight } from "lucide-react";
 import {
   getWidgetStyle,
   isAquaSplashBeautyTheme,
+  isLightHexColor,
   type CategoryThemeTokens,
   type CategoryWidgetConfig,
   type HeroSlideItem,
@@ -131,6 +132,16 @@ export function HeroCarouselWidget({
   const isFullArtwork = (slide: HeroSlideItem) =>
     Boolean((slide as any).full_banner_mode && slide.image_url);
   const isAquaBeauty = isAquaSplashBeautyTheme(tokens);
+  const isLightThemeHero = isAquaBeauty || isLightHexColor(tokens.headerBg);
+  const lightHeroGradients = isAquaBeauty
+    ? AQUA_SPLASH_HERO_GRADIENTS
+    : [
+        `linear-gradient(135deg, #FFFFFF 0%, ${tokens.softTintBg} 44%, ${tokens.accentBg} 100%)`,
+        `linear-gradient(135deg, ${tokens.accentBg} 0%, ${tokens.softTintBg} 52%, #FFFFFF 100%)`,
+        `linear-gradient(135deg, ${tokens.softTintBg} 0%, #FFFFFF 48%, ${tokens.headerBg} 100%)`,
+      ];
+  const heroInkColor = isAquaBeauty ? "#0B2E33" : tokens.headerText || "#0F172A";
+  const heroCtaColor = isAquaBeauty ? "#0D6E73" : tokens.pillBg || "#1A63F5";
   const wStyle = getWidgetStyle(widget);
   const padStyle: React.CSSProperties =
     typeof wStyle.paddingY === "number" ? { paddingTop: `${wStyle.paddingY}px`, paddingBottom: `${wStyle.paddingY}px` } : {};
@@ -147,10 +158,10 @@ export function HeroCarouselWidget({
       <div className="md:hidden px-3 pt-2.5 pb-1">
         <Link
           href={currentMobile.destination_url}
-          data-keep-dark={isAquaBeauty && !isFullArtwork(currentMobile) && !currentMobile.bg_gradient ? undefined : "true"}
+          data-keep-dark={isLightThemeHero && !isFullArtwork(currentMobile) && !currentMobile.bg_gradient ? undefined : "true"}
           className={`relative block w-full overflow-hidden rounded-[20px] active:scale-[0.99] transition-transform ${
-            isAquaBeauty && !isFullArtwork(currentMobile) && !currentMobile.bg_gradient
-              ? "border border-[#BFE5E7] shadow-[0_10px_28px_rgba(13,110,115,0.12)]"
+            isLightThemeHero && !isFullArtwork(currentMobile) && !currentMobile.bg_gradient
+              ? "border shadow-[0_10px_28px_rgba(15,23,42,0.09)]"
               : "shadow-[0_10px_28px_rgba(0,0,0,0.14)]"
           } ${
             isFullArtwork(currentMobile) ? "" : "min-h-[215px] sm:min-h-[240px]"
@@ -159,9 +170,13 @@ export function HeroCarouselWidget({
             background: isFullArtwork(currentMobile)
               ? "#0B0D0E"
               : currentMobile.bg_gradient ||
-                (isAquaBeauty
-                  ? AQUA_SPLASH_HERO_GRADIENTS[activeIdx % AQUA_SPLASH_HERO_GRADIENTS.length]
+                (isLightThemeHero
+                  ? lightHeroGradients[activeIdx % lightHeroGradients.length]
                   : DARK_GRADIENTS[activeIdx % DARK_GRADIENTS.length]),
+            borderColor:
+              isLightThemeHero && !isFullArtwork(currentMobile) && !currentMobile.bg_gradient
+                ? tokens.borderColor
+                : undefined,
             height: wStyle.bannerHeightMobile ? `${wStyle.bannerHeightMobile}px` : undefined,
             ...radiusStyle,
           }}
@@ -207,11 +222,11 @@ export function HeroCarouselWidget({
                 <div className="col-span-7 flex flex-col justify-between h-full py-0.5 space-y-2">
                   <span
                     className={`inline-flex items-center gap-1 self-start rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider ${
-                      isAquaBeauty && !currentMobile.bg_gradient ? "border border-[#85CED1] shadow-xs" : ""
+                      isLightThemeHero && !currentMobile.bg_gradient ? "border shadow-xs" : ""
                     }`}
                     style={
-                      isAquaBeauty && !currentMobile.bg_gradient
-                        ? { backgroundColor: "#FFFFFF", color: "#0D6E73" }
+                      isLightThemeHero && !currentMobile.bg_gradient
+                        ? { backgroundColor: "#FFFFFF", color: heroCtaColor, borderColor: tokens.borderColor }
                         : { backgroundColor: tokens.accentBg, color: tokens.accentText }
                     }
                   >
@@ -222,18 +237,20 @@ export function HeroCarouselWidget({
                   <div className="space-y-1">
                     <h2
                       className={`text-[19px] sm:text-[22px] font-black uppercase leading-[1.08] tracking-tight line-clamp-2 ${
-                        isAquaBeauty && !currentMobile.bg_gradient
-                          ? "text-[#0B2E33]"
+                        isLightThemeHero && !currentMobile.bg_gradient
+                          ? ""
                           : "text-white drop-shadow-sm"
                       }`}
+                      style={isLightThemeHero && !currentMobile.bg_gradient ? { color: heroInkColor } : undefined}
                     >
                       {currentMobile.title}
                     </h2>
                     {currentMobile.subtitle && (
                       <p
                         className={`text-[11px] font-semibold line-clamp-2 leading-snug ${
-                          isAquaBeauty && !currentMobile.bg_gradient ? "text-[#295157]" : "text-white/80"
+                          isLightThemeHero && !currentMobile.bg_gradient ? "opacity-80" : "text-white/80"
                         }`}
+                        style={isLightThemeHero && !currentMobile.bg_gradient ? { color: heroInkColor } : undefined}
                       >
                         {currentMobile.subtitle}
                       </p>
@@ -242,11 +259,11 @@ export function HeroCarouselWidget({
 
                   <div className="pt-0.5 flex items-center gap-2">
                     <span
-                      data-photo-overlay={isAquaBeauty && !currentMobile.bg_gradient ? "true" : undefined}
+                      data-photo-overlay={isLightThemeHero && !currentMobile.bg_gradient ? "true" : undefined}
                       className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-black shadow-md"
                       style={
-                        isAquaBeauty && !currentMobile.bg_gradient
-                          ? { backgroundColor: "#0D6E73", color: "#FFFFFF" }
+                        isLightThemeHero && !currentMobile.bg_gradient
+                          ? { backgroundColor: heroCtaColor, color: "#FFFFFF" }
                           : { backgroundColor: "#0B0D0E", color: tokens.accentBg }
                       }
                     >
@@ -261,25 +278,31 @@ export function HeroCarouselWidget({
                   {currentMobile.image_url ? (
                     <div
                       className={`relative w-full max-w-[136px] aspect-[4/4.8] rounded-2xl overflow-hidden shadow-lg ${
-                        isAquaBeauty && !currentMobile.bg_gradient
-                          ? "bg-white border border-[#C5E8EA] p-1"
+                        isLightThemeHero && !currentMobile.bg_gradient
+                          ? "bg-white border p-1"
                           : "bg-white/10 border border-white/15"
                       }`}
+                      style={isLightThemeHero && !currentMobile.bg_gradient ? { borderColor: tokens.borderColor } : undefined}
                     >
                       <SmartFitImage
                         src={currentMobile.image_url}
                         alt={currentMobile.title}
-                        roundedClass={isAquaBeauty && !currentMobile.bg_gradient ? "rounded-xl" : undefined}
+                        roundedClass={isLightThemeHero && !currentMobile.bg_gradient ? "rounded-xl" : undefined}
                         loading="eager"
                       />
                     </div>
                   ) : (
                     <div
                       className={`w-24 h-28 rounded-2xl flex items-center justify-center text-xs font-black text-center px-2 ${
-                        isAquaBeauty && !currentMobile.bg_gradient
-                          ? "bg-white/90 border border-[#C5E8EA] text-[#0D6E73]"
+                        isLightThemeHero && !currentMobile.bg_gradient
+                          ? "bg-white/90 border"
                           : "bg-white/10 border border-white/15 text-white/70"
                       }`}
+                      style={
+                        isLightThemeHero && !currentMobile.bg_gradient
+                          ? { borderColor: tokens.borderColor, color: heroCtaColor }
+                          : undefined
+                      }
                     >
                       {categoryName}
                     </div>
@@ -291,15 +314,20 @@ export function HeroCarouselWidget({
               {currentMobile.footer_pill && (
                 <div
                   className={`relative z-10 px-3.5 py-1.5 text-[10px] font-bold flex items-center justify-between ${
-                    isAquaBeauty && !currentMobile.bg_gradient
-                      ? "border-t border-[#C5E8EA] bg-white/95 text-[#0B2E33]"
+                    isLightThemeHero && !currentMobile.bg_gradient
+                      ? "border-t bg-white/95"
                       : "border-t border-white/10 bg-black/35 backdrop-blur-sm text-white/90"
                   }`}
+                  style={
+                    isLightThemeHero && !currentMobile.bg_gradient
+                      ? { borderTopColor: tokens.borderColor, color: heroInkColor }
+                      : undefined
+                  }
                 >
                   <span className="truncate">{currentMobile.footer_pill}</span>
                   <span
                     className="shrink-0 font-black"
-                    style={{ color: isAquaBeauty && !currentMobile.bg_gradient ? "#0D6E73" : tokens.accentBg }}
+                    style={{ color: isLightThemeHero && !currentMobile.bg_gradient ? heroCtaColor : tokens.accentBg }}
                   >
                     SHOP →
                   </span>
@@ -346,7 +374,7 @@ export function HeroCarouselWidget({
           {slides.map((slide, idx) => {
             const fullArt = isFullArtwork(slide);
             const deskH = wStyle.bannerHeightDesktop;
-            const useLightAquaCard = isAquaBeauty && !fullArt && !slide.bg_gradient;
+            const useLightAquaCard = isLightThemeHero && !fullArt && !slide.bg_gradient;
             return (
               <Link
                 key={slide.id}
@@ -354,7 +382,7 @@ export function HeroCarouselWidget({
                 data-keep-dark={useLightAquaCard ? undefined : "true"}
                 className={`group relative shrink-0 rounded-[20px] overflow-hidden snap-start transition-all ${
                   useLightAquaCard
-                    ? "border border-[#BFE5E7] shadow-[0_8px_24px_rgba(13,110,115,0.10)] hover:shadow-[0_14px_32px_rgba(13,110,115,0.16)]"
+                    ? "border shadow-[0_8px_24px_rgba(15,23,42,0.08)] hover:shadow-[0_14px_32px_rgba(15,23,42,0.14)]"
                     : "shadow-md hover:shadow-xl"
                 } ${
                   fullArt
@@ -371,9 +399,10 @@ export function HeroCarouselWidget({
                   background: fullArt
                     ? "#0B0D0E"
                     : slide.bg_gradient ||
-                      (isAquaBeauty
-                        ? AQUA_SPLASH_HERO_GRADIENTS[idx % AQUA_SPLASH_HERO_GRADIENTS.length]
+                      (isLightThemeHero
+                        ? lightHeroGradients[idx % lightHeroGradients.length]
                         : DARK_GRADIENTS[idx % DARK_GRADIENTS.length]),
+                  borderColor: useLightAquaCard ? tokens.borderColor : undefined,
                   height: deskH ? `${deskH}px` : undefined,
                   ...radiusStyle,
                 }}
