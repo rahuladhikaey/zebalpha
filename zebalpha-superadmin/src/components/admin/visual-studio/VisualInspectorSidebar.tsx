@@ -39,6 +39,7 @@ const SELECT_CLS =
   "w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white [color-scheme:light] dark:[color-scheme:dark] px-3 py-1.5 text-xs font-bold focus:border-amber-400 focus:outline-none";
 
 const BANNER_GRADIENTS = [
+  { label: "Pantone 2027 Aqua Splash (Beauty)", value: "linear-gradient(135deg, #FFFFFF 0%, #EAF8F8 44%, #85CED1 100%)" },
   { label: "Cosmic Purple (Beauty)", value: "linear-gradient(135deg, #1b0d26 0%, #3b124d 55%, #16091f 100%)" },
   { label: "Streetwear Noir (Fashion)", value: "linear-gradient(135deg, #0d0f10 0%, #23272a 55%, #090a0b 100%)" },
   { label: "Midnight Navy (Tech)", value: "linear-gradient(135deg, #0e1726 0%, #1d3557 55%, #0a101d 100%)" },

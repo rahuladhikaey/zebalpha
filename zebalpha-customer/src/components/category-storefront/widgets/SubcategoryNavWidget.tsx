@@ -20,13 +20,14 @@ interface SubcategoryNavWidgetProps {
   products: StorefrontProductCard[];
 }
 
+// Official PANTONE 14-4812 Aqua Splash (#85CED1) + Pure White (#FFFFFF) Beauty Gradients
 const BEAUTY_GRADIENTS = [
-  "linear-gradient(180deg, #ff7eb3 0%, #ff4d8d 100%)",
-  "linear-gradient(180deg, #ffa07a 0%, #ff5e62 100%)",
-  "linear-gradient(180deg, #f472b6 0%, #db2777 100%)",
-  "linear-gradient(180deg, #fb7185 0%, #e11d48 100%)",
-  "linear-gradient(180deg, #c084fc 0%, #9333ea 100%)",
-  "linear-gradient(180deg, #f9a8d4 0%, #ec4899 100%)",
+  "linear-gradient(180deg, #85CED1 0%, #D4F0F1 100%)",
+  "linear-gradient(180deg, #72C2C6 0%, #C2E9EB 100%)",
+  "linear-gradient(180deg, #98D7DA 0%, #E7F7F7 100%)",
+  "linear-gradient(180deg, #68B9BE 0%, #B0E2E4 100%)",
+  "linear-gradient(180deg, #85CED1 0%, #F2FAFA 100%)",
+  "linear-gradient(180deg, #7AC8CC 0%, #CBECEE 100%)",
 ];
 
 export function SubcategoryNavWidget({
@@ -104,7 +105,7 @@ export function SubcategoryNavWidget({
               className="group shrink-0 w-[112px] sm:w-[148px] md:w-[178px] flex flex-col items-center cursor-pointer"
             >
               <div
-                className="relative w-full aspect-[4/4.3] rounded-[20px] overflow-hidden shadow-sm group-hover:shadow-lg transition-all p-1.5 flex items-end justify-center"
+                className="relative w-full aspect-[4/4.3] rounded-[20px] overflow-hidden border border-[#BFE5E7] shadow-sm group-hover:shadow-lg transition-all p-1.5 flex items-end justify-center"
                 style={{ background: BEAUTY_GRADIENTS[idx % BEAUTY_GRADIENTS.length] }}
               >
                 {item.image_url ? (
@@ -115,11 +116,11 @@ export function SubcategoryNavWidget({
                     imgClassName="group-hover:scale-[1.04]"
                   />
                 ) : (
-                  <div className="w-full h-full rounded-[15px] bg-white/25 backdrop-blur-sm flex items-center justify-center text-white">
+                  <div className="w-full h-full rounded-[15px] bg-white/80 backdrop-blur-sm flex items-center justify-center text-[#0D6E73]">
                     <CategoryIconRenderer iconKey={item.icon_key} iconUrl={item.icon_url} size={34} />
                   </div>
                 )}
-                <span className="absolute bottom-2 inset-x-2 rounded-full bg-white/95 text-zinc-900 text-[10px] sm:text-xs font-extrabold text-center py-1 px-2 truncate shadow">
+                <span className="absolute bottom-2 inset-x-2 rounded-full bg-white text-[#0B2E33] border border-[#D4F0F1] text-[10px] sm:text-xs font-extrabold text-center py-1 px-2 truncate shadow-sm">
                   {item.name}
                 </span>
               </div>

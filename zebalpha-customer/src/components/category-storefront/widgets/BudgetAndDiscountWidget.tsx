@@ -8,6 +8,7 @@ import {
   getTitleAlignClass,
   getTitleSizeClass,
   getWidgetStyle,
+  isAquaSplashBeautyTheme,
   type CategoryThemeTokens,
   type CategoryWidgetConfig,
 } from "@/lib/categoryStorefrontTypes";
@@ -96,9 +97,10 @@ export function BudgetAndDiscountWidget({
         ? "grid-cols-2 sm:grid-cols-4"
         : "grid-cols-3";
 
-  // VARIANT A: Beauty 3x2 / Dynamic Dark Neon Grid (Video 1)
+  // VARIANT A: Beauty 3x2 / Dynamic Price & Discount Grid (Pantone 2027 Aqua Splash & White OR Dark Neon)
   if (variant === "neon_grid_3x2") {
     const totalCards = priceSlabs.length + discountSlabs.length;
+    const isAquaBeauty = isAquaSplashBeautyTheme(tokens);
     return (
       <section className="max-w-[1440px] mx-auto px-3 md:px-6 py-4">
         <div className="mb-3">
@@ -117,21 +119,49 @@ export function BudgetAndDiscountWidget({
               <Link
                 key={`under-${price}`}
                 href={`/products?category=${catParam}&maxPrice=${price}&sort=price_asc`}
-                data-keep-dark="true"
-                className="group relative overflow-hidden rounded-2xl bg-[#161B1A] p-3.5 sm:p-5 flex flex-col justify-between min-h-[104px] sm:min-h-[132px] border border-emerald-500/20 shadow-md hover:-translate-y-0.5 transition-all"
+                data-keep-dark={isAquaBeauty ? undefined : "true"}
+                className={`group relative overflow-hidden rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between min-h-[104px] sm:min-h-[132px] border hover:-translate-y-0.5 transition-all ${
+                  isAquaBeauty
+                    ? "bg-gradient-to-br from-white via-[#F4FBFB] to-[#D6F0F1] border-[#85CED1] shadow-[0_6px_18px_rgba(13,110,115,0.10)]"
+                    : "bg-[#161B1A] border-emerald-500/20 shadow-md"
+                }`}
               >
-                <div className="pointer-events-none absolute -right-4 -bottom-4 h-20 w-20 rounded-full bg-emerald-400/20 blur-xl" />
+                <div
+                  className={`pointer-events-none absolute -right-4 -bottom-4 h-20 w-20 rounded-full blur-xl ${
+                    isAquaBeauty ? "bg-[#85CED1]/45" : "bg-emerald-400/20"
+                  }`}
+                />
                 <div className="flex items-center justify-between gap-1">
-                  <span className="text-xs sm:text-sm font-bold text-emerald-300/90">Under</span>
+                  <span
+                    className={`text-xs sm:text-sm font-bold ${
+                      isAquaBeauty ? "text-[#0D6E73]" : "text-emerald-300/90"
+                    }`}
+                  >
+                    Under
+                  </span>
                   {matchCnt > 0 && (
-                    <span className="text-[10px] font-bold text-emerald-200/80">{matchCnt} items</span>
+                    <span
+                      className={`text-[10px] font-bold ${
+                        isAquaBeauty ? "text-[#3B686D]" : "text-emerald-200/80"
+                      }`}
+                    >
+                      {matchCnt} items
+                    </span>
                   )}
                 </div>
                 <div className="flex items-end justify-between">
-                  <span className="text-xl sm:text-3xl font-black text-emerald-400 tracking-tight leading-none">
+                  <span
+                    className={`text-xl sm:text-3xl font-black tracking-tight leading-none ${
+                      isAquaBeauty ? "text-[#0B2E33]" : "text-emerald-400"
+                    }`}
+                  >
                     ₹{price}
                   </span>
-                  <ArrowRight className="h-4 w-4 text-emerald-300 group-hover:translate-x-0.5 transition-transform" />
+                  <ArrowRight
+                    className={`h-4 w-4 group-hover:translate-x-0.5 transition-transform ${
+                      isAquaBeauty ? "text-[#0D6E73]" : "text-emerald-300"
+                    }`}
+                  />
                 </div>
               </Link>
             );
@@ -143,21 +173,49 @@ export function BudgetAndDiscountWidget({
               <Link
                 key={`disc-${disc}`}
                 href={`/products?category=${catParam}&minDiscount=${disc}&sort=discount_desc`}
-                data-keep-dark="true"
-                className="group relative overflow-hidden rounded-2xl bg-[#161B1A] p-3.5 sm:p-5 flex flex-col justify-between min-h-[104px] sm:min-h-[132px] border border-emerald-500/20 shadow-md hover:-translate-y-0.5 transition-all"
+                data-keep-dark={isAquaBeauty ? undefined : "true"}
+                className={`group relative overflow-hidden rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between min-h-[104px] sm:min-h-[132px] border hover:-translate-y-0.5 transition-all ${
+                  isAquaBeauty
+                    ? "bg-gradient-to-br from-[#85CED1] via-[#B4E3E5] to-white border-[#85CED1] shadow-[0_6px_18px_rgba(13,110,115,0.12)]"
+                    : "bg-[#161B1A] border-emerald-500/20 shadow-md"
+                }`}
               >
-                <div className="pointer-events-none absolute -right-4 -bottom-4 h-20 w-20 rounded-full bg-emerald-400/20 blur-xl" />
+                <div
+                  className={`pointer-events-none absolute -right-4 -bottom-4 h-20 w-20 rounded-full blur-xl ${
+                    isAquaBeauty ? "bg-white/60" : "bg-emerald-400/20"
+                  }`}
+                />
                 <div className="flex items-center justify-between gap-1">
-                  <span className="text-xs sm:text-sm font-bold text-emerald-300/90">Min.</span>
+                  <span
+                    className={`text-xs sm:text-sm font-bold ${
+                      isAquaBeauty ? "text-[#0B2E33]" : "text-emerald-300/90"
+                    }`}
+                  >
+                    Min.
+                  </span>
                   {matchCnt > 0 && (
-                    <span className="text-[10px] font-bold text-emerald-200/80">{matchCnt} items</span>
+                    <span
+                      className={`text-[10px] font-bold ${
+                        isAquaBeauty ? "text-[#0D6E73]" : "text-emerald-200/80"
+                      }`}
+                    >
+                      {matchCnt} items
+                    </span>
                   )}
                 </div>
                 <div className="flex items-end justify-between">
-                  <span className="text-xl sm:text-3xl font-black text-emerald-400 tracking-tight leading-none">
+                  <span
+                    className={`text-xl sm:text-3xl font-black tracking-tight leading-none ${
+                      isAquaBeauty ? "text-[#0B2E33]" : "text-emerald-400"
+                    }`}
+                  >
                     {disc}% <span className="text-sm sm:text-lg">Off</span>
                   </span>
-                  <ArrowRight className="h-4 w-4 text-emerald-300 group-hover:translate-x-0.5 transition-transform" />
+                  <ArrowRight
+                    className={`h-4 w-4 group-hover:translate-x-0.5 transition-transform ${
+                      isAquaBeauty ? "text-[#0D6E73]" : "text-emerald-300"
+                    }`}
+                  />
                 </div>
               </Link>
             );

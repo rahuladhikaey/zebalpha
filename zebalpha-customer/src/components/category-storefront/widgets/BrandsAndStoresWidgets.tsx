@@ -8,6 +8,8 @@ import {
   getTitleAlignClass,
   getTitleSizeClass,
   getWidgetStyle,
+  isAquaSplashBeautyTheme,
+  isLightHexColor,
   type CardImageTransform,
   type CategoryThemeTokens,
   type CategoryWidgetConfig,
@@ -81,8 +83,9 @@ export function BrandSpotlightGridWidget({
 
   if (items.length === 0) return null;
 
-  // VARIANT A: Beauty 2-Col Cosmic Dark Glow Cards (Video 1: "Boujee brands" / "Biggest beauty brands")
+  // VARIANT A: Beauty 2-Col Editorial Cards (Pantone 2027 Aqua Splash & Pure White OR Cosmic Dark Glow)
   if (variant === "glow_2col") {
+    const isAquaBeauty = isAquaSplashBeautyTheme(tokens);
     return (
       <section className="max-w-[1440px] mx-auto px-3 md:px-6 py-4">
         <div className="mb-3">
@@ -94,36 +97,67 @@ export function BrandSpotlightGridWidget({
             <Link
               key={b.id}
               href={b.destination_url}
-              data-keep-dark="true"
-              className="group relative rounded-[22px] overflow-hidden p-3.5 sm:p-5 min-h-[175px] sm:min-h-[220px] flex flex-col justify-between shadow-md hover:shadow-xl transition-all"
+              data-keep-dark={isAquaBeauty ? undefined : "true"}
+              className={`group relative rounded-[22px] overflow-hidden p-3.5 sm:p-5 min-h-[175px] sm:min-h-[220px] flex flex-col justify-between transition-all ${
+                isAquaBeauty
+                  ? "border border-[#BFE5E7] shadow-[0_8px_22px_rgba(13,110,115,0.09)] hover:shadow-[0_12px_28px_rgba(13,110,115,0.15)]"
+                  : "shadow-md hover:shadow-xl"
+              }`}
               style={{
-                background:
-                  idx % 2 === 0
+                background: isAquaBeauty
+                  ? idx % 2 === 0
+                    ? "linear-gradient(135deg, #FFFFFF 0%, #ECF9F9 48%, #85CED1 100%)"
+                    : "linear-gradient(135deg, #E8F7F8 0%, #B7E4E6 52%, #85CED1 100%)"
+                  : idx % 2 === 0
                     ? "radial-gradient(circle at 80% 30%, #7e22ce 0%, #2e1065 45%, #0f071c 100%)"
                     : "radial-gradient(circle at 80% 30%, #be185d 0%, #4c0519 45%, #14050c 100%)",
               }}
             >
-              {/* Tilted White Brand Pill (Video 1 signature!) */}
+              {/* Tilted White Brand Pill */}
               <div className="relative z-10 flex items-start justify-between gap-2">
-                <span className="inline-block -rotate-2 rounded-xl bg-white px-3 py-1.5 text-xs sm:text-sm font-black uppercase tracking-tight text-zinc-950 shadow-md max-w-[75%] truncate">
+                <span
+                  className={`inline-block -rotate-2 rounded-xl bg-white px-3 py-1.5 text-xs sm:text-sm font-black uppercase tracking-tight shadow-sm max-w-[75%] truncate ${
+                    isAquaBeauty ? "text-[#0B2E33] border border-[#C5E8EA]" : "text-zinc-950 shadow-md"
+                  }`}
+                >
                   {b.brand_name}
                 </span>
-                <Sparkles className="h-4 w-4 text-pink-300 shrink-0" />
+                <Sparkles
+                  className={`h-4 w-4 shrink-0 ${isAquaBeauty ? "text-[#0D6E73]" : "text-pink-300"}`}
+                />
               </div>
 
               <div className="relative z-10 mt-2">
-                <p className="text-sm sm:text-lg font-extrabold text-white drop-shadow-sm">{b.offer_text}</p>
+                <p
+                  className={`text-sm sm:text-lg font-extrabold ${
+                    isAquaBeauty ? "text-[#0B2E33]" : "text-white drop-shadow-sm"
+                  }`}
+                >
+                  {b.offer_text}
+                </p>
               </div>
 
               {/* Dual Overlapping Product Showcase */}
               <div className="relative z-10 mt-3 flex items-end justify-end gap-2">
                 {b.product_image_url && (
-                  <div className="w-16 h-20 sm:w-24 sm:h-28 rounded-xl overflow-hidden bg-white/10 border border-white/20 shadow-lg group-hover:-translate-y-1 transition-transform">
+                  <div
+                    className={`w-16 h-20 sm:w-24 sm:h-28 rounded-xl overflow-hidden shadow-md group-hover:-translate-y-1 transition-transform ${
+                      isAquaBeauty
+                        ? "bg-white border border-[#C5E8EA] p-0.5"
+                        : "bg-white/10 border border-white/20 shadow-lg"
+                    }`}
+                  >
                     <SmartFitImage src={b.product_image_url} alt={b.brand_name} />
                   </div>
                 )}
                 {b.secondary_image_url && b.secondary_image_url !== b.product_image_url && (
-                  <div className="w-14 h-16 sm:w-20 sm:h-24 rounded-xl overflow-hidden bg-white/10 border border-white/20 shadow-lg group-hover:translate-y-0.5 transition-transform">
+                  <div
+                    className={`w-14 h-16 sm:w-20 sm:h-24 rounded-xl overflow-hidden shadow-md group-hover:translate-y-0.5 transition-transform ${
+                      isAquaBeauty
+                        ? "bg-white border border-[#C5E8EA] p-0.5"
+                        : "bg-white/10 border border-white/20 shadow-lg"
+                    }`}
+                  >
                     <SmartFitImage src={b.secondary_image_url} alt={b.brand_name} />
                   </div>
                 )}
@@ -299,6 +333,7 @@ export function FullSpotlightBannerWidget({
 
   const isLuxeGold = variant === "luxe_noir_gold";
   const isBridal = variant === "bridal_pastel";
+  const isAquaBeauty = isAquaSplashBeautyTheme(tokens);
 
   return (
     <section
@@ -307,16 +342,22 @@ export function FullSpotlightBannerWidget({
     >
       <Link
         href={href}
-        data-keep-dark="true"
-        className={`group relative block rounded-[24px] overflow-hidden shadow-md hover:shadow-xl transition-all ${
+        data-keep-dark={isAquaBeauty ? undefined : "true"}
+        className={`group relative block rounded-[24px] overflow-hidden transition-all ${
+          isAquaBeauty
+            ? "border border-[#85CED1] shadow-[0_10px_28px_rgba(13,110,115,0.12)] hover:shadow-[0_14px_34px_rgba(13,110,115,0.18)]"
+            : "shadow-md hover:shadow-xl"
+        } ${
           hasBannerH ? "cs-h-responsive flex items-center" : ""
         }`}
         style={{
-          background: isLuxeGold
-            ? "linear-gradient(125deg, #0b0907 0%, #3a2711 50%, #120d08 100%)"
-            : isBridal
-              ? "linear-gradient(125deg, #4a0e2e 0%, #be185d 55%, #831843 100%)"
-              : "linear-gradient(125deg, #111315 0%, #23272b 55%, #0c0e10 100%)",
+          background: isAquaBeauty
+            ? "linear-gradient(125deg, #FFFFFF 0%, #E7F7F7 48%, #85CED1 100%)"
+            : isLuxeGold
+              ? "linear-gradient(125deg, #0b0907 0%, #3a2711 50%, #120d08 100%)"
+              : isBridal
+                ? "linear-gradient(125deg, #4a0e2e 0%, #be185d 55%, #831843 100%)"
+                : "linear-gradient(125deg, #111315 0%, #23272b 55%, #0c0e10 100%)",
           ...(typeof wStyle.borderRadius === "number" ? { borderRadius: `${wStyle.borderRadius}px` } : {}),
           ...bannerHVars,
         }}
@@ -325,18 +366,21 @@ export function FullSpotlightBannerWidget({
           <div className="text-center sm:text-left space-y-2 max-w-xl">
             <h2
               className="text-2xl md:text-4xl font-black tracking-tight leading-tight"
-              style={{ color: isLuxeGold ? "#FDE68A" : "#FFFFFF" }}
+              style={{ color: isAquaBeauty ? "#0B2E33" : isLuxeGold ? "#FDE68A" : "#FFFFFF" }}
             >
               {widget.title}
             </h2>
             {widget.subtitle && (
-              <p className="text-xs md:text-sm font-medium text-white/80">{widget.subtitle}</p>
+              <p className={`text-xs md:text-sm font-medium ${isAquaBeauty ? "text-[#295157]" : "text-white/80"}`}>
+                {widget.subtitle}
+              </p>
             )}
             <span
+              data-photo-overlay={isAquaBeauty ? "true" : undefined}
               className="inline-flex items-center gap-2 mt-2 rounded-full px-5 py-2 text-xs md:text-sm font-black shadow-lg group-hover:gap-3 transition-all"
               style={{
-                backgroundColor: isLuxeGold ? "#FDE68A" : tokens.accentBg,
-                color: isLuxeGold ? "#140E05" : tokens.accentText,
+                backgroundColor: isAquaBeauty ? "#0D6E73" : isLuxeGold ? "#FDE68A" : tokens.accentBg,
+                color: isAquaBeauty ? "#FFFFFF" : isLuxeGold ? "#140E05" : tokens.accentText,
               }}
             >
               {cfg.cta_label || "Explore now"}
@@ -345,8 +389,19 @@ export function FullSpotlightBannerWidget({
           </div>
 
           {bannerImg && (
-            <div className="w-32 h-32 sm:w-36 sm:h-36 md:w-44 md:h-44 rounded-2xl overflow-hidden border border-white/20 shadow-2xl shrink-0">
-              <SmartFitImage src={bannerImg} alt={widget.title} imgClassName="group-hover:scale-[1.04]" />
+            <div
+              className={`w-32 h-32 sm:w-36 sm:h-36 md:w-44 md:h-44 rounded-2xl overflow-hidden shrink-0 ${
+                isAquaBeauty
+                  ? "bg-white border-2 border-white shadow-[0_12px_28px_rgba(13,110,115,0.18)] p-1"
+                  : "border border-white/20 shadow-2xl"
+              }`}
+            >
+              <SmartFitImage
+                src={bannerImg}
+                alt={widget.title}
+                roundedClass={isAquaBeauty ? "rounded-xl" : undefined}
+                imgClassName="group-hover:scale-[1.04]"
+              />
             </div>
           )}
         </div>
@@ -422,12 +477,20 @@ export function ComboKitsMarqueeWidget({
 
   if (kits.length === 0) return null;
 
+  const isLightBox = isLightHexColor(tokens.secondaryBoxBg);
+
   return (
     <section className="max-w-[1440px] mx-auto px-3 md:px-6 py-4">
       <div
-        data-keep-dark="true"
-        className="relative rounded-[26px] overflow-hidden pt-5 pb-16 sm:pb-20 px-3.5 md:px-6 shadow-lg"
-        style={{ backgroundColor: tokens.secondaryBoxBg, color: tokens.secondaryBoxText }}
+        data-keep-dark={isLightBox ? undefined : "true"}
+        className={`relative rounded-[26px] overflow-hidden pt-5 pb-16 sm:pb-20 px-3.5 md:px-6 ${
+          isLightBox ? "border shadow-[0_8px_24px_rgba(13,110,115,0.10)]" : "shadow-lg"
+        }`}
+        style={{
+          backgroundColor: tokens.secondaryBoxBg,
+          color: tokens.secondaryBoxText,
+          borderColor: isLightBox ? tokens.borderColor : undefined,
+        }}
       >
         <div className="mb-4 flex items-end justify-between">
           <div>
@@ -437,7 +500,7 @@ export function ComboKitsMarqueeWidget({
           <Link
             href={`/products?category=${catParam}&tag=combo`}
             className="text-xs font-black inline-flex items-center gap-1"
-            style={{ color: tokens.accentBg }}
+            style={{ color: isLightBox ? tokens.pillBg : tokens.accentBg }}
           >
             All Combos <ArrowRight className="h-3.5 w-3.5" />
           </Link>
@@ -455,6 +518,8 @@ export function ComboKitsMarqueeWidget({
             >
               <div
                 className={`w-full rounded-2xl overflow-hidden bg-white p-1.5 shadow-md ${
+                  isLightBox ? "border border-[#C5E8EA]" : ""
+                } ${
                   hasCustomH ? "cs-h-responsive" : "aspect-[4/4.3]"
                 }`}
                 style={{
@@ -476,8 +541,18 @@ export function ComboKitsMarqueeWidget({
                   </div>
                 )}
               </div>
-              <p className="mt-2 text-xs sm:text-sm font-black text-white leading-tight">{kit.offer_pill}</p>
-              <p className="text-[11px] sm:text-xs font-semibold text-white/75 line-clamp-1">{kit.title}</p>
+              <p
+                className="mt-2 text-xs sm:text-sm font-black leading-tight"
+                style={{ color: isLightBox ? tokens.pillBg : "#FFFFFF" }}
+              >
+                {kit.offer_pill}
+              </p>
+              <p
+                className="text-[11px] sm:text-xs font-semibold line-clamp-1"
+                style={{ color: isLightBox ? tokens.secondaryBoxText : "rgba(255,255,255,0.75)" }}
+              >
+                {kit.title}
+              </p>
             </Link>
           ))}
         </div>
@@ -620,21 +695,33 @@ export function ExploreStores3x3Widget({
 export function OfferPaymentStripWidget({
   widget,
   categoryId,
+  tokens,
 }: {
   widget: CategoryWidgetConfig;
   categoryId: string;
+  tokens?: CategoryThemeTokens;
 }) {
   const cfg = widget.config || {};
   const catParam = encodeURIComponent(categoryId);
+  const isAquaBeauty = isAquaSplashBeautyTheme(tokens);
   return (
     <section className="max-w-[1440px] mx-auto px-3 md:px-6 py-3">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <Link
           href={cfg.left_href || `/products?category=${catParam}`}
-          className="flex items-center justify-between gap-3 rounded-2xl bg-[#ECFDF5] border border-emerald-200 px-4 py-3.5 hover:shadow-sm transition"
+          className={`flex items-center justify-between gap-3 rounded-2xl border px-4 py-3.5 hover:shadow-sm transition ${
+            isAquaBeauty
+              ? "bg-[#F4FBFB] border-[#BFE5E7]"
+              : "bg-[#ECFDF5] border-emerald-200"
+          }`}
         >
           <div className="flex items-center gap-3 min-w-0">
-            <span className="h-10 w-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+            <span
+              data-photo-overlay={isAquaBeauty ? "true" : undefined}
+              className={`h-10 w-10 rounded-xl text-white flex items-center justify-center shrink-0 ${
+                isAquaBeauty ? "bg-[#0D6E73]" : "bg-emerald-600"
+              }`}
+            >
               <ShieldCheck className="h-5 w-5" />
             </span>
             <div className="min-w-0">
@@ -651,10 +738,19 @@ export function OfferPaymentStripWidget({
 
         <Link
           href={cfg.right_href || `/products?category=${catParam}&sort=price_asc`}
-          className="flex items-center justify-between gap-3 rounded-2xl bg-[#EFF6FF] border border-blue-200 px-4 py-3.5 hover:shadow-sm transition"
+          className={`flex items-center justify-between gap-3 rounded-2xl border px-4 py-3.5 hover:shadow-sm transition ${
+            isAquaBeauty
+              ? "bg-white border-[#85CED1]"
+              : "bg-[#EFF6FF] border-blue-200"
+          }`}
         >
           <div className="flex items-center gap-3 min-w-0">
-            <span className="h-10 w-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0">
+            <span
+              data-photo-overlay={isAquaBeauty ? "true" : undefined}
+              className={`h-10 w-10 rounded-xl flex items-center justify-center shrink-0 ${
+                isAquaBeauty ? "bg-[#85CED1] text-[#0B2E33]" : "bg-blue-600 text-white"
+              }`}
+            >
               <Truck className="h-5 w-5" />
             </span>
             <div className="min-w-0">

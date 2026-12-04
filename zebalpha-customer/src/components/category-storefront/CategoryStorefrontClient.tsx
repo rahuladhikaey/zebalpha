@@ -8,7 +8,12 @@ import { useCart } from "@/context/CartContext";
 import { useIsNativeApp } from "@/lib/platform";
 import { CategoryIconRenderer } from "@/lib/categoryIcons";
 import type { CategoryStorefrontPayload } from "@/lib/categoryStorefrontLoader";
-import { inferCategoryArchetype, type CategoryWidgetConfig } from "@/lib/categoryStorefrontTypes";
+import {
+  inferCategoryArchetype,
+  isAquaSplashBeautyTheme,
+  isLightHexColor,
+  type CategoryWidgetConfig,
+} from "@/lib/categoryStorefrontTypes";
 import { HeroCarouselWidget } from "./widgets/HeroCarouselWidget";
 import { SubcategoryNavWidget } from "./widgets/SubcategoryNavWidget";
 import { ThemedDealRailWidget } from "./widgets/ThemedDealRailWidget";
@@ -48,6 +53,8 @@ export function CategoryStorefrontClient({ data, seoGuideSlot }: CategoryStorefr
 
   const { category, blueprint, subcategories, brands, approvedSpotlights, allCategoryProducts, paginatedProducts, totalProducts, hasMore, navCategories } = data;
   const tokens = blueprint.theme_tokens;
+  const isLightHeader = isLightHexColor(tokens.headerBg);
+  const isAquaBeauty = isAquaSplashBeautyTheme(tokens);
   const archetype = inferCategoryArchetype(`${category.slug} ${category.name}`);
   const rotatingHints = HINTS_BY_ARCHETYPE[archetype] || HINTS_BY_ARCHETYPE.fashion;
 
@@ -233,6 +240,7 @@ export function CategoryStorefrontClient({ data, seoGuideSlot }: CategoryStorefr
             key={widget.id}
             widget={widget}
             categoryId={category.id}
+            tokens={tokens}
           />
         );
       case "INFINITE_PRODUCT_FEED":
@@ -260,9 +268,19 @@ export function CategoryStorefrontClient({ data, seoGuideSlot }: CategoryStorefr
     >
       {/* STICKY CLEAN CATEGORY HEADER (NO REDUNDANT ZEBQUICK/CUSTOM PILLS) + COLLAPSING CATEGORY TABS */}
       <header
-        data-keep-dark="true"
-        className="sticky top-0 z-40 w-full shadow-sm transition-colors duration-200"
-        style={{ backgroundColor: tokens.headerBg, color: tokens.headerText }}
+        data-keep-dark={isLightHeader ? undefined : "true"}
+        className={`sticky top-0 z-40 w-full transition-colors duration-200 ${
+          isLightHeader ? "shadow-[0_4px_18px_rgba(13,110,115,0.12)]" : "shadow-sm"
+        }`}
+        style={
+          isAquaBeauty
+            ? {
+                background: "linear-gradient(180deg, #85CED1 0%, #98D7DA 100%)",
+                color: tokens.headerText,
+                borderBottom: "1px solid #75C4C8",
+              }
+            : { backgroundColor: tokens.headerBg, color: tokens.headerText }
+        }
       >
         {/* Single Sleek Top Row: Back + Search Bar + Cart */}
         <div className="max-w-[1440px] mx-auto px-3 md:px-6 pt-2.5 pb-2">
@@ -270,34 +288,55 @@ export function CategoryStorefrontClient({ data, seoGuideSlot }: CategoryStorefr
             <Link
               href="/"
               aria-label="Back to Home"
-              className="h-10 w-10 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white shrink-0 transition"
+              className={
+                isLightHeader
+                  ? "h-10 w-10 rounded-xl bg-white/95 hover:bg-white border border-white flex items-center justify-center text-[#0B2E33] shrink-0 shadow-sm transition active:scale-95"
+                  : "h-10 w-10 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white shrink-0 transition"
+              }
             >
               <ArrowLeft className="h-4 w-4" />
             </Link>
 
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500" />
+              <Search
+                className={`pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 ${
+                  isLightHeader ? "text-[#0D6E73]" : "text-zinc-500"
+                }`}
+              />
               <input
                 type="text"
                 value={searchText}
                 onChange={(e) => setSearchText(e.target.value)}
                 placeholder={`Search ${category.name} — try "${rotatingHints[hintIdx % rotatingHints.length]}"`}
-                className="w-full h-10 rounded-xl bg-white pl-9 pr-4 text-xs sm:text-sm font-semibold text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2"
-                style={{ ["--tw-ring-color" as any]: tokens.accentBg }}
+                className={`w-full h-10 rounded-xl bg-white pl-9 pr-4 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 ${
+                  isLightHeader
+                    ? "text-[#0B2E33] placeholder:text-[#557B80] border border-white shadow-sm"
+                    : "text-zinc-900 placeholder:text-zinc-400"
+                }`}
+                style={{ ["--tw-ring-color" as any]: isLightHeader ? "#0D6E73" : tokens.accentBg }}
               />
             </div>
 
             <Link
               href="/cart"
               aria-label="Cart"
-              className="relative h-10 px-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 flex items-center gap-1.5 text-white shrink-0 transition"
+              className={
+                isLightHeader
+                  ? "relative h-10 px-3 rounded-xl bg-white/95 hover:bg-white border border-white flex items-center gap-1.5 text-[#0B2E33] shrink-0 shadow-sm transition active:scale-95"
+                  : "relative h-10 px-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 flex items-center gap-1.5 text-white shrink-0 transition"
+              }
             >
               <ShoppingCart className="h-4 w-4" />
               <span className="hidden sm:inline text-xs font-extrabold">Cart</span>
               {cartCount > 0 && (
                 <span
+                  data-photo-overlay={isLightHeader ? "true" : undefined}
                   className="inline-flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-black"
-                  style={{ backgroundColor: tokens.accentBg, color: tokens.accentText }}
+                  style={
+                    isLightHeader
+                      ? { backgroundColor: tokens.pillBg, color: tokens.pillText }
+                      : { backgroundColor: tokens.accentBg, color: tokens.accentText }
+                  }
                 >
                   {cartCount}
                 </span>
@@ -307,14 +346,27 @@ export function CategoryStorefrontClient({ data, seoGuideSlot }: CategoryStorefr
         </div>
 
         {/* Collapsible Horizontal Category Tab Bar (Video 1 & Video 2) */}
-        <nav aria-label="Category Switcher" className="border-t border-white/10">
+        <nav
+          aria-label="Category Switcher"
+          className={isLightHeader ? "border-t border-white/40" : "border-t border-white/10"}
+        >
           <div className="max-w-[1440px] mx-auto px-3 md:px-6 flex items-end gap-4 md:gap-6 overflow-x-auto no-scrollbar py-1.5">
             <Link
               href="/"
-              className="group shrink-0 flex flex-col items-center gap-1 pb-1 text-white/75 hover:text-white transition"
+              className={`group shrink-0 flex flex-col items-center gap-1 pb-1 transition ${
+                isLightHeader
+                  ? "text-[#0B2E33]/80 hover:text-[#0B2E33]"
+                  : "text-white/75 hover:text-white"
+              }`}
             >
               {!isScrolled && (
-                <div className="h-8 w-8 rounded-xl bg-white/10 flex items-center justify-center">
+                <div
+                  className={`h-8 w-8 rounded-xl flex items-center justify-center ${
+                    isLightHeader
+                      ? "bg-white/75 text-[#0D6E73] border border-white/80 shadow-xs"
+                      : "bg-white/10"
+                  }`}
+                >
                   <Sparkles className="h-4 w-4" />
                 </div>
               )}
@@ -331,16 +383,28 @@ export function CategoryStorefrontClient({ data, seoGuideSlot }: CategoryStorefr
                   href={`/category/${encodeURIComponent(nc.slug)}`}
                   prefetch={true}
                   className={`group relative shrink-0 flex flex-col items-center gap-1 pb-1.5 transition ${
-                    isActive ? "text-white" : "text-white/70 hover:text-white"
+                    isLightHeader
+                      ? isActive
+                        ? "text-[#0B2E33]"
+                        : "text-[#0B2E33]/75 hover:text-[#0B2E33]"
+                      : isActive
+                        ? "text-white"
+                        : "text-white/70 hover:text-white"
                   }`}
                 >
                   {!isScrolled && (
                     <div
-                      className="h-8 w-8 rounded-xl overflow-hidden flex items-center justify-center transition-transform group-active:scale-95"
+                      className={`h-8 w-8 rounded-xl overflow-hidden flex items-center justify-center transition-transform group-active:scale-95 ${
+                        isLightHeader && isActive ? "ring-2 ring-white shadow-sm" : ""
+                      }`}
                       style={
-                        isActive
-                          ? { backgroundColor: tokens.accentBg, color: tokens.accentText }
-                          : { backgroundColor: "rgba(255,255,255,0.12)", color: "#FFFFFF" }
+                        isLightHeader
+                          ? isActive
+                            ? { backgroundColor: "#FFFFFF", color: tokens.pillBg }
+                            : { backgroundColor: "rgba(255,255,255,0.68)", color: "#0B2E33" }
+                          : isActive
+                            ? { backgroundColor: tokens.accentBg, color: tokens.accentText }
+                            : { backgroundColor: "rgba(255,255,255,0.12)", color: "#FFFFFF" }
                       }
                     >
                       {nc.image_url ? (
@@ -356,7 +420,7 @@ export function CategoryStorefrontClient({ data, seoGuideSlot }: CategoryStorefr
                   {isActive && (
                     <span
                       className="absolute bottom-0 inset-x-0 h-[3px] rounded-full"
-                      style={{ backgroundColor: tokens.accentBg }}
+                      style={{ backgroundColor: isLightHeader ? "#0B2E33" : tokens.accentBg }}
                     />
                   )}
                 </Link>

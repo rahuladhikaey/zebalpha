@@ -60,11 +60,11 @@ const DARK_GRADIENTS = [
 ];
 
 const BEAUTY_GRADIENTS = [
-  "linear-gradient(180deg, #ff7eb3 0%, #ff4d8d 100%)",
-  "linear-gradient(180deg, #ffa07a 0%, #ff5e62 100%)",
-  "linear-gradient(180deg, #f472b6 0%, #db2777 100%)",
-  "linear-gradient(180deg, #fb7185 0%, #e11d48 100%)",
-  "linear-gradient(180deg, #c084fc 0%, #9333ea 100%)",
+  "linear-gradient(180deg, #85CED1 0%, #D4F0F1 100%)",
+  "linear-gradient(180deg, #72C2C6 0%, #C2E9EB 100%)",
+  "linear-gradient(180deg, #98D7DA 0%, #E7F7F7 100%)",
+  "linear-gradient(180deg, #68B9BE 0%, #B0E2E4 100%)",
+  "linear-gradient(180deg, #85CED1 0%, #F2FAFA 100%)",
 ];
 
 export function VisualCanvasWidgetRenderer(props: CanvasWidgetProps) {
@@ -162,14 +162,14 @@ export function VisualCanvasWidgetRenderer(props: CanvasWidgetProps) {
     const autoSlides =
       manualSlides.length === 0 && widget.auto_fill !== false
         ? products.slice(0, Math.min(3, Number(cfg.max_slides || 3))).map((p) => ({
-            id: `auto-${p.id}`,
-            title: p.brand !== "Zebalpha" ? p.brand : p.name.split(" ").slice(0, 3).join(" "),
-            subtitle: p.name,
-            offer_text: p.discountPercent >= 10 ? `Up to ${p.discountPercent}% Off` : `Starting ₹${p.price}`,
-            image_url: p.image_url,
-            full_banner_mode: false,
-            _isAuto: true,
-          }))
+          id: `auto-${p.id}`,
+          title: p.brand !== "Zebalpha" ? p.brand : p.name.split(" ").slice(0, 3).join(" "),
+          subtitle: p.name,
+          offer_text: p.discountPercent >= 10 ? `Up to ${p.discountPercent}% Off` : `Starting ₹${p.price}`,
+          image_url: p.image_url,
+          full_banner_mode: false,
+          _isAuto: true,
+        }))
         : [];
 
     const displaySlides = manualSlides.length > 0 ? manualSlides : autoSlides;
@@ -224,17 +224,15 @@ export function VisualCanvasWidgetRenderer(props: CanvasWidgetProps) {
             e.stopPropagation();
             onSelect({ widgetId: widget.id, itemKind: "slide", itemIndex: idx });
           }}
-          className={`group relative overflow-hidden rounded-[20px] shadow-md transition-all cursor-grab active:cursor-grabbing ${
-            isSelectedSlide ? "ring-3 ring-amber-400" : "hover:ring-2 hover:ring-amber-400/70"
-          } ${
-            mobileMode
+          className={`group relative overflow-hidden rounded-[20px] shadow-md transition-all cursor-grab active:cursor-grabbing ${isSelectedSlide ? "ring-3 ring-amber-400" : "hover:ring-2 hover:ring-amber-400/70"
+            } ${mobileMode
               ? fullArt
                 ? "w-full bg-zinc-950"
                 : "w-full min-h-[210px]"
               : fullArt
                 ? "shrink-0 w-auto bg-zinc-950 flex items-center justify-center"
                 : "shrink-0 w-[380px] flex flex-col justify-between"
-          }`}
+            }`}
           style={{
             background: fullArt ? "#0B0D0E" : slide.bg_gradient || DARK_GRADIENTS[idx % DARK_GRADIENTS.length],
             height: !mobileMode ? `${customH || 260}px` : customH ? `${customH}px` : undefined,
@@ -471,9 +469,8 @@ export function VisualCanvasWidgetRenderer(props: CanvasWidgetProps) {
                   className={`group relative shrink-0 ${isMobile ? "w-[106px]" : "w-[144px]"} flex flex-col items-center`}
                 >
                   <div
-                    className={`relative w-full rounded-[18px] overflow-hidden p-1.5 shadow-sm ${
-                      customSize ? "" : "aspect-[4/4.3]"
-                    } ${isSel ? "ring-3 ring-amber-400" : ""}`}
+                    className={`relative w-full rounded-[18px] overflow-hidden p-1.5 shadow-sm ${customSize ? "" : "aspect-[4/4.3]"
+                      } ${isSel ? "ring-3 ring-amber-400" : ""}`}
                     style={{
                       background: BEAUTY_GRADIENTS[idx % BEAUTY_GRADIENTS.length],
                       height: customSize ? `${customSize}px` : undefined,
@@ -533,9 +530,8 @@ export function VisualCanvasWidgetRenderer(props: CanvasWidgetProps) {
                 style={{ width: `${tilePx}px` }}
               >
                 <div
-                  className={`relative w-full aspect-square rounded-2xl overflow-hidden border flex items-center justify-center ${
-                    isSel ? "ring-3 ring-amber-400" : ""
-                  }`}
+                  className={`relative w-full aspect-square rounded-2xl overflow-hidden border flex items-center justify-center ${isSel ? "ring-3 ring-amber-400" : ""
+                    }`}
                   style={{
                     backgroundColor: tokens.softTintBg,
                     borderColor: tokens.borderColor,
@@ -639,9 +635,8 @@ export function VisualCanvasWidgetRenderer(props: CanvasWidgetProps) {
                 className="group flex flex-col items-center cursor-grab active:cursor-grabbing"
               >
                 <div
-                  className={`relative w-full rounded-2xl overflow-hidden border-[2.5px] shadow-xs transition ${
-                    customH ? "" : "aspect-[4/4.3]"
-                  } ${isSel ? "ring-3 ring-amber-400" : ""}`}
+                  className={`relative w-full rounded-2xl overflow-hidden border-[2.5px] shadow-xs transition ${customH ? "" : "aspect-[4/4.3]"
+                    } ${isSel ? "ring-3 ring-amber-400" : ""}`}
                   style={{
                     borderColor: frameColor,
                     backgroundColor: softBg,
@@ -696,9 +691,8 @@ export function VisualCanvasWidgetRenderer(props: CanvasWidgetProps) {
             className="flex flex-col items-center cursor-pointer"
           >
             <div
-              className={`w-full rounded-2xl border-2 border-dashed border-amber-400/80 bg-amber-50/50 hover:bg-amber-100/60 flex flex-col items-center justify-center gap-1 text-amber-800 p-2 ${
-                customH ? "" : "aspect-[4/4.3]"
-              }`}
+              className={`w-full rounded-2xl border-2 border-dashed border-amber-400/80 bg-amber-50/50 hover:bg-amber-100/60 flex flex-col items-center justify-center gap-1 text-amber-800 p-2 ${customH ? "" : "aspect-[4/4.3]"
+                }`}
               style={{ height: customH ? `${customH}px` : undefined, ...radiusStyle }}
             >
               <Plus className="h-5 w-5" />
@@ -789,11 +783,10 @@ export function VisualCanvasWidgetRenderer(props: CanvasWidgetProps) {
             return (
               <div
                 key={`p-${price}`}
-                className={`group relative rounded-2xl p-3 text-center overflow-hidden ${
-                  isNeon
+                className={`group relative rounded-2xl p-3 text-center overflow-hidden ${isNeon
                     ? "bg-[#161B1A] text-emerald-400 border border-emerald-500/30"
                     : "border-2 border-dashed border-zinc-900"
-                }`}
+                  }`}
                 style={{
                   ...(!isNeon ? { backgroundColor: tokens.accentBg, color: tokens.accentText } : {}),
                   ...radiusStyle,
@@ -932,12 +925,12 @@ export function VisualCanvasWidgetRenderer(props: CanvasWidgetProps) {
       manualCards.length > 0
         ? manualCards
         : products.slice(0, Number(cfg.max_items || 6)).map((p) => ({
-            id: `ap-${p.id}`,
-            title: p.brand !== "Zebalpha" ? p.brand : p.name,
-            offer_pill: p.discountPercent >= 15 ? `Min. ${p.discountPercent}% Off` : `₹${p.price}`,
-            image_url: p.image_url,
-            _isAuto: true,
-          }));
+          id: `ap-${p.id}`,
+          title: p.brand !== "Zebalpha" ? p.brand : p.name,
+          offer_pill: p.discountPercent >= 15 ? `Min. ${p.discountPercent}% Off` : `₹${p.price}`,
+          image_url: p.image_url,
+          _isAuto: true,
+        }));
 
     const isLime = variant === "neon_lime_box";
     const isBlack = variant === "noir_black_box";
@@ -1023,9 +1016,8 @@ export function VisualCanvasWidgetRenderer(props: CanvasWidgetProps) {
                   className={`group shrink-0 ${isMobile ? "w-[126px]" : "w-[158px]"} flex flex-col cursor-grab active:cursor-grabbing`}
                 >
                   <div
-                    className={`relative w-full rounded-2xl overflow-hidden bg-white shadow-xs ${
-                      customH ? "" : "aspect-[4/4.6]"
-                    } ${isSel ? "ring-3 ring-amber-400" : ""}`}
+                    className={`relative w-full rounded-2xl overflow-hidden bg-white shadow-xs ${customH ? "" : "aspect-[4/4.6]"
+                      } ${isSel ? "ring-3 ring-amber-400" : ""}`}
                     style={{ height: customH ? `${customH}px` : undefined, ...radiusStyle }}
                   >
                     <DirectUploadOverlay
@@ -1097,12 +1089,12 @@ export function VisualCanvasWidgetRenderer(props: CanvasWidgetProps) {
       manualItems.length > 0
         ? manualItems
         : products.slice(0, 4).map((p) => ({
-            id: `tr-${p.id}`,
-            title: p.name.split(" ").slice(0, 2).join(" "),
-            offer: p.discountPercent >= 20 ? `Min. ${p.discountPercent}% Off` : `Under ₹${Math.ceil(p.price / 50) * 50}`,
-            image_url: p.image_url,
-            _isAuto: true,
-          }));
+          id: `tr-${p.id}`,
+          title: p.name.split(" ").slice(0, 2).join(" "),
+          offer: p.discountPercent >= 20 ? `Min. ${p.discountPercent}% Off` : `Under ₹${Math.ceil(p.price / 50) * 50}`,
+          image_url: p.image_url,
+          _isAuto: true,
+        }));
     const cols = resolveCols(2, 4, 5);
     const customH = resolveCardHeight(210, 240);
     const baseItems = manualItems.length > 0 ? manualItems : items.map(({ _isAuto, ...rest }) => rest);
@@ -1161,9 +1153,8 @@ export function VisualCanvasWidgetRenderer(props: CanvasWidgetProps) {
                   e.stopPropagation();
                   onSelect({ widgetId: widget.id, itemKind: "card", itemIndex: idx });
                 }}
-                className={`group relative rounded-[18px] overflow-hidden bg-zinc-950 shadow-sm cursor-grab active:cursor-grabbing ${
-                  customH ? "" : "aspect-[4/5]"
-                } ${isSel ? "ring-3 ring-amber-400" : ""}`}
+                className={`group relative rounded-[18px] overflow-hidden bg-zinc-950 shadow-sm cursor-grab active:cursor-grabbing ${customH ? "" : "aspect-[4/5]"
+                  } ${isSel ? "ring-3 ring-amber-400" : ""}`}
                 style={{ height: customH ? `${customH}px` : undefined, ...radiusStyle }}
               >
                 <DirectUploadOverlay
@@ -1213,9 +1204,8 @@ export function VisualCanvasWidgetRenderer(props: CanvasWidgetProps) {
               e.stopPropagation();
               addItem();
             }}
-            className={`rounded-[18px] border-2 border-dashed border-amber-400/80 bg-amber-50/50 hover:bg-amber-100/60 flex flex-col items-center justify-center gap-1 text-amber-800 cursor-pointer ${
-              customH ? "" : "aspect-[4/5]"
-            }`}
+            className={`rounded-[18px] border-2 border-dashed border-amber-400/80 bg-amber-50/50 hover:bg-amber-100/60 flex flex-col items-center justify-center gap-1 text-amber-800 cursor-pointer ${customH ? "" : "aspect-[4/5]"
+              }`}
             style={{ height: customH ? `${customH}px` : undefined, ...radiusStyle }}
           >
             <Plus className="h-5 w-5" />
@@ -1285,9 +1275,8 @@ export function VisualCanvasWidgetRenderer(props: CanvasWidgetProps) {
                   e.stopPropagation();
                   onSelect({ widgetId: widget.id, itemKind: "card", itemIndex: idx });
                 }}
-                className={`group relative rounded-2xl overflow-hidden bg-zinc-900 shadow-sm cursor-grab active:cursor-grabbing ${
-                  customH ? "" : "aspect-[4/4.5]"
-                } ${isSel ? "ring-3 ring-amber-400" : ""}`}
+                className={`group relative rounded-2xl overflow-hidden bg-zinc-900 shadow-sm cursor-grab active:cursor-grabbing ${customH ? "" : "aspect-[4/4.5]"
+                  } ${isSel ? "ring-3 ring-amber-400" : ""}`}
                 style={{ height: customH ? `${customH}px` : undefined, ...radiusStyle }}
               >
                 <DirectUploadOverlay
@@ -1334,9 +1323,8 @@ export function VisualCanvasWidgetRenderer(props: CanvasWidgetProps) {
                 ],
               });
             }}
-            className={`rounded-2xl border-2 border-dashed border-amber-400/80 bg-amber-50/50 hover:bg-amber-100/60 flex flex-col items-center justify-center gap-1 text-amber-800 cursor-pointer ${
-              customH ? "" : "aspect-[4/4.5]"
-            }`}
+            className={`rounded-2xl border-2 border-dashed border-amber-400/80 bg-amber-50/50 hover:bg-amber-100/60 flex flex-col items-center justify-center gap-1 text-amber-800 cursor-pointer ${customH ? "" : "aspect-[4/4.5]"
+              }`}
             style={{ height: customH ? `${customH}px` : undefined, ...radiusStyle }}
           >
             <Plus className="h-5 w-5" />
@@ -1490,9 +1478,8 @@ export function VisualCanvasWidgetRenderer(props: CanvasWidgetProps) {
                   e.stopPropagation();
                   onSelect({ widgetId: widget.id, itemKind: "store", itemIndex: idx });
                 }}
-                className={`group relative rounded-2xl overflow-hidden p-2 flex flex-col justify-between shadow-sm cursor-grab active:cursor-grabbing ${
-                  customH ? "" : "aspect-[4/4.4]"
-                } ${isSel ? "ring-3 ring-amber-400" : ""}`}
+                className={`group relative rounded-2xl overflow-hidden p-2 flex flex-col justify-between shadow-sm cursor-grab active:cursor-grabbing ${customH ? "" : "aspect-[4/4.4]"
+                  } ${isSel ? "ring-3 ring-amber-400" : ""}`}
                 style={{
                   backgroundColor: frameBg,
                   height: customH ? `${customH}px` : undefined,
@@ -1554,9 +1541,8 @@ export function VisualCanvasWidgetRenderer(props: CanvasWidgetProps) {
                 ],
               });
             }}
-            className={`rounded-2xl border-2 border-dashed border-amber-400/80 bg-amber-50/50 hover:bg-amber-100/60 flex flex-col items-center justify-center gap-1 text-amber-800 cursor-pointer ${
-              customH ? "" : "aspect-[4/4.4]"
-            }`}
+            className={`rounded-2xl border-2 border-dashed border-amber-400/80 bg-amber-50/50 hover:bg-amber-100/60 flex flex-col items-center justify-center gap-1 text-amber-800 cursor-pointer ${customH ? "" : "aspect-[4/4.4]"
+              }`}
             style={{ height: customH ? `${customH}px` : undefined, ...radiusStyle }}
           >
             <Plus className="h-4 w-4" />
@@ -1586,12 +1572,12 @@ export function VisualCanvasWidgetRenderer(props: CanvasWidgetProps) {
       manualKits.length > 0
         ? manualKits
         : products.slice(0, 3).map((p) => ({
-            id: `kit-${p.id}`,
-            title: p.name,
-            offer_pill: p.discountPercent >= 15 ? `Up to ${p.discountPercent}% Off` : `₹${p.price}`,
-            image_url: p.image_url,
-            _isAuto: true,
-          }));
+          id: `kit-${p.id}`,
+          title: p.name,
+          offer_pill: p.discountPercent >= 15 ? `Up to ${p.discountPercent}% Off` : `₹${p.price}`,
+          image_url: p.image_url,
+          _isAuto: true,
+        }));
     const cols = resolveCols(2, 3, 4);
     const customH = resolveCardHeight(150, 190);
     const baseKits = manualKits.length > 0 ? manualKits : kits.map(({ _isAuto, ...rest }) => rest);
@@ -1655,9 +1641,8 @@ export function VisualCanvasWidgetRenderer(props: CanvasWidgetProps) {
                   className="group flex flex-col items-center text-center cursor-grab active:cursor-grabbing"
                 >
                   <div
-                    className={`relative w-full rounded-2xl overflow-hidden bg-white p-1 shadow ${
-                      customH ? "" : "aspect-[4/4.3]"
-                    } ${isSel ? "ring-3 ring-amber-400" : ""}`}
+                    className={`relative w-full rounded-2xl overflow-hidden bg-white p-1 shadow ${customH ? "" : "aspect-[4/4.3]"
+                      } ${isSel ? "ring-3 ring-amber-400" : ""}`}
                     style={{ height: customH ? `${customH}px` : undefined, ...radiusStyle }}
                   >
                     <DirectUploadOverlay
@@ -1735,11 +1720,11 @@ export function VisualCanvasWidgetRenderer(props: CanvasWidgetProps) {
       manualBrands.length > 0
         ? manualBrands
         : brands.slice(0, Number(cfg.max_items || 6)).map((b) => ({
-            id: `ab-${b.brand_name}`,
-            brand_name: b.brand_name,
-            offer_text: b.max_discount >= 15 ? `Up to ${b.max_discount}% Off` : `From ₹${b.min_price}`,
-            product_image_url: b.primary_image,
-          }));
+          id: `ab-${b.brand_name}`,
+          brand_name: b.brand_name,
+          offer_text: b.max_discount >= 15 ? `Up to ${b.max_discount}% Off` : `From ₹${b.min_price}`,
+          product_image_url: b.primary_image,
+        }));
     const cols = resolveCols(3, 4, 5);
 
     return (
@@ -1793,9 +1778,8 @@ export function VisualCanvasWidgetRenderer(props: CanvasWidgetProps) {
                   e.stopPropagation();
                   onSelect({ widgetId: widget.id, itemKind: "brand", itemIndex: idx });
                 }}
-                className={`group relative bg-white rounded-2xl border border-zinc-200 overflow-hidden flex flex-col justify-between pt-3 cursor-grab active:cursor-grabbing ${
-                  isSel ? "ring-3 ring-amber-400" : ""
-                }`}
+                className={`group relative bg-white rounded-2xl border border-zinc-200 overflow-hidden flex flex-col justify-between pt-3 cursor-grab active:cursor-grabbing ${isSel ? "ring-3 ring-amber-400" : ""
+                  }`}
                 style={radiusStyle}
               >
                 {widget.widget_type === "BRAND_SPOTLIGHT_GRID" && (

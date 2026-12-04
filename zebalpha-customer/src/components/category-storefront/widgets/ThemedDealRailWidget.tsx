@@ -143,9 +143,10 @@ export function ThemedDealRailWidget({
               <Link
                 key={card.id}
                 href={card.destination_url}
-                className="group bg-white rounded-2xl overflow-hidden border border-black/5 shadow-sm hover:shadow-md transition-all flex flex-col"
+                className="group bg-white rounded-2xl overflow-hidden border shadow-sm hover:shadow-md transition-all flex flex-col"
+                style={{ borderColor: tokens.borderColor }}
               >
-                <div className="aspect-square w-full bg-zinc-50 overflow-hidden p-2">
+                <div className="aspect-square w-full bg-white overflow-hidden p-2">
                   {card.image_url ? (
                     <SmartFitImage
                       src={card.image_url}

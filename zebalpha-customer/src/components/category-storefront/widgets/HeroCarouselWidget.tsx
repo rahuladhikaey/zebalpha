@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight, Sparkles, ArrowRight } from "lucide-react";
 import {
   getWidgetStyle,
+  isAquaSplashBeautyTheme,
   type CategoryThemeTokens,
   type CategoryWidgetConfig,
   type HeroSlideItem,
@@ -27,6 +28,14 @@ const DARK_GRADIENTS = [
   "linear-gradient(135deg, #0e1726 0%, #1d3557 55%, #0a101d 100%)",
   "linear-gradient(135deg, #1e1612 0%, #4a2d1d 55%, #120d0a 100%)",
   "linear-gradient(135deg, #0d1f1a 0%, #194538 55%, #081410 100%)",
+];
+
+// Official PANTONE 14-4812 Aqua Splash (#85CED1) + Pure White (#FFFFFF) Hero Gradients
+const AQUA_SPLASH_HERO_GRADIENTS = [
+  "linear-gradient(135deg, #FFFFFF 0%, #EAF8F8 44%, #85CED1 100%)",
+  "linear-gradient(135deg, #85CED1 0%, #B8E5E7 48%, #FFFFFF 100%)",
+  "linear-gradient(135deg, #F4FBFB 0%, #C7EAEB 48%, #85CED1 100%)",
+  "linear-gradient(135deg, #98D7DA 0%, #DEF4F5 52%, #FFFFFF 100%)",
 ];
 
 export function HeroCarouselWidget({
@@ -121,6 +130,7 @@ export function HeroCarouselWidget({
 
   const isFullArtwork = (slide: HeroSlideItem) =>
     Boolean((slide as any).full_banner_mode && slide.image_url);
+  const isAquaBeauty = isAquaSplashBeautyTheme(tokens);
   const wStyle = getWidgetStyle(widget);
   const padStyle: React.CSSProperties =
     typeof wStyle.paddingY === "number" ? { paddingTop: `${wStyle.paddingY}px`, paddingBottom: `${wStyle.paddingY}px` } : {};
@@ -137,14 +147,21 @@ export function HeroCarouselWidget({
       <div className="md:hidden px-3 pt-2.5 pb-1">
         <Link
           href={currentMobile.destination_url}
-          data-keep-dark="true"
-          className={`relative block w-full overflow-hidden rounded-[20px] shadow-[0_10px_28px_rgba(0,0,0,0.14)] active:scale-[0.99] transition-transform ${
+          data-keep-dark={isAquaBeauty && !isFullArtwork(currentMobile) && !currentMobile.bg_gradient ? undefined : "true"}
+          className={`relative block w-full overflow-hidden rounded-[20px] active:scale-[0.99] transition-transform ${
+            isAquaBeauty && !isFullArtwork(currentMobile) && !currentMobile.bg_gradient
+              ? "border border-[#BFE5E7] shadow-[0_10px_28px_rgba(13,110,115,0.12)]"
+              : "shadow-[0_10px_28px_rgba(0,0,0,0.14)]"
+          } ${
             isFullArtwork(currentMobile) ? "" : "min-h-[215px] sm:min-h-[240px]"
           }`}
           style={{
             background: isFullArtwork(currentMobile)
               ? "#0B0D0E"
-              : currentMobile.bg_gradient || DARK_GRADIENTS[activeIdx % DARK_GRADIENTS.length],
+              : currentMobile.bg_gradient ||
+                (isAquaBeauty
+                  ? AQUA_SPLASH_HERO_GRADIENTS[activeIdx % AQUA_SPLASH_HERO_GRADIENTS.length]
+                  : DARK_GRADIENTS[activeIdx % DARK_GRADIENTS.length]),
             height: wStyle.bannerHeightMobile ? `${wStyle.bannerHeightMobile}px` : undefined,
             ...radiusStyle,
           }}
@@ -169,35 +186,55 @@ export function HeroCarouselWidget({
             <>
               {/* Decorative neon/accent corner geometric shapes */}
               <div
-                className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full opacity-20 blur-2xl"
-                style={{ backgroundColor: tokens.accentBg }}
+                className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full opacity-25 blur-2xl"
+                style={{ backgroundColor: isAquaBeauty ? "#FFFFFF" : tokens.accentBg }}
               />
-              <div
-                className="pointer-events-none absolute bottom-11 right-5 h-6 w-6 opacity-80"
-                style={{ backgroundColor: tokens.accentBg }}
-              />
-              <div
-                className="pointer-events-none absolute bottom-5 right-11 h-4 w-4 opacity-60"
-                style={{ backgroundColor: tokens.accentBg }}
-              />
+              {!isAquaBeauty && (
+                <>
+                  <div
+                    className="pointer-events-none absolute bottom-11 right-5 h-6 w-6 opacity-80"
+                    style={{ backgroundColor: tokens.accentBg }}
+                  />
+                  <div
+                    className="pointer-events-none absolute bottom-5 right-11 h-4 w-4 opacity-60"
+                    style={{ backgroundColor: tokens.accentBg }}
+                  />
+                </>
+              )}
 
               <div className="relative z-10 grid grid-cols-12 items-center min-h-[188px] sm:min-h-[212px] p-3.5 sm:p-4 gap-2.5">
                 {/* Left Copy */}
                 <div className="col-span-7 flex flex-col justify-between h-full py-0.5 space-y-2">
                   <span
-                    className="inline-flex items-center gap-1 self-start rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider"
-                    style={{ backgroundColor: tokens.accentBg, color: tokens.accentText }}
+                    className={`inline-flex items-center gap-1 self-start rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider ${
+                      isAquaBeauty && !currentMobile.bg_gradient ? "border border-[#85CED1] shadow-xs" : ""
+                    }`}
+                    style={
+                      isAquaBeauty && !currentMobile.bg_gradient
+                        ? { backgroundColor: "#FFFFFF", color: "#0D6E73" }
+                        : { backgroundColor: tokens.accentBg, color: tokens.accentText }
+                    }
                   >
                     <Sparkles className="h-2.5 w-2.5" />
                     {currentMobile.badge || campaignBadge}
                   </span>
 
                   <div className="space-y-1">
-                    <h2 className="text-[19px] sm:text-[22px] font-black uppercase leading-[1.08] tracking-tight text-white line-clamp-2 drop-shadow-sm">
+                    <h2
+                      className={`text-[19px] sm:text-[22px] font-black uppercase leading-[1.08] tracking-tight line-clamp-2 ${
+                        isAquaBeauty && !currentMobile.bg_gradient
+                          ? "text-[#0B2E33]"
+                          : "text-white drop-shadow-sm"
+                      }`}
+                    >
                       {currentMobile.title}
                     </h2>
                     {currentMobile.subtitle && (
-                      <p className="text-[11px] font-semibold text-white/80 line-clamp-2 leading-snug">
+                      <p
+                        className={`text-[11px] font-semibold line-clamp-2 leading-snug ${
+                          isAquaBeauty && !currentMobile.bg_gradient ? "text-[#295157]" : "text-white/80"
+                        }`}
+                      >
                         {currentMobile.subtitle}
                       </p>
                     )}
@@ -205,8 +242,13 @@ export function HeroCarouselWidget({
 
                   <div className="pt-0.5 flex items-center gap-2">
                     <span
+                      data-photo-overlay={isAquaBeauty && !currentMobile.bg_gradient ? "true" : undefined}
                       className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-black shadow-md"
-                      style={{ backgroundColor: "#0B0D0E", color: tokens.accentBg }}
+                      style={
+                        isAquaBeauty && !currentMobile.bg_gradient
+                          ? { backgroundColor: "#0D6E73", color: "#FFFFFF" }
+                          : { backgroundColor: "#0B0D0E", color: tokens.accentBg }
+                      }
                     >
                       {currentMobile.offer_text}
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -217,15 +259,28 @@ export function HeroCarouselWidget({
                 {/* Right Hero Product Auto-Fit Cutout */}
                 <div className="col-span-5 flex items-center justify-center">
                   {currentMobile.image_url ? (
-                    <div className="relative w-full max-w-[136px] aspect-[4/4.8] rounded-2xl overflow-hidden bg-white/10 border border-white/15 shadow-xl">
+                    <div
+                      className={`relative w-full max-w-[136px] aspect-[4/4.8] rounded-2xl overflow-hidden shadow-lg ${
+                        isAquaBeauty && !currentMobile.bg_gradient
+                          ? "bg-white border border-[#C5E8EA] p-1"
+                          : "bg-white/10 border border-white/15"
+                      }`}
+                    >
                       <SmartFitImage
                         src={currentMobile.image_url}
                         alt={currentMobile.title}
+                        roundedClass={isAquaBeauty && !currentMobile.bg_gradient ? "rounded-xl" : undefined}
                         loading="eager"
                       />
                     </div>
                   ) : (
-                    <div className="w-24 h-28 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-white/70 text-xs font-black text-center px-2">
+                    <div
+                      className={`w-24 h-28 rounded-2xl flex items-center justify-center text-xs font-black text-center px-2 ${
+                        isAquaBeauty && !currentMobile.bg_gradient
+                          ? "bg-white/90 border border-[#C5E8EA] text-[#0D6E73]"
+                          : "bg-white/10 border border-white/15 text-white/70"
+                      }`}
+                    >
                       {categoryName}
                     </div>
                   )}
@@ -234,9 +289,18 @@ export function HeroCarouselWidget({
 
               {/* Bottom Offer Pill Strip */}
               {currentMobile.footer_pill && (
-                <div className="relative z-10 border-t border-white/10 bg-black/35 backdrop-blur-sm px-3.5 py-1.5 text-[10px] font-bold text-white/90 flex items-center justify-between">
+                <div
+                  className={`relative z-10 px-3.5 py-1.5 text-[10px] font-bold flex items-center justify-between ${
+                    isAquaBeauty && !currentMobile.bg_gradient
+                      ? "border-t border-[#C5E8EA] bg-white/95 text-[#0B2E33]"
+                      : "border-t border-white/10 bg-black/35 backdrop-blur-sm text-white/90"
+                  }`}
+                >
                   <span className="truncate">{currentMobile.footer_pill}</span>
-                  <span className="shrink-0 font-black" style={{ color: tokens.accentBg }}>
+                  <span
+                    className="shrink-0 font-black"
+                    style={{ color: isAquaBeauty && !currentMobile.bg_gradient ? "#0D6E73" : tokens.accentBg }}
+                  >
                     SHOP →
                   </span>
                 </div>
@@ -257,7 +321,14 @@ export function HeroCarouselWidget({
                 className="h-1.5 rounded-full transition-all duration-300 cursor-pointer"
                 style={{
                   width: idx === activeIdx ? "24px" : "8px",
-                  backgroundColor: idx === activeIdx ? "#111111" : "#D1D5DB",
+                  backgroundColor:
+                    idx === activeIdx
+                      ? isAquaBeauty
+                        ? "#0D6E73"
+                        : "#111111"
+                      : isAquaBeauty
+                        ? "#C5E8EA"
+                        : "#D1D5DB",
                 }}
               />
             ))}
@@ -275,12 +346,17 @@ export function HeroCarouselWidget({
           {slides.map((slide, idx) => {
             const fullArt = isFullArtwork(slide);
             const deskH = wStyle.bannerHeightDesktop;
+            const useLightAquaCard = isAquaBeauty && !fullArt && !slide.bg_gradient;
             return (
               <Link
                 key={slide.id}
                 href={slide.destination_url}
-                data-keep-dark="true"
-                className={`group relative shrink-0 rounded-[20px] overflow-hidden snap-start shadow-md hover:shadow-xl transition-all ${
+                data-keep-dark={useLightAquaCard ? undefined : "true"}
+                className={`group relative shrink-0 rounded-[20px] overflow-hidden snap-start transition-all ${
+                  useLightAquaCard
+                    ? "border border-[#BFE5E7] shadow-[0_8px_24px_rgba(13,110,115,0.10)] hover:shadow-[0_14px_32px_rgba(13,110,115,0.16)]"
+                    : "shadow-md hover:shadow-xl"
+                } ${
                   fullArt
                     ? `${deskH ? "" : "h-[260px] lg:h-[310px]"} w-auto flex items-center justify-center bg-zinc-950`
                     : `${
@@ -294,7 +370,10 @@ export function HeroCarouselWidget({
                 style={{
                   background: fullArt
                     ? "#0B0D0E"
-                    : slide.bg_gradient || DARK_GRADIENTS[idx % DARK_GRADIENTS.length],
+                    : slide.bg_gradient ||
+                      (isAquaBeauty
+                        ? AQUA_SPLASH_HERO_GRADIENTS[idx % AQUA_SPLASH_HERO_GRADIENTS.length]
+                        : DARK_GRADIENTS[idx % DARK_GRADIENTS.length]),
                   height: deskH ? `${deskH}px` : undefined,
                   ...radiusStyle,
                 }}
@@ -321,36 +400,62 @@ export function HeroCarouselWidget({
                   <>
                     <div
                       className="pointer-events-none absolute -right-8 -bottom-8 h-36 w-36 rounded-full opacity-25 blur-2xl"
-                      style={{ backgroundColor: tokens.accentBg }}
+                      style={{ backgroundColor: useLightAquaCard ? "#FFFFFF" : tokens.accentBg }}
                     />
                     <div className="relative z-10 flex flex-1 min-h-0 items-center justify-between p-4 lg:p-5 gap-3">
                       <div className="flex flex-col justify-between h-full flex-1 min-w-0">
                         <span
-                          className="inline-flex items-center gap-1 self-start rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider"
-                          style={{ backgroundColor: tokens.accentBg, color: tokens.accentText }}
+                          className={`inline-flex items-center gap-1 self-start rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider ${
+                            useLightAquaCard ? "border border-[#85CED1] shadow-xs" : ""
+                          }`}
+                          style={
+                            useLightAquaCard
+                              ? { backgroundColor: "#FFFFFF", color: "#0D6E73" }
+                              : { backgroundColor: tokens.accentBg, color: tokens.accentText }
+                          }
                         >
                           <Sparkles className="h-2.5 w-2.5" />
                           {slide.badge || campaignBadge}
                         </span>
 
                         <div className="space-y-1 my-auto">
-                          <h3 className="text-lg lg:text-xl font-black text-white leading-tight truncate group-hover:underline">
+                          <h3
+                            className={`text-lg lg:text-xl font-black leading-tight truncate group-hover:underline ${
+                              useLightAquaCard ? "text-[#0B2E33]" : "text-white"
+                            }`}
+                          >
                             {slide.title}
                           </h3>
-                          <p className="text-sm lg:text-base font-extrabold" style={{ color: tokens.accentBg }}>
+                          <p
+                            className="text-sm lg:text-base font-extrabold"
+                            style={{ color: useLightAquaCard ? "#0D6E73" : tokens.accentBg }}
+                          >
                             {slide.offer_text}
                           </p>
                           {slide.subtitle && (
-                            <p className="text-xs font-medium text-white/75 line-clamp-1">{slide.subtitle}</p>
+                            <p
+                              className={`text-xs font-medium line-clamp-1 ${
+                                useLightAquaCard ? "text-[#295157]" : "text-white/75"
+                              }`}
+                            >
+                              {slide.subtitle}
+                            </p>
                           )}
                         </div>
                       </div>
 
                       {slide.image_url && (
-                        <div className="h-full max-h-[190px] aspect-[4/4.6] shrink-0 rounded-2xl overflow-hidden bg-white/10 border border-white/15 shadow-lg">
+                        <div
+                          className={`h-full max-h-[190px] aspect-[4/4.6] shrink-0 rounded-2xl overflow-hidden shadow-lg ${
+                            useLightAquaCard
+                              ? "bg-white border border-[#C5E8EA] p-1"
+                              : "bg-white/10 border border-white/15"
+                          }`}
+                        >
                           <SmartFitImage
                             src={slide.image_url}
                             alt={slide.title}
+                            roundedClass={useLightAquaCard ? "rounded-xl" : undefined}
                             imgClassName="group-hover:scale-105"
                           />
                         </div>
@@ -358,9 +463,19 @@ export function HeroCarouselWidget({
                     </div>
 
                     {/* Bottom White Offer Ribbon */}
-                    <div className="relative z-10 h-[30px] shrink-0 bg-white/95 px-4 flex items-center justify-between text-[11px] font-bold text-zinc-800">
+                    <div
+                      className={`relative z-10 h-[30px] shrink-0 bg-white/95 px-4 flex items-center justify-between text-[11px] font-bold ${
+                        useLightAquaCard
+                          ? "border-t border-[#C5E8EA] text-[#0B2E33]"
+                          : "text-zinc-800"
+                      }`}
+                    >
                       <span className="truncate">{slide.footer_pill || footerOffer}</span>
-                      <ArrowRight className="h-3.5 w-3.5 text-zinc-900 shrink-0" />
+                      <ArrowRight
+                        className={`h-3.5 w-3.5 shrink-0 ${
+                          useLightAquaCard ? "text-[#0D6E73]" : "text-zinc-900"
+                        }`}
+                      />
                     </div>
                   </>
                 )}

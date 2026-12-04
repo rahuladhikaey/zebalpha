@@ -172,22 +172,22 @@ export const CATEGORY_THEME_PRESETS: Record<
     },
   },
   beauty_glam_rose: {
-    label: "Beauty & Glam (Soft Rose + Luxe Noir)",
-    description: "Flipkart Beauty style: Clean white surface, blush pink seasonal edits, cosmic plum & noir glow cards",
+    label: "Beauty — Pantone 2027 Aqua Splash & Pure White",
+    description: "Official PANTONE 14-4812 Aqua Splash (#85CED1) paired with Pure Crisp White (#FFFFFF) clean-beauty editorial styling",
     tokens: {
       pageBg: "#FFFFFF",
-      headerBg: "#2B1020",
-      headerText: "#FFFFFF",
-      accentBg: "#FBCFE8",
-      accentText: "#4A0E2E",
-      secondaryBoxBg: "#1A0B16",
-      secondaryBoxText: "#FFFFFF",
-      pillBg: "#181116",
+      headerBg: "#85CED1",
+      headerText: "#0B2E33",
+      accentBg: "#85CED1",
+      accentText: "#0B2E33",
+      secondaryBoxBg: "#EDF9F9",
+      secondaryBoxText: "#0B2E33",
+      pillBg: "#0D6E73",
       pillText: "#FFFFFF",
-      softTintBg: "#FFF1F5",
-      borderColor: "#F5D0DE",
-      marqueeBg: "#F472B6",
-      marqueeText: "#180A12",
+      softTintBg: "#F4FBFB",
+      borderColor: "#BFE5E7",
+      marqueeBg: "#85CED1",
+      marqueeText: "#0B2E33",
     },
   },
   women_editorial_blush: {
@@ -385,12 +385,23 @@ export function inferCategoryArchetype(slugOrName: string): "beauty" | "women" |
   return "fashion";
 }
 
+function isLegacyRoseBeautyTokens(overrides?: Partial<CategoryThemeTokens> | null): boolean {
+  if (!overrides) return false;
+  const h = String(overrides.headerBg || "").toUpperCase();
+  const a = String(overrides.accentBg || "").toUpperCase();
+  const s = String(overrides.softTintBg || "").toUpperCase();
+  return h === "#2B1020" || a === "#FBCFE8" || s === "#FFF1F5";
+}
+
 export function resolveThemeTokens(
   preset: CategoryThemePresetKey,
   customOverrides?: Partial<CategoryThemeTokens> | null
 ): CategoryThemeTokens {
   const baseKey: Exclude<CategoryThemePresetKey, "custom"> =
     preset === "custom" ? "fashion_streetwear_lime" : preset in CATEGORY_THEME_PRESETS ? preset : "fashion_streetwear_lime";
+  if ((baseKey === "beauty_glam_rose" || preset === "custom") && isLegacyRoseBeautyTokens(customOverrides)) {
+    return { ...CATEGORY_THEME_PRESETS.beauty_glam_rose.tokens };
+  }
   return {
     ...CATEGORY_THEME_PRESETS[baseKey].tokens,
     ...(customOverrides || {}),
