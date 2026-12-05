@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect, useRef } from "react";
 import { Upload, X, CheckCircle2, AlertCircle, Layers, Plus, Loader2, Tag, Flame, Calendar, Sparkles, ChevronDown, ShieldAlert, Video, Play, ExternalLink } from "lucide-react";
 import type { Category } from "@shared/types";
 import { validateProductVideoUrl } from "@/shared/utils/socialVideoUtils";
+import { findDuplicateSubcategory } from "@/shared/utils/subcategoryUniqueness";
 import { VideoProofPreviewModal } from "./VideoProofPreviewModal";
 import {
   DYNAMIC_CATEGORY_CATALOG,
@@ -238,17 +239,52 @@ export default function Step1AddProduct({ formData, categories, onChange }: Step
   const [newSubcatName, setNewSubcatName] = useState("");
   const [subcatSubmitting, setSubcatSubmitting] = useState(false);
   const [subcatAlert, setSubcatAlert] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const [serverDuplicateSubcat, setServerDuplicateSubcat] = useState<{ id: string; name: string } | null>(null);
+
+  const liveDuplicateSubcat = useMemo(() => {
+    if (!newSubcatName.trim() || newSubcatName.trim().length < 2) return null;
+    return findDuplicateSubcategory(newSubcatName, approvedSubcategories);
+  }, [newSubcatName, approvedSubcategories]);
+
+  const handleSelectExistingSubcategory = (existing: { id?: string | number; name?: string | null }) => {
+    if (!currentDbMainCat || !existing?.name) return;
+    const matchedId = existing.id ? String(existing.id) : "";
+    const matchedName = String(existing.name);
+    if (matchedId && !approvedSubcategories.some((s: any) => String(s.id) === matchedId)) {
+      setCreatedSubcategories((prev) => [
+        ...prev,
+        { id: matchedId, name: matchedName, parent_id: currentDbMainCat.id, is_active: true },
+      ]);
+    }
+    onChange({
+      category_id: String(currentDbMainCat.id),
+      subcategory_id: matchedId,
+      subcategory_name: matchedName,
+    });
+    setNewSubcatName("");
+    setServerDuplicateSubcat(null);
+    setSubcatAlert(null);
+    setShowAddSubcatModal(false);
+  };
 
   const handleDirectSubcategoryCreate = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!currentDbMainCat) return;
     const cleanName = newSubcatName.trim();
-    if (!cleanName) {
-      setSubcatAlert({ type: "error", text: "Please enter a valid subcategory name." });
+    if (!cleanName || cleanName.length < 2) {
+      setSubcatAlert({ type: "error", text: "Please enter a valid subcategory name (min 2 characters)." });
+      return;
+    }
+    if (liveDuplicateSubcat) {
+      setSubcatAlert({
+        type: "error",
+        text: `Subcategory "${liveDuplicateSubcat.name}" already exists under ${currentDbMainCat.name}. Duplicate subcategories are not allowed.`,
+      });
       return;
     }
     setSubcatSubmitting(true);
     setSubcatAlert(null);
+    setServerDuplicateSubcat(null);
     try {
       const res = await fetch("/api/seller/category-requests", {
         method: "POST",
@@ -260,6 +296,12 @@ export default function Step1AddProduct({ formData, categories, onChange }: Step
       });
       const json = await res.json();
       if (!res.ok || !json.success) {
+        if (res.status === 409 && json.existingCategory?.name) {
+          setServerDuplicateSubcat({
+            id: String(json.existingCategory.id || ""),
+            name: String(json.existingCategory.name),
+          });
+        }
         throw new Error(json.error || "Failed to create subcategory");
       }
 
@@ -280,6 +322,7 @@ export default function Step1AddProduct({ formData, categories, onChange }: Step
       });
 
       setNewSubcatName("");
+      setServerDuplicateSubcat(null);
       setShowAddSubcatModal(false);
     } catch (err: any) {
       setSubcatAlert({ type: "error", text: err.message || "Failed to create subcategory" });
@@ -709,6 +752,7 @@ export default function Step1AddProduct({ formData, categories, onChange }: Step
                 onClick={() => {
                   setShowAddSubcatModal(true);
                   setSubcatAlert(null);
+                  setServerDuplicateSubcat(null);
                 }}
                 className="text-xs text-indigo-400 hover:text-indigo-300 font-bold flex items-center gap-1.5 bg-indigo-500/10 hover:bg-indigo-500/20 px-3 py-1.5 rounded-lg border border-indigo-500/30 transition-all cursor-pointer"
               >
@@ -776,13 +820,32 @@ export default function Step1AddProduct({ formData, categories, onChange }: Step
               </button>
             </div>
 
-            {subcatAlert && (
-              <div className={`p-3 rounded-lg text-xs font-semibold ${
-                subcatAlert.type === "success"
+            {(subcatAlert || liveDuplicateSubcat) && (
+              <div className={`p-3 rounded-lg text-xs font-semibold space-y-2 ${
+                subcatAlert?.type === "success" && !liveDuplicateSubcat
                   ? "bg-emerald-500/10 border border-emerald-500/30 text-emerald-300"
                   : "bg-rose-500/10 border border-rose-500/30 text-rose-300"
               }`}>
-                {subcatAlert.text}
+                <p className="flex items-start gap-1.5">
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                  <span>
+                    {liveDuplicateSubcat
+                      ? `Subcategory "${liveDuplicateSubcat.name}" already exists under ${currentDbMainCat.name}. Duplicate subcategories are not allowed.`
+                      : subcatAlert?.text}
+                  </span>
+                </p>
+                {(liveDuplicateSubcat || serverDuplicateSubcat) && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleSelectExistingSubcategory(liveDuplicateSubcat || serverDuplicateSubcat!)
+                    }
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-black hover:bg-zinc-200 text-[11px] font-black uppercase tracking-wider transition cursor-pointer"
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                    <span>Select &quot;{(liveDuplicateSubcat || serverDuplicateSubcat)?.name}&quot; Instead</span>
+                  </button>
+                )}
               </div>
             )}
 
@@ -809,23 +872,35 @@ export default function Step1AddProduct({ formData, categories, onChange }: Step
                   autoFocus
                   placeholder="e.g. Linen Shirts, Smart Watches, Leather Wallets"
                   value={newSubcatName}
-                  onChange={(e) => setNewSubcatName(e.target.value)}
-                  className="w-full p-2.5 rounded-lg bg-zinc-950 border border-zinc-700 text-white text-xs focus:border-white transition-colors"
+                  onChange={(e) => {
+                    setNewSubcatName(e.target.value);
+                    setServerDuplicateSubcat(null);
+                    if (subcatAlert?.type === "error") setSubcatAlert(null);
+                  }}
+                  className={`w-full p-2.5 rounded-lg bg-zinc-950 border text-white text-xs transition-colors ${
+                    liveDuplicateSubcat || serverDuplicateSubcat
+                      ? "border-rose-500 focus:border-rose-400"
+                      : "border-zinc-700 focus:border-white"
+                  }`}
                 />
               </div>
 
               <div className="flex items-center justify-end gap-2 pt-1">
                 <button
                   type="button"
-                  onClick={() => setShowAddSubcatModal(false)}
+                  onClick={() => {
+                    setShowAddSubcatModal(false);
+                    setServerDuplicateSubcat(null);
+                    setSubcatAlert(null);
+                  }}
                   className="px-3 py-1.5 rounded-lg bg-zinc-800 text-zinc-300 text-xs font-bold hover:bg-zinc-700 cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  disabled={subcatSubmitting || !newSubcatName.trim()}
-                  className="px-4 py-1.5 rounded-lg bg-white hover:bg-zinc-200 text-black text-xs font-black uppercase tracking-wider flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
+                  disabled={subcatSubmitting || !newSubcatName.trim() || Boolean(liveDuplicateSubcat)}
+                  className="px-4 py-1.5 rounded-lg bg-white hover:bg-zinc-200 text-black text-xs font-black uppercase tracking-wider flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                 >
                   {subcatSubmitting ? (
                     <>

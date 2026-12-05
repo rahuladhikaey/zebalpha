@@ -6,6 +6,39 @@ import { requireSuperAdmin, authErrorResponse } from "@/lib/authGuard";
 
 export const dynamic = "force-dynamic";
 
+function canonicalizeCategoryKey(raw: string | null | undefined): string {
+  const cleaned = String(raw || "")
+    .toLowerCase()
+    .replace(/['’]s\b/g, "")
+    .replace(/['’]/g, "")
+    .replace(/\bt[\s._-]+shirts?\b/g, "tshirt")
+    .replace(/\btee[\s._-]+shirts?\b/g, "tshirt")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+  if (!cleaned) return "";
+  return cleaned
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((t) => {
+      if (t === "tshirts" || t === "tees" || t === "tee") return "tshirt";
+      if (t === "saris" || t === "sari" || t === "sarees") return "saree";
+      if (t === "jewelry" || t === "jewelleries") return "jewellery";
+      if (t === "hoodies") return "hoodie";
+      if (t.length >= 5 && t.endsWith("ies")) return `${t.slice(0, -3)}y`;
+      if (
+        t.length >= 5 &&
+        (t.endsWith("ches") || t.endsWith("shes") || t.endsWith("sses") || t.endsWith("xes") || t.endsWith("zes"))
+      ) {
+        return t.slice(0, -2);
+      }
+      if (t.length >= 4 && t.endsWith("s") && !t.endsWith("ss") && !t.endsWith("us")) {
+        return t.slice(0, -1);
+      }
+      return t;
+    })
+    .join("");
+}
+
 // GET /api/admin/categories (Fetch all categories with product counts and hierarchy)
 export async function GET(req: NextRequest) {
   try {
@@ -71,8 +104,45 @@ export async function POST(req: Request) {
     const isArray = Array.isArray(body);
     const rawItems = isArray ? body : [body];
 
+    // Strict canonical duplicate guard scoped by parent_id
+    const { data: existingCategories } = await supabaseServer
+      .from("categories")
+      .select("id, name, slug, parent_id");
+
+    const seenByParent = new Map<string, string>();
+    for (const ex of existingCategories || []) {
+      const parentScope = ex.parent_id ? String(ex.parent_id) : "__ROOT__";
+      const key = canonicalizeCategoryKey(ex.name);
+      if (key) seenByParent.set(`${parentScope}::${key}`, String(ex.name));
+    }
+
+    for (const item of rawItems) {
+      const name = String(item.name || "").trim().replace(/\s+/g, " ");
+      if (!name || name.length < 2) {
+        return NextResponse.json(
+          { success: false, message: "Category / Subcategory name must be at least 2 characters." },
+          { status: 400 }
+        );
+      }
+      const parentScope = item.parent_id ? String(item.parent_id) : "__ROOT__";
+      const key = canonicalizeCategoryKey(name);
+      const compositeKey = `${parentScope}::${key}`;
+      if (key && seenByParent.has(compositeKey)) {
+        const existingName = seenByParent.get(compositeKey);
+        return NextResponse.json(
+          {
+            success: false,
+            duplicate: true,
+            message: `Duplicate ${item.parent_id ? "subcategory" : "category"}: "${existingName}" already exists under this parent.`,
+          },
+          { status: 409 }
+        );
+      }
+      if (key) seenByParent.set(compositeKey, name);
+    }
+
     const payload = rawItems.map((item: any) => {
-      const name = (item.name || "").trim();
+      const name = String(item.name || "").trim().replace(/\s+/g, " ");
       const slug = item.slug || name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
       const iconRes = resolveCategoryIcon(name, item.icon_key, item.icon_source);
 
@@ -120,6 +190,46 @@ export async function PUT(req: Request) {
     }
 
     const cleanUpdates: any = { ...updates, updated_at: new Date().toISOString() };
+
+    if (updates.name) {
+      const normalizedName = String(updates.name).trim().replace(/\s+/g, " ");
+      cleanUpdates.name = normalizedName;
+
+      const { data: currentRow } = await supabaseServer
+        .from("categories")
+        .select("id, parent_id")
+        .eq("id", id)
+        .maybeSingle();
+
+      const targetParentId =
+        updates.parent_id !== undefined ? updates.parent_id : currentRow?.parent_id ?? null;
+
+      let siblingQuery = supabaseServer
+        .from("categories")
+        .select("id, name, parent_id")
+        .neq("id", id);
+      if (targetParentId) {
+        siblingQuery = siblingQuery.eq("parent_id", targetParentId);
+      } else {
+        siblingQuery = siblingQuery.is("parent_id", null);
+      }
+
+      const { data: siblings } = await siblingQuery;
+      const newKey = canonicalizeCategoryKey(normalizedName);
+      const clash = (siblings || []).find(
+        (s: any) => newKey && canonicalizeCategoryKey(s.name) === newKey
+      );
+      if (clash) {
+        return NextResponse.json(
+          {
+            success: false,
+            duplicate: true,
+            message: `Duplicate ${targetParentId ? "subcategory" : "category"}: "${clash.name}" already exists under this parent.`,
+          },
+          { status: 409 }
+        );
+      }
+    }
 
     if (updates.name && (!updates.icon_key || updates.icon_source === "AUTO")) {
       const iconRes = resolveCategoryIcon(updates.name);

@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { validateSellerSocialPageUrl } from "@/shared/utils/socialVideoUtils";
 import { detectSellerTaxIdType, type SellerTaxIdType } from "@/shared/utils/indianGstCompliance";
+import { validateStoreNameAndSlug } from "@/shared/utils/sellerIdentityUniqueness";
 
 const BUSINESS_CATEGORIES = [
   "Clothing & Apparel",
@@ -116,6 +117,18 @@ function SellerRegisterContent() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [infoMessage, setInfoMessage] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<
+    Partial<Record<"storeName" | "email" | "mobile" | "taxId", string>>
+  >({});
+
+  const clearFieldError = (field: "storeName" | "email" | "mobile" | "taxId") => {
+    setFieldErrors((prev) => {
+      if (!prev[field]) return prev;
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
+  };
 
   useEffect(() => {
     const catParam = searchParams.get("category");
@@ -226,9 +239,11 @@ function SellerRegisterContent() {
   const handleSendOtp = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+    setFieldErrors({});
 
     const cleanEnrolmentId = enrolmentId.trim().toUpperCase();
     const socialValidation = validateSellerSocialPageUrl(socialPageUrl);
+    const storeValidation = validateStoreNameAndSlug(shopName);
 
     if (
       !sellerName.trim() ||
@@ -246,8 +261,17 @@ function SellerRegisterContent() {
       return;
     }
 
+    if (!storeValidation.valid) {
+      const msg = storeValidation.error || "Please choose a valid unique Store Name.";
+      setFieldErrors({ storeName: msg });
+      setError(msg);
+      return;
+    }
+
     if (cleanEnrolmentId.length !== 15) {
-      setError("Please enter a valid 15-character Enrolment ID (ENID) or 15-character GSTIN.");
+      const msg = "Please enter a valid 15-character Enrolment ID (ENID) or 15-character GSTIN.";
+      setFieldErrors({ taxId: msg });
+      setError(msg);
       return;
     }
 
@@ -257,7 +281,9 @@ function SellerRegisterContent() {
     }
 
     if (!/^[6-9]\d{9}$/.test(mobileNumber.trim())) {
-      setError("Please enter a valid 10-digit Indian mobile number.");
+      const msg = "Please enter a valid 10-digit Indian mobile number.";
+      setFieldErrors({ mobile: msg });
+      setError(msg);
       return;
     }
 
@@ -273,10 +299,56 @@ function SellerRegisterContent() {
 
     setLoading(true);
 
-    // Auto-check Enrolment ID or GSTIN format + checksum + uniqueness before sending Email OTP
+    // Step 1 Instant 5-Field Uniqueness Check BEFORE sending Email OTP
+    try {
+      const normalizedEmail = email.trim().toLowerCase();
+      const detectedType = detectSellerTaxIdType(cleanEnrolmentId) || taxIdType;
+      const preCheckRes = await fetch("/api/seller/check-identity", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mode: "signup",
+          storeName: shopName.trim(),
+          email: normalizedEmail,
+          mobile: mobileNumber.trim(),
+          taxId: cleanEnrolmentId,
+          taxIdType: detectedType,
+        }),
+      });
+      const preCheckData = await preCheckRes.json();
+
+      if (!preCheckRes.ok || !preCheckData.ok) {
+        const nextErrors: Partial<Record<"storeName" | "email" | "mobile" | "taxId", string>> = {};
+        if (Array.isArray(preCheckData.conflicts)) {
+          for (const c of preCheckData.conflicts) {
+            if (c?.field && c?.message && !nextErrors[c.field as keyof typeof nextErrors]) {
+              nextErrors[c.field as keyof typeof nextErrors] = c.message;
+            }
+          }
+        }
+        setFieldErrors(nextErrors);
+        if (nextErrors.taxId) {
+          setTaxVerifyState({ status: "error", message: nextErrors.taxId });
+        }
+        setError(
+          preCheckData.error ||
+            preCheckData.conflicts?.[0]?.message ||
+            "Duplicate business identity detected. Only one seller account is allowed per Store Name, Email, Mobile, GSTIN, or ENID."
+        );
+        setLoading(false);
+        return;
+      }
+    } catch {
+      setError("Unable to verify identity uniqueness right now. Please try again.");
+      setLoading(false);
+      return;
+    }
+
+    // Auto-check Enrolment ID or GSTIN format + checksum + GSP feedback before sending Email OTP
     if (taxVerifyState.status !== "verified") {
       const checkRes = await verifyTaxIdServer(cleanEnrolmentId);
       if (!checkRes.ok) {
+        setFieldErrors((prev) => ({ ...prev, taxId: checkRes.error }));
         setError(checkRes.error || "Please enter a valid 15-character Enrolment ID (ENID) or GSTIN.");
         setLoading(false);
         return;
@@ -545,9 +617,42 @@ function SellerRegisterContent() {
                       required
                       placeholder="e.g. Urban Threads Studio"
                       value={shopName}
-                      onChange={(e) => setShopName(e.target.value)}
-                      className="w-full rounded-2xl border-[1.5px] border-[#EAD296] bg-[#FFFDF8] px-4 py-3 text-sm font-semibold text-[#14120F] placeholder:text-[#9C8B6B] outline-none focus:border-[#F03A46] focus:bg-white transition-all"
+                      onChange={(e) => {
+                        setShopName(e.target.value);
+                        clearFieldError("storeName");
+                      }}
+                      className={`w-full rounded-2xl border-[1.5px] bg-[#FFFDF8] px-4 py-3 text-sm font-semibold text-[#14120F] placeholder:text-[#9C8B6B] outline-none focus:bg-white transition-all ${
+                        fieldErrors.storeName
+                          ? "border-rose-500 focus:border-rose-600"
+                          : "border-[#EAD296] focus:border-[#F03A46]"
+                      }`}
                     />
+                    {(() => {
+                      if (fieldErrors.storeName) {
+                        return (
+                          <p className="mt-1 text-[11px] font-bold text-rose-600">
+                            {fieldErrors.storeName}
+                          </p>
+                        );
+                      }
+                      const sv = shopName.trim() ? validateStoreNameAndSlug(shopName) : null;
+                      if (!sv) return null;
+                      if (!sv.valid) {
+                        return (
+                          <p className="mt-1 text-[11px] font-bold text-rose-600">
+                            {sv.error}
+                          </p>
+                        );
+                      }
+                      return (
+                        <p className="mt-1 text-[11px] font-bold text-emerald-700 flex items-center gap-1 flex-wrap">
+                          <CheckCircle2 size={12} className="shrink-0" />
+                          <span>
+                            Unique Store Link &amp; QR: <span className="font-mono">zebalpha.shop/store/{sv.slug}</span>
+                          </span>
+                        </p>
+                      );
+                    })()}
                   </div>
                 </div>
 
@@ -621,6 +726,7 @@ function SellerRegisterContent() {
                           const nextVal = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
                           setEnrolmentId(nextVal);
                           setTaxVerifyState({ status: "idle", message: "" });
+                          clearFieldError("taxId");
                           const autoDetected = detectSellerTaxIdType(nextVal);
                           if (autoDetected && autoDetected !== taxIdType) {
                             setTaxIdType(autoDetected);
@@ -749,9 +855,19 @@ function SellerRegisterContent() {
                       maxLength={10}
                       placeholder="10-digit mobile number"
                       value={mobileNumber}
-                      onChange={(e) => setMobileNumber(e.target.value.replace(/\D/g, "").slice(0, 10))}
-                      className="w-full rounded-2xl border-[1.5px] border-[#EAD296] bg-[#FFFDF8] px-4 py-3 text-sm font-semibold text-[#14120F] placeholder:text-[#9C8B6B] outline-none focus:border-[#F03A46] focus:bg-white transition-all"
+                      onChange={(e) => {
+                        setMobileNumber(e.target.value.replace(/\D/g, "").slice(0, 10));
+                        clearFieldError("mobile");
+                      }}
+                      className={`w-full rounded-2xl border-[1.5px] bg-[#FFFDF8] px-4 py-3 text-sm font-semibold text-[#14120F] placeholder:text-[#9C8B6B] outline-none focus:bg-white transition-all ${
+                        fieldErrors.mobile
+                          ? "border-rose-500 focus:border-rose-600"
+                          : "border-[#EAD296] focus:border-[#F03A46]"
+                      }`}
                     />
+                    {fieldErrors.mobile && (
+                      <p className="mt-1 text-[11px] font-bold text-rose-600">{fieldErrors.mobile}</p>
+                    )}
                   </div>
 
                   <div>
@@ -765,9 +881,19 @@ function SellerRegisterContent() {
                       maxLength={80}
                       placeholder="seller@business.com"
                       value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className="w-full rounded-2xl border-[1.5px] border-[#EAD296] bg-[#FFFDF8] px-4 py-3 text-sm font-semibold text-[#14120F] placeholder:text-[#9C8B6B] outline-none focus:border-[#F03A46] focus:bg-white transition-all"
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        clearFieldError("email");
+                      }}
+                      className={`w-full rounded-2xl border-[1.5px] bg-[#FFFDF8] px-4 py-3 text-sm font-semibold text-[#14120F] placeholder:text-[#9C8B6B] outline-none focus:bg-white transition-all ${
+                        fieldErrors.email
+                          ? "border-rose-500 focus:border-rose-600"
+                          : "border-[#EAD296] focus:border-[#F03A46]"
+                      }`}
                     />
+                    {fieldErrors.email && (
+                      <p className="mt-1 text-[11px] font-bold text-rose-600">{fieldErrors.email}</p>
+                    )}
                   </div>
                 </div>
 

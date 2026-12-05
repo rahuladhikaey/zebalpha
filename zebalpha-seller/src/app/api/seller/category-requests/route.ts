@@ -1,5 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseServer, createSupabaseServerClient } from "@/shared/utils/supabaseServer";
+import {
+  deriveSubcategorySlug,
+  findDuplicateSubcategory,
+  normalizeSubcategoryDisplayName,
+} from "@/shared/utils/subcategoryUniqueness";
 
 export const dynamic = "force-dynamic";
 
@@ -104,12 +109,18 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: false, error: "Valid subcategory name is required (min 2 characters)" }, { status: 400 });
     }
 
-    const cleanName = rawName.trim();
+    const cleanName = normalizeSubcategoryDisplayName(rawName);
+    if (cleanName.length < 2) {
+      return NextResponse.json(
+        { success: false, error: "Valid subcategory name is required (min 2 characters)" },
+        { status: 400 }
+      );
+    }
 
     // 1. Verify parent category exists and is a Main Category
     const { data: parentCat, error: parentError } = await supabaseServer
       .from("categories")
-      .select("id, name, parent_id, is_active, icon_key")
+      .select("id, name, slug, parent_id, is_active, icon_key")
       .eq("id", parent_category_id)
       .maybeSingle();
 
@@ -117,36 +128,42 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: false, error: "Invalid parent Main Category specified" }, { status: 400 });
     }
 
-    // 2. Check if subcategory with this name already exists under the parent
-    const { data: existingSubcat } = await supabaseServer
-      .from("categories")
-      .select("id, name, slug, parent_id, is_active")
-      .eq("parent_id", parent_category_id)
-      .ilike("name", cleanName)
-      .maybeSingle();
-
-    if (existingSubcat) {
-      // If it exists and is inactive, activate it
-      if (!existingSubcat.is_active) {
-        await supabaseServer
-          .from("categories")
-          .update({ is_active: true })
-          .eq("id", existingSubcat.id);
-      }
-
-      return NextResponse.json({
-        success: true,
-        message: `Subcategory "${existingSubcat.name}" already exists and has been selected.`,
-        category: existingSubcat
-      }, { status: 200 });
+    // 2. Prevent creating a subcategory with the exact same canonical name as its own Main Category
+    const parentNameClash = findDuplicateSubcategory(cleanName, [parentCat]);
+    if (parentNameClash) {
+      return NextResponse.json(
+        {
+          success: false,
+          duplicate: true,
+          error: `"${cleanName}" is already the Main Category name. Please enter a more specific subcategory under ${parentCat.name}.`,
+        },
+        { status: 409 }
+      );
     }
 
-    // 3. Generate clean slug
-    let baseSlug = cleanName
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "");
+    // 3. Strict canonical duplicate check across ALL subcategories under this parent
+    // Catches exact matches, case/spacing/hyphen variants, and singular/plural duplicates
+    const { data: siblingSubcats } = await supabaseServer
+      .from("categories")
+      .select("id, name, slug, parent_id, is_active")
+      .eq("parent_id", parent_category_id);
 
+    const existingSubcat = findDuplicateSubcategory(cleanName, siblingSubcats || []);
+
+    if (existingSubcat) {
+      return NextResponse.json(
+        {
+          success: false,
+          duplicate: true,
+          error: `Subcategory "${existingSubcat.name}" already exists under ${parentCat.name}. Duplicate subcategories are not allowed — please select "${existingSubcat.name}" instead.`,
+          existingCategory: existingSubcat,
+        },
+        { status: 409 }
+      );
+    }
+
+    // 4. Generate clean unique slug (prefix with parent slug if used by a different parent)
+    let baseSlug = deriveSubcategorySlug(cleanName);
     if (!baseSlug) {
       baseSlug = `subcat-${Date.now().toString(36)}`;
     }
@@ -154,12 +171,21 @@ export async function POST(req: NextRequest) {
     let finalSlug = baseSlug;
     const { data: slugMatch } = await supabaseServer
       .from("categories")
-      .select("id")
+      .select("id, parent_id")
       .eq("slug", finalSlug)
       .maybeSingle();
 
     if (slugMatch) {
-      finalSlug = `${baseSlug}-${Math.random().toString(36).substring(2, 6)}`;
+      const parentSlug = deriveSubcategorySlug(parentCat.slug || parentCat.name);
+      finalSlug = parentSlug ? `${parentSlug}-${baseSlug}` : `${baseSlug}-${Date.now().toString(36).slice(-4)}`;
+      const { data: secondSlugMatch } = await supabaseServer
+        .from("categories")
+        .select("id")
+        .eq("slug", finalSlug)
+        .maybeSingle();
+      if (secondSlugMatch) {
+        finalSlug = `${finalSlug}-${Math.random().toString(36).substring(2, 6)}`;
+      }
     }
 
     // 4. Directly create active subcategory in database

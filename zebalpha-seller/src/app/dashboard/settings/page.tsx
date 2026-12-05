@@ -25,6 +25,7 @@ import {
   ExternalLink
 } from "lucide-react";
 import { validateSellerSocialPageUrl } from "@/shared/utils/socialVideoUtils";
+import { deriveStoreSlug, validateStoreNameAndSlug } from "@/shared/utils/sellerIdentityUniqueness";
 
 const APPAREL_CATEGORIES = [
   "Clothing & Apparel",
@@ -49,6 +50,10 @@ export default function SellerSettings() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [statusMsg, setStatusMsg] = useState("");
+  const [errorMsg, setErrorMsg] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<
+    Partial<Record<"storeName" | "email" | "mobile" | "taxId", string>>
+  >({});
   const [sellerId, setSellerId] = useState<string | null>(null);
   const [copiedUpi, setCopiedUpi] = useState(false);
   const [taxVerifying, setTaxVerifying] = useState(false);
@@ -63,6 +68,7 @@ export default function SellerSettings() {
 
   const [form, setForm] = useState({
     business_name: "",
+    store_slug: "",
     owner_name: "",
     mobile_number: "",
     email: "",
@@ -105,6 +111,7 @@ export default function SellerSettings() {
 
         setForm({
           business_name: seller.business_name || seller.shop_name || "",
+          store_slug: seller.store_slug || "",
           owner_name: seller.owner_name || seller.full_name || "",
           mobile_number: seller.mobile_number || seller.phone_number || "",
           email: seller.email || user.email || "",
@@ -275,158 +282,85 @@ export default function SellerSettings() {
     e.preventDefault();
     setSaving(true);
     setStatusMsg("");
+    setErrorMsg("");
+    setFieldErrors({});
 
     try {
-      const { data: { user } } = await supabase.auth.getUser();
-      if (!user) {
-        alert("Session expired. Please log in again.");
+      const storeValidation = validateStoreNameAndSlug(form.business_name);
+      if (!storeValidation.valid) {
+        const msg = storeValidation.error || "Please enter a valid unique Shop / Brand Name.";
+        setFieldErrors({ storeName: msg });
+        setErrorMsg(msg);
         return;
       }
 
-      const finalUpi = form.upi_id.trim() || `${form.mobile_number.trim()}@phonepe`;
-
-      let normalizedSocialUrl: string | null = null;
-      let detectedSocialPlatform: string | null = null;
       if (form.social_page_url.trim()) {
         const sv = validateSellerSocialPageUrl(form.social_page_url);
         if (!sv.valid) {
-          alert(sv.error || "Please enter a valid Instagram, Facebook, or YouTube shop page URL.");
-          setSaving(false);
+          setErrorMsg(sv.error || "Please enter a valid Instagram, Facebook, or YouTube shop page URL.");
           return;
         }
-        normalizedSocialUrl = sv.normalizedUrl;
-        detectedSocialPlatform = sv.platform || null;
       }
 
-      const payload: Record<string, any> = {
-        business_name: form.business_name.trim(),
-        owner_name: (form.owner_name || "").trim() || (form.business_name || "").trim() || "Store Owner",
-        full_name: (form.owner_name || "").trim() || (form.business_name || "").trim() || "Store Owner",
-        mobile_number: form.mobile_number.trim(),
-        phone_number: form.mobile_number.trim(),
-        email: form.email.trim().toLowerCase(),
-        email_verified: form.email_verified,
-        category: form.category,
-        business_category: form.category,
-        upi_id: finalUpi,
-        phonepay_no: finalUpi,
-        phonepay_number: finalUpi,
-        gstin: form.gstin.trim().toUpperCase() || null,
-        social_page_url: normalizedSocialUrl,
-        social_platform: detectedSocialPlatform,
-        pickup_address: form.pickup_address.trim(),
-        warehouse_address: form.pickup_address.trim(),
-        pickup_location: form.city.trim() || form.pickup_address.trim(),
-        city: form.city.trim(),
-        state: form.state.trim(),
-        pincode: form.pincode.trim(),
-        business_logo_url: form.business_logo_url.trim(),
-        profile_photo: form.business_logo_url.trim(),
-        business_description: form.business_description.trim(),
-        status: "approved",
-        account_status: "Active",
-        updated_at: new Date().toISOString()
-      };
-
-      // Check if seller row exists by user_id, id, or email
-      const { data: existingSeller } = await supabase
-        .from("sellers")
-        .select("id")
-        .or(`user_id.eq.${user.id},id.eq.${sellerId || user.id},email.eq.${user.email?.toLowerCase().trim()}`)
-        .maybeSingle();
-
-      if (existingSeller) {
-        let updateSuccess = false;
-        try {
-          const { error } = await supabase
-            .from("sellers")
-            .update(payload)
-            .eq("id", existingSeller.id);
-          if (!error) updateSuccess = true;
-        } catch (_) {}
-
-        if (!updateSuccess) {
-          const { upi_id, social_page_url, social_platform, ...safePayload } = payload;
-          const { error } = await supabase
-            .from("sellers")
-            .update(safePayload)
-            .eq("id", existingSeller.id);
-          if (error) throw error;
-        }
-      } else {
-        const insertPayload: Record<string, any> = {
-          ...payload,
-          id: user.id,
-          user_id: user.id,
-          seller_id: `SEL-${Math.floor(100000 + Math.random() * 900000)}`,
-          created_at: new Date().toISOString()
-        };
-        let insertSuccess = false;
-        try {
-          const { error } = await supabase.from("sellers").insert([insertPayload]);
-          if (!error) insertSuccess = true;
-        } catch (_) {}
-
-        if (!insertSuccess) {
-          const { upi_id, social_page_url, social_platform, ...safeInsert } = insertPayload;
-          const { error } = await supabase.from("sellers").insert([safeInsert]);
-          if (error) throw error;
-        }
-      }
-
-      // Synchronize default warehouse pickup location with the updated shop & contact info
-      try {
-        const resolvedSellerId = (existingSeller as any)?.id || user.id;
-        const { data: defaultLoc } = await supabase
-          .from("seller_pickup_locations")
-          .select("id")
-          .in("seller_id", [resolvedSellerId, user.id])
-          .order("is_default", { ascending: false })
-          .limit(1)
-          .maybeSingle();
-
-        const locPayload = {
-          name: `${form.business_name.trim()} Warehouse`,
-          location_name: `${form.business_name.trim()} Warehouse`,
-          contact_name: form.owner_name.trim(),
-          contact_phone: form.mobile_number.trim(),
-          phone: form.mobile_number.trim(),
-          contact_email: form.email.trim().toLowerCase(),
-          address: form.pickup_address.trim(),
-          address_line1: form.pickup_address.trim(),
+      const res = await fetch("/api/seller/settings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          business_name: form.business_name.trim(),
+          owner_name: form.owner_name.trim(),
+          mobile_number: form.mobile_number.trim(),
+          email: form.email.trim().toLowerCase(),
+          email_verified: form.email_verified,
+          category: form.category,
+          upi_id: form.upi_id.trim(),
+          gstin: form.gstin.trim().toUpperCase(),
+          social_page_url: form.social_page_url.trim(),
+          pickup_address: form.pickup_address.trim(),
           city: form.city.trim(),
           state: form.state.trim(),
           pincode: form.pincode.trim(),
-          updated_at: new Date().toISOString()
-        };
+          business_logo_url: form.business_logo_url.trim(),
+          business_description: form.business_description.trim(),
+        }),
+      });
 
-        if (defaultLoc?.id) {
-          await supabase
-            .from("seller_pickup_locations")
-            .update(locPayload)
-            .eq("id", defaultLoc.id);
-        } else if (form.pickup_address.trim()) {
-          await supabase
-            .from("seller_pickup_locations")
-            .insert([{
-              ...locPayload,
-              seller_id: resolvedSellerId,
-              is_default: true,
-              is_active: true,
-              approval_status: "approved",
-              shiprocket_sync_status: "synced",
-              created_at: new Date().toISOString()
-            }]);
+      const data = await res.json();
+
+      if (!res.ok || !data.success) {
+        const nextErrors: Partial<Record<"storeName" | "email" | "mobile" | "taxId", string>> = {};
+        if (Array.isArray(data.conflicts)) {
+          for (const c of data.conflicts) {
+            if (c?.field && c?.message && !nextErrors[c.field as keyof typeof nextErrors]) {
+              nextErrors[c.field as keyof typeof nextErrors] = c.message;
+            }
+          }
         }
-      } catch (locSyncErr) {
-        console.warn("Notice syncing pickup location with settings:", locSyncErr);
+        setFieldErrors(nextErrors);
+        setErrorMsg(data.error || "Failed to save settings. Please verify your business details.");
+        if (typeof window !== "undefined") {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        return;
+      }
+
+      if (data.seller) {
+        setSellerId(data.seller.id || sellerId);
+        setForm((prev) => ({
+          ...prev,
+          business_name: data.seller.business_name || prev.business_name,
+          store_slug: data.seller.store_slug || prev.store_slug,
+          mobile_number: data.seller.mobile_number || prev.mobile_number,
+          gstin: data.seller.gstin ?? prev.gstin,
+          upi_id: data.seller.upi_id || prev.upi_id,
+          phonepay_number: data.seller.upi_id || prev.phonepay_number,
+        }));
       }
 
       setStatusMsg("✨ Merchant settings & Payout details updated successfully!");
       setTimeout(() => setStatusMsg(""), 4500);
     } catch (err: any) {
       console.error("Save settings error:", err);
-      alert(err.message || "Failed to save settings. Please verify details.");
+      setErrorMsg(err?.message || "Failed to save settings. Please verify details.");
     } finally {
       setSaving(false);
     }
@@ -475,6 +409,16 @@ export default function SellerSettings() {
           )}
         </button>
       </div>
+
+      {errorMsg && (
+        <div className="p-4 rounded-2xl bg-rose-950/90 border border-rose-500/60 text-rose-100 text-xs font-bold flex items-center justify-between gap-3 shadow-lg animate-in fade-in duration-150">
+          <span className="flex items-center gap-2">
+            <AlertCircle size={16} className="text-rose-400 shrink-0" />
+            <span>{errorMsg}</span>
+          </span>
+          <button onClick={() => setErrorMsg("")} className="text-rose-300 hover:text-white font-black text-sm shrink-0">✕</button>
+        </div>
+      )}
 
       {statusMsg && (
         <div className="p-4 rounded-2xl bg-zinc-900 border border-zinc-700 text-white text-xs font-bold flex items-center justify-between shadow-lg animate-in fade-in duration-150">
@@ -571,11 +515,32 @@ export default function SellerSettings() {
             <input
               type="text"
               required
-              placeholder="e.g. Zebalpha Streetwear & Studio"
+              placeholder="e.g. Urban Threads Studio"
               value={form.business_name}
-              onChange={(e) => setForm({ ...form, business_name: e.target.value })}
-              className="w-full bg-zinc-900 border border-zinc-800 rounded-2xl px-4 py-3 text-xs font-bold text-white outline-none focus:border-white transition-all"
+              onChange={(e) => {
+                setForm({ ...form, business_name: e.target.value });
+                setFieldErrors((prev) => ({ ...prev, storeName: undefined }));
+              }}
+              className={`w-full bg-zinc-900 border rounded-2xl px-4 py-3 text-xs font-bold text-white outline-none transition-all ${
+                fieldErrors.storeName
+                  ? "border-rose-500 focus:border-rose-400"
+                  : "border-zinc-800 focus:border-white"
+              }`}
             />
+            {fieldErrors.storeName ? (
+              <p className="text-[11px] font-bold text-rose-400">{fieldErrors.storeName}</p>
+            ) : (() => {
+              const sv = form.business_name.trim() ? validateStoreNameAndSlug(form.business_name) : null;
+              if (!sv) return null;
+              if (!sv.valid) {
+                return <p className="text-[11px] font-bold text-rose-400">{sv.error}</p>;
+              }
+              return (
+                <p className="text-[11px] font-bold text-emerald-400">
+                  Personal Store Link &amp; QR: <span className="font-mono">zebalpha.shop/store/{sv.slug || deriveStoreSlug(form.business_name) || form.store_slug}</span>
+                </p>
+              );
+            })()}
           </div>
 
           <div className="space-y-1.5">
@@ -655,6 +620,7 @@ export default function SellerSettings() {
                 onChange={(e) => {
                   setForm({ ...form, gstin: e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "") });
                   setTaxVerifyMsg(null);
+                  setFieldErrors((prev) => ({ ...prev, taxId: undefined }));
                 }}
                 className="flex-1 bg-zinc-900 border border-zinc-800 rounded-2xl px-4 py-3 text-xs font-mono font-bold text-white outline-none focus:border-emerald-400 transition-all"
               />
@@ -772,9 +738,19 @@ export default function SellerSettings() {
               maxLength={10}
               placeholder="9876543210"
               value={form.mobile_number}
-              onChange={(e) => setForm({ ...form, mobile_number: e.target.value.replace(/\D/g, "").slice(0, 10) })}
-              className="w-full bg-zinc-900 border border-zinc-800 rounded-2xl px-4 py-3 text-xs font-bold text-white outline-none focus:border-white transition-all"
+              onChange={(e) => {
+                setForm({ ...form, mobile_number: e.target.value.replace(/\D/g, "").slice(0, 10) });
+                setFieldErrors((prev) => ({ ...prev, mobile: undefined }));
+              }}
+              className={`w-full bg-zinc-900 border rounded-2xl px-4 py-3 text-xs font-bold text-white outline-none transition-all ${
+                fieldErrors.mobile
+                  ? "border-rose-500 focus:border-rose-400"
+                  : "border-zinc-800 focus:border-white"
+              }`}
             />
+            {fieldErrors.mobile && (
+              <p className="text-[11px] font-bold text-rose-400">{fieldErrors.mobile}</p>
+            )}
           </div>
 
           <div className="space-y-1.5">
@@ -794,9 +770,19 @@ export default function SellerSettings() {
               required
               placeholder="merchant@example.com"
               value={form.email}
-              onChange={(e) => setForm({ ...form, email: e.target.value })}
-              className="w-full bg-zinc-900 border border-zinc-800 rounded-2xl px-4 py-3 text-xs font-bold text-white outline-none focus:border-white transition-all"
+              onChange={(e) => {
+                setForm({ ...form, email: e.target.value });
+                setFieldErrors((prev) => ({ ...prev, email: undefined }));
+              }}
+              className={`w-full bg-zinc-900 border rounded-2xl px-4 py-3 text-xs font-bold text-white outline-none transition-all ${
+                fieldErrors.email
+                  ? "border-rose-500 focus:border-rose-400"
+                  : "border-zinc-800 focus:border-white"
+              }`}
             />
+            {fieldErrors.email && (
+              <p className="text-[11px] font-bold text-rose-400">{fieldErrors.email}</p>
+            )}
           </div>
         </div>
 

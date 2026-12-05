@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { supabase } from "@shared/utils/supabaseClient";
 import type { Product, Category } from "@shared/types";
 import {
@@ -14,7 +14,8 @@ import {
   ShoppingBag,
   AlertTriangle,
   ExternalLink,
-  Zap
+  Zap,
+  Layers
 } from "lucide-react";
 import { matchZebQuickSubcategory, type ZebQuickSubcategoryDef } from "@shared/constants/zebQuick";
 import { uploadToCloudinary, compressImageTo100KB } from "@shared/services";
@@ -24,6 +25,10 @@ import { UploadCloud } from "lucide-react";
 
 const CatalogUploadWizardModal = dynamic(
   () => import("@/components/catalog/CatalogUploadWizardModal"),
+  { ssr: false, loading: () => null }
+);
+const BulkCatalogUploadModal = dynamic(
+  () => import("@/components/catalog/BulkCatalogUploadModal"),
   { ssr: false, loading: () => null }
 );
 import { ZebQuickOnlyProductModal } from "@/components/zeb-quick/ZebQuickOnlyProductModal";
@@ -40,8 +45,11 @@ export default function SellerProducts() {
   const [fssaiStatus, setFssaiStatus] = useState<string>("Not Submitted");
   const [accountStatus, setAccountStatus] = useState<string>("Active");
 
-  // Multi-step Catalog Wizard state
+  // Multi-step Catalog Wizard & Bulk Upload state
   const [isWizardModalOpen, setIsWizardModalOpen] = useState(false);
+  const [isBulkModalOpen, setIsBulkModalOpen] = useState(false);
+  const [initialCategoryHint, setInitialCategoryHint] = useState<string>("");
+  const handledUrlParamsRef = useRef(false);
   const [zebQuickActiveIds, setZebQuickActiveIds] = useState<string[]>([]);
   const [zebQuickAllowedSubs, setZebQuickAllowedSubs] = useState<ZebQuickSubcategoryDef[] | undefined>(undefined);
   const [zebQuickMainCats, setZebQuickMainCats] = useState<Array<{ id: string; slug: string; name: string }>>([]);
@@ -130,6 +138,36 @@ export default function SellerProducts() {
   const [activeTab, setActiveTab] = useState<"ALL" | "ZEBQUICK">("ALL");
   const [currentPage, setCurrentPage] = useState(1);
   const PAGE_SIZE = 25;
+
+  // Handle deep-link query params from Collections Drawer (?bulk=1&category=..., ?edit=<id>, ?add=1&category=...)
+  useEffect(() => {
+    if (loading || handledUrlParamsRef.current || typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const bulkParam = params.get("bulk");
+    const editParam = params.get("edit");
+    const addParam = params.get("add");
+    const categoryParam = params.get("category") || "";
+
+    if (!bulkParam && !editParam && !addParam) return;
+    handledUrlParamsRef.current = true;
+
+    if (categoryParam) {
+      setInitialCategoryHint(categoryParam);
+    }
+
+    if (bulkParam === "1") {
+      setIsBulkModalOpen(true);
+    } else if (editParam) {
+      const target = products.find((p) => String(p.id) === String(editParam));
+      if (target) {
+        setEditingProduct(target);
+        setIsWizardModalOpen(true);
+      }
+    } else if (addParam === "1") {
+      setEditingProduct(null);
+      setIsWizardModalOpen(true);
+    }
+  }, [loading, products]);
 
   const loadData = async () => {
     setLoading(true);
@@ -797,6 +835,17 @@ export default function SellerProducts() {
           </a>
           <button
             onClick={() => {
+              setInitialCategoryHint("");
+              setIsBulkModalOpen(true);
+            }}
+            disabled={accountStatus.toLowerCase() === "suspended"}
+            className="flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-black text-amber-200 bg-gradient-to-r from-amber-950/80 to-rose-950/70 hover:from-amber-900/90 hover:to-rose-900/80 border border-amber-500/40 shadow-md transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+          >
+            <Layers size={15} className="text-amber-300" />
+            <span>Bulk Catalog Upload</span>
+          </button>
+          <button
+            onClick={() => {
               setEditingProduct(null);
               setIsWizardModalOpen(true);
             }}
@@ -1244,6 +1293,19 @@ export default function SellerProducts() {
           setStatusMessage("✅ Product catalog published successfully!");
           loadData();
           setTimeout(() => setStatusMessage(""), 5000);
+        }}
+      />
+      <BulkCatalogUploadModal
+        isOpen={isBulkModalOpen}
+        onClose={() => setIsBulkModalOpen(false)}
+        sellerId={sellerId || userId}
+        sellerProfile={sellerProfile}
+        categories={categories}
+        initialCategoryHint={initialCategoryHint}
+        onSuccess={(count) => {
+          setStatusMessage(`✅ Bulk catalog published! ${count} new product(s) are now live.`);
+          loadData();
+          setTimeout(() => setStatusMessage(""), 6000);
         }}
       />
       <ZebQuickOnlyProductModal

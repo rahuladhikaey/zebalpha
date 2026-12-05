@@ -6,19 +6,32 @@ import {
   checkRateLimit,
 } from "@/shared/services/securityTokenService";
 import {
-  DUPLICATE_IDENTITY_SUPPORT_MESSAGE,
-  validateSellerTaxId,
-  type SellerTaxIdType,
-} from "@/shared/utils/indianGstCompliance";
+  checkSellerIdentityUniqueness,
+  mapPostgresUniqueViolationToConflict,
+} from "@/shared/services/sellerIdentityCheckService";
+import { type SellerTaxIdType } from "@/shared/utils/indianGstCompliance";
 import { validateSellerSocialPageUrl } from "@/shared/utils/socialVideoUtils";
+
+function isMissingColumnError(err: unknown): boolean {
+  if (!err || typeof err !== "object") return false;
+  const e = err as { code?: string; message?: string };
+  const code = String(e.code || "");
+  const msg = String(e.message || "").toLowerCase();
+  return (
+    code === "42703" ||
+    code === "PGRST204" ||
+    msg.includes("does not exist") ||
+    msg.includes("could not find")
+  );
+}
 
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json().catch(() => ({}));
-    const { 
-      email, 
-      password, 
-      fullName, 
+    const {
+      email,
+      password,
+      fullName,
       phone,
       shopName,
       upiId,
@@ -49,8 +62,41 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const normalizedEmail = email.toLowerCase().trim();
-    const clientIp = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown-ip";
+    const normalizedEmail = String(email).toLowerCase().trim();
+    const rawShopName = String(shopName || "").trim();
+    const rawPhone = String(phone || "").trim();
+    const rawTaxId = String(taxId || enrolmentId || gstin || "")
+      .trim()
+      .toUpperCase();
+    const preferredTaxType: SellerTaxIdType | "auto" =
+      taxIdType === "gstin" || taxIdType === "enrolment_id" ? taxIdType : "auto";
+
+    if (!rawShopName) {
+      return NextResponse.json(
+        { success: false, error: "A unique Store / Brand Name is required to register." },
+        { status: 400 }
+      );
+    }
+
+    if (!rawPhone) {
+      return NextResponse.json(
+        { success: false, error: "A valid 10-digit Indian mobile number is required." },
+        { status: 400 }
+      );
+    }
+
+    if (!rawTaxId) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "A valid 15-character Enrolment ID (ENID) or GSTIN is required to create a seller account.",
+        },
+        { status: 400 }
+      );
+    }
+
+    const clientIp =
+      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown-ip";
 
     // Rate limiting: max 5 registration attempts per 15 minutes per IP
     if (!checkRateLimit(`signup_${clientIp}`, 5, 15 * 60 * 1000)) {
@@ -64,99 +110,36 @@ export async function POST(request: NextRequest) {
     // Reject any registration request lacking a cryptographically signed signup token
     if (!signupToken || typeof signupToken !== "string") {
       return NextResponse.json(
-        { success: false, error: "Email verification required: Please verify your email with an OTP first before completing registration." },
+        {
+          success: false,
+          error:
+            "Email verification required: Please verify your email with an OTP first before completing registration.",
+        },
         { status: 401 }
       );
     }
 
-    // Verify token cryptographic signature, expiry, purpose, email binding, and single-use status
     const tokenVerification = verifySignupProofToken(normalizedEmail, signupToken);
     if (!tokenVerification.valid) {
       return NextResponse.json(
-        { success: false, error: `Invalid or expired email verification token: ${tokenVerification.reason || "Verification failed"}` },
+        {
+          success: false,
+          error: `Invalid or expired email verification token: ${
+            tokenVerification.reason || "Verification failed"
+          }`,
+        },
         { status: 403 }
       );
     }
-
-    // Single-use: Consume token immediately to prevent replay
-    consumeSignupProofToken(signupToken);
-
-    // 1. STRICT DUPLICATE CHECK: Verify if email already exists in auth.users
-    const { data: userList } = await supabaseServer.auth.admin.listUsers();
-    const existingAuthUser = userList?.users?.find(
-      (u: any) => u.email?.toLowerCase() === normalizedEmail
-    );
-
-    if (existingAuthUser) {
-      // SECURITY FIX: NEVER overwrite an existing account's credentials!
-      return NextResponse.json(
-        {
-          success: false,
-          error: "An account with this email address already exists. Please log in or use the password reset feature.",
-        },
-        { status: 409 }
-      );
-    }
-
-    // Also check if public.sellers already has an active account with this email
-    const { data: existingSeller } = await supabaseServer
-      .from("sellers")
-      .select("id, email, user_id")
-      .eq("email", normalizedEmail)
-      .maybeSingle();
-
-    if (existingSeller && existingSeller.user_id) {
-      return NextResponse.json(
-        {
-          success: false,
-          error: "A seller store with this email address already exists. Please log in.",
-        },
-        { status: 409 }
-      );
-    }
-
-    const sellerName = (fullName || "").trim() || "Seller";
-    const sellerPhone = (phone || "").trim();
-    const sellerShopName = (shopName || "").trim() || `${sellerName}'s Store`;
-    const finalUpi = (upiId || "").trim();
-
-    // Mandatory Enrolment ID (ENID) OR GSTIN validation + duplicate check (no PAN / Bank A/C / Aadhaar!)
-    const rawTaxId = String(taxId || enrolmentId || gstin || "").trim().toUpperCase();
-    const preferredTaxType: SellerTaxIdType | "auto" =
-      taxIdType === "gstin" || taxIdType === "enrolment_id" ? taxIdType : "auto";
-    if (!rawTaxId) {
-      return NextResponse.json(
-        { success: false, error: "A valid 15-character Enrolment ID (ENID) or GSTIN is required to create a seller account." },
-        { status: 400 }
-      );
-    }
-
-    const fmt = validateSellerTaxId(rawTaxId, preferredTaxType);
-    if (!fmt.valid) {
-      return NextResponse.json({ success: false, error: fmt.error }, { status: 400 });
-    }
-
-    const { data: dupSeller } = await supabaseServer
-      .from("sellers")
-      .select("id")
-      .ilike("gstin", fmt.normalized)
-      .limit(1)
-      .maybeSingle();
-
-    if (dupSeller) {
-      return NextResponse.json(
-        { success: false, error: DUPLICATE_IDENTITY_SUPPORT_MESSAGE },
-        { status: 409 }
-      );
-    }
-    const validatedTaxId = fmt.normalized;
-    const resolvedTaxIdType: SellerTaxIdType = fmt.idType || "enrolment_id";
 
     // Mandatory Official Shop Social Page URL validation (Instagram / Facebook / YouTube)
     const rawSocialUrl = String(socialPageUrl || "").trim();
     if (!rawSocialUrl) {
       return NextResponse.json(
-        { success: false, error: "Please submit your official shop Instagram, Facebook, or YouTube page link to register." },
+        {
+          success: false,
+          error: "Please submit your official shop Instagram, Facebook, or YouTube page link to register.",
+        },
         { status: 400 }
       );
     }
@@ -168,9 +151,44 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // 2. Create user in Supabase Auth via Admin API
-    const { data: authData, error: createError } = await supabaseServer.auth.admin.createUser({
+    // Strict 5-Field Uniqueness & Brand Protection Check BEFORE consuming OTP token or creating auth user
+    const identityCheck = await checkSellerIdentityUniqueness({
+      storeName: rawShopName,
       email: normalizedEmail,
+      mobile: rawPhone,
+      taxId: rawTaxId,
+      taxIdType: preferredTaxType,
+      checkAuthUsers: true,
+    });
+
+    if (!identityCheck.ok) {
+      return NextResponse.json(
+        {
+          success: false,
+          error:
+            identityCheck.conflicts[0]?.message ||
+            "Duplicate seller identity detected. Only one account is allowed per business identity.",
+          conflicts: identityCheck.conflicts,
+        },
+        { status: identityCheck.httpStatus }
+      );
+    }
+
+    const sellerName = (fullName || "").trim() || "Seller";
+    const sellerShopName = identityCheck.normalized.storeName || rawShopName;
+    const sellerStoreSlug = identityCheck.normalized.storeSlug || "";
+    const sellerPhone = identityCheck.normalized.mobile || rawPhone;
+    const verifiedEmail = identityCheck.normalized.email || normalizedEmail;
+    const validatedTaxId = identityCheck.normalized.taxId || rawTaxId;
+    const resolvedTaxIdType: SellerTaxIdType = identityCheck.normalized.taxIdType || "enrolment_id";
+    const finalUpi = (upiId || "").trim();
+
+    // Single-use: Consume verified signup token immediately before creating user
+    consumeSignupProofToken(signupToken);
+
+    // Create user in Supabase Auth via Admin API
+    const { data: authData, error: createError } = await supabaseServer.auth.admin.createUser({
+      email: verifiedEmail,
       password,
       email_confirm: true,
       user_metadata: {
@@ -185,9 +203,16 @@ export async function POST(request: NextRequest) {
 
     if (createError || !authData?.user) {
       const errMsg = createError?.message?.toLowerCase() || "";
-      if (errMsg.includes("already") || errMsg.includes("registered") || errMsg.includes("exists")) {
+      if (
+        errMsg.includes("already") ||
+        errMsg.includes("registered") ||
+        errMsg.includes("exists")
+      ) {
         return NextResponse.json(
-          { success: false, error: "An account with this email address already exists. Please sign in." },
+          {
+            success: false,
+            error: "An account with this email address already exists. Only one seller account is allowed per email.",
+          },
           { status: 409 }
         );
       }
@@ -200,11 +225,11 @@ export async function POST(request: NextRequest) {
 
     const newUser = authData.user;
 
-    // 3. Create or update profile record in public.profiles table
+    // Create profile record in public.profiles
     try {
       await supabaseServer.from("profiles").upsert({
         id: newUser.id,
-        email: normalizedEmail,
+        email: verifiedEmail,
         full_name: sellerName,
         role: "seller",
         status: "active",
@@ -214,59 +239,104 @@ export async function POST(request: NextRequest) {
       console.warn("Profiles upsert notice:", profErr);
     }
 
-    // 4. Create public.sellers record linked to the verified user.id
-    try {
-      const generatedCode = `SEL-${Math.floor(100000 + Math.random() * 900000)}`;
-      const sellerRow: Record<string, any> = {
-        id: newUser.id,
-        user_id: newUser.id,
-        seller_id: generatedCode,
-        full_name: sellerName,
-        owner_name: sellerName,
-        business_name: sellerShopName,
-        mobile_number: sellerPhone,
-        phone_number: sellerPhone,
-        email: normalizedEmail,
-        phonepay_no: finalUpi,
-        phonepay_number: finalUpi,
-        pickup_address: pickupAddress || "",
-        warehouse_address: pickupAddress || "",
-        pickup_location: city || "Warehouse",
-        city: city || "",
-        state: state || "",
-        pincode: pincode || "",
-        category: category || "Clothing & Apparel",
-        business_category: category || "Clothing & Apparel",
-        gstin: validatedTaxId,
-        social_page_url: socialCheck.normalizedUrl,
-        social_platform: socialCheck.platform || "instagram",
-        status: "pending", // New sellers start in pending approval status
-        account_status: "Active",
-        email_verified: true,
-        created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString(),
-      };
+    // Create public.sellers record linked to verified user.id with auto-assigned store_slug
+    const generatedCode = `SEL-${Math.floor(100000 + Math.random() * 900000)}`;
+    const sellerRow: Record<string, any> = {
+      id: newUser.id,
+      user_id: newUser.id,
+      seller_id: generatedCode,
+      full_name: sellerName,
+      owner_name: sellerName,
+      business_name: sellerShopName,
+      store_slug: sellerStoreSlug || undefined,
+      mobile_number: sellerPhone,
+      phone_number: sellerPhone,
+      email: verifiedEmail,
+      phonepay_no: finalUpi,
+      phonepay_number: finalUpi,
+      pickup_address: pickupAddress || "",
+      warehouse_address: pickupAddress || "",
+      pickup_location: city || "Warehouse",
+      city: city || "",
+      state: state || "",
+      pincode: pincode || "",
+      category: category || "Clothing & Apparel",
+      business_category: category || "Clothing & Apparel",
+      gstin: validatedTaxId,
+      social_page_url: socialCheck.normalizedUrl,
+      social_platform: socialCheck.platform || "instagram",
+      status: "pending",
+      account_status: "Active",
+      email_verified: true,
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+    };
 
-      const { error: insertErr } = await supabaseServer.from("sellers").insert([sellerRow]);
-      if (insertErr && (insertErr.message?.includes("social_page_url") || insertErr.message?.includes("social_platform") || insertErr.message?.includes("column"))) {
-        const { social_page_url, social_platform, ...fallbackRow } = sellerRow;
-        await supabaseServer.from("sellers").insert([fallbackRow]);
+    let insertResult = await supabaseServer.from("sellers").insert([sellerRow]);
+
+    if (insertResult.error && isMissingColumnError(insertResult.error)) {
+      const errMsg = String(insertResult.error.message || "").toLowerCase();
+      const strippedRow = { ...sellerRow };
+      if (errMsg.includes("social_page_url")) delete strippedRow.social_page_url;
+      if (errMsg.includes("social_platform")) delete strippedRow.social_platform;
+      if (errMsg.includes("store_slug")) delete strippedRow.store_slug;
+      if (errMsg.includes("phone_number")) delete strippedRow.phone_number;
+      if (
+        strippedRow.social_page_url === sellerRow.social_page_url &&
+        strippedRow.social_platform === sellerRow.social_platform
+      ) {
+        delete strippedRow.social_page_url;
+        delete strippedRow.social_platform;
       }
-    } catch (selErr) {
-      console.warn("Sellers insert notice:", selErr);
+      insertResult = await supabaseServer.from("sellers").insert([strippedRow]);
     }
 
-    return NextResponse.json({
-      success: true,
-      user: {
-        id: newUser.id,
-        email: newUser.email,
-        role: "seller",
-        confirmed_at: newUser.confirmed_at || new Date().toISOString(),
-      },
-      message: "Seller account successfully created!",
-    }, { status: 201 });
+    if (insertResult.error) {
+      // Atomic rollback so no orphan auth.users / profiles row remains if sellers insert fails
+      try {
+        await supabaseServer.from("profiles").delete().eq("id", newUser.id);
+      } catch {}
+      try {
+        await supabaseServer.auth.admin.deleteUser(newUser.id);
+      } catch {}
 
+      const uniqueConflict = mapPostgresUniqueViolationToConflict(insertResult.error);
+      if (uniqueConflict) {
+        return NextResponse.json(
+          {
+            success: false,
+            error: uniqueConflict.message,
+            conflicts: [uniqueConflict],
+          },
+          { status: 409 }
+        );
+      }
+
+      console.error("[Seller Signup] Sellers insert failed:", insertResult.error);
+      return NextResponse.json(
+        {
+          success: false,
+          error: insertResult.error.message || "Could not create seller store record. Please try again.",
+        },
+        { status: 500 }
+      );
+    }
+
+    return NextResponse.json(
+      {
+        success: true,
+        user: {
+          id: newUser.id,
+          email: newUser.email,
+          role: "seller",
+          storeSlug: sellerStoreSlug,
+          storeName: sellerShopName,
+          confirmed_at: newUser.confirmed_at || new Date().toISOString(),
+        },
+        message: "Seller account successfully created!",
+      },
+      { status: 201 }
+    );
   } catch (error: any) {
     console.error("Seller Auth Signup API Error:", error);
     return NextResponse.json(

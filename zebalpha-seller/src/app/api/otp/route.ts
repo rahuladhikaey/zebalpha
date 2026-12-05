@@ -6,6 +6,7 @@ import {
   generateSignupProofToken,
   checkRateLimit,
 } from "@/shared/services/securityTokenService";
+import { checkSellerIdentityUniqueness } from "@/shared/services/sellerIdentityCheckService";
 
 // In-memory temporary OTP storage cache
 const otpStore = new Map<string, {
@@ -106,6 +107,24 @@ export async function POST(request: NextRequest) {
     }
 
     if (action === "generate" || action === "resend") {
+      if (purpose === "signup") {
+        const emailCheck = await checkSellerIdentityUniqueness({
+          email: normalizedEmail,
+          checkAuthUsers: true,
+        });
+        if (!emailCheck.ok) {
+          return NextResponse.json(
+            {
+              success: false,
+              error:
+                emailCheck.conflicts[0]?.message ||
+                "An account with this email address already exists. Only one seller account is allowed per email.",
+            },
+            { status: emailCheck.httpStatus }
+          );
+        }
+      }
+
       const otp = generateOTP();
       const expiresAt = generateExpiry();
 
