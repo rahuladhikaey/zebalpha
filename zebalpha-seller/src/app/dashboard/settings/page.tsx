@@ -196,7 +196,9 @@ export default function SellerSettings() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          taxId: cleanId,
           enrolmentId: cleanId,
+          idType: "auto",
           excludeSellerId: sellerId || undefined,
           mobile: form.mobile_number.trim(),
           email: form.email.trim().toLowerCase(),
@@ -207,7 +209,10 @@ export default function SellerSettings() {
       if (json.verified || json.formatVerifiedOnly || json.manualReviewRequired) {
         setTaxVerifyMsg({ type: "success", text: json.message });
       } else {
-        setTaxVerifyMsg({ type: "error", text: json.error || json.message || "Could not verify Enrolment ID." });
+        setTaxVerifyMsg({
+          type: "error",
+          text: json.error || json.message || "Could not verify Enrolment ID or GSTIN.",
+        });
       }
     } catch {
       setTaxVerifyMsg({ type: "error", text: "Verification service unreachable right now." });
@@ -622,19 +627,30 @@ export default function SellerSettings() {
             <label className="text-xs font-bold text-zinc-300 flex items-center justify-between gap-2 flex-wrap">
               <span className="flex items-center gap-1.5">
                 <ShieldCheck size={14} className="text-emerald-400" />
-                <span>Enrolment ID (No PAN Needed)</span>
+                <span>Enrolment ID (ENID) or GSTIN (15-Character)</span>
               </span>
-              {form.gstin.trim().length === 15 && (
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-                  Enrolment ID
-                </span>
-              )}
+              {form.gstin.trim().length === 15 && (() => {
+                const isRegularGstin = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(
+                  form.gstin.trim().toUpperCase()
+                );
+                return (
+                  <span
+                    className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase border ${
+                      isRegularGstin
+                        ? "bg-sky-500/15 text-sky-300 border-sky-500/30"
+                        : "bg-emerald-500/15 text-emerald-400 border-emerald-500/30"
+                    }`}
+                  >
+                    {isRegularGstin ? "✓ Regular GSTIN" : "✓ Enrolment ID (ENID)"}
+                  </span>
+                );
+              })()}
             </label>
             <div className="flex gap-2">
               <input
                 type="text"
                 maxLength={15}
-                placeholder="15-character Enrolment ID (e.g. 19E000123456789)"
+                placeholder="15-char ENID (19E000123456789) or GSTIN (19AABCU9603R1ZM)"
                 value={form.gstin}
                 onChange={(e) => {
                   setForm({ ...form, gstin: e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "") });
@@ -670,7 +686,7 @@ export default function SellerSettings() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-400 hover:text-emerald-300 underline underline-offset-2 mt-1"
             >
-              <span>Don&apos;t have an Enrolment ID? Generate Free on Official Portal →</span>
+              <span>No GSTIN or Enrolment ID? Generate Free Enrolment ID on Official Portal →</span>
             </a>
           </div>
 

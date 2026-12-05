@@ -40,7 +40,7 @@ interface OfficialPartnerBrandsConfig {
 
 const PEDESTAL_PRESETS = [
   { label: "Sky Blue", hex: "#DBEAFE" },
-  { label: "Flipkart Pink", hex: "#FCE7F3" },
+  { label: "Rose Petal Pink", hex: "#FCE7F3" },
   { label: "Mint Green", hex: "#DCFCE7" },
   { label: "Lavender", hex: "#EDE9FE" },
   { label: "Ice White", hex: "#F1F5F9" },
@@ -304,7 +304,7 @@ export default function PartnerBrandsAdminView() {
               </span>
             </div>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 mt-1">
-              Place official icons of all partner brands active on ZebAlpha in a Flipkart-style 3D pedestal rail right above Custom Studio.
+              Place official icons of all partner brands active on ZebAlpha in a ZebAlpha 3D pedestal rail right above Custom Studio.
             </p>
           </div>
         </div>
@@ -608,7 +608,7 @@ export default function PartnerBrandsAdminView() {
           {/* 3D Pedestal Base Color */}
           <div>
             <label className="block text-xs font-black uppercase tracking-wider text-slate-700 dark:text-zinc-300 mb-1.5">
-              3D Pedestal Tile Tint (Flipkart Style Base)
+              3D Pedestal Tile Tint (ZebAlpha 3D Base)
             </label>
             <div className="flex flex-wrap items-center gap-2">
               {PEDESTAL_PRESETS.map((preset) => (

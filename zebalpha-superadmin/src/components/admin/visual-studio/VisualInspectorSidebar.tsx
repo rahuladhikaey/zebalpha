@@ -589,7 +589,7 @@ export function VisualInspectorSidebar({
                 {/* CANVA SIZE, GRID & SPACING PANEL */}
                 <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 p-3 space-y-2.5">
                   <p className="inline-flex items-center gap-1 text-[10px] font-black uppercase text-zinc-500">
-                    <Maximize2 className="h-3 w-3 text-amber-500" /> Canva Size, Grid & Spacing
+                    <Maximize2 className="h-3 w-3 text-amber-500" /> ZebAlpha Size, Grid & Spacing
                   </p>
 
                   {/* Phone vs Desktop Columns (Card Width) */}

@@ -129,7 +129,7 @@ export function CategorySpotlightRequestCard({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF6D6] border border-[#E6C775] px-3 py-1 text-[10px] font-black uppercase tracking-wider text-[#9A6503]">
-            <Layers className="h-3 w-3" /> Flipkart-Style Category Storefronts
+            <Layers className="h-3 w-3" /> ZebAlpha Category Storefronts
           </span>
           <h2 className="mt-1.5 text-lg font-black text-[#14120F]">
             Feature Your Brand in Category Storefront

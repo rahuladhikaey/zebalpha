@@ -556,7 +556,7 @@ export default function ZebQuickCommandCenterView() {
                       </span>
                     </div>
                     <p className="mt-1 text-[11px] text-zinc-400">
-                      Pure Blinkit-style GPS matching: a seller&apos;s ZebQuick products automatically show to any customer within this GPS radius (zero manual pincode list required).
+                      Pure ZebQuick live GPS matching: a seller&apos;s ZebQuick products automatically show to any customer within this GPS radius (zero manual pincode list required).
                     </p>
                   </div>
                   <button
@@ -757,7 +757,7 @@ export default function ZebQuickCommandCenterView() {
                     onChange={(e) => setNewMainCatTheme(e.target.value)}
                     className="rounded-xl bg-zinc-900 border border-zinc-700 px-3 py-2 text-xs text-white"
                   >
-                    <option value="#F8CB46">Theme: Blinkit Yellow</option>
+                    <option value="#F8CB46">Theme: ZebQuick Gold Yellow</option>
                     <option value="#1E293B">Theme: Electronics Dark</option>
                     <option value="#BAE6FD">Theme: Winter Icy Blue</option>
                     <option value="#FBCFE8">Theme: Rose Beauty</option>
@@ -1013,7 +1013,7 @@ export default function ZebQuickCommandCenterView() {
               onChange={(e) => setEditingMainCat({ ...editingMainCat, theme_color: e.target.value })}
               className="w-full rounded-xl bg-zinc-900 border border-zinc-700 px-3 py-2 text-xs text-white"
             >
-              <option value="#F8CB46">Theme: Blinkit Yellow</option>
+              <option value="#F8CB46">Theme: ZebQuick Gold Yellow</option>
               <option value="#1E293B">Theme: Electronics Dark</option>
               <option value="#BAE6FD">Theme: Winter Icy Blue</option>
               <option value="#FBCFE8">Theme: Rose Beauty</option>

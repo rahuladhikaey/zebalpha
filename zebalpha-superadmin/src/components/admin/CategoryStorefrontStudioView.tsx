@@ -302,7 +302,7 @@ export default function CategoryStorefrontStudioView() {
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex items-center gap-2.5 flex-wrap">
             <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 border border-amber-400/30 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-widest text-amber-300">
-              <Sparkles className="h-3 w-3" /> Canva Visual Studio
+              <Sparkles className="h-3 w-3" /> ZebAlpha Visual Studio
             </span>
             <h1 className="text-sm md:text-base font-black tracking-tight">
               Drag, Resize &amp; Edit Directly Inside Screen

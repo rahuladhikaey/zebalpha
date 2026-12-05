@@ -355,7 +355,7 @@ export default function PromotionsStudioView() {
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-500/10 text-amber-400 border border-amber-500/20">
-              Flipkart / Meesho Engine
+              ZebAlpha Promotions Engine
             </span>
             <span className="text-xs text-zinc-500">•</span>
             <span className="text-xs font-semibold text-zinc-400">Strict 16-Slot Server-Driven UI</span>

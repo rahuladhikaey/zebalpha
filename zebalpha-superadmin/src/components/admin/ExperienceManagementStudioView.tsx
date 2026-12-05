@@ -2412,7 +2412,7 @@ export default function ExperienceManagementStudioView({
                     Featured Collections &amp; 16-Slot Festival Merchandising Grid
                   </h2>
                   <p className="text-xs text-[#64748B]">
-                    Configure the 16-Slot Flipkart/Meesho Festival Deal Cards below, or open Curated Category Collections.
+                    Configure the 16-Slot ZebAlpha Festival Deal Cards below, or open Curated Category Collections.
                   </p>
                 </div>
                 {onNavigateTab && (

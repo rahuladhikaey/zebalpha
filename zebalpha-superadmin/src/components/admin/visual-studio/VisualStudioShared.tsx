@@ -229,7 +229,7 @@ export function ResizeHeightHandle({
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onClick={(e) => e.stopPropagation()}
-      title="Drag up/down to resize card height (Canva style)"
+      title="Drag up/down to resize card height (ZebAlpha Studio)"
       className={`group/rh relative mx-auto mt-1.5 flex items-center justify-center select-none touch-none cursor-ns-resize py-1 transition ${
         dragging ? "opacity-100" : "opacity-60 hover:opacity-100"
       }`}

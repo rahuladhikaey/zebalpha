@@ -253,7 +253,7 @@ export function validateEnrolmentIdFormat(rawEnrolmentId: string): FormatValidat
     return {
       valid: false,
       normalized,
-      error: "Please enter a valid 15-character Enrolment ID (regular business tax numbers are not accepted during onboarding).",
+      error: "This looks like a regular 15-character GSTIN. Please switch to the GSTIN option to verify it.",
     };
   }
 
@@ -273,6 +273,76 @@ export function validateEnrolmentIdFormat(rawEnrolmentId: string): FormatValidat
     stateCode,
     stateName: stateInfo.name,
   };
+}
+
+export type SellerTaxIdType = "gstin" | "enrolment_id";
+
+export interface SellerTaxIdValidationResult extends FormatValidationResult {
+  idType?: SellerTaxIdType;
+}
+
+const REGULAR_GSTIN_STRUCTURE = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/;
+
+/**
+ * Detects whether a 15-character Indian seller tax identifier is a regular GSTIN
+ * or an Unregistered Supplier Enrolment ID (ENID).
+ */
+export function detectSellerTaxIdType(rawTaxId?: string | null): SellerTaxIdType | null {
+  const normalized = String(rawTaxId || "").replace(/\s+/g, "").toUpperCase();
+  if (normalized.length !== 15) return null;
+  if (REGULAR_GSTIN_STRUCTURE.test(normalized)) return "gstin";
+  if (/^[0-9]{2}[A-Z0-9]{13}$/.test(normalized)) return "enrolment_id";
+  return null;
+}
+
+/**
+ * Unified Seller Tax ID validator accepting BOTH:
+ * 1. 15-character Regular / Composition GSTIN (with State code + Mod-36 checksum)
+ * 2. 15-character Enrolment ID (ENID) under Notification No. 34/2023-Central Tax
+ */
+export function validateSellerTaxId(
+  rawTaxId: string,
+  preferredType: SellerTaxIdType | "auto" = "auto"
+): SellerTaxIdValidationResult {
+  const normalized = String(rawTaxId || "").replace(/\s+/g, "").toUpperCase();
+
+  if (!normalized || normalized.length !== 15) {
+    return {
+      valid: false,
+      normalized,
+      error:
+        preferredType === "gstin"
+          ? "Please enter a valid 15-character GSTIN (e.g., 19AABCU9603R1ZM)."
+          : preferredType === "enrolment_id"
+            ? "Please enter a valid 15-character Enrolment ID (ENID) or switch to GSTIN."
+            : "Please enter a valid 15-character Enrolment ID (ENID) or GSTIN.",
+    };
+  }
+
+  if (preferredType === "gstin") {
+    const res = validateGstinFormat(normalized);
+    return { ...res, idType: res.valid ? "gstin" : undefined };
+  }
+
+  if (preferredType === "enrolment_id") {
+    // Even if user kept Enrolment ID selected, if they pasted a valid GSTIN accept it smoothly
+    if (REGULAR_GSTIN_STRUCTURE.test(normalized)) {
+      const gstRes = validateGstinFormat(normalized);
+      if (gstRes.valid) return { ...gstRes, idType: "gstin" };
+      return { ...gstRes, idType: undefined };
+    }
+    const enrRes = validateEnrolmentIdFormat(normalized);
+    return { ...enrRes, idType: enrRes.valid ? "enrolment_id" : undefined };
+  }
+
+  // Auto mode: detect GSTIN structure first (strict Mod-36 checksum), otherwise validate as Enrolment ID
+  if (REGULAR_GSTIN_STRUCTURE.test(normalized)) {
+    const gstRes = validateGstinFormat(normalized);
+    return { ...gstRes, idType: gstRes.valid ? "gstin" : undefined };
+  }
+
+  const enrRes = validateEnrolmentIdFormat(normalized);
+  return { ...enrRes, idType: enrRes.valid ? "enrolment_id" : undefined };
 }
 
 /**

@@ -289,7 +289,7 @@ export default function CustomerIntelligenceView() {
           <div className="flex items-center justify-between pb-4 border-b border-zinc-800 mb-6">
             <div>
               <h3 className="text-sm font-black uppercase tracking-wider text-white">First-Time vs Repeat Order Revenue</h3>
-              <p className="text-xs font-bold text-zinc-400 mt-0.5">Flipkart / Meesho repeat sales attribution</p>
+              <p className="text-xs font-bold text-zinc-400 mt-0.5">ZebAlpha repeat sales attribution</p>
             </div>
             <button
               onClick={() => setIsConfigOpen(true)}

@@ -7,7 +7,8 @@ import {
 } from "@/shared/services/securityTokenService";
 import {
   DUPLICATE_IDENTITY_SUPPORT_MESSAGE,
-  validateEnrolmentIdFormat,
+  validateSellerTaxId,
+  type SellerTaxIdType,
 } from "@/shared/utils/indianGstCompliance";
 import { validateSellerSocialPageUrl } from "@/shared/utils/socialVideoUtils";
 
@@ -27,6 +28,9 @@ export async function POST(request: NextRequest) {
       pincode,
       category,
       enrolmentId,
+      gstin,
+      taxId,
+      taxIdType,
       socialPageUrl,
       signupToken,
     } = body;
@@ -116,16 +120,18 @@ export async function POST(request: NextRequest) {
     const sellerShopName = (shopName || "").trim() || `${sellerName}'s Store`;
     const finalUpi = (upiId || "").trim();
 
-    // Mandatory Enrolment ID validation + duplicate check (Enrolment ID ONLY — no PAN / Bank A/C / Aadhaar!)
-    const rawEnrolmentId = String(enrolmentId || "").trim().toUpperCase();
-    if (!rawEnrolmentId) {
+    // Mandatory Enrolment ID (ENID) OR GSTIN validation + duplicate check (no PAN / Bank A/C / Aadhaar!)
+    const rawTaxId = String(taxId || enrolmentId || gstin || "").trim().toUpperCase();
+    const preferredTaxType: SellerTaxIdType | "auto" =
+      taxIdType === "gstin" || taxIdType === "enrolment_id" ? taxIdType : "auto";
+    if (!rawTaxId) {
       return NextResponse.json(
-        { success: false, error: "A valid 15-character Enrolment ID is required to create a seller account." },
+        { success: false, error: "A valid 15-character Enrolment ID (ENID) or GSTIN is required to create a seller account." },
         { status: 400 }
       );
     }
 
-    const fmt = validateEnrolmentIdFormat(rawEnrolmentId);
+    const fmt = validateSellerTaxId(rawTaxId, preferredTaxType);
     if (!fmt.valid) {
       return NextResponse.json({ success: false, error: fmt.error }, { status: 400 });
     }
@@ -143,7 +149,8 @@ export async function POST(request: NextRequest) {
         { status: 409 }
       );
     }
-    const validatedEnrolmentId = fmt.normalized;
+    const validatedTaxId = fmt.normalized;
+    const resolvedTaxIdType: SellerTaxIdType = fmt.idType || "enrolment_id";
 
     // Mandatory Official Shop Social Page URL validation (Instagram / Facebook / YouTube)
     const rawSocialUrl = String(socialPageUrl || "").trim();
@@ -170,6 +177,7 @@ export async function POST(request: NextRequest) {
         full_name: sellerName,
         role: "seller",
         phone: sellerPhone,
+        tax_id_type: resolvedTaxIdType,
         social_page_url: socialCheck.normalizedUrl,
         social_platform: socialCheck.platform || "instagram",
       },
@@ -229,7 +237,7 @@ export async function POST(request: NextRequest) {
         pincode: pincode || "",
         category: category || "Clothing & Apparel",
         business_category: category || "Clothing & Apparel",
-        gstin: validatedEnrolmentId,
+        gstin: validatedTaxId,
         social_page_url: socialCheck.normalizedUrl,
         social_platform: socialCheck.platform || "instagram",
         status: "pending", // New sellers start in pending approval status

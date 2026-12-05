@@ -65,10 +65,13 @@ export const cleanCategory = (cat?: string | null) => {
   return cat;
 };
 
-export const getSellerTaxIdBadge = (rawGstin?: string | null): { type: "Enrolment ID"; value: string } | null => {
+export const getSellerTaxIdBadge = (
+  rawGstin?: string | null
+): { type: "GSTIN" | "Enrolment ID"; value: string } | null => {
   const clean = String(rawGstin || "").trim().toUpperCase();
   if (!clean) return null;
-  return { type: "Enrolment ID", value: clean };
+  const isRegularGstin = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(clean);
+  return { type: isRegularGstin ? "GSTIN" : "Enrolment ID", value: clean };
 };
 
 export const getMerchantId = (seller: any) => {
@@ -1744,12 +1747,12 @@ export default function SellerManagementView({
                 <div className="space-y-1">
                   <label className="text-zinc-300 flex items-center gap-1.5 text-emerald-400">
                     <ShieldCheck size={14} />
-                    <span>Enrolment ID (15-char)</span>
+                    <span>Enrolment ID (ENID) or GSTIN (15-char)</span>
                   </label>
                   <input
                     type="text"
                     maxLength={15}
-                    placeholder="e.g. 19E000123456789"
+                    placeholder="ENID (19E000123456789) or GSTIN (19AABCU9603R1ZM)"
                     value={editingSellerData.gstin || ""}
                     onChange={(e) =>
                       setEditingSellerData({

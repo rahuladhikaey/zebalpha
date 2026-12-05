@@ -288,8 +288,8 @@ export default function SellerHomePage() {
             href: "/dashboard/settings",
             alertTitle: "Add your 15-Character Enrolment ID or GSTIN!",
             alertDesc:
-              "Enrolment ID / GSTIN is needed to publish catalogs and raise compliant tax invoices on your behalf.",
-            alertCta: "Add Enrolment ID",
+              "Enrolment ID (ENID) or GSTIN is needed to publish catalogs and raise compliant tax invoices on your behalf.",
+            alertCta: "Add ENID / GSTIN",
           });
         }
 

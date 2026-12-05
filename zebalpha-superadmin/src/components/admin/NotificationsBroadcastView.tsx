@@ -79,7 +79,7 @@ export default function NotificationsBroadcastView() {
         <span className="text-[10px] font-black uppercase tracking-[0.4em] text-emerald-600">Platform Broadcasting</span>
         <h1 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white">Notifications &amp; Phone Push Broadcast</h1>
         <p className="text-xs font-bold text-slate-500 dark:text-slate-400 mt-0.5">
-          Send real Android phone tray push alerts (Firebase Cloud Messaging HTTP v1) and in-app updates directly to customers or platform-wide (Flipkart / Meesho style).
+          Send real Android phone tray push alerts (Firebase Cloud Messaging HTTP v1) and in-app updates directly to customers or platform-wide on ZebAlpha.
         </p>
       </div>
 

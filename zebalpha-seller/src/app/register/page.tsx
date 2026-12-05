@@ -24,6 +24,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { validateSellerSocialPageUrl } from "@/shared/utils/socialVideoUtils";
+import { detectSellerTaxIdType, type SellerTaxIdType } from "@/shared/utils/indianGstCompliance";
 
 const BUSINESS_CATEGORIES = [
   "Clothing & Apparel",
@@ -81,10 +82,11 @@ function SellerRegisterContent() {
   const searchParams = useSearchParams();
   const [step, setStep] = useState<"info" | "otp" | "submitted">("info");
 
-  // Clean Seller Fields (Enrolment ID ONLY — NO GSTIN, NO Bank Account No., NO PAN, NO Aadhaar!)
+  // Clean Seller Fields (Accepts Enrolment ID [ENID] OR GSTIN — NO Bank Account No., PAN, or Aadhaar!)
   const [sellerName, setSellerName] = useState("");
   const [shopName, setShopName] = useState("");
   const [businessCategory, setBusinessCategory] = useState("Clothing & Apparel");
+  const [taxIdType, setTaxIdType] = useState<SellerTaxIdType>("enrolment_id");
   const [enrolmentId, setEnrolmentId] = useState("");
   const [socialPageUrl, setSocialPageUrl] = useState("");
   const [mobileNumber, setMobileNumber] = useState("");
@@ -150,16 +152,27 @@ function SellerRegisterContent() {
     return { score: 100, label: "Strong", color: "bg-emerald-500" };
   }, [password]);
 
-  // Instant Enrolment ID format + duplicate check (NO PAN needed!)
-  const verifyEnrolmentIdServer = async (cleanId: string): Promise<{ ok: boolean; error?: string }> => {
+  // Instant Enrolment ID (ENID) OR GSTIN format + checksum + duplicate check
+  const verifyTaxIdServer = async (
+    cleanId: string,
+    overrideType?: SellerTaxIdType
+  ): Promise<{ ok: boolean; error?: string }> => {
     setTaxVerifying(true);
     setTaxVerifyState({ status: "idle", message: "" });
+    const detected = detectSellerTaxIdType(cleanId);
+    const activeType = detected || overrideType || taxIdType;
+    if (detected && detected !== taxIdType) {
+      setTaxIdType(detected);
+    }
     try {
       const res = await fetch("/api/seller/verify-tax-id", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          enrolmentId: cleanId,
+          taxId: cleanId,
+          enrolmentId: activeType === "enrolment_id" ? cleanId : undefined,
+          gstin: activeType === "gstin" ? cleanId : undefined,
+          idType: activeType,
           mobile: mobileNumber.trim(),
           email: email.trim().toLowerCase(),
           businessName: shopName.trim() || sellerName.trim(),
@@ -167,6 +180,9 @@ function SellerRegisterContent() {
       });
       const data = await res.json();
       if (data.verified || data.formatVerifiedOnly || data.manualReviewRequired) {
+        if (data.idType === "gstin" || data.idType === "enrolment_id") {
+          setTaxIdType(data.idType);
+        }
         setTaxVerifyState({
           status: "verified",
           message: data.message,
@@ -179,7 +195,10 @@ function SellerRegisterContent() {
         setTaxVerifying(false);
         return { ok: true };
       } else {
-        const msg = data.error || data.message || "Could not verify Enrolment ID. Please check and try again.";
+        const msg =
+          data.error ||
+          data.message ||
+          `Could not verify ${activeType === "gstin" ? "GSTIN" : "Enrolment ID"}. Please check and try again.`;
         setTaxVerifyState({
           status: "error",
           message: msg,
@@ -201,7 +220,7 @@ function SellerRegisterContent() {
   const handleVerifyEnrolmentId = async () => {
     const cleanId = enrolmentId.trim().toUpperCase();
     if (!cleanId) return;
-    await verifyEnrolmentIdServer(cleanId);
+    await verifyTaxIdServer(cleanId);
   };
 
   const handleSendOtp = async (e: React.FormEvent) => {
@@ -223,12 +242,12 @@ function SellerRegisterContent() {
       !pincode.trim() ||
       !password
     ) {
-      setError("Please fill in all required fields including your Enrolment ID, Official Shop Social Page link, Pickup Address, and 6-digit Pincode.");
+      setError("Please fill in all required fields including your Enrolment ID or GSTIN, Official Shop Social Page link, Pickup Address, and 6-digit Pincode.");
       return;
     }
 
     if (cleanEnrolmentId.length !== 15) {
-      setError("Please enter your valid 15-character Enrolment ID (you can generate one free using the link below).");
+      setError("Please enter a valid 15-character Enrolment ID (ENID) or 15-character GSTIN.");
       return;
     }
 
@@ -254,11 +273,11 @@ function SellerRegisterContent() {
 
     setLoading(true);
 
-    // Auto-check Enrolment ID format + uniqueness before sending Email OTP
+    // Auto-check Enrolment ID or GSTIN format + checksum + uniqueness before sending Email OTP
     if (taxVerifyState.status !== "verified") {
-      const checkRes = await verifyEnrolmentIdServer(cleanEnrolmentId);
+      const checkRes = await verifyTaxIdServer(cleanEnrolmentId);
       if (!checkRes.ok) {
-        setError(checkRes.error || "Please enter a valid 15-character Enrolment ID.");
+        setError(checkRes.error || "Please enter a valid 15-character Enrolment ID (ENID) or GSTIN.");
         setLoading(false);
         return;
       }
@@ -368,6 +387,8 @@ function SellerRegisterContent() {
           pincode: pincode.trim(),
           category: businessCategory,
           enrolmentId: cleanEnrolmentId,
+          taxId: cleanEnrolmentId,
+          taxIdType: detectSellerTaxIdType(cleanEnrolmentId) || taxIdType,
           socialPageUrl: validateSellerSocialPageUrl(socialPageUrl).normalizedUrl || socialPageUrl.trim(),
           signupToken: verifiedSignupToken,
         }),
@@ -530,7 +551,7 @@ function SellerRegisterContent() {
                   </div>
                 </div>
 
-                {/* Business Category & Enrolment ID (Enrolment ID Only — No PAN Needed) */}
+                {/* Business Category & Tax ID (Accepts BOTH Enrolment ID [ENID] AND GSTIN) */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="text-[11px] font-extrabold uppercase tracking-wider text-[#4A3F2B] mb-1.5 block">
@@ -548,20 +569,62 @@ function SellerRegisterContent() {
                   </div>
 
                   <div>
-                    <label className="text-[11px] font-extrabold uppercase tracking-wider text-[#4A3F2B] mb-1.5 flex items-center gap-1.5">
-                      <FileBadge2 size={13} className="text-[#9A6503]" />
-                      <span>Enrolment ID * (No PAN Needed)</span>
-                    </label>
+                    <div className="mb-1.5 flex items-center justify-between gap-2 flex-wrap">
+                      <label className="text-[11px] font-extrabold uppercase tracking-wider text-[#4A3F2B] flex items-center gap-1.5">
+                        <FileBadge2 size={13} className="text-[#9A6503]" />
+                        <span>{taxIdType === "gstin" ? "GSTIN *" : "Enrolment ID *"}</span>
+                      </label>
+                      {/* Clean 2-Mode Toggle: Enrolment ID (No GST) OR GSTIN (Have GST) */}
+                      <div className="inline-flex rounded-xl border border-[#EAD296] bg-[#FFFBF0] p-0.5 text-[10px] font-black">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setTaxIdType("enrolment_id");
+                            setTaxVerifyState({ status: "idle", message: "" });
+                          }}
+                          className={`rounded-lg px-2 py-0.5 transition cursor-pointer ${
+                            taxIdType === "enrolment_id"
+                              ? "bg-[#14120F] text-[#FCE08A] shadow-xs"
+                              : "text-[#6E5C3D] hover:text-[#14120F]"
+                          }`}
+                        >
+                          ENID (No GST)
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setTaxIdType("gstin");
+                            setTaxVerifyState({ status: "idle", message: "" });
+                          }}
+                          className={`rounded-lg px-2 py-0.5 transition cursor-pointer ${
+                            taxIdType === "gstin"
+                              ? "bg-[#F03A46] text-white shadow-xs"
+                              : "text-[#6E5C3D] hover:text-[#14120F]"
+                          }`}
+                        >
+                          GSTIN (Have GST)
+                        </button>
+                      </div>
+                    </div>
                     <div className="flex gap-1.5">
                       <input
                         type="text"
                         required
                         maxLength={15}
-                        placeholder="15-char Enrolment ID (e.g. 19E000123456789)"
+                        placeholder={
+                          taxIdType === "gstin"
+                            ? "15-char GSTIN (e.g. 19AABCU9603R1ZM)"
+                            : "15-char ENID (e.g. 19E000123456789)"
+                        }
                         value={enrolmentId}
                         onChange={(e) => {
-                          setEnrolmentId(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ""));
+                          const nextVal = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+                          setEnrolmentId(nextVal);
                           setTaxVerifyState({ status: "idle", message: "" });
+                          const autoDetected = detectSellerTaxIdType(nextVal);
+                          if (autoDetected && autoDetected !== taxIdType) {
+                            setTaxIdType(autoDetected);
+                          }
                         }}
                         className="flex-1 min-w-0 rounded-2xl border-[1.5px] border-[#EAD296] bg-[#FFFDF8] px-3.5 py-3 text-xs font-mono font-bold text-[#14120F] placeholder:text-[#9C8B6B] outline-none focus:border-[#F03A46] focus:bg-white transition-all"
                       />
@@ -577,7 +640,7 @@ function SellerRegisterContent() {
                   </div>
                 </div>
 
-                {/* Live Enrolment ID Verification Status Feedback */}
+                {/* Live Enrolment ID / GSTIN Verification Status Feedback */}
                 {taxVerifyState.status !== "idle" && (
                   <div
                     className={`rounded-2xl p-3.5 border text-xs font-bold flex items-start gap-2 ${
@@ -597,7 +660,7 @@ function SellerRegisterContent() {
 
                 <div className="text-[11px] font-medium text-[#6E5C3D] bg-[#FFFBF0] border border-[#EAD296]/80 rounded-xl px-3.5 py-2.5 space-y-1.5">
                   <p>
-                    Enter your 15-character <strong>Enrolment ID</strong> to create your seller account (no PAN, Bank A/C, or Aadhaar needed).
+                    <strong>Both GSTIN &amp; Enrolment ID (ENID) accepted!</strong> Have a GST number? Enter your 15-char <strong>GSTIN</strong>. Don&apos;t have GST? Use a free 15-char <strong>Enrolment ID</strong> (no Bank A/C, PAN, or Aadhaar required).
                   </p>
                   <a
                     href="https://reg.gst.gov.in/registration/generateuid"
@@ -605,7 +668,7 @@ function SellerRegisterContent() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 font-black text-[#F03A46] hover:text-[#C82333] underline underline-offset-2 transition-colors"
                   >
-                    <span>Don&apos;t have an Enrolment ID? Generate Free on Official Portal</span>
+                    <span>No GST or Enrolment ID? Generate Free Enrolment ID on Official GST Portal</span>
                     <ArrowRight size={12} />
                   </a>
                 </div>

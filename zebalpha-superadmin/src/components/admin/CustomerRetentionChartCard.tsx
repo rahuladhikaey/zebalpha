@@ -150,7 +150,7 @@ export default function CustomerRetentionChartCard({
               Customer Analytics
             </span>
             <span className="text-[10px] font-bold text-slate-400">
-              Flipkart / Meesho Architecture
+              ZebAlpha Retention Architecture
             </span>
           </div>
           <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight mt-1">

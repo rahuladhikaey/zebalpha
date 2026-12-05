@@ -235,7 +235,7 @@ const WIDGET_BADGE_LABELS: Record<string, string> = {
   CURATED_COLLECTIONS: "Category Grid",
   PROMO_DROP_CAROUSEL: "Offer & Drop Slider",
   FLASH_DEAL_STRIP: "Live Countdown Rail",
-  FESTIVE_16_SLOT_GRID: "16-Slot Flipkart/Meesho Grid",
+  FESTIVE_16_SLOT_GRID: "16-Slot ZebAlpha Festive Grid",
   CUSTOM_STUDIO_EDITORIAL: "Custom Print Carousel",
   SELLER_BRAND_SPOTLIGHT: "Sponsored Seller Ads",
   FEATURED_PRODUCT_FEED: "Infinite Product Catalog",
@@ -430,7 +430,7 @@ export default function SduiStorefrontStudioView() {
         <div>
           <div className="flex flex-wrap items-center gap-2 mb-1.5">
             <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-500/15 text-amber-400 border border-amber-500/30">
-              Flipkart / Meesho SDUI Engine
+              ZebAlpha Storefront SDUI Engine
             </span>
             <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
               ~1.8 KB Single-Key Cache • Zero Extra Egress
@@ -513,7 +513,7 @@ export default function SduiStorefrontStudioView() {
           },
           {
             id: "festive_grid",
-            label: "3. 16-Slot Festive Deals Grid (Flipkart/Meesho)",
+            label: "3. 16-Slot Festive Deals Grid (ZebAlpha)",
             icon: Sparkles,
           },
           {
@@ -715,7 +715,7 @@ export default function SduiStorefrontStudioView() {
                 <span>Live Flash Sale &amp; Countdown Timer Controller</span>
               </h2>
               <p className="text-xs text-zinc-400 mt-0.5">
-                Configure a Flipkart/Meesho-style horizontal Flash Deal rail with a real-time HH:MM:SS countdown timer.
+                Configure a ZebAlpha horizontal Flash Deal rail with a real-time HH:MM:SS countdown timer.
               </p>
             </div>
 

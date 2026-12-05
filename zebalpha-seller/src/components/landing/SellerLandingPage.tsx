@@ -1091,15 +1091,15 @@ export function SellerLandingPage() {
             <div>
               <div className="inline-flex items-center gap-2 rounded-full bg-[#F03A46] px-3 py-1 text-[10px] font-black uppercase tracking-widest text-white">
                 <FileCheck2 size={13} />
-                <span>100% Safe • Enrolment ID Onboarding</span>
+                <span>100% Safe • Enrolment ID or GSTIN Onboarding</span>
               </div>
               <h2 className="mt-4 text-2xl sm:text-3xl font-black tracking-tight text-[#14120F]">
-                Start with Just Your Enrolment ID — Receive Payouts Directly via UPI!
+                Start with Enrolment ID or Your Existing GSTIN — Direct UPI Payouts!
               </h2>
               <p className="mt-3 text-sm sm:text-base text-[#4A3F2B] leading-relaxed">
                 Your privacy and safety come first on <strong className="text-[#000000]">ZebAlpha</strong>. You do{" "}
                 <strong className="text-[#14120F]">not need to share your Bank Account Number, PAN Card, or Aadhaar Number</strong> to start selling. Simply enter your{" "}
-                <strong className="text-[#14120F]">15-character Enrolment ID</strong>, connect your{" "}
+                <strong className="text-[#14120F]">15-character Enrolment ID (ENID) or GSTIN</strong>, connect your{" "}
                 <strong className="text-[#14120F]">UPI ID / UPI Number</strong>, and receive your full earnings safely within a fast{" "}
                 <strong className="text-[#F03A46]">5-day payment cycle</strong>.
               </p>
@@ -1108,7 +1108,7 @@ export function SellerLandingPage() {
                   href="/register"
                   className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#F03A46] to-[#FF5757] px-6 py-3 text-sm font-black text-white shadow-[0_8px_20px_rgba(240,58,70,0.28)] hover:brightness-105 transition"
                 >
-                  <span>Start Selling with Enrolment ID</span>
+                  <span>Start Selling with ENID / GSTIN</span>
                   <ArrowRight size={16} />
                 </Link>
                 <a

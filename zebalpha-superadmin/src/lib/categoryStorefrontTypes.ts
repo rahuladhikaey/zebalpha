@@ -157,7 +157,7 @@ export const CATEGORY_THEME_PRESETS: Record<
 > = {
   fashion_streetwear_lime: {
     label: "Fashion — Warm Coral & Crisp White (2027 Editorial)",
-    description: "Modern Flipkart Fashion aesthetic: Vibrant coral header, pure white canvas, ice-sky & soft blush deal rails",
+    description: "Modern ZebAlpha Fashion aesthetic: Vibrant coral header, pure white canvas, ice-sky & soft blush deal rails",
     tokens: {
       pageBg: "#FFFFFF",
       headerBg: "#F9632B",
@@ -271,7 +271,7 @@ export const CATEGORY_THEME_PRESETS: Record<
   },
   luxe_champagne_gold: {
     label: "Home & Living — Sky Breeze, Champagne & Pure White",
-    description: "Flipkart Home & Living editorial: Light sky-blue header, warm golden accents & pastel decor shelves",
+    description: "ZebAlpha Home & Living editorial: Light sky-blue header, warm golden accents & pastel decor shelves",
     tokens: {
       pageBg: "#FFFFFF",
       headerBg: "#D6ECFF",
@@ -421,9 +421,9 @@ export const WIDGET_CATALOG_META: Record<
   },
   INFINITE_PRODUCT_FEED: {
     label: "Infinite Category Product Grid",
-    description: "Flipkart-dense responsive 2-col mobile / 4-col desktop product feed at bottom",
+    description: "ZebAlpha responsive 2-col mobile / 4-col desktop product feed at bottom",
     variants: [
-      { value: "flipkart_dense_grid", label: "Flipkart Dense 2-Col / 4-Col Grid" },
+      { value: "flipkart_dense_grid", label: "ZebAlpha Dense 2-Col / 4-Col Grid" },
     ],
   },
 };
