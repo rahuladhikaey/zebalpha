@@ -784,8 +784,8 @@ export function VisualCanvasWidgetRenderer(props: CanvasWidgetProps) {
               <div
                 key={`p-${price}`}
                 className={`group relative rounded-2xl p-3 text-center overflow-hidden ${isNeon
-                    ? "bg-[#161B1A] text-emerald-400 border border-emerald-500/30"
-                    : "border-2 border-dashed border-zinc-900"
+                  ? "bg-[#161B1A] text-emerald-400 border border-emerald-500/30"
+                  : "border-2 border-dashed border-zinc-900"
                   }`}
                 style={{
                   ...(!isNeon ? { backgroundColor: tokens.accentBg, color: tokens.accentText } : {}),
@@ -1950,3 +1950,6 @@ export function VisualCanvasWidgetRenderer(props: CanvasWidgetProps) {
     </section>
   );
 }
+
+
+
