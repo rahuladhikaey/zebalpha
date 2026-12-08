@@ -94,8 +94,8 @@ export default function RootLayout({
           `}
         </Script>
 
-        {/* Preload Official ZebAlpha App Launch Splash Video */}
-        <link rel="preload" as="video" href="/zebalpha-splash.mp4" type="video/mp4" />
+        {/* Preload Official ZebAlpha App Launch Orb Icon */}
+        <link rel="preload" as="image" href="/zebalpha-orb-logo.png" />
 
         {/* Android Native Theme & Onboarding Zero-Flash Guard (Website shows zero splash) */}
         <script
