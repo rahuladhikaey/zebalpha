@@ -11,10 +11,10 @@ const config: CapacitorConfig = {
   },
   plugins: {
     SplashScreen: {
-      launchShowDuration: 3000,
+      launchShowDuration: 1800,
       launchAutoHide: false,
-      launchFadeOutDuration: 220,
-      backgroundColor: '#FCF9F2',
+      launchFadeOutDuration: 180,
+      backgroundColor: '#F2FAFD',
       androidSplashResourceName: 'splash',
       androidScaleType: 'CENTER_CROP',
       showSpinner: false,
@@ -23,7 +23,7 @@ const config: CapacitorConfig = {
     },
     StatusBar: {
       style: 'LIGHT',
-      backgroundColor: '#FCF9F2'
+      backgroundColor: '#F2FAFD'
     },
     PushNotifications: {
       presentationOptions: ['badge', 'sound', 'alert']

@@ -94,6 +94,9 @@ export default function RootLayout({
           `}
         </Script>
 
+        {/* Preload Official ZebAlpha App Launch Splash Video */}
+        <link rel="preload" as="video" href="/zebalpha-splash.mp4" type="video/mp4" />
+
         {/* Android Native Theme & Onboarding Zero-Flash Guard (Website shows zero splash) */}
         <script
           dangerouslySetInnerHTML={{
@@ -107,7 +110,7 @@ export default function RootLayout({
                   if (isNative) {
                     root.classList.remove("dark");
                     root.classList.add("is-android-app", "zebalpha-app-hydrating");
-                    root.style.backgroundColor = "#FFFFFF";
+                    root.style.backgroundColor = "#F2FAFD";
                     setTimeout(function() {
                       root.classList.remove("zebalpha-app-hydrating");
                     }, 2000);

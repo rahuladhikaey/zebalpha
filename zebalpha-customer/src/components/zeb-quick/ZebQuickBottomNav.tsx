@@ -105,25 +105,26 @@ export function ZebQuickBottomNav() {
       className="fixed bottom-0 left-0 right-0 z-50 pointer-events-none select-none px-3 pb-[max(env(safe-area-inset-bottom),10px)] pt-1"
     >
       <div className="pointer-events-auto mx-auto flex max-w-[440px] items-center justify-between gap-2.5">
-        {/* LEFT: Separate Detached Floating Circular ZebAlpha Orb */}
+        {/* LEFT: Separate Detached Floating Circular ZebAlpha Official Logo Orb */}
         <Link
           href="/"
           aria-label="Switch to ZebAlpha"
           data-photo-overlay="true"
           style={{
-            background:
-              "linear-gradient(135deg, #F43F5E 0%, #E23744 52%, #CB202D 100%)",
+            backgroundColor: "#38DEEC",
             boxShadow:
-              "0 8px 22px rgba(226, 55, 68, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.35)",
+              "0 8px 22px rgba(56, 222, 236, 0.42), 0 2px 6px rgba(15, 23, 42, 0.12)",
           }}
-          className="flex h-[64px] w-[64px] shrink-0 items-center justify-center rounded-full text-white transition-transform duration-150 active:scale-90 hover:scale-105"
+          className="relative flex h-[64px] w-[64px] shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-white transition-transform duration-150 active:scale-90 hover:scale-105"
         >
-          <span
-            style={{ color: "#FFFFFF" }}
-            className="text-[11.5px] font-black tracking-tight text-white leading-none drop-shadow-[0_1px_2px_rgba(0,0,0,0.18)]"
-          >
-            ZebAlpha
-          </span>
+          <img
+            src="/zebalpha-orb-logo.png"
+            alt="ZebAlpha"
+            width={64}
+            height={64}
+            className="h-full w-full object-cover select-none pointer-events-none"
+            draggable={false}
+          />
         </Link>
 
         {/* RIGHT: Separate Detached Floating Frosted-White Capsule (Home · Categories · Cart · Orders) */}
