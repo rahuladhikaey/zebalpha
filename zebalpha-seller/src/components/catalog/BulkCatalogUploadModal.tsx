@@ -14,7 +14,6 @@ import {
   ChevronLeft,
   Download,
   FileSpreadsheet,
-  Sparkles,
   Loader2,
   ChevronDown,
   ChevronUp,
@@ -1828,7 +1827,7 @@ export default function BulkCatalogUploadModal({
                                     className="h-full w-full object-cover"
                                   />
                                 ) : (
-                                  <Sparkles size={16} className="text-[#9A6503]" />
+                                  <FileSpreadsheet size={16} className="text-[#9A6503]" />
                                 )}
                               </div>
                               <div className="min-w-0">
@@ -1941,10 +1940,7 @@ export default function BulkCatalogUploadModal({
                       <span>Publishing...</span>
                     </>
                   ) : (
-                    <>
-                      <Sparkles size={15} />
-                      <span>Publish All {rows.length} Products</span>
-                    </>
+                    <span>Publish All {rows.length} Products</span>
                   )}
                 </button>
               )}

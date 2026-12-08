@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import {
   getTitleAlignClass,
   getTitleSizeClass,
@@ -121,7 +121,6 @@ export function ThemedDealRailWidget({
             }}
           >
             <div className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.2em] mb-1 opacity-75" style={{ color: tokens.accentText }}>
-              <Sparkles className="h-3 w-3" />
               {cfg.badge_text || "SEASONAL EDIT"}
             </div>
             <h2

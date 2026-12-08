@@ -12,7 +12,6 @@ import {
   ChevronDown,
   X,
   ShoppingBag,
-  Sparkles,
   Shirt,
   Watch,
   HeartHandshake,
@@ -23,7 +22,7 @@ import { ZebQuickDrawer } from "@/components/zeb-quick/ZebQuickDrawer";
 
 function getMainCategoryIcon(name: string) {
   const n = name.toLowerCase();
-  if (n.includes("women")) return Sparkles;
+  if (n.includes("women")) return ShoppingBag;
   if (n.includes("innerwear")) return HeartHandshake;
   if (n.includes("dailywear") || n.includes("men")) return Shirt;
   if (n.includes("accessor")) return Watch;

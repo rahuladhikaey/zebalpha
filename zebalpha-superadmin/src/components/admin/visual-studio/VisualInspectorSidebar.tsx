@@ -12,7 +12,6 @@ import {
   Plus,
   RotateCcw,
   Sliders,
-  Sparkles,
   Trash2,
   Type,
 } from "lucide-react";
@@ -558,7 +557,6 @@ export function VisualInspectorSidebar({
           <>
             {!selectedWidget ? (
               <div className="rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-700 p-5 text-center space-y-2">
-                <Sparkles className="h-6 w-6 text-amber-400 mx-auto" />
                 <p className="text-xs font-black">Click Any Banner, Card, or Section</p>
                 <p className="text-[11px] text-zinc-500">
                   Drag sections &amp; cards directly on the live screen, pull bottom handles to resize height, or zoom/move photos right here.

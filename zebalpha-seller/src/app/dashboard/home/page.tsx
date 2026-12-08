@@ -23,7 +23,6 @@ import {
   X,
   ShieldCheck,
   Store,
-  Sparkles,
 } from "lucide-react";
 
 type GuideKey = "alpha_media" | "prepare_catalog" | "pricing_commission" | "delivery_returns";
@@ -917,7 +916,6 @@ export default function SellerHomePage() {
             <div className="flex items-start justify-between gap-4">
               <div>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF8DB] border border-[#DFBE6F] px-3 py-1 text-[10px] font-black uppercase tracking-widest text-[#9A6503]">
-                  <Sparkles size={11} className="text-[#F03A46]" />
                   {GUIDE_CONTENT[activeGuide].badge}
                 </span>
                 <h3 className="mt-3 text-xl font-black text-[#14120F]">

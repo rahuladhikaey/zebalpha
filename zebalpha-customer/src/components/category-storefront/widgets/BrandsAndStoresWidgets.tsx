@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronRight, Sparkles, ShieldCheck, Truck } from "lucide-react";
+import { ArrowRight, ChevronRight, ShoppingBag, ShieldCheck, Truck } from "lucide-react";
 import {
   getResponsiveGridColsClass,
   getTitleAlignClass,
@@ -114,17 +114,14 @@ export function BrandSpotlightGridWidget({
               }}
             >
               {/* Tilted White Brand Pill */}
-              <div className="relative z-10 flex items-start justify-between gap-2">
+              <div className="relative z-10 flex items-start">
                 <span
-                  className={`inline-block -rotate-2 rounded-xl bg-white px-3 py-1.5 text-xs sm:text-sm font-black uppercase tracking-tight shadow-sm max-w-[75%] truncate ${
+                  className={`inline-block -rotate-2 rounded-xl bg-white px-3 py-1.5 text-xs sm:text-sm font-black uppercase tracking-tight shadow-sm max-w-[85%] truncate ${
                     isAquaBeauty ? "text-[#0B2E33] border border-[#C5E8EA]" : "text-zinc-950 shadow-md"
                   }`}
                 >
                   {b.brand_name}
                 </span>
-                <Sparkles
-                  className={`h-4 w-4 shrink-0 ${isAquaBeauty ? "text-[#0D6E73]" : "text-pink-300"}`}
-                />
               </div>
 
               <div className="relative z-10 mt-2">
@@ -571,7 +568,7 @@ export function ComboKitsMarqueeWidget({
                   />
                 ) : (
                   <div className="w-full h-full rounded-xl bg-zinc-100 flex items-center justify-center">
-                    <Sparkles className="h-6 w-6 text-zinc-400" />
+                    <ShoppingBag className="h-6 w-6 text-zinc-400" />
                   </div>
                 )}
               </div>
@@ -714,7 +711,7 @@ export function ExploreStores3x3Widget({
                       background: `radial-gradient(circle at 30% 25%, ${pal.border}66 0%, #FFFFFF 80%)`,
                     }}
                   >
-                    <Sparkles className="h-5 w-5 opacity-75" style={{ color: pal.ink }} />
+                    <ShoppingBag className="h-5 w-5 opacity-75" style={{ color: pal.ink }} />
                     <span
                       className="text-[9px] font-extrabold uppercase tracking-wider opacity-75"
                       style={{ color: pal.ink }}

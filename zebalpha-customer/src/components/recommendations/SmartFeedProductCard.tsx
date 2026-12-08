@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowDown, Flame, Sparkles, Star, Tag, TrendingUp, Users } from "lucide-react";
+import { ArrowDown, Flame, Star, Tag, TrendingUp, Users } from "lucide-react";
 import { Product, SmartBadgeType } from "@/lib/types";
 import { ProductCardImageSlider } from "@/components/ProductCardImageSlider";
 import { WishlistButton } from "@/components/WishlistButton";
@@ -69,7 +69,7 @@ function resolveSmartRibbonVisual(badge?: SmartBadgeType | string | null): {
       return {
         label: "New Arrival",
         barClassName: "bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] text-white",
-        icon: <Sparkles size={12} className="shrink-0 text-violet-200" />,
+        icon: <Star size={12} className="shrink-0 text-violet-200" />,
       };
     case "Hot Deal":
       return {

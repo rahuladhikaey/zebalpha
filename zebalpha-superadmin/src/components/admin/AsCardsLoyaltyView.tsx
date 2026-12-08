@@ -12,7 +12,6 @@ import {
   Search, 
   Mail, 
   Phone, 
-  Sparkles, 
   RefreshCw,
   Plus,
   Trash2,
@@ -578,7 +577,6 @@ export default function AsCardsLoyaltyView() {
               onClick={handleSaveActiveOffer}
               className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-white hover:bg-zinc-200 text-black font-black text-xs transition-all active:scale-95 shadow-xl shadow-white/10 cursor-pointer"
             >
-              <Sparkles className="w-4 h-4" />
               <span>Save & Activate Alpha Loyalty Offer</span>
             </button>
           </div>

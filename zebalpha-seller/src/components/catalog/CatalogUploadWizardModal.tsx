@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { X, CheckCircle2, ChevronRight, ChevronLeft, UploadCloud, AlertTriangle, Flame, Sparkles, Loader2 } from "lucide-react";
+import { X, CheckCircle2, ChevronRight, ChevronLeft, UploadCloud, AlertTriangle, Flame, Loader2 } from "lucide-react";
 import Step1AddProduct from "./Step1AddProduct";
 import Step2BasicDetails from "./Step2BasicDetails";
 import Step3AdditionalDetails from "./Step3AdditionalDetails";

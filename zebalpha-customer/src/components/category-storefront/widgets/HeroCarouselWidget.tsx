@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Sparkles, ArrowRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import {
   getWidgetStyle,
   isAquaSplashBeautyTheme,
@@ -230,7 +230,6 @@ export function HeroCarouselWidget({
                         : { backgroundColor: tokens.accentBg, color: tokens.accentText }
                     }
                   >
-                    <Sparkles className="h-2.5 w-2.5" />
                     {currentMobile.badge || campaignBadge}
                   </span>
 
@@ -443,7 +442,6 @@ export function HeroCarouselWidget({
                               : { backgroundColor: tokens.accentBg, color: tokens.accentText }
                           }
                         >
-                          <Sparkles className="h-2.5 w-2.5" />
                           {slide.badge || campaignBadge}
                         </span>
 

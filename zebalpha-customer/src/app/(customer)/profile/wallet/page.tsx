@@ -14,7 +14,6 @@ import {
   Share2,
   Clock,
   Lock,
-  Sparkles,
   CheckCircle2,
   AlertCircle,
   Loader2,
@@ -418,11 +417,7 @@ export default function CustomerWalletAndReferralsPage() {
                     style={{ color: "#FFFFFF" }}
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] hover:brightness-105 active:scale-95 px-6 py-3.5 text-xs font-black uppercase tracking-wider text-white shadow-[0_8px_20px_rgba(26,99,245,0.28)] disabled:opacity-50 cursor-pointer transition"
                   >
-                    {creating ? (
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                    ) : (
-                      <Sparkles className="h-4 w-4" />
-                    )}
+                    {creating && <Loader2 className="h-4 w-4 animate-spin" />}
                     {(summary?.remainingCouponsThisMonth ?? 0) <= 0
                       ? "Monthly Limit Used (2/2)"
                       : `Create ${previewCode}`}

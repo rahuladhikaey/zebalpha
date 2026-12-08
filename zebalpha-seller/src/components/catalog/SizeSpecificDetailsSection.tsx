@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Copy, Ruler, Layers, Sparkles, Check, ChevronDown, ChevronUp, AlertCircle } from "lucide-react";
+import { Copy, Ruler, Layers, Check, ChevronDown, ChevronUp, AlertCircle } from "lucide-react";
 
 export interface SizeVariantDetail {
   id: string;
@@ -436,7 +436,6 @@ export default function SizeSpecificDetailsSection({
               onClick={selectCommonSizes}
               className="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-200 transition-colors flex items-center gap-1.5 cursor-pointer"
             >
-              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
               <span>
                 {sizeGroupTab === "footwear"
                   ? "Select UK 6–10"
@@ -793,7 +792,6 @@ export default function SizeSpecificDetailsSection({
                   title="Auto calculate +2 inches increment per size based on Row 1"
                   className="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-200 transition-colors flex items-center gap-1.5 cursor-pointer"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-violet-400" />
                   <span>Auto-Fill Step</span>
                 </button>
               )}

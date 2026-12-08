@@ -14,7 +14,6 @@ import {
   MousePointerClick,
   Eye,
   ShoppingBag,
-  Sparkles,
   RefreshCw,
   AlertTriangle,
   Search,
@@ -462,7 +461,6 @@ export default function SellerZebQuickAdsPage() {
           </Link>
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1 text-[11px] font-black uppercase tracking-wider text-orange-600">
-              <Sparkles className="h-3.5 w-3.5" />
               ZebQuick Sponsored Ads Engine
             </span>
             <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10.5px] font-extrabold text-emerald-800">
@@ -498,9 +496,11 @@ export default function SellerZebQuickAdsPage() {
           <button
             type="button"
             onClick={openNewCampaignBuilder}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#FF6B4A] to-[#EA580C] px-4 py-2.5 text-xs font-black text-white shadow-sm hover:opacity-95 cursor-pointer transition"
+            data-keep-dark="true"
+            style={{ color: "#FFFFFF" }}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#F03A46] to-[#EA580C] px-4 py-2.5 text-xs font-black text-white shadow-sm hover:opacity-95 cursor-pointer transition"
           >
-            <Plus className="h-4 w-4" />
+            <Plus className="h-4 w-4 text-white" />
             New Ad Campaign
           </button>
         </div>
@@ -612,6 +612,8 @@ export default function SellerZebQuickAdsPage() {
         <button
           type="button"
           onClick={() => setActiveView("campaigns")}
+          data-keep-dark={activeView === "campaigns" ? "true" : undefined}
+          style={activeView === "campaigns" ? { color: "#FFFFFF" } : undefined}
           className={`rounded-xl px-4 py-2 text-xs font-black transition cursor-pointer ${
             activeView === "campaigns"
               ? "bg-[#14120F] text-white shadow-xs"
@@ -623,6 +625,8 @@ export default function SellerZebQuickAdsPage() {
         <button
           type="button"
           onClick={() => setActiveView("ledger")}
+          data-keep-dark={activeView === "ledger" ? "true" : undefined}
+          style={activeView === "ledger" ? { color: "#FFFFFF" } : undefined}
           className={`rounded-xl px-4 py-2 text-xs font-black transition cursor-pointer ${
             activeView === "ledger"
               ? "bg-[#14120F] text-white shadow-xs"
@@ -643,10 +647,7 @@ export default function SellerZebQuickAdsPage() {
           </div>
         ) : campaigns.length === 0 ? (
           <div className="rounded-3xl border border-[#EAD296] bg-gradient-to-b from-[#FFFDF8] to-[#FFF7E6] p-8 text-center">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-100 text-orange-600">
-              <Sparkles className="h-7 w-7" />
-            </div>
-            <h2 className="mt-3 text-lg font-black text-[#14120F]">
+            <h2 className="text-lg font-black text-[#14120F]">
               Launch Your First ZebQuick Sponsored Campaign
             </h2>
             <p className="mt-1.5 max-w-lg mx-auto text-xs text-[#5C4E35] leading-relaxed">
@@ -665,9 +666,11 @@ export default function SellerZebQuickAdsPage() {
               <button
                 type="button"
                 onClick={openNewCampaignBuilder}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#FF6B4A] to-[#EA580C] px-5 py-2.5 text-xs font-black text-white shadow-sm hover:opacity-95 cursor-pointer"
+                data-keep-dark="true"
+                style={{ color: "#FFFFFF" }}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#F03A46] to-[#EA580C] px-5 py-2.5 text-xs font-black text-white shadow-sm hover:opacity-95 cursor-pointer"
               >
-                <Plus className="h-4 w-4" />
+                <Plus className="h-4 w-4 text-white" />
                 2. Create Campaign
               </button>
             </div>
@@ -745,6 +748,8 @@ export default function SellerZebQuickAdsPage() {
                           type="button"
                           disabled={isBusy}
                           onClick={() => void handleToggleStatus(camp)}
+                          data-keep-dark={camp.status === "ACTIVE" ? undefined : "true"}
+                          style={camp.status === "ACTIVE" ? undefined : { color: "#FFFFFF" }}
                           className={`inline-flex items-center gap-1 rounded-xl px-3.5 py-1.5 text-xs font-black cursor-pointer transition disabled:opacity-50 ${
                             camp.status === "ACTIVE"
                               ? "border border-neutral-300 bg-neutral-100 text-neutral-800 hover:bg-neutral-200"
@@ -897,8 +902,8 @@ export default function SellerZebQuickAdsPage() {
 
       {/* MODAL 1: Razorpay Prepaid Ad Wallet Recharge */}
       {rechargeOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-lg rounded-3xl border border-[#EAD296] bg-[#FFFDF9] p-5 md:p-6 shadow-2xl space-y-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3 sm:p-4 backdrop-blur-xs">
+          <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto custom-scrollbar rounded-3xl border border-[#EAD296] bg-[#FFFDF9] p-5 md:p-6 shadow-2xl space-y-5">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[10px] font-black uppercase text-amber-800">
@@ -979,9 +984,11 @@ export default function SellerZebQuickAdsPage() {
                 type="button"
                 disabled={recharging}
                 onClick={() => void handleWalletRecharge()}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#FF6B4A] to-[#EA580C] px-5 py-2.5 text-xs font-black text-white shadow-sm hover:opacity-95 disabled:opacity-50 cursor-pointer"
+                data-keep-dark="true"
+                style={{ color: "#FFFFFF" }}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#F03A46] to-[#EA580C] px-5 py-2.5 text-xs font-black text-white shadow-sm hover:opacity-95 disabled:opacity-50 cursor-pointer"
               >
-                <Wallet className="h-4 w-4" />
+                <Wallet className="h-4 w-4 text-white" />
                 {recharging ? "Opening Razorpay..." : `Pay ${formatInr(rechargeAmount)} via Razorpay`}
               </button>
             </div>
@@ -991,8 +998,8 @@ export default function SellerZebQuickAdsPage() {
 
       {/* MODAL 2: 3-Step Campaign Builder */}
       {builderOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs overflow-y-auto">
-          <div className="my-auto w-full max-w-2xl rounded-3xl border border-[#EAD296] bg-[#FFFDF9] p-5 md:p-6 shadow-2xl space-y-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3 sm:p-4 backdrop-blur-xs">
+          <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto custom-scrollbar rounded-3xl border border-[#EAD296] bg-[#FFFDF9] p-5 md:p-6 shadow-2xl space-y-5">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <div className="flex items-center gap-2 text-[10.5px] font-black uppercase text-orange-600">
@@ -1060,8 +1067,12 @@ export default function SellerZebQuickAdsPage() {
                               <Icon className="h-4 w-4" />
                             </span>
                             {active && (
-                              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-orange-600 text-white">
-                                <Check className="h-3 w-3" />
+                              <span
+                                data-keep-dark="true"
+                                style={{ color: "#FFFFFF" }}
+                                className="flex h-5 w-5 items-center justify-center rounded-full bg-orange-600 text-white"
+                              >
+                                <Check className="h-3 w-3 text-white" />
                               </span>
                             )}
                           </div>
@@ -1118,13 +1129,15 @@ export default function SellerZebQuickAdsPage() {
                           }`}
                         >
                           <div
+                            data-keep-dark={checked ? "true" : undefined}
+                            style={checked ? { color: "#FFFFFF" } : undefined}
                             className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
                               checked
                                 ? "border-orange-600 bg-orange-600 text-white"
                                 : "border-neutral-300 bg-white"
                             }`}
                           >
-                            {checked && <Check className="h-3.5 w-3.5" />}
+                            {checked && <Check className="h-3.5 w-3.5 text-white" />}
                           </div>
                           {img ? (
                             <img
@@ -1174,6 +1187,8 @@ export default function SellerZebQuickAdsPage() {
                           setTotalBudget(slab.amount);
                           setDailyBudget(Math.max(500, Math.round(slab.amount / 7)));
                         }}
+                        data-keep-dark={totalBudget === slab.amount ? "true" : undefined}
+                        style={totalBudget === slab.amount ? { color: "#FFFFFF" } : undefined}
                         className={`rounded-xl border px-3 py-1.5 text-xs font-black cursor-pointer ${
                           totalBudget === slab.amount
                             ? "border-orange-500 bg-orange-600 text-white"
@@ -1334,6 +1349,8 @@ export default function SellerZebQuickAdsPage() {
                     }
                     setBuilderStep((s) => (s === 1 ? 2 : 3));
                   }}
+                  data-keep-dark="true"
+                  style={{ color: "#FFFFFF" }}
                   className="rounded-xl bg-[#14120F] px-5 py-2.5 text-xs font-black text-white hover:bg-neutral-800 cursor-pointer"
                 >
                   Continue →
@@ -1343,9 +1360,11 @@ export default function SellerZebQuickAdsPage() {
                   type="button"
                   disabled={creating}
                   onClick={() => void handleCreateCampaign()}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#FF6B4A] to-[#EA580C] px-5 py-2.5 text-xs font-black text-white shadow-sm hover:opacity-95 disabled:opacity-50 cursor-pointer"
+                  data-keep-dark="true"
+                  style={{ color: "#FFFFFF" }}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#F03A46] to-[#EA580C] px-5 py-2.5 text-xs font-black text-white shadow-sm hover:opacity-95 disabled:opacity-50 cursor-pointer"
                 >
-                  <Zap className="h-4 w-4" />
+                  <Zap className="h-4 w-4 text-white" />
                   {creating ? "Launching..." : "Launch Campaign"}
                 </button>
               )}
@@ -1428,6 +1447,8 @@ export default function SellerZebQuickAdsPage() {
                 type="button"
                 disabled={savingEdit}
                 onClick={() => void handleSaveEdit()}
+                data-keep-dark="true"
+                style={{ color: "#FFFFFF" }}
                 className="rounded-xl bg-[#14120F] px-5 py-2 text-xs font-black text-white hover:bg-neutral-800 disabled:opacity-50 cursor-pointer"
               >
                 {savingEdit ? "Saving..." : "Save Changes"}

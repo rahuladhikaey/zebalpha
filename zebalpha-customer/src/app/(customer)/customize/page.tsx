@@ -39,7 +39,6 @@ import {
   Briefcase,
   Lock,
   CreditCard,
-  Sparkles,
   Check,
   Package,
   Loader2,
@@ -789,7 +788,6 @@ export default function CustomizePage() {
                 }}
                 className="flex items-center justify-center gap-2 rounded-2xl border-2 border-[#1A63F5] bg-[#EFF6FF] py-3.5 px-5 text-xs font-black uppercase tracking-wider text-[#1D4ED8] hover:bg-[#DBEAFE] active:scale-95 transition cursor-pointer"
               >
-                <Sparkles className="h-4 w-4" />
                 <span>Create Another Design</span>
               </button>
             </div>
@@ -1118,7 +1116,6 @@ export default function CustomizePage() {
 
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#EFF6FF] border-2 border-[#93C5FD] text-[#1D4ED8]">
-              <Sparkles className="w-3 h-3 text-[#1A63F5]" />
               Print On Demand
             </span>
             <span

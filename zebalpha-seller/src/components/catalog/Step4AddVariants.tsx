@@ -7,7 +7,6 @@ import {
   Layers,
   Upload,
   Copy,
-  Sparkles,
   Image as ImageIcon,
   X,
   Ruler,
@@ -1321,7 +1320,6 @@ export default function Step4AddVariants({ formData, onChange }: Step4Props) {
                     }}
                     className="py-1.5 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 hover:bg-emerald-500/20 text-emerald-300 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
                     <span>Apply Sizes to Multiple Colors</span>
                   </button>
 
@@ -2525,7 +2523,6 @@ export default function Step4AddVariants({ formData, onChange }: Step4Props) {
             <div className="flex items-center justify-between border-b border-[#222228] pb-3">
               <div>
                 <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-emerald-400" />
                   Apply Sizes to Multiple Colors
                 </h3>
                 <p className="text-xs text-zinc-400">

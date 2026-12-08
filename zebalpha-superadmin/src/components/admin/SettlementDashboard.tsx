@@ -5,7 +5,6 @@ import { apiService } from "@/services/apiService";
 import { 
   CreditCard, 
   IndianRupee, 
-  Sparkles, 
   ShieldCheck, 
   Building2, 
   TrendingUp, 

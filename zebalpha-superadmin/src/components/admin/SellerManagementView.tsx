@@ -29,7 +29,6 @@ import {
   ShieldCheck,
   RefreshCw,
   Unlock,
-  Sparkles,
   Edit3,
   Shirt,
   Layers,

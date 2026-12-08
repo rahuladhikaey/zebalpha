@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef } from "react";
-import { Upload, X, CheckCircle2, AlertCircle, Layers, Plus, Loader2, Tag, Flame, Calendar, Sparkles, ChevronDown, ShieldAlert, Video, Play, ExternalLink } from "lucide-react";
+import { Upload, X, CheckCircle2, AlertCircle, Layers, Plus, Loader2, Tag, Flame, Calendar, ChevronDown, ShieldAlert, Video, Play, ExternalLink } from "lucide-react";
 import type { Category } from "@shared/types";
 import { validateProductVideoUrl } from "@/shared/utils/socialVideoUtils";
 import { findDuplicateSubcategory } from "@/shared/utils/subcategoryUniqueness";
@@ -936,7 +936,7 @@ export default function Step1AddProduct({ formData, categories, onChange }: Step
             Upload product photos (Front, Back, Detail) — <strong className="text-emerald-400">Auto-compressed strictly ≤ 49.7 KB WebP</strong>.
           </p>
           <span className="text-[11px] font-semibold text-zinc-400 inline-flex items-center gap-1">
-            <Sparkles className="w-3.5 h-3.5 text-amber-400" /> ZebAlpha Auto-Optimization
+            ZebAlpha Auto-Optimization
           </span>
         </div>
 

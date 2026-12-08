@@ -4,7 +4,6 @@ import { useState, useEffect, useMemo } from "react";
 import { apiService } from "@/services/apiService";
 import { supabase } from "@/lib/supabaseClient";
 import {
-  Sparkles,
   ShieldCheck,
   RotateCcw,
   CheckCircle2,

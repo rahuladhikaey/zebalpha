@@ -1,5 +1,5 @@
 import React, { useMemo, useState, useEffect } from "react";
-import { Info, Calculator, Building2, Package, Tag, ShieldCheck, Sparkles, MapPin, RotateCw, CheckCircle2, Box, Scale, Truck, ArrowRight, AlertCircle, HelpCircle } from "lucide-react";
+import { Info, Calculator, Building2, Package, Tag, ShieldCheck, MapPin, RotateCw, CheckCircle2, Box, Scale, Truck, ArrowRight, AlertCircle, HelpCircle } from "lucide-react";
 import { resolveProductTypeConfig } from "@shared/constants/productAttributeEngine";
 import { supabase } from "@shared/utils/supabaseClient";
 
@@ -463,7 +463,6 @@ export default function Step2BasicDetails({ formData, onChange, sellerOriginInfo
             <span>{activeProductTypeConfig.name} Specifications</span>
           </div>
           <span className="text-[11px] text-emerald-400 font-bold bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 rounded-full flex items-center gap-1">
-            <Sparkles className="w-3 h-3 text-emerald-400" />
             Category-Specific Fields Only
           </span>
         </div>

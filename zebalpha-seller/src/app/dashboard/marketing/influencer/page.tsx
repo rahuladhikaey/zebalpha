@@ -8,7 +8,6 @@ import {
   CheckCircle2,
   PlayCircle,
   PhoneCall,
-  Sparkles,
   Search,
   X,
   Pause,
@@ -904,7 +903,6 @@ export default function InfluencerMarketingPage() {
               href="/dashboard/marketing/branding"
               className="rounded-xl border border-[#EAD296] bg-[#FFF8DB] px-3 py-1.5 text-[11px] font-black text-[#9A6503] hover:border-[#F03A46]"
             >
-              <Sparkles size={11} className="inline mr-1" />
               App Branding
             </Link>
             <button

@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import {
-  Sparkles,
+  TrendingUp,
   Eye,
   MousePointerClick,
   Percent,
@@ -115,7 +115,7 @@ export default function RecommendationAnalyticsView() {
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 rounded-3xl bg-gradient-to-r from-[#070c0a] via-zinc-900 to-black border border-emerald-500/30 p-6 shadow-2xl">
         <div className="flex items-center gap-4">
           <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-400">
-            <Sparkles className="h-6 w-6" />
+            <TrendingUp className="h-6 w-6" />
           </div>
           <div>
             <p className="text-[11px] font-black uppercase tracking-[0.2em] text-emerald-400">

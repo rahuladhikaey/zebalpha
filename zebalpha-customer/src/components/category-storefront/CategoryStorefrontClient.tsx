@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import dynamicImport from "next/dynamic";
 import { useRouter } from "next/navigation";
-import { Search, ShoppingCart, ArrowLeft, ChevronDown, Sparkles } from "lucide-react";
+import { Search, ShoppingCart, ArrowLeft, ChevronDown, ShoppingBag } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 
 const ShopQrScannerModal = dynamicImport(
@@ -426,7 +426,7 @@ export function CategoryStorefrontClient({ data, seoGuideSlot }: CategoryStorefr
                   }`}
                   style={isLightHeader ? { color: tokens.pillBg } : undefined}
                 >
-                  <Sparkles className="h-4 w-4" />
+                  <ShoppingBag className="h-4 w-4" />
                 </div>
               )}
               <span className="text-[11px] font-bold whitespace-nowrap">For You</span>

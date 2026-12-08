@@ -5,7 +5,6 @@ import Link from "next/link";
 import { supabase } from "@shared/utils/supabaseClient";
 import CollectionProductsDrawer from "@/components/catalog/CollectionProductsDrawer";
 import {
-  Sparkles,
   Layers,
   Eye,
   EyeOff,
@@ -576,7 +575,7 @@ export default function SellerCollectionsPage() {
         curatedCollections.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 px-4 rounded-3xl border border-[#EAD296] bg-white text-center">
             <div className="w-16 h-16 rounded-full bg-[#FFF8DB] flex items-center justify-center text-[#9A6503] mb-4 border border-[#DFBE6F]">
-              <Sparkles size={28} />
+              <Layers size={28} />
             </div>
             <h3 className="text-base font-black text-[#14120F] uppercase">No Curated Collections Added Yet</h3>
             <p className="text-xs text-[#5C4E35] max-w-sm mt-1">
@@ -642,7 +641,7 @@ export default function SellerCollectionsPage() {
                         />
                       ) : (
                         <div className="flex flex-col items-center gap-1 text-[#9A6503]">
-                          <Sparkles size={24} />
+                          <Layers size={24} />
                           <span className="text-[10px] uppercase tracking-wider font-bold">Collection</span>
                         </div>
                       )}

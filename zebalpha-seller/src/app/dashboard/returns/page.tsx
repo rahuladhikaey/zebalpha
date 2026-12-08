@@ -20,7 +20,6 @@ import {
   X, 
   UploadCloud, 
   IndianRupee, 
-  Sparkles,
   Layers,
   ArrowUpRight,
   TrendingUp,

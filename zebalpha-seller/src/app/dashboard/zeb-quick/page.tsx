@@ -14,7 +14,6 @@ import {
   User,
   ExternalLink,
   RefreshCw,
-  Sparkles,
 } from "lucide-react";
 import { supabase } from "@shared/utils/supabaseClient";
 import { ShippingLabelModal } from "@/components/ShippingLabelModal";
@@ -139,9 +138,11 @@ export default function SellerZebQuickDashboardPage() {
         <div className="flex flex-wrap items-center gap-2.5">
           <Link
             href="/dashboard/zeb-quick/ads"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#FF6B4A] to-[#EA580C] px-4 py-2 text-xs font-black text-white shadow-sm hover:opacity-95 transition"
+            data-keep-dark="true"
+            style={{ color: "#FFFFFF" }}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#F03A46] to-[#EA580C] px-4 py-2 text-xs font-black text-white shadow-sm hover:opacity-95 transition"
           >
-            <Sparkles className="h-3.5 w-3.5" />
+            <Zap className="h-3.5 w-3.5 text-white" />
             ZebQuick Ads &amp; Boost (₹3.5K–₹20K)
           </Link>
           <button

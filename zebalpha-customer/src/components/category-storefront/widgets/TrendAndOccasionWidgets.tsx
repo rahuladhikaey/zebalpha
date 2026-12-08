@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Flame, Sparkles, Heart, Bookmark } from "lucide-react";
+import { Flame, Tag, Heart, Bookmark } from "lucide-react";
 import {
   getResponsiveGridColsClass,
   getTitleAlignClass,
@@ -111,7 +111,7 @@ export function AudienceSplit3ColWidget({ widget, categoryId, tokens, products }
                       background: `radial-gradient(circle at 50% 35%, ${frameColor}28 0%, ${softBg} 85%)`,
                     }}
                   >
-                    <Sparkles className="h-6 w-6 opacity-75" style={{ color: frameColor }} />
+                    <Tag className="h-6 w-6 opacity-75" style={{ color: frameColor }} />
                     <span className="text-[10px] font-black uppercase tracking-wider text-zinc-700 line-clamp-2">
                       {card.title}
                     </span>
@@ -291,7 +291,6 @@ export function TrendLookbookWidget({ widget, categoryId, tokens, products }: Co
       {trendRail.length > 0 && (
         <div className="pt-2 space-y-2">
           <div className="flex items-center justify-center gap-1.5 text-[11px] font-black uppercase tracking-[0.18em] text-zinc-700">
-            <Sparkles className="h-3.5 w-3.5 text-pink-500" />
             <span>INSTA FINDS • FEED WORTHY AESTHETICS</span>
           </div>
           <div className="flex gap-3 overflow-x-auto no-scrollbar scroll-smooth pt-1 pb-1">
@@ -375,7 +374,6 @@ export function Occasion2ColWidget({ widget, categoryId, tokens, products }: Com
             className="inline-flex items-center gap-1 mt-0.5 rounded-full px-3 py-0.5 text-[11px] font-extrabold"
             style={{ backgroundColor: tokens.accentBg, color: tokens.accentText }}
           >
-            <Sparkles className="h-3 w-3" />
             {widget.subtitle}
           </p>
         )}
@@ -416,7 +414,7 @@ export function Occasion2ColWidget({ widget, categoryId, tokens, products }: Com
                   />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center">
-                    <Sparkles className="h-8 w-8 opacity-50" style={{ color: tokens.pillBg }} />
+                    <Tag className="h-8 w-8 opacity-50" style={{ color: tokens.pillBg }} />
                   </div>
                 )}
               </div>

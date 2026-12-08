@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Sparkles, Star } from "lucide-react";
+import { ArrowRight, Star } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useOfficialTheme } from "@/lib/platform";
 import { useExperienceTheme } from "@/context/ExperienceThemeContext";
@@ -122,20 +122,14 @@ export function SuggestedForYouGrid({
         {/* Header with Flipkart-Style Circular -> View All Button */}
         <div className="mb-3.5 sm:mb-4 flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <div className="flex items-center gap-1.5">
-              <Sparkles
-                size={15}
-                className={isNativeApp ? "text-[#1A63F5] shrink-0" : "text-sky-400 shrink-0"}
-              />
-              <h2
-                style={isNativeApp && isFestivalOverride ? { color: t.primaryText } : undefined}
-                className={`text-base sm:text-xl font-black tracking-tight truncate ${
-                  isNativeApp ? "text-[#14120F]" : "text-white"
-                }`}
-              >
-                {resolvedHeading}
-              </h2>
-            </div>
+            <h2
+              style={isNativeApp && isFestivalOverride ? { color: t.primaryText } : undefined}
+              className={`text-base sm:text-xl font-black tracking-tight truncate ${
+                isNativeApp ? "text-[#14120F]" : "text-white"
+              }`}
+            >
+              {resolvedHeading}
+            </h2>
             <p
               className={`text-[11px] sm:text-xs font-semibold mt-0.5 truncate ${
                 isNativeApp ? "text-[#475569]" : "text-neutral-400"

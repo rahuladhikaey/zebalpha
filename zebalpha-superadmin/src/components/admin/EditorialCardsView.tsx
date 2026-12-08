@@ -5,7 +5,6 @@ import {
   Plus,
   Trash2,
   Upload,
-  Sparkles,
   RefreshCw,
   Eye,
   EyeOff,
@@ -458,7 +457,6 @@ export default function EditorialCardsView() {
         <div className="lg:col-span-5 bg-zinc-950 border border-zinc-800 rounded-3xl p-6 h-fit space-y-5">
           <div className="flex items-center justify-between border-b border-zinc-900 pb-4">
             <h2 className="text-base font-black uppercase text-white flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-rose-400" />
               <span>{editingId ? "Edit Woven Card" : "Add Woven Editorial Card"}</span>
             </h2>
             {editingId && (

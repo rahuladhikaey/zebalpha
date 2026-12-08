@@ -15,7 +15,6 @@ import {
   Power,
   RefreshCw,
   Clock,
-  Sparkles,
   CheckCircle2,
   ExternalLink,
   CreditCard,
@@ -1251,7 +1250,6 @@ export default function MarketplaceSettingsView({ initialTab = "general" }: Mark
               <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-100 dark:border-slate-800 shadow-sm space-y-4">
                 <div className="flex items-center justify-between">
                   <h3 className="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
-                    <Sparkles className="w-5 h-5 text-emerald-500" />
                     <span>Real Promotional Coupons in Database ({coupons.length})</span>
                   </h3>
                   <button 

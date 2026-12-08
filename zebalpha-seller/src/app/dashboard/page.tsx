@@ -22,7 +22,6 @@ import {
   Filter, 
   CheckCircle2, 
   Boxes,
-  Sparkles,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -600,7 +599,6 @@ export default function SellerDashboard() {
               href="/dashboard/collections"
               className="px-4 py-2.5 rounded-2xl bg-white border-[1.5px] border-[#DFBE6F] text-xs font-extrabold uppercase text-[#14120F] hover:border-[#F03A46] hover:text-[#F03A46] transition-all flex items-center gap-2 shadow-sm"
             >
-              <Sparkles size={14} className="text-[#D49014]" />
               <span>Collections</span>
             </Link>
             <Link

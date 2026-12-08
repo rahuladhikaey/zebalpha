@@ -15,7 +15,6 @@ import {
   Users,
   Ban,
   Check,
-  Sparkles,
 } from "lucide-react";
 
 interface ReferralWalletConfig {
@@ -273,7 +272,6 @@ export default function ReferralWalletAdminView() {
       >
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-zinc-800 pb-4">
           <div className="flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-blue-600" />
             <h2 className="text-sm font-black uppercase tracking-wider text-slate-900 dark:text-white">
               Live Rules &amp; Loss-Proof Guardrails
             </h2>

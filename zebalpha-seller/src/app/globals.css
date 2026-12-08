@@ -324,7 +324,7 @@
 	.text-neutral-200,
 	.text-slate-100,
 	.text-slate-200
-):not([data-keep-dark]):not([data-keep-dark] *):not([data-photo-overlay]):not([data-photo-overlay] *):not([data-print-surface]):not([data-print-surface] *):not(#printable-zebalpha-label):not(#printable-zebalpha-label *):not([class*="bg-[#F03A46]"]):not([class*="from-[#F03A46]"]):not([class*="bg-rose-6"]):not([class*="bg-rose-5"]):not([class*="bg-red-6"]):not([class*="bg-red-5"]):not([class*="bg-emerald-6"]):not([class*="bg-emerald-5"]):not([class*="bg-green-6"]):not([class*="bg-blue-6"]):not([class*="bg-indigo-6"]):not([class*="bg-purple-6"]):not([class*="bg-violet-6"]):not([class*="bg-orange-6"]) {
+):not([data-keep-dark]):not([data-keep-dark] *):not([data-photo-overlay]):not([data-photo-overlay] *):not([data-print-surface]):not([data-print-surface] *):not(#printable-zebalpha-label):not(#printable-zebalpha-label *):not([class*="bg-[#F03A46]"]):not([class*="from-[#F03A46]"]):not([class*="from-[#FF6B4A]"]):not([class*="to-[#EA580C]"]):not([class*="bg-[#14120F]"]):not([class*="bg-[#14120f]"]):not([class*="bg-[#EE2B00]"]):not([class*="bg-rose-6"]):not([class*="bg-rose-5"]):not([class*="bg-red-6"]):not([class*="bg-red-5"]):not([class*="bg-emerald-6"]):not([class*="bg-emerald-5"]):not([class*="bg-green-6"]):not([class*="bg-blue-6"]):not([class*="bg-indigo-6"]):not([class*="bg-purple-6"]):not([class*="bg-violet-6"]):not([class*="bg-orange-6"]):not([class*="bg-orange-5"]):not(.royal-btn-primary) {
 	color: #14120f;
 }
 
@@ -376,6 +376,14 @@
 .seller-dashboard-official :is(
 	[class*="bg-[#F03A46]"],
 	[class*="from-[#F03A46]"],
+	[class*="from-[#FF6B4A]"],
+	[class*="to-[#EA580C]"],
+	[class*="bg-[#14120F]"],
+	[class*="bg-[#14120f]"],
+	[class*="bg-[#EE2B00]"],
+	.royal-btn-primary,
+	.bg-orange-600,
+	.bg-orange-500,
 	.bg-rose-600,
 	.bg-red-600,
 	.bg-emerald-600,
@@ -383,7 +391,26 @@
 	.bg-indigo-600,
 	.bg-purple-600,
 	.bg-violet-600
-) :is(.text-white, svg) {
+),
+.seller-dashboard-official :is(
+	[class*="bg-[#F03A46]"],
+	[class*="from-[#F03A46]"],
+	[class*="from-[#FF6B4A]"],
+	[class*="to-[#EA580C]"],
+	[class*="bg-[#14120F]"],
+	[class*="bg-[#14120f]"],
+	[class*="bg-[#EE2B00]"],
+	.royal-btn-primary,
+	.bg-orange-600,
+	.bg-orange-500,
+	.bg-rose-600,
+	.bg-red-600,
+	.bg-emerald-600,
+	.bg-blue-600,
+	.bg-indigo-600,
+	.bg-purple-600,
+	.bg-violet-600
+) :is(.text-white, svg, span) {
 	color: #ffffff;
 }
 

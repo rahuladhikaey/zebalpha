@@ -12,7 +12,6 @@ import {
   ShieldCheck, 
   CreditCard,
   Shirt,
-  Sparkles,
   Layers,
   Copy,
   Check,
@@ -483,7 +482,6 @@ export default function SellerSettings() {
 
             <div className="p-4 bg-zinc-900/60 border border-zinc-800 rounded-2xl text-xs text-zinc-400 space-y-1.5">
               <p className="text-white font-bold flex items-center gap-1.5">
-                <Sparkles size={14} className="text-emerald-400" />
                 <span>Automated 5-Day Merchant Settlement (No Bank A/C, PAN or Aadhaar Required)</span>
               </p>
               <p className="leading-relaxed">

@@ -15,7 +15,6 @@ import {
   CreditCard,
   User,
   Building2,
-  Sparkles,
   RefreshCw,
   Download,
   Filter,
@@ -471,7 +470,6 @@ export default function OrderManagementView({
       {statusMsg && (
         <div className="p-4 rounded-2xl bg-emerald-950/40 border border-emerald-500/40 text-emerald-200 text-xs font-bold flex items-center justify-between shadow-xl animate-in fade-in">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-emerald-400 shrink-0" />
             <span>{statusMsg}</span>
           </div>
           <button onClick={() => setStatusMsg("")} className="text-emerald-400 hover:text-white cursor-pointer">

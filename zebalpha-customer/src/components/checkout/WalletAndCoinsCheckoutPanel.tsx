@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Wallet, Coins, Gift, Lock, CheckCircle2, Sparkles } from "lucide-react";
+import { Wallet, Coins, Gift, Lock, CheckCircle2 } from "lucide-react";
 import type { WalletCoinRedemptionOutput } from "@/lib/referralWalletTypes";
 
 interface WalletAndCoinsCheckoutPanelProps {
@@ -106,8 +106,7 @@ export function WalletAndCoinsCheckoutPanel({
       {isLoggedIn && hasAnyBalance && (
         <div className="rounded-2xl border-2 border-[#BFDBFE] bg-white p-3.5 sm:p-4 space-y-3 shadow-sm">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-black uppercase tracking-wider text-[#111827] flex items-center gap-1.5">
-              <Sparkles className="h-3.5 w-3.5 text-[#1A63F5]" />
+            <span className="text-[11px] font-black uppercase tracking-wider text-[#111827]">
               Redeem Wallet Cash &amp; Alpha Coins
             </span>
             <Link

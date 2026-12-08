@@ -15,7 +15,6 @@ import {
   CheckCircle2,
   AlertCircle,
   Loader2,
-  Sparkles,
   ExternalLink,
   RefreshCw,
 } from "lucide-react";
@@ -353,7 +352,6 @@ export default function PartnerBrandsAdminView() {
       <div className="rounded-3xl bg-white border border-slate-200 p-5 sm:p-6 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
           <div className="flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-[#1A63F5]" />
             <span className="text-xs font-black uppercase tracking-wider text-slate-900">
               Live Customer Homepage Preview (Exact Position: Below 1st Order Banner, Above Custom Studio)
             </span>

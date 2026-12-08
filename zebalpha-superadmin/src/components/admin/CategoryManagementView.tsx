@@ -15,7 +15,6 @@ import {
   Search,
   RefreshCw,
   Layers,
-  Sparkles,
   GitMerge,
   ChevronDown,
   ChevronRight,

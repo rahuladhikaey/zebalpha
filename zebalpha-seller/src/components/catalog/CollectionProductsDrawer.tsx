@@ -13,7 +13,6 @@ import {
   CheckCircle2,
   AlertTriangle,
   Clock,
-  Sparkles,
   Tag,
 } from "lucide-react";
 
@@ -309,7 +308,7 @@ export default function CollectionProductsDrawer({
           {products.length === 0 ? (
             <div className="flex flex-col items-center justify-center rounded-3xl border-[1.5px] border-dashed border-[#DFBE6F] bg-white px-6 py-14 text-center">
               <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#FFF8DB] border border-[#DFBE6F] text-[#9A6503]">
-                <Sparkles size={28} />
+                <Tag size={28} />
               </div>
               <h3 className="text-base font-black text-[#14120F]">
                 No products from your store in {title} yet

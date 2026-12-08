@@ -12,7 +12,6 @@ import {
   Filter,
   RefreshCw,
   ChevronRight,
-  Sparkles,
   Receipt,
   Search,
   X,
@@ -350,7 +349,6 @@ export default function SellerPaymentsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-800 pb-6">
         <div>
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-black uppercase tracking-wider text-emerald-400 mb-2">
-            <Sparkles size={12} />
             <span>UPI Payouts & Settlement Engine</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">

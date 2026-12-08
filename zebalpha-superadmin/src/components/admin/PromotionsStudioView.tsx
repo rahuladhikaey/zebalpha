@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useCallback } from "react";
 import {
-  Sparkles,
   RefreshCw,
   CheckCircle2,
   AlertTriangle,
@@ -644,7 +643,7 @@ export default function PromotionsStudioView() {
                     />
                   ) : (
                     <div className="w-full h-full flex flex-col items-center justify-center text-zinc-600 gap-1">
-                      <Sparkles className="w-6 h-6 opacity-40" />
+                      <Layers className="w-6 h-6 opacity-40" />
                       <span className="text-[10px] font-bold uppercase">Empty Slot</span>
                     </div>
                   )}

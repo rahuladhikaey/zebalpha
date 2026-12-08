@@ -6,10 +6,11 @@ import {
   ArrowRight,
   ChevronRight,
   Flame,
+  Layers,
   Plus,
   ShieldCheck,
-  Sparkles,
   Star,
+  Tag,
   Trash2,
   Truck,
 } from "lucide-react";
@@ -273,7 +274,6 @@ export function VisualCanvasWidgetRenderer(props: CanvasWidgetProps) {
                     className="inline-flex items-center gap-1 self-start rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase"
                     style={{ backgroundColor: tokens.accentBg, color: tokens.accentText }}
                   >
-                    <Sparkles className="h-2.5 w-2.5" />
                     <InlineEditableText
                       value={cfg.campaign_badge || "FEATURED"}
                       onChange={(v) => onUpdateConfig({ campaign_badge: v })}
@@ -549,7 +549,7 @@ export function VisualCanvasWidgetRenderer(props: CanvasWidgetProps) {
                   {item.image_url ? (
                     <StudioSmartFitImage src={item.image_url} alt={item.name} />
                   ) : (
-                    <Sparkles className="h-5 w-5 text-zinc-400" />
+                    <Tag className="h-5 w-5 text-zinc-400" />
                   )}
                 </div>
                 <span className="text-[11px] font-bold text-zinc-800 leading-tight line-clamp-2 w-full">
@@ -666,7 +666,7 @@ export function VisualCanvasWidgetRenderer(props: CanvasWidgetProps) {
                       className="w-full h-full flex flex-col items-center justify-center gap-1 p-2 text-center"
                       style={{ background: `radial-gradient(circle at 50% 35%, ${frameColor}28 0%, ${softBg} 85%)` }}
                     >
-                      <Sparkles className="h-5 w-5 opacity-70" style={{ color: frameColor }} />
+                      <Layers className="h-5 w-5 opacity-70" style={{ color: frameColor }} />
                       <span className="text-[9px] font-black text-zinc-600">{card.title}</span>
                     </div>
                   )}
@@ -1295,7 +1295,7 @@ export function VisualCanvasWidgetRenderer(props: CanvasWidgetProps) {
                   <StudioSmartFitImage src={card.image_url} alt={card.title} transform={card} />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center pb-6">
-                    <Sparkles className="h-7 w-7 opacity-40" style={{ color: tokens.accentBg }} />
+                    <Layers className="h-7 w-7 opacity-40" style={{ color: tokens.accentBg }} />
                   </div>
                 )}
                 <div
@@ -1518,7 +1518,7 @@ export function VisualCanvasWidgetRenderer(props: CanvasWidgetProps) {
                         background: `radial-gradient(circle at 30% 25%, ${tokens.accentBg}30 0%, rgba(255,255,255,0.04) 75%)`,
                       }}
                     >
-                      <Sparkles className="h-4 w-4 opacity-75" style={{ color: tokens.accentBg }} />
+                      <Tag className="h-4 w-4 opacity-75" style={{ color: tokens.accentBg }} />
                       <span className="text-[8px] font-extrabold uppercase text-white/60">Shop Edit</span>
                     </div>
                   )}

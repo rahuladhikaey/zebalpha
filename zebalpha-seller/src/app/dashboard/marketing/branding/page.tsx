@@ -31,7 +31,6 @@ import {
   Clock,
   Flame,
   Link2,
-  Sparkles,
   Gift,
   Lock,
 } from "lucide-react";
@@ -1779,7 +1778,6 @@ export default function AppBrandingPage() {
                   data-photo-overlay="true"
                   className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#F03A46] to-[#FF5757] px-6 py-2.5 text-xs font-black text-white shadow-md disabled:opacity-50 cursor-pointer"
                 >
-                  <Sparkles size={14} />
                   <span>
                     {adSelectedProductIds.length === 0
                       ? "Select Products First"

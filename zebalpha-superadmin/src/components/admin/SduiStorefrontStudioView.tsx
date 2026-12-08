@@ -15,7 +15,7 @@ import {
   Flame,
   Layers,
   ShieldCheck,
-  Sparkles,
+  Tag,
   Plus,
   Trash2,
   ExternalLink,
@@ -514,7 +514,7 @@ export default function SduiStorefrontStudioView() {
           {
             id: "festive_grid",
             label: "3. 16-Slot Festive Deals Grid (ZebAlpha)",
-            icon: Sparkles,
+            icon: Tag,
           },
           {
             id: "trust_marquee",
@@ -965,7 +965,6 @@ export default function SduiStorefrontStudioView() {
           {/* Scrolling Champagne-Gold Marquee Ticker Editor */}
           <div className="rounded-3xl bg-zinc-950 border border-zinc-800 p-6 space-y-4">
             <h2 className="text-base font-black text-white uppercase flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-amber-400" />
               <span>Scrolling Champagne-Gold Marquee Ticker</span>
             </h2>
             <p className="text-xs text-zinc-400">

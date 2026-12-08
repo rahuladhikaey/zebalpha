@@ -13,7 +13,6 @@ import {
   Image as ImageIcon,
   AlertCircle,
   Layers,
-  Sparkles,
   Store,
   UserCheck,
   Edit3,

@@ -4,7 +4,6 @@ import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { uploadDirectToCloudinary } from "@/shared/services/uploadService";
 import {
-  Sparkles,
   Plus,
   Trash2,
   Check,
@@ -666,7 +665,7 @@ export default function CustomStudioAdminView() {
               : "text-zinc-400 hover:text-white hover:bg-zinc-900"
           }`}
         >
-          <Sparkles className="w-4 h-4" />
+          <FileImage className="w-4 h-4" />
           <span>Homepage &amp; Studio Designs ({presets.length})</span>
           <span className="text-[9px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded-full">
             Cloudinary CDN
@@ -834,7 +833,7 @@ export default function CustomStudioAdminView() {
           {presets.length === 0 ? (
             <div className="p-12 rounded-3xl bg-zinc-950 border border-dashed border-zinc-800 text-center space-y-3">
               <div className="h-12 w-12 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-500 mx-auto">
-                <Sparkles className="w-6 h-6 text-emerald-400" />
+                <FileImage className="w-6 h-6 text-emerald-400" />
               </div>
               <h4 className="text-sm font-black text-white uppercase tracking-wider">
                 Artwork Vault is Clean
@@ -1042,7 +1041,7 @@ export default function CustomStudioAdminView() {
                 {editingPresetId ? (
                   <Pencil className="w-5 h-5 text-emerald-400" />
                 ) : (
-                  <Sparkles className="w-5 h-5 text-emerald-400" />
+                  <Upload className="w-5 h-5 text-emerald-400" />
                 )}
                 <h3 className="text-base font-black text-white uppercase tracking-wider">
                   {editingPresetId ? "Edit Design & Showcase Card" : "Upload Vault Artwork"}

@@ -3,7 +3,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { supabase } from "@/lib/supabaseClient";
 import {
-  Sparkles,
+  Zap,
   Search,
   CheckCircle2,
   AlertTriangle,
@@ -431,7 +431,7 @@ export default function AeoGeoManagementView({
         <div className="space-y-1">
           <div className="flex items-center gap-2.5">
             <div className="p-2 bg-amber-500/10 text-amber-400 rounded-xl border border-amber-500/20">
-              <Sparkles className="w-5 h-5" />
+              <Zap className="w-5 h-5" />
             </div>
             <h1 className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
               AEO & GEO Intelligence Hub

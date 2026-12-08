@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { BarChart3, FileSpreadsheet, Download, TrendingUp, Sparkles } from "lucide-react";
+import { BarChart3, FileSpreadsheet, Download, TrendingUp } from "lucide-react";
 import { exportCustomDataExcel } from "@/utils/excelExport";
 
 export default function ReportsAnalyticsView({ orders = [], products = [], sellers = [] }: any) {
@@ -70,7 +70,7 @@ export default function ReportsAnalyticsView({ orders = [], products = [], selle
         {/* All Combined Sales & Dispatches */}
         <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm space-y-4">
           <div className="h-12 w-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-black">
-            <Sparkles className="w-6 h-6" />
+            <BarChart3 className="w-6 h-6" />
           </div>
           <div>
             <span className="px-2 py-0.5 rounded text-[9px] font-black uppercase bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Full Ledger</span>

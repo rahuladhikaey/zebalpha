@@ -20,7 +20,6 @@ import {
   Ban,
   Wrench,
   Store,
-  Sparkles,
   ChevronDown,
 } from "lucide-react";
 
@@ -950,7 +949,6 @@ export default function SellerQualityPage() {
             <div className="flex items-start justify-between gap-4">
               <div>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF8DB] border border-[#DFBE6F] px-3 py-1 text-[10px] font-black uppercase tracking-widest text-[#9A6503]">
-                  <Sparkles size={11} className="text-[#F03A46]" />
                   ZebAlpha Quality Guide
                 </span>
                 <h3 className="mt-3 text-xl font-black text-[#14120F]">

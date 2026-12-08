@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Box, Tag, Sparkles } from "lucide-react";
+import { Box, Tag } from "lucide-react";
 
 const STOREFRONT_TAG_OPTIONS = [
   { key: "winter", label: "Winter Store" },
@@ -93,7 +93,7 @@ export default function Step3AdditionalDetails({ formData, onChange }: Step3Prop
       {/* Category Storefront Discovery & Micro-Store Tags */}
       <div className="space-y-4">
         <div className="flex items-center gap-2 text-white font-semibold text-sm border-b border-[#27272a] pb-2">
-          <Sparkles className="w-4 h-4 text-amber-400" />
+          <Tag className="w-4 h-4 text-amber-400" />
           Category Storefront Discovery Tags (Optional)
         </div>
 

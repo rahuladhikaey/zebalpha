@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Sparkles, Send, CheckCircle2, Clock, XCircle, Layers } from "lucide-react";
+import { Send, CheckCircle2, Clock, XCircle, Layers } from "lucide-react";
 import { supabase } from "@shared/utils/supabaseClient";
 
 interface MainCategoryOption {

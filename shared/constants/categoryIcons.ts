@@ -49,7 +49,7 @@ export const CATEGORY_ICON_REGISTRY: Record<CategoryIconKey, CategoryIconMeta> =
       'sari', 'lehenga', 'gown', 'ethnic', 'blouse', 'top', 'tops', 'skirt',
       'frock', 'suit', 'anarkali'
     ],
-    lucideIconName: 'Sparkles', // Lucide standard for stylish women apparel / or Dress equivalent
+    lucideIconName: 'ShoppingBag',
     defaultHindiLabel: 'महिलाओं का फैशन',
   },
   smartphone: {
@@ -80,7 +80,7 @@ export const CATEGORY_ICON_REGISTRY: Record<CategoryIconKey, CategoryIconMeta> =
       'haircare', 'lipstick', 'serum', 'lotion', 'cream', 'perfume',
       'fragrance', 'grooming'
     ],
-    lucideIconName: 'Sparkles',
+    lucideIconName: 'Tag',
     defaultHindiLabel: 'सौंदर्य और देखभाल',
   },
   house: {

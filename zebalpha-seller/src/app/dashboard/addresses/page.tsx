@@ -15,7 +15,6 @@ import {
   Edit3, 
   Check, 
   RefreshCw, 
-  Sparkles, 
   ShieldCheck, 
   Truck,
   X
