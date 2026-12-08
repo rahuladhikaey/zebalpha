@@ -10,6 +10,18 @@ import {
   ZEB_QUICK_DEFAULT_RADIUS_KM,
   ZEB_QUICK_RADIUS_SETTING_KEY,
 } from "@/lib/zebQuickGeo";
+import {
+  buildCategoryAveragePriceMap,
+  computeZebQuickOrganicScore,
+  DEFAULT_ZEB_QUICK_AD_SETTINGS,
+  mergeSponsoredAndOrganicFeed,
+  runZebQuickAdAuction,
+  type ZebQuickAdCampaignProductRecord,
+  type ZebQuickAdCampaignRecord,
+  type ZebQuickAdPlacement,
+  type ZebQuickAdSettings,
+  type ZebQuickRankingMetrics,
+} from "@/lib/zebQuickAdEngine";
 
 export async function GET(req: Request) {
   try {
@@ -41,7 +53,7 @@ export async function GET(req: Request) {
       return NextResponse.json({ serviceable: true, products: items || [] });
     }
 
-    // 2 & 3. Pure Blinkit-style real GPS / dynamic geocoded matching within live radius (default 17 km)
+    // 2 & 3. Hyperlocal GPS / dynamic geocoded matching within live radius (default 17 km)
     let sellerIds: string[] | null = null;
     let maxRadiusKm = ZEB_QUICK_DEFAULT_RADIUS_KM;
     const sellerDistanceMap = new Map<string, number>();
@@ -89,7 +101,7 @@ export async function GET(req: Request) {
       }
 
       const pinRow = pincode.length === 6 ? pinMap.get(pincode) : undefined;
-      // Priority 1: Exact live customer GPS (Blinkit-accurate) -> Priority 2: DB pincode cache -> Priority 3: Pan-India auto-geocode
+      // Priority 1: Exact live customer GPS -> Priority 2: DB pincode cache -> Priority 3: Pan-India auto-geocode
       let customerCoord = userGpsCoord || (pincode.length === 6 ? resolvePincodeCoordFromRow(pincode, pinRow) : null);
       let resolvedCity = String(pinRow?.city || "").trim();
 
@@ -229,7 +241,125 @@ export async function GET(req: Request) {
         : null,
     }));
 
-    // Build Blinkit-style Bestsellers 2x2 collage groups (ordered by sales velocity, then product count)
+    // 5. 6-Factor Organic Product Ranking + Real-Time Second-Price Sponsored Ad Auction
+    const activePlacement: ZebQuickAdPlacement = q
+      ? "SEARCH_PLA"
+      : (categoryGroup && categoryGroup !== "All") || subcategory
+        ? "CATEGORY_SHELF"
+        : "HOME_SPOTLIGHT";
+
+    let finalProducts: any[] = productList.map((p: any) => ({
+      ...p,
+      is_sponsored: false,
+      ad_meta: null,
+      organic_score: 50,
+    }));
+
+    if (productList.length > 0) {
+      const productIds = productList.map((p: any) => String(p.id));
+      let adSettings: ZebQuickAdSettings = { ...DEFAULT_ZEB_QUICK_AD_SETTINGS };
+      let activeCampaigns: ZebQuickAdCampaignRecord[] = [];
+      let activeLinks: ZebQuickAdCampaignProductRecord[] = [];
+      const walletBalances = new Map<string, number>();
+      const metricsMap = new Map<string, ZebQuickRankingMetrics>();
+
+      try {
+        const [settingsRes, campsRes, linksRes, metricsRes] = await Promise.all([
+          db.from("ad_settings").select("*").eq("id", 1).maybeSingle(),
+          db
+            .from("ad_campaigns")
+            .select("*")
+            .eq("status", "ACTIVE")
+            .eq("campaign_type", activePlacement),
+          db
+            .from("ad_campaign_products")
+            .select("*")
+            .eq("is_active", true)
+            .in("zeb_quick_product_id", productIds),
+          db
+            .from("product_ranking_metrics")
+            .select("*")
+            .in("zeb_quick_product_id", productIds),
+        ]);
+
+        if (!settingsRes.error && settingsRes.data) {
+          adSettings = {
+            ...DEFAULT_ZEB_QUICK_AD_SETTINGS,
+            ...(settingsRes.data as Partial<ZebQuickAdSettings>),
+          };
+        }
+        if (!campsRes.error && Array.isArray(campsRes.data)) {
+          activeCampaigns = campsRes.data as ZebQuickAdCampaignRecord[];
+        }
+        if (!linksRes.error && Array.isArray(linksRes.data)) {
+          activeLinks = linksRes.data as ZebQuickAdCampaignProductRecord[];
+        }
+        if (!metricsRes.error && Array.isArray(metricsRes.data)) {
+          for (const m of metricsRes.data as ZebQuickRankingMetrics[]) {
+            metricsMap.set(String(m.zeb_quick_product_id), m);
+          }
+        }
+
+        if (activeCampaigns.length > 0 && activeLinks.length > 0 && adSettings.ads_enabled) {
+          const adSellerIds = Array.from(new Set(activeCampaigns.map((c) => String(c.seller_id))));
+          const walletsRes = await db
+            .from("ad_wallets")
+            .select("seller_id, balance_inr")
+            .in("seller_id", adSellerIds);
+          if (!walletsRes.error && Array.isArray(walletsRes.data)) {
+            for (const w of walletsRes.data as Array<{ seller_id: string; balance_inr: number }>) {
+              walletBalances.set(String(w.seller_id), Number(w.balance_inr || 0));
+            }
+          }
+        }
+      } catch {
+        // Graceful fallback if ad/ranking tables are not yet migrated
+      }
+
+      const avgPriceMap = buildCategoryAveragePriceMap(productList);
+      const nowMs = Date.now();
+      const organicRanked = productList
+        .map((p: any) => {
+          const catKey = String(p.subcategory_slug || p.category_group || "__all__").toLowerCase();
+          const score = computeZebQuickOrganicScore(
+            p,
+            metricsMap.get(String(p.id)),
+            avgPriceMap.get(catKey),
+            nowMs
+          );
+          return { ...p, organic_score: score };
+        })
+        .sort(
+          (a: any, b: any) =>
+            Number(b.organic_score || 0) - Number(a.organic_score || 0) ||
+            String(b.activated_at || "").localeCompare(String(a.activated_at || ""))
+        );
+
+      const winners = runZebQuickAdAuction({
+        products: organicRanked,
+        campaigns: activeCampaigns,
+        campaignProducts: activeLinks,
+        walletBalances,
+        metricsMap,
+        settings: adSettings,
+        context: {
+          placement: activePlacement,
+          searchQuery: q || undefined,
+          categoryGroup: categoryGroup && categoryGroup !== "All" ? categoryGroup : undefined,
+          subcategory: subcategory || undefined,
+          pincode: pincode || undefined,
+        },
+      });
+
+      finalProducts = mergeSponsoredAndOrganicFeed(
+        organicRanked,
+        winners,
+        adSettings.max_sponsored_per_feed,
+        adSettings.sponsored_interval
+      );
+    }
+
+    // Build ZebQuick Bestsellers 2x2 collage groups (ordered by sales velocity, then product count)
     let bestsellerGroups: Array<{
       category_group: string;
       subcategory_slug: string;
@@ -308,7 +438,8 @@ export async function GET(req: Request) {
       serviceable: true,
       pincode,
       radiusKm: maxRadiusKm,
-      products: productList,
+      placement: activePlacement,
+      products: finalProducts,
       bestsellerGroups,
     });
   } catch (err: any) {

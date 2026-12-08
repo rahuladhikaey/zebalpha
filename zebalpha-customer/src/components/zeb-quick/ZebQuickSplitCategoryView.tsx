@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { X, Zap } from "lucide-react";
 import { useZebQuick } from "@/context/ZebQuickContext";
 import { ZebQuickProductCard, type ZebQuickProductRecord } from "@/components/zeb-quick/ZebQuickProductCard";
+import { trackZebQuickAdImpressions } from "@/lib/zebQuickAdClient";
 
 export function ZebQuickSplitCategoryView({
   mainCategory,
@@ -47,7 +48,11 @@ export function ZebQuickSplitCategoryView({
       .then((r) => r.json())
       .then((data) => {
         if (!active) return;
-        setProducts(Array.isArray(data.products) ? data.products : []);
+        const list: ZebQuickProductRecord[] = Array.isArray(data.products) ? data.products : [];
+        setProducts(list);
+        if (list.length > 0) {
+          trackZebQuickAdImpressions(list, "CATEGORY_SHELF");
+        }
         setLoading(false);
       })
       .catch(() => {

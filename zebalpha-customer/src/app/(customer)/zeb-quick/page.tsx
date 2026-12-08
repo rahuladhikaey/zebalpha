@@ -7,6 +7,7 @@ import { useZebQuick } from "@/context/ZebQuickContext";
 import { ZebQuickProductCard, type ZebQuickProductRecord } from "@/components/zeb-quick/ZebQuickProductCard";
 import { ZebQuickSplitCategoryView } from "@/components/zeb-quick/ZebQuickSplitCategoryView";
 import { ZebQuickMainCategoryView } from "@/components/zeb-quick/ZebQuickMainCategoryView";
+import { trackZebQuickAdImpressions } from "@/lib/zebQuickAdClient";
 import { ZEB_QUICK_FREE_DELIVERY_MIN } from "../../../../../shared/constants/zebQuick";
 
 export default function ZebQuickHomePage() {
@@ -62,7 +63,14 @@ export default function ZebQuickHomePage() {
       .then((r) => r.json())
       .then((data) => {
         if (!active) return;
-        setProducts(Array.isArray(data.products) ? data.products : []);
+        const list: ZebQuickProductRecord[] = Array.isArray(data.products) ? data.products : [];
+        setProducts(list);
+        if (list.length > 0) {
+          trackZebQuickAdImpressions(
+            list,
+            searchQuery.trim() ? "SEARCH_PLA" : "HOME_SPOTLIGHT"
+          );
+        }
         if (Array.isArray(data.bestsellerGroups)) {
           setBestsellerGroups(data.bestsellerGroups);
         }
@@ -119,7 +127,7 @@ export default function ZebQuickHomePage() {
     );
   }
 
-  // Blinkit-Style Main Category Tab View (Featured + Top Deals) OR Split Subcategory View
+  // Main Category Tab View (Featured + Top Deals) OR Split Subcategory View
   if (selectedMainCategory !== "All" && !searchQuery.trim()) {
     if (splitSubSlug !== null) {
       return (
@@ -145,7 +153,7 @@ export default function ZebQuickHomePage() {
 
   return (
     <div className="mx-auto max-w-5xl px-3.5 py-4 space-y-5">
-      {/* Blinkit-style Bestsellers 2x2 Collage Grid right at the top when live products exist */}
+      {/* Bestsellers 2x2 Collage Grid right at the top when live products exist */}
       {!searchQuery.trim() && bestsellerGroups.length > 0 && (
         <section className="space-y-2.5">
           <h2 className="text-base font-black tracking-tight text-neutral-950">Bestsellers</h2>
@@ -191,7 +199,7 @@ export default function ZebQuickHomePage() {
         </section>
       )}
 
-      {/* Blinkit-style Main Category Headings + 4-Column Subcategory Cards (only live in this pincode when products exist) */}
+      {/* Main Category Headings + 4-Column Subcategory Cards (only live in this pincode when products exist) */}
       {!searchQuery.trim() && products.length > 0 && mainCategories.length > 0 && (
         <div className="space-y-5">
           {mainCategories.map((mc) => {
@@ -293,10 +301,26 @@ export default function ZebQuickHomePage() {
       ) : searchQuery.trim() ? (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
           {products.map((p) => (
-            <ZebQuickProductCard key={p.id} product={p} />
+            <ZebQuickProductCard key={p.id} product={p} searchQuery={searchQuery.trim()} />
           ))}
         </div>
-      ) : null}
+      ) : (
+        <section className="space-y-2.5 pt-1">
+          <div className="flex items-center justify-between">
+            <h2 className="text-base font-black tracking-tight text-neutral-950">
+              Spotlight &amp; Trending Near You
+            </h2>
+            <span className="text-[11px] font-bold text-emerald-700">
+              {products.length} express items
+            </span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+            {products.slice(0, 12).map((p) => (
+              <ZebQuickProductCard key={p.id} product={p} />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

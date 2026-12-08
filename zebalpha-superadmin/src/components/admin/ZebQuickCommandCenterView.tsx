@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
+import ZebQuickAdsControlTab from "./ZebQuickAdsControlTab";
 
-type SubTab = "overview" | "orders" | "products" | "sellers" | "pincodes" | "categories";
+type SubTab = "overview" | "ads" | "orders" | "products" | "sellers" | "pincodes" | "categories";
 
 const MAX_ICON_BYTES = 16 * 1024; // 16 KB crisp retina icon
 
@@ -295,6 +296,7 @@ export default function ZebQuickCommandCenterView() {
             { id: "sellers", label: `ZebQuick Sellers (${(data?.sellers || []).length + (data?.eligibleNotLiveSellers || []).length})` },
             { id: "pincodes", label: `Pincode Corridors (${(data?.pincodes || []).length})` },
             { id: "categories", label: `Allowed Subcategories (${(data?.subcategories || []).length})` },
+            { id: "ads", label: "Sponsored Ads Engine" },
           ] as Array<{ id: SubTab; label: string }>
         ).map((t) => (
           <button
@@ -331,6 +333,8 @@ export default function ZebQuickCommandCenterView() {
               ))}
             </div>
           )}
+
+          {subTab === "ads" && <ZebQuickAdsControlTab />}
 
           {subTab === "orders" && (
             <div className="rounded-2xl border border-zinc-800 bg-zinc-950 overflow-x-auto">

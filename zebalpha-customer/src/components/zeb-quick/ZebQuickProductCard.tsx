@@ -2,6 +2,9 @@
 
 import { Plus, Minus, Clock } from "lucide-react";
 import { useZebQuick } from "@/context/ZebQuickContext";
+import { useAuth } from "@/context/AuthContext";
+import type { ZebQuickAdMeta } from "@/lib/zebQuickAdEngine";
+import { trackZebQuickAdClick } from "@/lib/zebQuickAdClient";
 
 export interface ZebQuickProductRecord {
   id: string;
@@ -19,10 +22,20 @@ export interface ZebQuickProductRecord {
   zeb_quick_stock: number;
   pickup_pincode: string;
   delivery_eta_label?: string;
+  is_sponsored?: boolean;
+  ad_meta?: ZebQuickAdMeta | null;
+  organic_score?: number;
 }
 
-export function ZebQuickProductCard({ product }: { product: ZebQuickProductRecord }) {
+export function ZebQuickProductCard({
+  product,
+  searchQuery,
+}: {
+  product: ZebQuickProductRecord;
+  searchQuery?: string;
+}) {
   const { cart, addToCart, updateQty, openProductDetail } = useZebQuick();
+  const { user } = useAuth();
 
   const img =
     product.image_url ||
@@ -36,9 +49,26 @@ export function ZebQuickProductCard({ product }: { product: ZebQuickProductRecor
   const cartItem = cart.find((c) => c.id === product.id && (c.size || "") === (defaultSize || ""));
   const qty = cartItem?.quantity || 0;
 
+  const recordSponsoredClick = () => {
+    if (product.is_sponsored && product.ad_meta) {
+      trackZebQuickAdClick({
+        productId: product.id,
+        adMeta: product.ad_meta,
+        searchQuery,
+        userId: user?.id || null,
+      });
+    }
+  };
+
+  const handleOpenProduct = () => {
+    recordSponsoredClick();
+    openProductDetail(product);
+  };
+
   const handleQuickAdd = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
+    recordSponsoredClick();
     addToCart({
       id: product.id,
       source_product_id: product.source_product_id || product.id,
@@ -54,10 +84,18 @@ export function ZebQuickProductCard({ product }: { product: ZebQuickProductRecor
 
   return (
     <div
-      onClick={() => openProductDetail(product)}
+      onClick={handleOpenProduct}
       className="group relative flex flex-col overflow-hidden rounded-2xl border border-neutral-200/80 bg-white shadow-[0_2px_8px_rgba(0,0,0,0.03)] transition hover:shadow-md cursor-pointer"
     >
       <div className="relative aspect-square w-full overflow-hidden bg-neutral-50 p-2">
+        {product.is_sponsored && (
+          <span
+            aria-label="Sponsored ZebQuick Listing"
+            className="absolute top-2.5 left-2.5 z-10 rounded-md border border-neutral-200/90 bg-white/92 px-1.5 py-0.5 text-[9px] font-extrabold tracking-wide text-neutral-600 shadow-2xs backdrop-blur-xs"
+          >
+            Ad
+          </span>
+        )}
         <img
           src={img}
           alt={product.title}
@@ -65,7 +103,7 @@ export function ZebQuickProductCard({ product }: { product: ZebQuickProductRecor
           className="h-full w-full rounded-xl object-cover transition-transform duration-300 group-hover:scale-105"
         />
 
-        {/* Blinkit-style floating ADD / - 1 + Toggle on bottom-right of image */}
+        {/* Express floating ADD / - 1 + Toggle on bottom-right of image */}
         {qty === 0 ? (
           <button
             type="button"

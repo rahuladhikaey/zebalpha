@@ -3,7 +3,9 @@
 import { useEffect, useState } from "react";
 import { ChevronRight, Minus, Plus, Zap } from "lucide-react";
 import { useZebQuick } from "@/context/ZebQuickContext";
+import { useAuth } from "@/context/AuthContext";
 import type { ZebQuickProductRecord } from "@/components/zeb-quick/ZebQuickProductCard";
+import { trackZebQuickAdClick, trackZebQuickAdImpressions } from "@/lib/zebQuickAdClient";
 
 export function ZebQuickMainCategoryView({
   mainCategory,
@@ -13,6 +15,7 @@ export function ZebQuickMainCategoryView({
   onOpenSplit: (subSlug: string) => void;
 }) {
   const { pincode, userCoords, subcategories, cart, addToCart, updateQty, openProductDetail } = useZebQuick();
+  const { user } = useAuth();
   const [products, setProducts] = useState<ZebQuickProductRecord[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -42,13 +45,19 @@ export function ZebQuickMainCategoryView({
       .then((data) => {
         if (!active) return;
         const list: ZebQuickProductRecord[] = Array.isArray(data.products) ? data.products : [];
-        // Sort Top Deals by highest discount % first
-        list.sort((a, b) => {
+        // Keep auction-winning sponsored cards pinned at top, sort remaining organic Top Deals by highest discount %
+        const sponsored = list.filter((item) => item.is_sponsored);
+        const organic = list.filter((item) => !item.is_sponsored);
+        organic.sort((a, b) => {
           const discA = a.mrp && a.mrp > a.zeb_quick_price ? (a.mrp - a.zeb_quick_price) / a.mrp : 0;
           const discB = b.mrp && b.mrp > b.zeb_quick_price ? (b.mrp - b.zeb_quick_price) / b.mrp : 0;
           return discB - discA;
         });
-        setProducts(list);
+        const merged = [...sponsored, ...organic];
+        setProducts(merged);
+        if (merged.length > 0) {
+          trackZebQuickAdImpressions(merged, "CATEGORY_SHELF");
+        }
         setLoading(false);
       })
       .catch(() => {
@@ -60,7 +69,18 @@ export function ZebQuickMainCategoryView({
     };
   }, [pincode, userCoords?.lat, userCoords?.lng, mainCategory]);
 
+  const recordClick = (p: ZebQuickProductRecord) => {
+    if (p.is_sponsored && p.ad_meta) {
+      trackZebQuickAdClick({
+        productId: p.id,
+        adMeta: p.ad_meta,
+        userId: user?.id || null,
+      });
+    }
+  };
+
   const handleQuickAdd = (p: ZebQuickProductRecord) => {
+    recordClick(p);
     const img = p.image_url || (Array.isArray(p.images) && p.images[0]) || "/official-logo-sm.png";
     addToCart({
       id: p.id,
@@ -77,7 +97,7 @@ export function ZebQuickMainCategoryView({
 
   return (
     <div className="mx-auto max-w-5xl px-3.5 py-4 space-y-5">
-      {/* Blinkit Featured Subcategory Cards Horizontal Strip */}
+      {/* Featured Subcategory Cards Horizontal Strip */}
       {featuredSubs.length > 0 && (
         <section>
           <div className="flex gap-2.5 overflow-x-auto no-scrollbar pb-1">
@@ -152,11 +172,22 @@ export function ZebQuickMainCategoryView({
               return (
                 <div
                   key={p.id}
-                  onClick={() => openProductDetail(p)}
+                  onClick={() => {
+                    recordClick(p);
+                    openProductDetail(p);
+                  }}
                   className="flex flex-col justify-between rounded-2xl border border-neutral-200/80 bg-white p-1.5 shadow-[0_1px_6px_rgba(0,0,0,0.03)] cursor-pointer"
                 >
                   <div>
                     <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-neutral-50">
+                      {p.is_sponsored && (
+                        <span
+                          aria-label="Sponsored ZebQuick Listing"
+                          className="absolute top-1.5 left-1.5 z-10 rounded border border-neutral-200/90 bg-white/92 px-1 py-0.5 text-[8px] font-extrabold tracking-wide text-neutral-600 shadow-2xs"
+                        >
+                          Ad
+                        </span>
+                      )}
                       <img src={img} alt={p.title} loading="lazy" className="h-full w-full object-cover" />
                     </div>
 
@@ -219,7 +250,7 @@ export function ZebQuickMainCategoryView({
         )}
       </section>
 
-      {/* Bottom Blinkit "See all products >" Pill */}
+      {/* Bottom "See all products >" Pill */}
       <button
         type="button"
         onClick={() => onOpenSplit("__ALL__")}

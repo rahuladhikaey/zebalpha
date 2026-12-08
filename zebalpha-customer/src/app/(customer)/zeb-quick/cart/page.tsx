@@ -18,6 +18,7 @@ import {
   Zap,
 } from "lucide-react";
 import { useZebQuick } from "@/context/ZebQuickContext";
+import { getOrCreateZebQuickAdVisitorId } from "@/lib/zebQuickAdClient";
 import { useAuth } from "@/context/AuthContext";
 import { ZEB_QUICK_DELIVERY_FEE, ZEB_QUICK_FREE_DELIVERY_MIN } from "@shared/constants/zebQuick";
 import { ZebQuickAddressSheet, type SavedZebQuickAddress } from "@/components/zeb-quick/ZebQuickAddressSheet";
@@ -147,6 +148,7 @@ export default function ZebQuickCartPage() {
           : {}),
         payment_method: method,
         items: cart,
+        ad_visitor_id: getOrCreateZebQuickAdVisitorId(),
         ...(rzp || {}),
       }),
     });

@@ -14,6 +14,7 @@ import {
   User,
   ExternalLink,
   RefreshCw,
+  Sparkles,
 } from "lucide-react";
 import { supabase } from "@shared/utils/supabaseClient";
 import { ShippingLabelModal } from "@/components/ShippingLabelModal";
@@ -135,14 +136,23 @@ export default function SellerZebQuickDashboardPage() {
             Full customer details, auto-generated shipping labels, Shadowfax 5–6 Hr express dispatch, and earnings.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => void loadData()}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-[#EAD296] bg-white px-3.5 py-2 text-xs font-extrabold text-[#14120F] hover:bg-[#FFFDF8] cursor-pointer"
-        >
-          <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
-          Refresh Orders
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Link
+            href="/dashboard/zeb-quick/ads"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#FF6B4A] to-[#EA580C] px-4 py-2 text-xs font-black text-white shadow-sm hover:opacity-95 transition"
+          >
+            <Sparkles className="h-3.5 w-3.5" />
+            ZebQuick Ads &amp; Boost (₹3.5K–₹20K)
+          </Link>
+          <button
+            type="button"
+            onClick={() => void loadData()}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#EAD296] bg-white px-3.5 py-2 text-xs font-extrabold text-[#14120F] hover:bg-[#FFFDF8] cursor-pointer"
+          >
+            <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
+            Refresh Orders
+          </button>
+        </div>
       </div>
 
       {/* Isolated ZebQuick KPIs */}

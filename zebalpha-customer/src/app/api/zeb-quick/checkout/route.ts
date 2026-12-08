@@ -37,6 +37,7 @@ export async function POST(req: Request) {
       delivery_lng,
       payment_method = "COD",
       items,
+      ad_visitor_id,
       razorpay_order_id,
       razorpay_payment_id,
       razorpay_signature,
@@ -270,6 +271,17 @@ export async function POST(req: Request) {
         item_status: "PLACED",
       }))
     );
+
+    // 4.5 Non-blocking 72-hour Sponsored Ad ROAS attribution & organic sales velocity update
+    try {
+      await db.rpc("attribute_ad_order", {
+        p_order_id: createdOrder.id,
+        p_user_id: user_id || null,
+        p_visitor_id: ad_visitor_id ? String(ad_visitor_id).slice(0, 110) : null,
+      });
+    } catch {
+      // Never block order confirmation if attribution RPC is pending migration
+    }
 
     // Group seller ledger entries per seller
     const sellerBuckets = new Map<string, { gross: number; commission: number; net: number }>();
