@@ -372,15 +372,15 @@
 	color: #6d28d9;
 }
 
-/* Preserve crisp white icons/text inside solid dark/accent buttons */
+/* Preserve crisp white icons/text ONLY inside exact solid dark/accent buttons (never matching hover:bg-* or /10 tints) */
 .seller-dashboard-official :is(
-	[class*="bg-[#F03A46]"],
-	[class*="from-[#F03A46]"],
-	[class*="from-[#FF6B4A]"],
-	[class*="to-[#EA580C]"],
-	[class*="bg-[#14120F]"],
-	[class*="bg-[#14120f]"],
-	[class*="bg-[#EE2B00]"],
+	.bg-\[\#F03A46\],
+	.from-\[\#F03A46\],
+	.from-\[\#FF6B4A\],
+	.to-\[\#EA580C\],
+	.bg-\[\#14120F\],
+	.bg-\[\#14120f\],
+	.bg-\[\#EE2B00\],
 	.royal-btn-primary,
 	.bg-orange-600,
 	.bg-orange-500,
@@ -391,15 +391,15 @@
 	.bg-indigo-600,
 	.bg-purple-600,
 	.bg-violet-600
-),
+).text-white,
 .seller-dashboard-official :is(
-	[class*="bg-[#F03A46]"],
-	[class*="from-[#F03A46]"],
-	[class*="from-[#FF6B4A]"],
-	[class*="to-[#EA580C]"],
-	[class*="bg-[#14120F]"],
-	[class*="bg-[#14120f]"],
-	[class*="bg-[#EE2B00]"],
+	.bg-\[\#F03A46\],
+	.from-\[\#F03A46\],
+	.from-\[\#FF6B4A\],
+	.to-\[\#EA580C\],
+	.bg-\[\#14120F\],
+	.bg-\[\#14120f\],
+	.bg-\[\#EE2B00\],
 	.royal-btn-primary,
 	.bg-orange-600,
 	.bg-orange-500,
@@ -410,7 +410,7 @@
 	.bg-indigo-600,
 	.bg-purple-600,
 	.bg-violet-600
-) :is(.text-white, svg, span) {
+) :is(.text-white, svg) {
 	color: #ffffff;
 }
 
