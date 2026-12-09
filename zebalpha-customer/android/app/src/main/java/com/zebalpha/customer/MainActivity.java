@@ -1775,8 +1775,8 @@ public class MainActivity extends BridgeActivity {
                 return;
             }
             window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
-            int statusColor = ContextCompat.getColor(this, R.color.zebalpha_cream_bg);
-            int navColor = ContextCompat.getColor(this, R.color.zebalpha_bottom_cream);
+            int statusColor = ContextCompat.getColor(this, R.color.zebalpha_splash_bg);
+            int navColor = ContextCompat.getColor(this, R.color.zebalpha_splash_bg);
             window.setStatusBarColor(statusColor);
             window.setNavigationBarColor(navColor);
             window.getDecorView().setBackgroundColor(statusColor);
