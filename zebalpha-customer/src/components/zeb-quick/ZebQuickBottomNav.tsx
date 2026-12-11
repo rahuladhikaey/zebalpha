@@ -5,6 +5,10 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { LayoutGrid, ShoppingCart, Package } from "lucide-react";
 import { useZebQuick } from "@/context/ZebQuickContext";
+import {
+  ZEBALPHA_EXPLICIT_STORE_KEY,
+  ZEBQUICK_COLD_BOOT_ROUTED_KEY,
+} from "@/components/AndroidZebQuickDefaultRouter";
 
 function FloatingHomeIcon({
   filled = false,
@@ -107,7 +111,13 @@ export function ZebQuickBottomNav() {
       <div className="pointer-events-auto mx-auto flex max-w-[440px] items-center justify-between gap-2.5">
         {/* LEFT: Separate Detached Floating Circular ZebAlpha Official Logo Orb */}
         <Link
-          href="/"
+          href="/?store=zebalpha"
+          onClick={() => {
+            try {
+              sessionStorage.setItem(ZEBALPHA_EXPLICIT_STORE_KEY, "1");
+              sessionStorage.setItem(ZEBQUICK_COLD_BOOT_ROUTED_KEY, "1");
+            } catch {}
+          }}
           aria-label="Switch to ZebAlpha"
           data-photo-overlay="true"
           style={{

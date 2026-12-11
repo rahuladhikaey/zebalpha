@@ -77,7 +77,8 @@ import org.json.JSONObject;
 public class MainActivity extends BridgeActivity {
 
     private static final String TAG = "ZebAlphaMainActivity";
-    private static final String DEFAULT_URL = "https://zebalpha.shop";
+    private static final String BASE_ORIGIN = "https://zebalpha.shop";
+    private static final String DEFAULT_URL = "https://zebalpha.shop/zeb-quick";
     private static final long NAVIGATION_TIMEOUT_MS = 12000; // 12s watchdog for slow/hanging connections
     private static final int MAX_AUTO_RETRIES = 2;
 
@@ -574,7 +575,7 @@ public class MainActivity extends BridgeActivity {
         String trimmed = raw.trim();
         if (trimmed.isEmpty()) return null;
         if (trimmed.startsWith("/")) {
-            return DEFAULT_URL + trimmed;
+            return BASE_ORIGIN + trimmed;
         }
         String lower = trimmed.toLowerCase(Locale.ROOT);
         if (lower.startsWith("https://zebalpha.shop") || lower.startsWith("http://zebalpha.shop")) {
@@ -1776,14 +1777,14 @@ public class MainActivity extends BridgeActivity {
             }
             window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
             int statusColor = ContextCompat.getColor(this, R.color.zebalpha_splash_bg);
-            int navColor = ContextCompat.getColor(this, R.color.zebalpha_splash_bg);
+            int navColor = ContextCompat.getColor(this, R.color.zebalpha_bottom_cream);
             window.setStatusBarColor(statusColor);
             window.setNavigationBarColor(navColor);
             window.getDecorView().setBackgroundColor(statusColor);
 
             WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(window, window.getDecorView());
             if (controller != null) {
-                controller.setAppearanceLightStatusBars(true);
+                controller.setAppearanceLightStatusBars(false);
                 controller.setAppearanceLightNavigationBars(true);
             }
         } catch (Exception e) {

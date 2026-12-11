@@ -48,6 +48,7 @@ export const metadata = {
 
 import { QueryProvider } from "@/providers/QueryProvider";
 import { AppLaunchSplashController } from "@/components/AppLaunchSplashController";
+import { AndroidZebQuickDefaultRouter } from "@/components/AndroidZebQuickDefaultRouter";
 import { InfluencerRefTracker } from "@/components/marketing/InfluencerRefTracker";
 import { FriendReferralTracker } from "@/components/marketing/FriendReferralTracker";
 
@@ -94,7 +95,8 @@ export default function RootLayout({
           `}
         </Script>
 
-        {/* Preload Official ZebAlpha App Launch Orb Icon */}
+        {/* Preload Official ZebQuick App Launch Wordmark & ZebAlpha Switcher Orb */}
+        <link rel="preload" as="image" href="/zebquick-wordmark.png" />
         <link rel="preload" as="image" href="/zebalpha-orb-logo.png" />
 
         {/* Android Native Theme & Onboarding Zero-Flash Guard (Website shows zero splash) */}
@@ -109,11 +111,19 @@ export default function RootLayout({
                   var isNative = !!(window.Capacitor || ua.indexOf("ZEBALPHA_ANDROID_APP") !== -1 || ua.indexOf("Capacitor") !== -1 || ua.indexOf("; wv") !== -1 || isWebViewUa || window.location.search.indexOf("view=app") !== -1);
                   if (isNative) {
                     root.classList.remove("dark");
-                    root.classList.add("is-android-app", "zebalpha-app-hydrating");
-                    root.style.backgroundColor = "#F2FAFD";
-                    setTimeout(function() {
-                      root.classList.remove("zebalpha-app-hydrating");
-                    }, 2000);
+                    root.classList.add("is-android-app");
+                    var splashPlayed = false;
+                    try { splashPlayed = sessionStorage.getItem("zebquick_launch_splash_v4_played") === "1"; } catch(e) {}
+                    if (!splashPlayed) {
+                      root.classList.add("zebalpha-app-hydrating");
+                      root.style.backgroundColor = "#FC5C2A";
+                      setTimeout(function() {
+                        root.classList.remove("zebalpha-app-hydrating");
+                        root.style.backgroundColor = "#FFFFFF";
+                      }, 2200);
+                    } else {
+                      root.style.backgroundColor = "#FFFFFF";
+                    }
                     var langDone = localStorage.getItem("zebalpha_onboarding_language_completed") === "true";
                     var guest = localStorage.getItem("zebalpha_onboarding_guest_mode") === "true";
                     var fullDone = localStorage.getItem("zebalpha_onboarding_completed") === "true";
@@ -142,6 +152,7 @@ export default function RootLayout({
         <QueryProvider>
           <InfluencerRefTracker />
           <FriendReferralTracker />
+          <AndroidZebQuickDefaultRouter />
           <AppLaunchSplashController />
           {children}
         </QueryProvider>

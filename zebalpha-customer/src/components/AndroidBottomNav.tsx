@@ -231,22 +231,32 @@ export function AndroidBottomNav() {
             })}
           </div>
 
-          {/* RIGHT: Separate Detached Floating Circular Orange ZebQuick Orb */}
+          {/* RIGHT: Separate Detached Floating Circular Official ZebQuick Logo Orb */}
           <Link
             href="/zeb-quick"
+            onClick={() => {
+              try {
+                sessionStorage.setItem("zebquick_manual_switch_v1", "1");
+                sessionStorage.removeItem("zebalpha_explicit_main_store_v1");
+              } catch {}
+            }}
             aria-label="Open ZebQuick Express Delivery"
             data-photo-overlay="true"
             style={{
-              background:
-                "linear-gradient(135deg, #FF7B00 0%, #FF5500 55%, #E63900 100%)",
+              backgroundColor: "#FC5C2A",
               boxShadow:
-                "0 8px 22px rgba(255, 85, 0, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.35)",
+                "0 8px 22px rgba(252, 92, 42, 0.45), 0 2px 6px rgba(15, 23, 42, 0.14)",
             }}
-            className="flex h-[64px] w-[64px] shrink-0 items-center justify-center rounded-full text-white transition-transform duration-150 active:scale-90 hover:scale-105"
+            className="relative flex h-[64px] w-[64px] shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-white transition-transform duration-150 active:scale-90 hover:scale-105"
           >
-            <span className="text-[12px] font-black tracking-tight text-white leading-none drop-shadow-[0_1px_2px_rgba(0,0,0,0.18)]">
-              ZebQuick
-            </span>
+            <img
+              src="/zebquick-logo-mark.png"
+              alt="ZebQuick"
+              width={64}
+              height={64}
+              className="h-full w-full object-cover select-none pointer-events-none"
+              draggable={false}
+            />
           </Link>
         </div>
       </nav>

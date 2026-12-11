@@ -7,157 +7,41 @@ const FALLBACK_TILES = [
   "/official-logo-sm.png",
 ];
 
-function ZebQuickSplashBadgeIcon() {
-  return (
-    <div
-      data-photo-overlay="true"
-      style={{
-        background:
-          "linear-gradient(145deg, #FF6B0A 0%, #FF5200 54%, #EA3800 100%)",
-        boxShadow:
-          "0 12px 28px rgba(255, 82, 0, 0.30), 0 3px 8px rgba(234, 56, 0, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.34)",
-      }}
-      className="relative flex h-[70px] w-[70px] items-center justify-center rounded-[20px] select-none overflow-hidden"
-    >
-      <svg
-        viewBox="0 0 100 100"
-        className="h-full w-full"
-        fill="none"
-        aria-hidden="true"
-      >
-        {/* Dynamic forward speed-arrow swoosh above 'ick' */}
-        <path
-          d="M52 38 L78 33 L70 43 L83 36 L65 48 L69 40 L48 41 Z"
-          fill="#FFFFFF"
-          opacity="0.96"
-        />
-        <path
-          d="M44 36.5 H64"
-          stroke="#FFFFFF"
-          strokeWidth="2.1"
-          strokeLinecap="round"
-          opacity="0.88"
-        />
-        <path
-          d="M49 32.5 H68"
-          stroke="#FFFFFF"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          opacity="0.72"
-        />
-        {/* Crisp italic white Zebquick wordmark inside app badge */}
-        <text
-          x="50"
-          y="61"
-          textAnchor="middle"
-          fill="#FFFFFF"
-          fontFamily="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-          fontSize="18.5"
-          fontWeight="900"
-          fontStyle="italic"
-          letterSpacing="-0.6"
-        >
-          Zebquick
-        </text>
-      </svg>
-    </div>
-  );
-}
-
-function ZebQuickHeroWordmark() {
-  return (
-    <div className="mt-3.5 flex items-center justify-center select-none">
-      <svg
-        viewBox="0 0 320 76"
-        className="h-[54px] w-auto max-w-[268px] overflow-visible"
-        fill="none"
-        role="img"
-        aria-label="ZebQuick"
-      >
-        <defs>
-          <linearGradient id="zqWordOrange" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#FF7A1A" />
-            <stop offset="55%" stopColor="#FF5200" />
-            <stop offset="100%" stopColor="#E63900" />
-          </linearGradient>
-          <linearGradient id="zqSweepGlow" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#FF8C38" stopOpacity="0.18" />
-            <stop offset="60%" stopColor="#FF5500" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#E63900" stopOpacity="1" />
-          </linearGradient>
-        </defs>
-
-        {/* Speed lines + soaring forward arrow swoosh above 'quick' */}
-        <path
-          d="M174 16 L248 6 L224 27 L256 14 L212 37 L223 22 L166 23 Z"
-          fill="url(#zqWordOrange)"
-          stroke="#FFFFFF"
-          strokeWidth="1.4"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M158 14.5 H205"
-          stroke="url(#zqSweepGlow)"
-          strokeWidth="2.6"
-          strokeLinecap="round"
-        />
-        <path
-          d="M167 9.5 H220"
-          stroke="url(#zqSweepGlow)"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-
-        {/* Lower dynamic ribbon tail sweeping beneath 'quick' */}
-        <path
-          d="M138 64 C174 68 232 63 292 52 C245 58 188 60 144 58 Z"
-          fill="url(#zqWordOrange)"
-          opacity="0.9"
-        />
-
-        {/* Bold italic 'Zeb' in deep crisp charcoal-navy */}
-        <text
-          x="18"
-          y="58"
-          fill="#111827"
-          fontFamily="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-          fontSize="47"
-          fontWeight="900"
-          fontStyle="italic"
-          letterSpacing="-1.6"
-        >
-          Zeb
-        </text>
-
-        {/* Stylized outlined+filled italic 'quick' matching mockup */}
-        <text
-          x="128"
-          y="58"
-          fill="#FFFFFF"
-          stroke="url(#zqWordOrange)"
-          strokeWidth="6.5"
-          strokeLinejoin="round"
-          paintOrder="stroke fill"
-          fontFamily="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-          fontSize="47"
-          fontWeight="900"
-          fontStyle="italic"
-          letterSpacing="-1.6"
-        >
-          quick
-        </text>
-      </svg>
-    </div>
-  );
-}
-
 export function ZebQuickEntrySplash() {
   const { pincode, subcategories } = useZebQuick();
-  const [visible, setVisible] = useState(true);
+  const [visible, setVisible] = useState(false);
   const [fading, setFading] = useState(false);
   const [productImages, setProductImages] = useState<string[]>([]);
 
   useEffect(() => {
+    // Only show the marquee transition splash when user manually switches from ZebAlpha -> ZebQuick
+    // (Prevents double splash on cold Android App launch where AppLaunchSplashController already plays!)
+    let shouldPlay = false;
+    try {
+      if (sessionStorage.getItem("zebquick_manual_switch_v1") === "1") {
+        shouldPlay = true;
+        sessionStorage.removeItem("zebquick_manual_switch_v1");
+      }
+    } catch {}
+
+    if (!shouldPlay) {
+      setVisible(false);
+      return;
+    }
+
+    setVisible(true);
+    setFading(false);
+
+    const fadeTimer = window.setTimeout(() => setFading(true), 1250);
+    const hideTimer = window.setTimeout(() => setVisible(false), 1600);
+    return () => {
+      window.clearTimeout(fadeTimer);
+      window.clearTimeout(hideTimer);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!visible) return;
     let active = true;
     fetch(`/api/zeb-quick/products?pincode=${encodeURIComponent(pincode)}`)
       .then((r) => r.json())
@@ -170,15 +54,10 @@ export function ZebQuickEntrySplash() {
         if (imgs.length > 0) setProductImages(imgs);
       })
       .catch(() => {});
-
-    const fadeTimer = window.setTimeout(() => setFading(true), 1500);
-    const hideTimer = window.setTimeout(() => setVisible(false), 1850);
     return () => {
       active = false;
-      window.clearTimeout(fadeTimer);
-      window.clearTimeout(hideTimer);
     };
-  }, [pincode]);
+  }, [visible, pincode]);
 
   const tilePool = useMemo(() => {
     const subImgs = subcategories
@@ -279,12 +158,24 @@ export function ZebQuickEntrySplash() {
 
       {/* Bottom ZebQuick Brand Splash */}
       <div className="relative z-10 flex flex-col items-center px-6 pb-[max(env(safe-area-inset-bottom),3rem)] pt-4 text-center">
-        <ZebQuickSplashBadgeIcon />
+        <div
+          style={{
+            backgroundColor: "#FC5C2A",
+            boxShadow: "0 14px 30px rgba(252, 92, 42, 0.30)",
+          }}
+          className="flex items-center justify-center rounded-2xl px-6 py-3.5"
+        >
+          <img
+            src="/zebquick-wordmark.png"
+            alt="ZebQuick"
+            width={180}
+            height={58}
+            className="h-11 w-auto object-contain"
+          />
+        </div>
 
-        <ZebQuickHeroWordmark />
-
-        <p className="mt-1.5 text-[14px] font-bold tracking-tight text-[#1E293B]">
-          5–6 Hour Express Essentials
+        <p className="mt-3 text-[13px] font-extrabold tracking-tight text-[#1E293B]">
+          Same-Day &amp; 48-Hr Fashion &amp; Beauty
         </p>
 
         {/* Smooth 1.5s Animated Loading Bar */}

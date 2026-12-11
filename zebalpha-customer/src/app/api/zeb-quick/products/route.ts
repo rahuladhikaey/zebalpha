@@ -23,6 +23,41 @@ import {
   type ZebQuickRankingMetrics,
 } from "@/lib/zebQuickAdEngine";
 
+async function loadExpress48HrFallbackProducts(
+  supabase: ReturnType<typeof getSupabaseServer>,
+  q?: string
+) {
+  try {
+    let query = supabase
+      .from("products")
+      .select("id, name, price, mrp, image_url, images, stock, rating, created_at")
+      .eq("is_active", true)
+      .gt("stock", 0)
+      .order("created_at", { ascending: false })
+      .limit(16);
+
+    if (q && q.trim()) {
+      query = query.ilike("name", `%${q.trim()}%`);
+    }
+
+    const { data, error } = await query;
+    if (error || !Array.isArray(data)) return [];
+
+    return data.map((row: any) => ({
+      id: String(row.id),
+      title: String(row.name || "ZebQuick Express Pick"),
+      price: Number(row.price || 0),
+      mrp: row.mrp ? Number(row.mrp) : null,
+      image_url:
+        row.image_url ||
+        (Array.isArray(row.images) && row.images.length > 0 ? String(row.images[0]) : null),
+      delivery_eta_label: "24–48 Hours",
+    }));
+  } catch {
+    return [];
+  }
+}
+
 export async function GET(req: Request) {
   try {
     const { searchParams } = new URL(req.url);
@@ -91,12 +126,14 @@ export async function GET(req: Request) {
 
       // Respect explicit Admin disable
       if (pincode.length === 6 && disabledPinSet.has(pincode)) {
+        const express48HrProducts = await loadExpress48HrFallbackProducts(supabase, q);
         return NextResponse.json({
           serviceable: false,
           pincode,
           radiusKm: maxRadiusKm,
           products: [],
-          message: "ZebQuick 5–6 Hr delivery is currently unavailable in this pincode.",
+          express48HrProducts,
+          message: "Same-Day 5–6 Hr delivery is currently unavailable in this pincode. Shop 24–48 Hr Express below.",
         });
       }
 
@@ -186,23 +223,27 @@ export async function GET(req: Request) {
           }
         }
         if (!withinHubRadius) {
+          const express48HrProducts = await loadExpress48HrFallbackProducts(supabase, q);
           return NextResponse.json({
             serviceable: false,
             pincode,
             radiusKm: maxRadiusKm,
             products: [],
-            message: "ZebQuick 5–6 Hr delivery is coming soon to your area.",
+            express48HrProducts,
+            message: "Same-Day 5–6 Hr delivery is expanding to your area — shop 24–48 Hr Express Fashion & Beauty below!",
           });
         }
       }
 
       sellerIds = matchedIds;
       if (sellerIds.length === 0) {
+        const express48HrProducts = await loadExpress48HrFallbackProducts(supabase, q);
         return NextResponse.json({
           serviceable: true,
           pincode,
           radiusKm: maxRadiusKm,
           products: [],
+          express48HrProducts,
         });
       }
     }
@@ -434,12 +475,18 @@ export async function GET(req: Request) {
         }));
     }
 
+    const express48HrProducts =
+      finalProducts.length === 0
+        ? await loadExpress48HrFallbackProducts(supabase, q)
+        : [];
+
     return NextResponse.json({
       serviceable: true,
       pincode,
       radiusKm: maxRadiusKm,
       placement: activePlacement,
       products: finalProducts,
+      express48HrProducts,
       bestsellerGroups,
     });
   } catch (err: any) {
