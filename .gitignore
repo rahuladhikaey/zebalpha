@@ -79,5 +79,14 @@ security-audit/
 **/.gradle_home/
 **/.gradle-cache/
 
+# TypeScript incremental build caches
+*.tsbuildinfo
+**/*.tsbuildinfo
+
+# Local root raw brand/media source files (kept safely on disk, optimized assets live inside app public/ dirs)
+/zebquick logo.png
+/zebalpha logo (1).png
+/zebalpha_splash_v2.mp4
+
 
 
