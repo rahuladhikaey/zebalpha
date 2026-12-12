@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.zebalpha.customer',
-  appName: 'ZebQuick',
+  appName: 'Zebquick',
   webDir: 'public',
   server: {
     url: 'https://zebalpha.shop/zeb-quick',

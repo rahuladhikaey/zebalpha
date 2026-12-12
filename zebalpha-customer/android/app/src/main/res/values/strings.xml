@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">ZebQuick</string>
-    <string name="title_activity_main">ZebQuick</string>
+    <string name="app_name">Zebquick</string>
+    <string name="title_activity_main">Zebquick</string>
     <string name="package_name">com.zebalpha.customer</string>
     <string name="custom_url_scheme">com.zebalpha.customer</string>
 </resources>

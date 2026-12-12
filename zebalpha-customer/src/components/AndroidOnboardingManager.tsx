@@ -500,20 +500,23 @@ export function AndroidOnboardingManager() {
             )}
           </div>
 
-          {/* Center Brand: Logo + ZebAlpha */}
+          {/* Center Brand: Official Zebquick Mark (Android App ONLY) */}
           <div className="flex items-center gap-2">
-            <div className="relative h-8 w-8 rounded-full overflow-hidden bg-black flex items-center justify-center p-0.5 border border-zinc-700/80">
+            <div
+              style={{ backgroundColor: "#FC5C2A" }}
+              className="relative h-8 w-8 rounded-full overflow-hidden flex items-center justify-center border border-white/60 shadow-sm"
+            >
               <Image
-                src="/official-logo-sm.png"
-                alt="ZebAlpha Logo"
+                src="/zebquick-logo-mark.png"
+                alt="Zebquick Logo"
                 width={32}
                 height={32}
                 className="h-full w-full object-cover rounded-full"
                 priority
               />
             </div>
-            <span className="text-base font-black tracking-[0.2em] text-white uppercase">
-              Zebalpha
+            <span className="text-base font-black tracking-tight text-white">
+              Zebquick
             </span>
           </div>
 
@@ -624,10 +627,10 @@ export function AndroidOnboardingManager() {
             <div>
               <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 mb-6 leading-snug">
                 {selectedLang === "bn"
-                  ? "আপনি কোন ভাষায় জেবআলফা দেখতে চান?"
+                  ? "আপনি কোন ভাষায় Zebquick দেখতে চান?"
                   : selectedLang === "hi"
-                  ? "आप ज़ेबअल्फा किस भाषा में देखना चाहते हैं?"
-                  : "Which language do you want to see Zebalpha in?"}
+                  ? "आप Zebquick किस भाषा में देखना चाहते हैं?"
+                  : "Which language do you want to see Zebquick in?"}
               </h1>
 
               {/* Language Cards: English, Bengali, and Hindi */}
@@ -973,16 +976,23 @@ export function AndroidOnboardingManager() {
         {step === "welcome" && (
           <div className="flex-1 flex flex-col justify-between py-2 text-center animate-in zoom-in-95 duration-300">
             <div>
-              {/* Official ZebAlpha Brand Badge */}
-              <div className="mx-auto h-20 w-20 rounded-full bg-white p-1.5 flex items-center justify-center mb-5 shadow-2xl border-2 border-[#93C5FD]">
-                <img src="/official-logo-sm.png" alt="ZebAlpha" className="h-full w-full rounded-full object-contain" />
+              {/* Official Zebquick Brand Badge */}
+              <div
+                style={{ backgroundColor: "#FC5C2A" }}
+                className="mx-auto h-20 w-20 rounded-full p-0.5 flex items-center justify-center mb-5 shadow-2xl border-2 border-[#FFD0BC] overflow-hidden"
+              >
+                <img src="/zebquick-logo-mark.png" alt="Zebquick" className="h-full w-full rounded-full object-cover" />
               </div>
 
               <h1 className="text-2xl font-black tracking-tight text-neutral-900">
-                {t("welcome_title")}
+                {selectedLang === "bn"
+                  ? "Zebquick-এ আপনাকে স্বাগতম!"
+                  : selectedLang === "hi"
+                  ? "Zebquick में आपका स्वागत है!"
+                  : "Welcome to Zebquick!"}
               </h1>
-              <p className="mt-1 text-xs font-bold uppercase tracking-widest text-neutral-400">
-                {t("welcome_subtitle")}
+              <p className="mt-1 text-xs font-bold uppercase tracking-widest text-[#FC5C2A]">
+                Same-Day &amp; 48-Hr Express • by ZebAlpha
               </p>
 
               <p className="mt-4 text-sm font-semibold text-neutral-700 max-w-xs mx-auto">

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { X, User, UserCheck, Package, Zap, MapPin } from "lucide-react";
+import { X, User, UserCheck, Package, MapPin } from "lucide-react";
 import { useZebQuick } from "@/context/ZebQuickContext";
 
 export function ZebQuickDrawer({
@@ -36,18 +36,21 @@ export function ZebQuickDrawer({
         <div
           data-photo-overlay="true"
           style={{
-            background: "linear-gradient(135deg, #1A63F5 0%, #0EA5E9 100%)",
+            background: "linear-gradient(135deg, #FC5C2A 0%, #E54416 100%)",
           }}
           className="px-4 py-4 text-white pt-[max(env(safe-area-inset-top),1rem)]"
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-xs font-black text-[#1A63F5] shadow-xs">
-                <Zap className="h-3.5 w-3.5 fill-[#0C831F] text-[#0C831F]" />
-                ZebQuick
-              </span>
-              <span className="rounded-full bg-[#DCFCE7] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#15803D]">
-                5–6 Hr Express
+              <img
+                src="/zebquick-wordmark.png"
+                alt="Zebquick"
+                width={108}
+                height={34}
+                className="h-7 w-auto object-contain"
+              />
+              <span className="rounded-full bg-[#FFE94D] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#141218]">
+                Express
               </span>
             </div>
             <button
@@ -100,7 +103,7 @@ export function ZebQuickDrawer({
         </nav>
 
         <div className="border-t border-neutral-100 p-4 text-center text-[11px] font-semibold text-neutral-400">
-          ZebQuick Quick Commerce • Powered by ZebAlpha
+          Zebquick Express • Powered by ZebAlpha
         </div>
       </aside>
     </div>

@@ -157,7 +157,7 @@ export function ZebQuickHeader() {
                 className="flex flex-col text-left min-w-0 cursor-pointer"
               >
                 <span className={`text-[11px] font-extrabold tracking-tight leading-none ${isDarkTheme ? "text-white/90" : "text-[#0F2A4D]"}`}>
-                  ZebQuick in
+                  Zebquick in
                 </span>
                 <div className="mt-0.5 flex items-center gap-2">
                   <span className={`text-[22px] font-black tracking-tight leading-none ${isDarkTheme ? "text-white" : "text-[#071D3B]"}`}>

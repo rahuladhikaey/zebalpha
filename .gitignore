@@ -88,5 +88,8 @@ security-audit/
 /zebalpha logo (1).png
 /zebalpha_splash_v2.mp4
 
+# Local Google Play Store marketing graphics, screenshots & store bundles (kept safely on disk only)
+playstore-assets/
+
 
 
