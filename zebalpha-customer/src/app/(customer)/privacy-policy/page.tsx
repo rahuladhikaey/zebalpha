@@ -1,29 +1,33 @@
 import { Header } from "@/components/Header";
 
 export const metadata = {
-  title: "Privacy Policy | ZEBALPHA",
-  description: "Read our Privacy Policy to understand how ZEBALPHA collects, uses, and protects your personal information.",
+  title: "Privacy Policy — Zebquick (Zebquick: Quick fashion beauty) & ZEBALPHA",
+  description:
+    "Official Privacy Policy for the Zebquick (Zebquick: Quick fashion beauty) Android app (com.zebalpha.customer, Developer: Zebquick) and ZEBALPHA marketplace.",
 };
 
 export default function PrivacyPolicyPage() {
   return (
     <div className="min-h-screen bg-black text-white">
-      <Header title="ZEBALPHA" subtitle="Privacy Policy ✦" />
+      <Header title="Zebquick • ZEBALPHA" subtitle="Privacy Policy ✦" />
 
       <main className="px-4 py-12 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-4xl space-y-10">
 
           {/* Hero Banner */}
           <section className="overflow-hidden rounded-[2.5rem] bg-zinc-950 p-8 shadow-2xl sm:p-12 border border-zinc-800">
-            <p className="text-xs uppercase tracking-[0.3em] text-zinc-400 font-bold">Legal & Security</p>
+            <p className="text-xs uppercase tracking-[0.3em] text-zinc-400 font-bold">Legal &amp; Security</p>
             <h1 className="mt-4 text-3xl font-black tracking-tight text-white sm:text-4xl uppercase">
-              ZEBALPHA Privacy Policy
+              Zebquick &amp; ZEBALPHA Privacy Policy
             </h1>
             <p className="mt-3 text-sm leading-7 text-zinc-400 font-semibold">
               <strong>Last Updated:</strong> 2026
             </p>
             <p className="mt-3 max-w-3xl text-sm leading-7 text-zinc-300">
-              Welcome to <strong>ZEBALPHA</strong>. We respect your privacy and are committed to safeguarding your personal data.
+              Welcome to <strong>Zebquick</strong> (<strong>Zebquick: Quick fashion beauty</strong> on Google Play,
+              Developer: <strong>Zebquick</strong>, Package ID: <code>com.zebalpha.customer</code>), powered by{" "}
+              <strong>ZebAlpha (ZEBALPHA)</strong>. We respect your privacy and are committed to safeguarding your
+              personal data across our Android mobile application and web marketplace.
             </p>
           </section>
 
@@ -224,10 +228,11 @@ export default function PrivacyPolicyPage() {
                 Contact
               </h2>
               <div className="mt-6 pl-11 space-y-3 text-sm text-zinc-300">
-                <p><strong className="text-white">Business Name:</strong> ZEBALPHA</p>
+                <p><strong className="text-white">App &amp; Developer Name:</strong> Zebquick (Zebquick: Quick fashion beauty)</p>
+                <p><strong className="text-white">Parent Platform / Legal Business Name:</strong> ZebAlpha (ZEBALPHA)</p>
                 <p><strong className="text-white">Email:</strong> support@zebalpha.shop</p>
                 <p><strong className="text-white">Phone:</strong> Support Desk</p>
-                <p><strong className="text-white">Address:</strong> Head Office</p>
+                <p><strong className="text-white">Address:</strong> Head Office, West Bengal, India</p>
               </div>
             </div>
 

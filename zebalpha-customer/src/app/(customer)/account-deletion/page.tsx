@@ -54,23 +54,30 @@ export default function AccountDeletionPage() {
 
   return (
     <div className="min-h-screen bg-black text-white selection:bg-white selection:text-black">
-      <Header title="ZEBALPHA" subtitle="Account & Data Deletion" />
+      <Header title="Zebquick • ZEBALPHA" subtitle="Account & Data Deletion" />
 
       <main className="px-4 py-12 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl space-y-8">
           {/* Header Banner */}
           <section className="overflow-hidden rounded-[2.5rem] bg-zinc-950 p-8 shadow-2xl sm:p-12 border border-zinc-800">
-            <div className="flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-rose-400 font-bold mb-3">
+            <div className="flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-rose-600 font-bold mb-3">
               <ShieldCheck className="h-4 w-4" />
-              <span>User Rights & Google Play Data Safety</span>
+              <span>User Rights &amp; Google Play Data Safety</span>
             </div>
             <h1 className="text-3xl font-black tracking-tight text-white sm:text-4xl uppercase">
-              Request Account & Data Deletion
+              Zebquick — Request Account &amp; Data Deletion
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-zinc-300">
-              In full accordance with Google Play Store User Data Policies and applicable privacy regulations, 
-              ZEBALPHA allows all registered users to request complete deletion of their account and associated personal data.
+              In full accordance with Google Play Store User Data Policies and applicable privacy regulations,{" "}
+              <strong>Zebquick</strong> (<strong>Zebquick: Quick fashion beauty</strong> on Google Play, Developer:{" "}
+              <strong>Zebquick</strong>, Package ID: <code>com.zebalpha.customer</code>), powered by{" "}
+              <strong>ZebAlpha (ZEBALPHA)</strong>, allows all registered users to request complete deletion of their
+              account and associated personal data.
             </p>
+            <div className="mt-4 rounded-2xl border border-sky-200 bg-sky-50/80 px-4 py-3 text-xs font-semibold text-slate-700 leading-relaxed">
+              <strong>Applies to:</strong> Zebquick Android App (<em>Zebquick: Quick fashion beauty</em>) &amp; ZebAlpha
+              Web Marketplace (<code>zebalpha.shop</code>) — managed by Developer <strong>Zebquick / ZebAlpha</strong>.
+            </div>
           </section>
 
           {/* Submission Card or Success State */}
@@ -149,12 +156,12 @@ export default function AccountDeletionPage() {
                   </div>
 
                   {/* Warning Notice */}
-                  <div className="rounded-2xl bg-rose-950/20 border border-rose-900/40 p-4 flex items-start gap-3">
-                    <AlertTriangle className="h-5 w-5 text-rose-400 shrink-0 mt-0.5" />
-                    <div className="text-xs text-rose-200/90 leading-relaxed">
-                      <p className="font-bold text-rose-300">Irreversible Action</p>
+                  <div className="rounded-2xl bg-rose-50 border border-rose-200 p-4 flex items-start gap-3">
+                    <AlertTriangle className="h-5 w-5 text-rose-600 shrink-0 mt-0.5" />
+                    <div className="text-xs text-rose-800 leading-relaxed">
+                      <p className="font-bold text-rose-900">Irreversible Action</p>
                       <p className="mt-1">
-                        Once deleted, your profile, saved boutique cart items, wishlist, reward coins, and address book cannot be recovered.
+                        Once deleted, your Zebquick &amp; ZebAlpha profile, saved cart items, wishlist, reward coins, and address book cannot be recovered.
                       </p>
                     </div>
                   </div>
@@ -208,13 +215,14 @@ export default function AccountDeletionPage() {
               </div>
 
               <div>
-                <p className="font-bold text-white mb-1">3. Manual Request via Email:</p>
+                <p className="font-bold text-white mb-1">3. Manual Request via Email (Zebquick / ZebAlpha Support):</p>
                 <p>
-                  You may also email our data protection officer directly at{" "}
+                  You may also email our data protection officer for <strong>Zebquick</strong> (Developer:{" "}
+                  <strong>Zebquick</strong> / <strong>ZebAlpha</strong>) directly at{" "}
                   <a href="mailto:support@zebalpha.shop" className="text-white underline font-medium">
                     support@zebalpha.shop
                   </a>{" "}
-                  with the subject "Account Deletion Request".
+                  with the subject &quot;Zebquick Account Deletion Request&quot;.
                 </p>
               </div>
             </div>
