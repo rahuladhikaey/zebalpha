@@ -407,6 +407,12 @@ public class MainActivity extends BridgeActivity {
         try {
             Bridge bridge = getBridge();
             if (bridge != null && bridge.getWebView() != null) {
+                WebSettings settings = bridge.getWebView().getSettings();
+                String defaultUa = settings.getUserAgentString();
+                if (defaultUa != null && !defaultUa.contains("ZEBALPHA_ANDROID_APP")) {
+                    settings.setUserAgentString(defaultUa + " ZEBALPHA_ANDROID_APP");
+                }
+                settings.setGeolocationEnabled(true);
                 bridge.setWebViewClient(new ZebAlphaWebViewClient(bridge));
                 bridge.getWebView().setWebChromeClient(createZebAlphaWebChromeClient(bridge));
                 bridge.getWebView().addJavascriptInterface(new ZebAlphaNativeInterface(), "ZebAlphaNative");
@@ -494,6 +500,12 @@ public class MainActivity extends BridgeActivity {
         try {
             Bridge bridge = getBridge();
             if (bridge != null && bridge.getWebView() != null) {
+                WebSettings settings = bridge.getWebView().getSettings();
+                String defaultUa = settings.getUserAgentString();
+                if (defaultUa != null && !defaultUa.contains("ZEBALPHA_ANDROID_APP")) {
+                    settings.setUserAgentString(defaultUa + " ZEBALPHA_ANDROID_APP");
+                }
+                settings.setGeolocationEnabled(true);
                 bridge.setWebViewClient(new ZebAlphaWebViewClient(bridge));
                 bridge.getWebView().setWebChromeClient(createZebAlphaWebChromeClient(bridge));
                 bridge.getWebView().addJavascriptInterface(new ZebAlphaNativeInterface(), "ZebAlphaNative");
