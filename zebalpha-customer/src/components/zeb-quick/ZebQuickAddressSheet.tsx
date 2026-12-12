@@ -274,7 +274,7 @@ export function ZebQuickAddressSheet({
               className="flex items-center justify-between gap-3 rounded-2xl border border-neutral-200 p-3 hover:border-[#0C831F] cursor-pointer transition"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E0F2FE] text-[#1A63F5] shrink-0">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF3CC] text-[#FC5C2A] shrink-0">
                   <Building2 className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
@@ -297,7 +297,7 @@ export function ZebQuickAddressSheet({
               className="flex items-center justify-between gap-3 rounded-2xl border border-neutral-200 p-3 hover:border-[#0C831F] cursor-pointer transition"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E0F2FE] text-[#1A63F5] shrink-0">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF3CC] text-[#FC5C2A] shrink-0">
                   <MapPin className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
@@ -611,7 +611,7 @@ export function ZebQuickAddressSheet({
                         : "border-neutral-100 bg-neutral-50 opacity-65 cursor-not-allowed"
                     }`}
                   >
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E0F2FE] text-[#1A63F5] shrink-0">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF3CC] text-[#FC5C2A] shrink-0">
                       <MapPin className="h-5 w-5" />
                     </div>
                     <div className="flex-1 min-w-0">
@@ -622,7 +622,7 @@ export function ZebQuickAddressSheet({
                             LIVE
                           </span>
                         ) : (
-                          <span className="rounded-full bg-[#E0F2FE] px-2 py-0.5 text-[9.5px] font-black text-[#1D4ED8] shrink-0">
+                          <span className="rounded-full bg-[#FFF3CC] px-2 py-0.5 text-[9.5px] font-black text-[#C2410C] shrink-0">
                             Coming Soon
                           </span>
                         )}

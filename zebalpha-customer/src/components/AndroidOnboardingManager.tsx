@@ -442,12 +442,22 @@ export function AndroidOnboardingManager() {
   const displayName = profile?.full_name || fullName || user?.user_metadata?.full_name || user?.email?.split("@")[0] || "Customer";
 
   return (
-    <div className="fixed inset-0 z-[100] flex flex-col justify-between bg-black text-white select-none overflow-hidden animate-in fade-in duration-300">
+    <div
+      data-photo-overlay="true"
+      style={{
+        background: "linear-gradient(135deg, #FFF5CC 0%, #FFE4C8 55%, #FFD7B3 100%)",
+      }}
+      className="fixed inset-0 z-[100] flex flex-col justify-between text-[#231814] select-none overflow-hidden animate-in fade-in duration-300"
+    >
       {/* =========================================================================
-          TOP HEADER: LOGO, SKIP BUTTON & PROGRESS BAR (Matching Reference 1)
+          TOP HEADER: ZEBQUICK LOGO, SKIP BUTTON & PROGRESS BAR (Yellow + Light Orange)
           ========================================================================= */}
-      <header className="w-full pt-[max(env(safe-area-inset-top),0.75rem)] px-5 pb-4 bg-black border-b border-neutral-900/80 shrink-0">
-        <div className="flex items-center justify-between h-10 mb-4">
+      <header
+        data-photo-overlay="true"
+        style={{ background: "transparent" }}
+        className="w-full pt-[max(env(safe-area-inset-top),0.75rem)] px-5 pb-4 shrink-0"
+      >
+        <div className="flex items-center justify-between h-10 mb-3.5">
           {/* Back button (Only visible in inner steps) */}
           <div className="w-12 flex items-center">
             {step === "otp" && (
@@ -460,7 +470,7 @@ export function AndroidOnboardingManager() {
                     setStatusMessage("");
                   }
                 }}
-                className="p-1.5 -ml-1.5 text-neutral-400 hover:text-white transition-colors"
+                className="p-1.5 -ml-1.5 text-[#6B4C3B] hover:text-[#231814] transition-colors"
                 aria-label="Back to Sign Up"
               >
                 <ArrowLeft size={20} />
@@ -476,7 +486,7 @@ export function AndroidOnboardingManager() {
                     setStatusMessage("");
                   }
                 }}
-                className="p-1.5 -ml-1.5 text-neutral-400 hover:text-white transition-colors"
+                className="p-1.5 -ml-1.5 text-[#6B4C3B] hover:text-[#231814] transition-colors"
                 aria-label="Back to Login"
               >
                 <ArrowLeft size={20} />
@@ -492,7 +502,7 @@ export function AndroidOnboardingManager() {
                     setStatusMessage("");
                   }
                 }}
-                className="p-1.5 -ml-1.5 text-neutral-400 hover:text-white transition-colors"
+                className="p-1.5 -ml-1.5 text-[#6B4C3B] hover:text-[#231814] transition-colors"
                 aria-label="Back to Language Selection"
               >
                 <ArrowLeft size={20} />
@@ -504,7 +514,7 @@ export function AndroidOnboardingManager() {
           <div className="flex items-center gap-2">
             <div
               style={{ backgroundColor: "#FC5C2A" }}
-              className="relative h-8 w-8 rounded-full overflow-hidden flex items-center justify-center border border-white/60 shadow-sm"
+              className="relative h-8 w-8 rounded-full overflow-hidden flex items-center justify-center border-2 border-[#FFE047] shadow-sm"
             >
               <Image
                 src="/zebquick-logo-mark.png"
@@ -515,7 +525,7 @@ export function AndroidOnboardingManager() {
                 priority
               />
             </div>
-            <span className="text-base font-black tracking-tight text-white">
+            <span className="text-base font-black tracking-tight text-[#231814]">
               Zebquick
             </span>
           </div>
@@ -526,7 +536,7 @@ export function AndroidOnboardingManager() {
               <button
                 onClick={handleSkip}
                 type="button"
-                className="text-xs font-bold text-neutral-300 hover:text-white active:scale-95 transition-all px-2 py-1"
+                className="text-xs font-extrabold text-[#7C3A18] hover:text-[#231814] active:scale-95 transition-all px-2 py-1"
               >
                 {t("skip")}
               </button>
@@ -538,33 +548,46 @@ export function AndroidOnboardingManager() {
         <div className="max-w-xs mx-auto px-4 flex items-center justify-between relative mt-2 mb-1">
           {/* Connector Line 1-2 */}
           <div
-            className={`absolute top-3.5 left-[22%] right-[52%] h-[1.5px] -translate-y-1/2 transition-colors duration-300 ${
-              isStepDone("language") ? "bg-white" : "bg-neutral-800"
-            }`}
+            style={{
+              backgroundColor: isStepDone("language") ? "#FC5C2A" : "#F0C9AA",
+            }}
+            className="absolute top-3.5 left-[22%] right-[52%] h-[2px] -translate-y-1/2 rounded-full transition-colors duration-300"
           />
           {/* Connector Line 2-3 */}
           <div
-            className={`absolute top-3.5 left-[52%] right-[22%] h-[1.5px] -translate-y-1/2 transition-colors duration-300 ${
-              isStepDone("login") ? "bg-white" : "bg-neutral-800"
-            }`}
+            style={{
+              backgroundColor: isStepDone("login") ? "#FC5C2A" : "#F0C9AA",
+            }}
+            className="absolute top-3.5 left-[52%] right-[22%] h-[2px] -translate-y-1/2 rounded-full transition-colors duration-300"
           />
 
           {/* Step 1: Language */}
           <div className="flex flex-col items-center gap-1.5 z-10">
             <div
+              data-photo-overlay="true"
+              style={
+                isStepActive("language")
+                  ? {
+                      background: "linear-gradient(135deg, #FFB82E 0%, #FC5C2A 100%)",
+                      color: "#FFFFFF",
+                    }
+                  : isStepDone("language")
+                  ? { backgroundColor: "#FC5C2A", color: "#FFFFFF" }
+                  : { backgroundColor: "#FFFFFF", color: "#8C654E" }
+              }
               className={`h-7 w-7 rounded-full flex items-center justify-center text-xs font-black transition-all ${
                 isStepActive("language")
-                  ? "bg-gradient-to-br from-[#BAE6FD] to-[#1D4ED8] text-[#111111] shadow-md scale-105"
+                  ? "shadow-[0_4px_12px_rgba(252,92,42,0.32)] scale-105 ring-2 ring-[#FFE047]/80"
                   : isStepDone("language")
-                  ? "bg-gradient-to-br from-[#BAE6FD] to-[#1A63F5] text-[#111111]"
-                  : "bg-neutral-900 border border-neutral-700 text-neutral-400"
+                  ? "shadow-sm"
+                  : "border border-[#F0C9AA]"
               }`}
             >
               {isStepDone("language") ? <Check size={14} strokeWidth={3} /> : "1"}
             </div>
             <span
-              className={`text-[10px] font-bold tracking-wider uppercase ${
-                isStepActive("language") ? "text-[#475569]" : "text-neutral-500"
+              className={`text-[10px] font-extrabold tracking-wider uppercase ${
+                isStepActive("language") ? "text-[#C2410C]" : "text-[#7C5A46]"
               }`}
             >
               {t("step_language")}
@@ -574,19 +597,30 @@ export function AndroidOnboardingManager() {
           {/* Step 2: Login */}
           <div className="flex flex-col items-center gap-1.5 z-10">
             <div
+              data-photo-overlay="true"
+              style={
+                isStepActive("login")
+                  ? {
+                      background: "linear-gradient(135deg, #FFB82E 0%, #FC5C2A 100%)",
+                      color: "#FFFFFF",
+                    }
+                  : isStepDone("login")
+                  ? { backgroundColor: "#FC5C2A", color: "#FFFFFF" }
+                  : { backgroundColor: "#FFFFFF", color: "#8C654E" }
+              }
               className={`h-7 w-7 rounded-full flex items-center justify-center text-xs font-black transition-all ${
                 isStepActive("login")
-                  ? "bg-gradient-to-br from-[#BAE6FD] to-[#1D4ED8] text-[#111111] shadow-md scale-105"
+                  ? "shadow-[0_4px_12px_rgba(252,92,42,0.32)] scale-105 ring-2 ring-[#FFE047]/80"
                   : isStepDone("login")
-                  ? "bg-gradient-to-br from-[#BAE6FD] to-[#1A63F5] text-[#111111]"
-                  : "bg-neutral-900 border border-neutral-700 text-neutral-400"
+                  ? "shadow-sm"
+                  : "border border-[#F0C9AA]"
               }`}
             >
               {isStepDone("login") ? <Check size={14} strokeWidth={3} /> : "2"}
             </div>
             <span
-              className={`text-[10px] font-bold tracking-wider uppercase ${
-                isStepActive("login") ? "text-[#475569]" : "text-neutral-500"
+              className={`text-[10px] font-extrabold tracking-wider uppercase ${
+                isStepActive("login") ? "text-[#C2410C]" : "text-[#7C5A46]"
               }`}
             >
               {t("step_login")}
@@ -596,17 +630,26 @@ export function AndroidOnboardingManager() {
           {/* Step 3: Welcome */}
           <div className="flex flex-col items-center gap-1.5 z-10">
             <div
+              data-photo-overlay="true"
+              style={
+                isStepActive("welcome")
+                  ? {
+                      background: "linear-gradient(135deg, #FFB82E 0%, #FC5C2A 100%)",
+                      color: "#FFFFFF",
+                    }
+                  : { backgroundColor: "#FFFFFF", color: "#8C654E" }
+              }
               className={`h-7 w-7 rounded-full flex items-center justify-center text-xs font-black transition-all ${
                 isStepActive("welcome")
-                  ? "bg-gradient-to-br from-[#BAE6FD] to-[#1D4ED8] text-[#111111] shadow-md scale-105"
-                  : "bg-neutral-900 border border-neutral-700 text-neutral-400"
+                  ? "shadow-[0_4px_12px_rgba(252,92,42,0.32)] scale-105 ring-2 ring-[#FFE047]/80"
+                  : "border border-[#F0C9AA]"
               }`}
             >
               3
             </div>
             <span
-              className={`text-[10px] font-bold tracking-wider uppercase ${
-                isStepActive("welcome") ? "text-white" : "text-neutral-500"
+              className={`text-[10px] font-extrabold tracking-wider uppercase ${
+                isStepActive("welcome") ? "text-[#C2410C]" : "text-[#7C5A46]"
               }`}
             >
               {t("step_welcome")}
@@ -616,9 +659,13 @@ export function AndroidOnboardingManager() {
       </header>
 
       {/* =========================================================================
-          MAIN BOTTOM SHEET CARD: WHITE CONTAINER WITH ROUNDED TOP (Ref 1)
+          MAIN BOTTOM SHEET CARD: CRISP WHITE CONTAINER WITH CLEAN ROUNDED TOP
           ========================================================================= */}
-      <div className="relative flex-1 w-full rounded-t-[2.25rem] bg-white text-black flex flex-col justify-between p-6 shadow-2xl overflow-y-auto">
+      <div
+        data-photo-overlay="true"
+        style={{ backgroundColor: "#FFFFFF", color: "#231814" }}
+        className="relative flex-1 w-full rounded-t-[2rem] bg-white text-[#231814] flex flex-col justify-between p-6 shadow-[0_-8px_30px_rgba(252,92,42,0.10)] border-t border-[#FFE2C6] overflow-y-auto"
+      >
         {/* =====================================================================
             STEP 1: LANGUAGE SELECTION (ENGLISH & HINDI ONLY)
             ===================================================================== */}
@@ -641,17 +688,23 @@ export function AndroidOnboardingManager() {
                   onClick={() => setSelectedLang("en")}
                   className={`w-full p-4 rounded-2xl border transition-all flex items-center justify-between cursor-pointer active:scale-[0.99] ${
                     selectedLang === "en"
-                      ? "border-2 border-black bg-neutral-50 shadow-sm"
-                      : "border-neutral-200 bg-white hover:border-neutral-400"
+                      ? "border-2 border-[#FC5C2A] bg-[#FFF7F0] shadow-[0_4px_14px_rgba(252,92,42,0.12)]"
+                      : "border-[#F3E2D5] bg-white hover:border-[#FDBA8C]"
                   }`}
                 >
                   <div className="flex items-center gap-4">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-neutral-100 text-2xl font-black text-black font-sans">
+                    <span
+                      className={`flex h-11 w-11 items-center justify-center rounded-xl text-2xl font-black font-sans ${
+                        selectedLang === "en"
+                          ? "bg-[#FFF0C2] text-[#C2410C]"
+                          : "bg-[#FFF8F2] text-[#231814]"
+                      }`}
+                    >
                       A
                     </span>
-                    <span className="text-base font-bold text-neutral-900">English</span>
+                    <span className="text-base font-bold text-[#231814]">English</span>
                   </div>
-                  <ChevronRight size={18} className="text-neutral-400" />
+                  <ChevronRight size={18} className={selectedLang === "en" ? "text-[#FC5C2A]" : "text-[#B09282]"} />
                 </button>
 
                 {/* 2. Bengali Card */}
@@ -660,17 +713,23 @@ export function AndroidOnboardingManager() {
                   onClick={() => setSelectedLang("bn")}
                   className={`w-full p-4 rounded-2xl border transition-all flex items-center justify-between cursor-pointer active:scale-[0.99] ${
                     selectedLang === "bn"
-                      ? "border-2 border-black bg-neutral-50 shadow-sm"
-                      : "border-neutral-200 bg-white hover:border-neutral-400"
+                      ? "border-2 border-[#FC5C2A] bg-[#FFF7F0] shadow-[0_4px_14px_rgba(252,92,42,0.12)]"
+                      : "border-[#F3E2D5] bg-white hover:border-[#FDBA8C]"
                   }`}
                 >
                   <div className="flex items-center gap-4">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-neutral-100 text-2xl font-black text-black">
+                    <span
+                      className={`flex h-11 w-11 items-center justify-center rounded-xl text-2xl font-black ${
+                        selectedLang === "bn"
+                          ? "bg-[#FFF0C2] text-[#C2410C]"
+                          : "bg-[#FFF8F2] text-[#231814]"
+                      }`}
+                    >
                       অ
                     </span>
-                    <span className="text-base font-bold text-neutral-900">বাংলা (Bengali)</span>
+                    <span className="text-base font-bold text-[#231814]">বাংলা (Bengali)</span>
                   </div>
-                  <ChevronRight size={18} className="text-neutral-400" />
+                  <ChevronRight size={18} className={selectedLang === "bn" ? "text-[#FC5C2A]" : "text-[#B09282]"} />
                 </button>
 
                 {/* 3. Hindi Card */}
@@ -679,17 +738,23 @@ export function AndroidOnboardingManager() {
                   onClick={() => setSelectedLang("hi")}
                   className={`w-full p-4 rounded-2xl border transition-all flex items-center justify-between cursor-pointer active:scale-[0.99] ${
                     selectedLang === "hi"
-                      ? "border-2 border-black bg-neutral-50 shadow-sm"
-                      : "border-neutral-200 bg-white hover:border-neutral-400"
+                      ? "border-2 border-[#FC5C2A] bg-[#FFF7F0] shadow-[0_4px_14px_rgba(252,92,42,0.12)]"
+                      : "border-[#F3E2D5] bg-white hover:border-[#FDBA8C]"
                   }`}
                 >
                   <div className="flex items-center gap-4">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-neutral-100 text-2xl font-black text-black font-serif">
+                    <span
+                      className={`flex h-11 w-11 items-center justify-center rounded-xl text-2xl font-black font-serif ${
+                        selectedLang === "hi"
+                          ? "bg-[#FFF0C2] text-[#C2410C]"
+                          : "bg-[#FFF8F2] text-[#231814]"
+                      }`}
+                    >
                       ह
                     </span>
-                    <span className="text-base font-bold text-neutral-900">हिंदी (Hindi)</span>
+                    <span className="text-base font-bold text-[#231814]">हिंदी (Hindi)</span>
                   </div>
-                  <ChevronRight size={18} className="text-neutral-400" />
+                  <ChevronRight size={18} className={selectedLang === "hi" ? "text-[#FC5C2A]" : "text-[#B09282]"} />
                 </button>
               </div>
             </div>
@@ -699,10 +764,15 @@ export function AndroidOnboardingManager() {
               <button
                 type="button"
                 onClick={handleLanguageContinue}
-                className="w-full h-14 rounded-2xl bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white border border-[#1A63F5]/60 font-extrabold text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_8px_22px_rgba(26,99,245,0.28)] active:scale-[0.98] transition-all cursor-pointer"
+                data-photo-overlay="true"
+                style={{
+                  background: "linear-gradient(95deg, #FC5C2A 0%, #FF7A2F 65%, #FFA629 100%)",
+                  color: "#FFFFFF",
+                }}
+                className="w-full h-14 rounded-2xl text-white border border-[#FC5C2A]/60 font-extrabold text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_10px_24px_rgba(252,92,42,0.30)] active:scale-[0.98] transition-all cursor-pointer"
               >
                 <span>{selectedLang === "bn" ? "এগিয়ে যান" : selectedLang === "hi" ? "आगे बढ़ें" : "Continue"}</span>
-                <span className="text-base">✦</span>
+                <span className="text-base text-[#FFE94D]">✦</span>
               </button>
             </div>
           </div>
@@ -774,7 +844,12 @@ export function AndroidOnboardingManager() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full h-14 rounded-2xl bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white border border-[#1A63F5]/60 font-extrabold text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_8px_22px_rgba(26,99,245,0.28)] active:scale-[0.98] transition-all disabled:opacity-50 cursor-pointer"
+                data-photo-overlay="true"
+                style={{
+                  background: "linear-gradient(95deg, #FC5C2A 0%, #FF7A2F 65%, #FFA629 100%)",
+                  color: "#FFFFFF",
+                }}
+                className="w-full h-14 rounded-2xl text-white border border-[#FC5C2A]/60 font-extrabold text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_10px_24px_rgba(252,92,42,0.30)] active:scale-[0.98] transition-all disabled:opacity-50 cursor-pointer"
               >
                 {loading ? t("signing_in") : t("sign_in_button")}
               </button>
@@ -882,7 +957,12 @@ export function AndroidOnboardingManager() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full h-14 rounded-2xl bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white border border-[#1A63F5]/60 font-extrabold text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_8px_22px_rgba(26,99,245,0.28)] active:scale-[0.98] transition-all disabled:opacity-50 cursor-pointer"
+                data-photo-overlay="true"
+                style={{
+                  background: "linear-gradient(95deg, #FC5C2A 0%, #FF7A2F 65%, #FFA629 100%)",
+                  color: "#FFFFFF",
+                }}
+                className="w-full h-14 rounded-2xl text-white border border-[#FC5C2A]/60 font-extrabold text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_10px_24px_rgba(252,92,42,0.30)] active:scale-[0.98] transition-all disabled:opacity-50 cursor-pointer"
               >
                 {loading ? t("sending_otp") : t("send_otp_button")}
               </button>
@@ -942,7 +1022,12 @@ export function AndroidOnboardingManager() {
                 <button
                   type="submit"
                   disabled={loading || otp.length < 6}
-                  className="w-full h-14 rounded-2xl bg-black text-white font-extrabold text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl hover:bg-neutral-900 active:scale-[0.98] transition-all disabled:opacity-50 cursor-pointer"
+                  data-photo-overlay="true"
+                  style={{
+                    background: "linear-gradient(95deg, #FC5C2A 0%, #FF7A2F 65%, #FFA629 100%)",
+                    color: "#FFFFFF",
+                  }}
+                  className="w-full h-14 rounded-2xl text-white font-extrabold text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_10px_24px_rgba(252,92,42,0.30)] active:scale-[0.98] transition-all disabled:opacity-50 cursor-pointer"
                 >
                   {loading ? t("verifying_otp") : t("verify_button")}
                 </button>
@@ -1001,29 +1086,29 @@ export function AndroidOnboardingManager() {
 
               {/* Value Badges */}
               <div className="mt-6 space-y-2.5 text-left max-w-sm mx-auto">
-                <div className="flex items-center gap-3 p-3 rounded-xl bg-[#FFFFFF] border border-[#93C5FD]/80">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#EFF8FF] text-[#1A63F5] shrink-0">
+                <div className="flex items-center gap-3 p-3 rounded-xl bg-[#FFF9F2] border border-[#FFD6B8]">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#FFF0C2] text-[#EA580C] shrink-0">
                     <Check size={14} strokeWidth={3} />
                   </span>
-                  <span className="text-xs font-bold text-neutral-800">
+                  <span className="text-xs font-bold text-[#231814]">
                     {t("welcome_benefit_1")}
                   </span>
                 </div>
 
-                <div className="flex items-center gap-3 p-3 rounded-xl bg-[#FFFFFF] border border-[#93C5FD]/80">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#EFF8FF] text-[#1A63F5] shrink-0">
+                <div className="flex items-center gap-3 p-3 rounded-xl bg-[#FFF9F2] border border-[#FFD6B8]">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#FFF0C2] text-[#EA580C] shrink-0">
                     <Check size={14} strokeWidth={3} />
                   </span>
-                  <span className="text-xs font-bold text-neutral-800">
+                  <span className="text-xs font-bold text-[#231814]">
                     {t("welcome_benefit_2")}
                   </span>
                 </div>
 
-                <div className="flex items-center gap-3 p-3 rounded-xl bg-[#FFFFFF] border border-[#93C5FD]/80">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#EFF8FF] text-[#1A63F5] shrink-0">
+                <div className="flex items-center gap-3 p-3 rounded-xl bg-[#FFF9F2] border border-[#FFD6B8]">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#FFF0C2] text-[#EA580C] shrink-0">
                     <Check size={14} strokeWidth={3} />
                   </span>
-                  <span className="text-xs font-bold text-neutral-800">
+                  <span className="text-xs font-bold text-[#231814]">
                     {t("welcome_benefit_3")}
                   </span>
                 </div>
@@ -1035,7 +1120,12 @@ export function AndroidOnboardingManager() {
               <button
                 type="button"
                 onClick={handleCompleteWelcome}
-                className="w-full h-14 rounded-2xl bg-gradient-to-r from-[#2563EB] via-[#1A63F5] to-[#1D4ED8] text-white border border-[#1A63F5]/60 font-extrabold text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_8px_22px_rgba(26,99,245,0.28)] active:scale-[0.98] transition-all cursor-pointer"
+                data-photo-overlay="true"
+                style={{
+                  background: "linear-gradient(95deg, #FC5C2A 0%, #FF7A2F 65%, #FFA629 100%)",
+                  color: "#FFFFFF",
+                }}
+                className="w-full h-14 rounded-2xl text-white border border-[#FC5C2A]/60 font-extrabold text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_10px_24px_rgba(252,92,42,0.30)] active:scale-[0.98] transition-all cursor-pointer"
               >
                 <span>{t("start_shopping")}</span>
               </button>

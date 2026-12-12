@@ -108,7 +108,7 @@ export function ZebQuickProductCard({
           <button
             type="button"
             onClick={handleQuickAdd}
-            className="absolute bottom-2 right-2 inline-flex h-7 items-center gap-1 rounded-lg border border-emerald-600 bg-white px-2.5 text-[11px] font-black text-emerald-700 shadow-xs transition hover:bg-emerald-600 hover:text-white active:scale-95 cursor-pointer"
+            className="absolute bottom-2 right-2 inline-flex h-7 items-center gap-1 rounded-lg border border-[#FC5C2A] bg-white px-2.5 text-[11px] font-black text-[#FC5C2A] shadow-xs transition hover:bg-[#FC5C2A] hover:text-white active:scale-95 cursor-pointer"
           >
             <Plus className="h-3 w-3" />
             ADD
@@ -116,7 +116,9 @@ export function ZebQuickProductCard({
         ) : (
           <div
             onClick={(e) => e.stopPropagation()}
-            className="absolute bottom-2 right-2 inline-flex h-7 items-center gap-2 rounded-lg bg-[#0C831F] px-2 text-[11px] font-black text-white shadow-sm"
+            data-photo-overlay="true"
+            style={{ backgroundColor: "#FC5C2A", color: "#FFFFFF" }}
+            className="absolute bottom-2 right-2 inline-flex h-7 items-center gap-2 rounded-lg px-2 text-[11px] font-black text-white shadow-sm"
           >
             <button
               type="button"
@@ -141,21 +143,21 @@ export function ZebQuickProductCard({
 
       <div className="flex flex-1 flex-col justify-between p-2.5 pt-1.5">
         <div>
-          <div className="flex items-center gap-1 text-[10px] font-bold text-neutral-500">
-            <Clock className="h-3 w-3 text-emerald-600" />
+          <div className="flex items-center gap-1 text-[10px] font-bold text-[#7C5A46]">
+            <Clock className="h-3 w-3 text-[#FC5C2A]" />
             <span>5–6 hrs</span>
-            {defaultSize && <span className="ml-auto rounded bg-neutral-100 px-1.5 py-0.5 text-[9px] font-bold text-neutral-600">{defaultSize}</span>}
+            {defaultSize && <span className="ml-auto rounded bg-[#FFF4E8] px-1.5 py-0.5 text-[9px] font-bold text-[#9A3412]">{defaultSize}</span>}
           </div>
-          <h3 className="mt-1 line-clamp-2 text-xs font-bold text-neutral-900 leading-snug">
+          <h3 className="mt-1 line-clamp-2 text-xs font-bold text-[#231814] leading-snug">
             {product.title}
           </h3>
         </div>
 
         <div className="mt-2 flex items-baseline gap-1.5 flex-wrap">
-          <span className="text-sm font-black text-neutral-950">₹{price}</span>
+          <span className="text-sm font-black text-[#231814]">₹{price}</span>
           {mrp > price && <span className="text-[11px] text-neutral-400 line-through">₹{mrp}</span>}
           {discountPct > 0 && (
-            <span className="text-[10px] font-extrabold text-blue-600">{discountPct}% OFF</span>
+            <span className="text-[10px] font-extrabold text-[#EA580C]">{discountPct}% OFF</span>
           )}
         </div>
       </div>

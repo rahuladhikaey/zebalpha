@@ -446,7 +446,7 @@ export function ZebQuickLocationModal() {
                         onClick={() => void selectSavedAddress(addr)}
                         className="flex w-full items-start gap-3 rounded-2xl border border-neutral-200/70 bg-white p-3.5 text-left shadow-[0_1px_4px_rgba(0,0,0,0.03)] transition hover:border-[#0C831F] active:scale-[0.99] cursor-pointer"
                       >
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E0F2FE] text-[#1A63F5]">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF3CC] text-[#FC5C2A]">
                           <IconComp className="h-5 w-5" />
                         </div>
                         <div className="min-w-0 flex-1">

@@ -96,18 +96,18 @@ export function ZebQuickHeader() {
     isGoHome && selectedMainCategory !== "All" && activeMainObj?.theme_color
       ? String(activeMainObj.theme_color).trim()
       : "";
-  const isLegacyYellowTheme =
+  const isLegacyBlueOrYellowTheme =
     !rawThemeColor ||
-    /^#(f8cb46|facc15|fde047|fef08a|fef9c3|eab308|f59e0b|fbbf24|fcd34d)/i.test(rawThemeColor);
-  const customThemeColor = isLegacyYellowTheme ? null : rawThemeColor;
+    /^#(f8cb46|facc15|fde047|fef08a|fef9c3|eab308|f59e0b|fbbf24|fcd34d|8cd6ff|ade2ff|c9eeff|1a63f5|0ea5e9|38bdf8)/i.test(rawThemeColor);
+  const customThemeColor = isLegacyBlueOrYellowTheme ? null : rawThemeColor;
   const isDarkTheme = customThemeColor?.toLowerCase() === "#1e293b";
 
   const topRowBackground = customThemeColor
     ? `linear-gradient(180deg, ${customThemeColor}, ${customThemeColor}e6)`
-    : "linear-gradient(180deg, #8CD6FF 0%, #ADE2FF 62%, #C9EEFF 100%)";
+    : "linear-gradient(180deg, #FFE484 0%, #FFD29D 58%, #FFE7CE 100%)";
   const stickyHeaderBackground = customThemeColor
     ? `linear-gradient(180deg, ${customThemeColor}e6, ${customThemeColor}70 45%, #FFFFFF)`
-    : "linear-gradient(180deg, #C9EEFF 0%, #E7F6FF 52%, #FFFFFF 100%)";
+    : "linear-gradient(180deg, #FFE7CE 0%, #FFF6EC 52%, #FFFFFF 100%)";
 
   const handleBack = () => {
     if (typeof window !== "undefined" && window.history.length > 1) {
@@ -122,7 +122,7 @@ export function ZebQuickHeader() {
       {/* Non-sticky Top Delivery ETA + Account Row (scrolls up on scroll) */}
       <div
         className={`w-full pt-[max(env(safe-area-inset-top),0.5rem)] transition-colors duration-300 ${
-          isDarkTheme ? "text-white" : "text-[#071D3B]"
+          isDarkTheme ? "text-white" : "text-[#231814]"
         }`}
         style={{
           background: topRowBackground,
@@ -135,8 +135,8 @@ export function ZebQuickHeader() {
                 <button
                   type="button"
                   onClick={() => setDrawerOpen(true)}
-                  aria-label="Open ZebQuick Menu"
-                  className="mt-1 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-[#0B2545] ring-1 ring-[#38BDF8]/35 shadow-xs transition hover:bg-white active:scale-95 shrink-0 cursor-pointer"
+                  aria-label="Open Zebquick Menu"
+                  className="mt-1 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-[#231814] ring-1 ring-[#FC5C2A]/25 shadow-xs transition hover:bg-white active:scale-95 shrink-0 cursor-pointer"
                 >
                   <Menu className="h-4.5 w-4.5 stroke-[2.3]" />
                 </button>
@@ -145,7 +145,7 @@ export function ZebQuickHeader() {
                   type="button"
                   onClick={handleBack}
                   aria-label="Go Back"
-                  className="mt-1 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-[#0B2545] ring-1 ring-[#38BDF8]/35 shadow-xs transition hover:bg-white active:scale-95 shrink-0 cursor-pointer"
+                  className="mt-1 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-[#231814] ring-1 ring-[#FC5C2A]/25 shadow-xs transition hover:bg-white active:scale-95 shrink-0 cursor-pointer"
                 >
                   <ArrowLeft className="h-4.5 w-4.5 stroke-[2.3]" />
                 </button>
@@ -156,18 +156,22 @@ export function ZebQuickHeader() {
                 onClick={() => setLocationModalOpen(true)}
                 className="flex flex-col text-left min-w-0 cursor-pointer"
               >
-                <span className={`text-[11px] font-extrabold tracking-tight leading-none ${isDarkTheme ? "text-white/90" : "text-[#0F2A4D]"}`}>
+                <span className={`text-[11px] font-extrabold tracking-tight leading-none ${isDarkTheme ? "text-white/90" : "text-[#7C2D12]"}`}>
                   Zebquick in
                 </span>
                 <div className="mt-0.5 flex items-center gap-2">
-                  <span className={`text-[22px] font-black tracking-tight leading-none ${isDarkTheme ? "text-white" : "text-[#071D3B]"}`}>
+                  <span className={`text-[22px] font-black tracking-tight leading-none ${isDarkTheme ? "text-white" : "text-[#231814]"}`}>
                     5–6 hours
                   </span>
-                  <span className="rounded-full bg-[#DCFCE7] border border-[#86EFAC] px-2.5 py-0.5 text-[10px] font-extrabold text-[#15803D] shadow-2xs">
+                  <span
+                    data-photo-overlay="true"
+                    style={{ backgroundColor: "#FC5C2A", color: "#FFFFFF" }}
+                    className="rounded-full px-2.5 py-0.5 text-[10px] font-extrabold text-white shadow-2xs"
+                  >
                     Express
                   </span>
                 </div>
-                <div className={`mt-1 flex items-center gap-1 text-xs font-semibold truncate ${isDarkTheme ? "text-white/85" : "text-[#0F3159]"}`}>
+                <div className={`mt-1 flex items-center gap-1 text-xs font-semibold truncate ${isDarkTheme ? "text-white/85" : "text-[#5C3A21]"}`}>
                   <span className="truncate">
                     {serviceability.loading
                       ? "Detecting location..."
@@ -179,7 +183,7 @@ export function ZebQuickHeader() {
                             ? `${serviceability.areaName}, ${serviceability.city || "WB"} (${pincode})`
                             : `Pincode ${pincode} • Coming Soon`}
                   </span>
-                  <ChevronDown className={`h-3.5 w-3.5 shrink-0 ${isDarkTheme ? "text-white" : "text-[#1A63F5]"}`} />
+                  <ChevronDown className={`h-3.5 w-3.5 shrink-0 ${isDarkTheme ? "text-white" : "text-[#FC5C2A]"}`} />
                 </div>
               </button>
             </div>
@@ -187,8 +191,8 @@ export function ZebQuickHeader() {
             {/* Top-Right Account Button */}
             <Link
               href="/zeb-quick/account"
-              aria-label="ZebQuick Account"
-              className="mt-1 flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#0B2545] shadow-sm ring-1 ring-[#38BDF8]/35 transition active:scale-95 shrink-0"
+              aria-label="Zebquick Account"
+              className="mt-1 flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#231814] shadow-sm ring-1 ring-[#FC5C2A]/25 transition active:scale-95 shrink-0"
             >
               <User className="h-5 w-5 stroke-[2.2]" />
             </Link>
@@ -199,24 +203,24 @@ export function ZebQuickHeader() {
       {/* Sticky Search Bar + Horizontal Main Category Strip */}
       {(isGoHome || isCategoriesPage) && (
         <header
-          className="sticky top-0 z-40 w-full shadow-[0_2px_12px_rgba(26,99,245,0.06)] transition-colors duration-300"
+          className="sticky top-0 z-40 w-full shadow-[0_2px_12px_rgba(252,92,42,0.07)] transition-colors duration-300"
           style={{
             background: stickyHeaderBackground,
           }}
         >
           <div className="mx-auto max-w-5xl px-3.5 pt-1.5 pb-2">
-            <div className="relative flex items-center rounded-2xl border border-[#93C5FD]/80 bg-white shadow-[0_4px_14px_rgba(26,99,245,0.08)] focus-within:border-[#1A63F5]">
-              <Search className="ml-3.5 h-4.5 w-4.5 shrink-0 text-[#1A63F5] stroke-[2.25]" />
+            <div className="relative flex items-center rounded-2xl border border-[#FDBA8C]/85 bg-white shadow-[0_4px_14px_rgba(252,92,42,0.09)] focus-within:border-[#FC5C2A]">
+              <Search className="ml-3.5 h-4.5 w-4.5 shrink-0 text-[#FC5C2A] stroke-[2.25]" />
               <div className="relative flex-1 min-w-0">
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  aria-label="Search ZebQuick products"
-                  className="w-full bg-transparent py-2.5 pl-2.5 pr-2 text-sm font-medium text-[#0B1F3A] focus:outline-none"
+                  aria-label="Search Zebquick products"
+                  className="w-full bg-transparent py-2.5 pl-2.5 pr-2 text-sm font-medium text-[#231814] focus:outline-none"
                 />
                 {!searchQuery && (
-                  <div className="pointer-events-none absolute inset-y-0 left-2.5 right-2 flex items-center overflow-hidden text-sm font-medium text-slate-500">
+                  <div className="pointer-events-none absolute inset-y-0 left-2.5 right-2 flex items-center overflow-hidden text-sm font-medium text-[#8A7366]">
                     <span className="shrink-0">Search&nbsp;&ldquo;</span>
                     <span
                       key={placeholderIdx}
@@ -233,18 +237,18 @@ export function ZebQuickHeader() {
                   type="button"
                   onClick={() => setSearchQuery("")}
                   aria-label="Clear search"
-                  className="mr-1 flex h-7 w-7 items-center justify-center rounded-full text-slate-400 hover:bg-sky-50 cursor-pointer"
+                  className="mr-1 flex h-7 w-7 items-center justify-center rounded-full text-[#8A7366] hover:bg-[#FFF4EC] cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
               )}
-              <div className="h-5 w-px bg-sky-100 shrink-0" />
+              <div className="h-5 w-px bg-[#FFE4D1] shrink-0" />
               <button
                 type="button"
                 onClick={handleVoiceSearch}
                 aria-label="Voice search"
                 className={`flex h-9 w-10 items-center justify-center shrink-0 transition cursor-pointer ${
-                  listeningVoice ? "text-[#1A63F5] animate-pulse" : "text-[#0F2A4D] hover:text-[#1A63F5]"
+                  listeningVoice ? "text-[#FC5C2A] animate-pulse" : "text-[#7C2D12] hover:text-[#FC5C2A]"
                 }`}
               >
                 <Mic className="h-4.5 w-4.5 stroke-[2.1]" />
@@ -260,22 +264,22 @@ export function ZebQuickHeader() {
 
         {/* Horizontal Main Category Strip */}
         {isGoHome && (
-          <div className="mx-auto max-w-5xl border-t border-[#BAE6FD]/60 bg-gradient-to-b from-[#F0F9FF]/75 to-white px-2 pt-2">
+          <div className="mx-auto max-w-5xl border-t border-[#FFE2CC]/80 bg-gradient-to-b from-[#FFF8F2]/85 to-white px-2 pt-2">
             <div className="flex items-end gap-4 overflow-x-auto no-scrollbar px-2">
               <button
                 type="button"
                 onClick={() => setSelectedMainCategory("All")}
                 className={`flex flex-col items-center gap-1 pb-2 border-b-[2.5px] transition shrink-0 cursor-pointer ${
                   selectedMainCategory === "All"
-                    ? "border-[#1A63F5] text-[#1A63F5]"
-                    : "border-transparent text-slate-600 hover:text-[#0B2545]"
+                    ? "border-[#FC5C2A] text-[#E54816]"
+                    : "border-transparent text-[#6E5648] hover:text-[#231814]"
                 }`}
               >
                 <div
                   className={`flex h-9 w-9 items-center justify-center rounded-xl transition ${
                     selectedMainCategory === "All"
-                      ? "bg-[#DBEAFE] ring-1 ring-[#93C5FD] text-[#1A63F5]"
-                      : "bg-[#F1F7FD] text-slate-700"
+                      ? "bg-[#FFF0C2] ring-1 ring-[#FDBA8C] text-[#EA580C]"
+                      : "bg-[#FFF7F0] text-[#5C463A]"
                   }`}
                 >
                   <ShoppingBag className="h-4.5 w-4.5 stroke-[2.2]" />
@@ -293,15 +297,15 @@ export function ZebQuickHeader() {
                     onClick={() => setSelectedMainCategory(mc.name)}
                     className={`flex flex-col items-center gap-1 pb-2 border-b-[2.5px] transition shrink-0 cursor-pointer ${
                       active
-                        ? "border-[#1A63F5] text-[#1A63F5]"
-                        : "border-transparent text-slate-600 hover:text-[#0B2545]"
+                        ? "border-[#FC5C2A] text-[#E54816]"
+                        : "border-transparent text-[#6E5648] hover:text-[#231814]"
                     }`}
                   >
                     <div
                       className={`flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl transition ${
                         active
-                          ? "bg-[#DBEAFE] ring-1 ring-[#93C5FD] text-[#1A63F5]"
-                          : "bg-[#F1F7FD] text-slate-700"
+                          ? "bg-[#FFF0C2] ring-1 ring-[#FDBA8C] text-[#EA580C]"
+                          : "bg-[#FFF7F0] text-[#5C463A]"
                       }`}
                     >
                       {mc.image_url ? (

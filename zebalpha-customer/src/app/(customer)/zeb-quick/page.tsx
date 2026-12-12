@@ -310,7 +310,7 @@ export default function ZebQuickHomePage() {
                       setSelectedMainCategory(mc.name);
                       setSplitSubSlug("__ALL__");
                     }}
-                    className="text-xs font-extrabold text-emerald-700 cursor-pointer"
+                    className="text-xs font-extrabold text-[#EA580C] cursor-pointer"
                   >
                     See all →
                   </button>
@@ -326,7 +326,7 @@ export default function ZebQuickHomePage() {
                       }}
                       className="flex flex-col items-center text-center group cursor-pointer active:scale-95 transition"
                     >
-                      <div className="aspect-square w-full overflow-hidden rounded-2xl bg-[#EFF8FF] p-2 flex items-center justify-center border border-[#DBEAFE]/80 group-hover:border-[#16A34A] transition">
+                      <div className="aspect-square w-full overflow-hidden rounded-2xl bg-[#FFF6EC] p-2 flex items-center justify-center border border-[#FFE0C7] group-hover:border-[#FC5C2A] transition">
                         {sub.image_url ? (
                           <img
                             src={sub.image_url}
@@ -335,12 +335,12 @@ export default function ZebQuickHomePage() {
                             className="h-full w-full object-contain rounded-xl"
                           />
                         ) : (
-                          <span className="text-xs font-black text-[#1A63F5]">
+                          <span className="text-xs font-black text-[#FC5C2A]">
                             {sub.name.slice(0, 2).toUpperCase()}
                           </span>
                         )}
                       </div>
-                      <span className="mt-1.5 line-clamp-2 text-[11px] font-bold text-[#0B1F3A] leading-tight">
+                      <span className="mt-1.5 line-clamp-2 text-[11px] font-bold text-[#231814] leading-tight">
                         {sub.name}
                       </span>
                     </button>
@@ -356,7 +356,7 @@ export default function ZebQuickHomePage() {
       {loading ? (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
           {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="h-56 animate-pulse rounded-2xl bg-[#F0F9FF]" />
+            <div key={i} className="h-56 animate-pulse rounded-2xl bg-[#FFF6EC]" />
           ))}
         </div>
       ) : products.length === 0 ? (
@@ -366,7 +366,7 @@ export default function ZebQuickHomePage() {
               <Zap className="h-3 w-3 fill-[#FC5C2A] text-[#FC5C2A]" />
               Local Same-Day Restocking • 24–48 Hr Express Live
             </span>
-            <h2 className="mt-3 text-base font-black text-[#0B1F3A]">
+            <h2 className="mt-3 text-base font-black text-[#231814]">
               Fresh 5–6 Hr Inventory Restocking in {pincode}!
             </h2>
             <p className="mt-1.5 text-xs text-slate-600 max-w-md mx-auto leading-relaxed">
@@ -407,7 +407,7 @@ export default function ZebQuickHomePage() {
             <h2 className="text-base font-black tracking-tight text-neutral-950">
               Spotlight &amp; Trending Near You
             </h2>
-            <span className="text-[11px] font-bold text-emerald-700">
+            <span className="text-[11px] font-bold text-[#EA580C]">
               {products.length} express items
             </span>
           </div>

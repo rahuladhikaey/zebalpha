@@ -80,8 +80,8 @@ export function ZebQuickSplitCategoryView({
             onClick={onClose}
             aria-label="Close category view"
             data-photo-overlay="true"
-            style={{ color: "#FFFFFF" }}
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-[#1A63F5] text-white shadow-sm hover:bg-[#1552D6] cursor-pointer"
+            style={{ backgroundColor: "#FC5C2A", color: "#FFFFFF" }}
+            className="flex h-8 w-8 items-center justify-center rounded-full text-white shadow-sm hover:bg-[#E54816] cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -91,19 +91,19 @@ export function ZebQuickSplitCategoryView({
       {/* Split Layout: Left Vertical Subcategory Rail + Right Product Grid */}
       <div className="flex flex-1 min-h-0">
         {/* Left Subcategory Rail */}
-        <aside className="w-[86px] sm:w-28 shrink-0 border-r border-[#DBEAFE] bg-[#F5FAFF] overflow-y-auto py-2 space-y-1">
+        <aside className="w-[86px] sm:w-28 shrink-0 border-r border-[#FFE4CC] bg-[#FFF8F2] overflow-y-auto py-2 space-y-1">
           <button
             type="button"
             onClick={() => setSelectedSubSlug("__ALL__")}
             className={`relative flex w-full flex-col items-center gap-1 px-1.5 py-2.5 text-center transition cursor-pointer ${
-              selectedSubSlug === "__ALL__" ? "bg-white text-[#1A63F5]" : "text-slate-600 hover:bg-white/70"
+              selectedSubSlug === "__ALL__" ? "bg-white text-[#FC5C2A]" : "text-[#6E5648] hover:bg-white/70"
             }`}
           >
             {selectedSubSlug === "__ALL__" && (
-              <span className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-[#0C831F]" />
+              <span className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-[#FC5C2A]" />
             )}
-            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#DBEAFE] text-[#1A63F5] shadow-xs">
-              <Zap className="h-5 w-5 fill-[#38BDF8] text-[#1A63F5]" />
+            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FFF0C2] text-[#FC5C2A] shadow-xs">
+              <Zap className="h-5 w-5 fill-[#FFE047] text-[#FC5C2A]" />
             </div>
             <span className={`text-[10.5px] leading-tight ${selectedSubSlug === "__ALL__" ? "font-black" : "font-semibold"}`}>
               All
@@ -118,17 +118,17 @@ export function ZebQuickSplitCategoryView({
                 type="button"
                 onClick={() => setSelectedSubSlug(sub.slug)}
                 className={`relative flex w-full flex-col items-center gap-1 px-1.5 py-2.5 text-center transition cursor-pointer ${
-                  active ? "bg-white text-neutral-950" : "text-neutral-600 hover:bg-white/60"
+                  active ? "bg-white text-[#231814]" : "text-[#6E5648] hover:bg-white/60"
                 }`}
               >
                 {active && (
-                  <span className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-emerald-600" />
+                  <span className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-[#FC5C2A]" />
                 )}
-                <div className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-white border border-neutral-200/80 shadow-xs">
+                <div className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-white border border-[#FFE0C7] shadow-xs">
                   {sub.image_url ? (
                     <img src={sub.image_url} alt={sub.name} className="h-full w-full object-cover" />
                   ) : (
-                    <span className="text-xs font-black text-emerald-700">
+                    <span className="text-xs font-black text-[#EA580C]">
                       {sub.name.slice(0, 2).toUpperCase()}
                     </span>
                   )}
@@ -150,11 +150,11 @@ export function ZebQuickSplitCategoryView({
               ))}
             </div>
           ) : products.length === 0 ? (
-            <div className="rounded-3xl border border-[#BAE6FD] bg-gradient-to-b from-[#F0F9FF] to-white p-6 text-center mt-4">
-              <span className="inline-flex items-center gap-1 rounded-full border border-[#93C5FD]/80 bg-[#E0F2FE] px-3 py-1 text-[10px] font-black uppercase text-[#1D4ED8]">
+            <div className="rounded-3xl border border-[#FFD6B8] bg-gradient-to-b from-[#FFF7EC] to-white p-6 text-center mt-4">
+              <span className="inline-flex items-center gap-1 rounded-full border border-[#FDBA8C]/80 bg-[#FFF0C2] px-3 py-1 text-[10px] font-black uppercase text-[#C2410C]">
                 Products Coming Soon
               </span>
-              <p className="mt-2.5 text-sm font-black text-[#0B1F3A]">
+              <p className="mt-2.5 text-sm font-black text-[#231814]">
                 No items live in {selectedSubSlug === "__ALL__" ? mainCategory : groupSubs.find((s) => s.slug === selectedSubSlug)?.name} yet
               </p>
               <p className="mt-1 text-xs text-slate-500">

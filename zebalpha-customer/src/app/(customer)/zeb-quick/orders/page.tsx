@@ -156,14 +156,14 @@ export default function ZebQuickOrdersPage() {
       </div>
 
       {!user ? (
-        <div className="rounded-3xl border border-[#BAE6FD] bg-gradient-to-b from-[#F0F9FF] to-white p-8 text-center">
-          <p className="text-sm font-black text-[#0B1F3A]">Sign in to view your Zebquick orders</p>
+        <div className="rounded-3xl border border-[#FFD6B8] bg-gradient-to-b from-[#FFF7EC] to-white p-8 text-center">
+          <p className="text-sm font-black text-[#231814]">Sign in to view your Zebquick orders</p>
           <p className="mt-1 text-xs text-slate-500">Use your existing ZebAlpha account—no extra signup needed.</p>
           <Link
             href="/login"
             data-photo-overlay="true"
-            style={{ color: "#FFFFFF" }}
-            className="mt-4 inline-flex rounded-2xl bg-[#1A63F5] hover:bg-[#1552D6] px-5 py-2.5 text-xs font-extrabold text-white"
+            style={{ backgroundColor: "#FC5C2A", color: "#FFFFFF" }}
+            className="mt-4 inline-flex rounded-2xl hover:bg-[#E54816] px-5 py-2.5 text-xs font-extrabold text-white"
           >
             Sign In
           </Link>
@@ -171,18 +171,21 @@ export default function ZebQuickOrdersPage() {
       ) : loading ? (
         <div className="space-y-3">
           {Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className="h-32 animate-pulse rounded-2xl bg-[#E0F2FE]/60" />
+            <div key={i} className="h-32 animate-pulse rounded-2xl bg-[#FFF4E8]" />
           ))}
         </div>
       ) : orders.length === 0 ? (
-        <div className="rounded-3xl border border-[#BAE6FD] bg-gradient-to-b from-[#F0F9FF] to-white p-10 text-center">
-          <Package className="mx-auto h-10 w-10 text-[#38BDF8]" />
-          <p className="mt-3 text-sm font-black text-[#0B1F3A]">No Zebquick orders yet</p>
+        <div className="rounded-3xl border border-[#FFD6B8] bg-gradient-to-b from-[#FFF7EC] to-white p-10 text-center">
+          <Package className="mx-auto h-10 w-10 text-[#FC5C2A]" />
+          <p className="mt-3 text-sm font-black text-[#231814]">No Zebquick orders yet</p>
           <Link
             href="/zeb-quick"
             data-photo-overlay="true"
-            style={{ color: "#FFFFFF" }}
-            className="mt-4 inline-flex rounded-2xl bg-[#0C831F] hover:bg-[#096b18] px-5 py-2.5 text-xs font-extrabold text-white"
+            style={{
+              background: "linear-gradient(95deg, #FC5C2A 0%, #FF7A2F 75%, #FFA629 100%)",
+              color: "#FFFFFF",
+            }}
+            className="mt-4 inline-flex rounded-2xl px-5 py-2.5 text-xs font-extrabold text-white"
           >
             Start Shopping
           </Link>
@@ -201,11 +204,11 @@ export default function ZebQuickOrdersPage() {
             return (
               <div
                 key={order.id}
-                className="rounded-2xl border border-[#BAE6FD] bg-white p-4 shadow-[0_4px_16px_rgba(26,99,245,0.04)] space-y-3"
+                className="rounded-2xl border border-[#FFD6B8] bg-white p-4 shadow-[0_4px_16px_rgba(252,92,42,0.05)] space-y-3"
               >
                 <div className="flex items-center justify-between gap-2">
                   <div>
-                    <p className="text-xs font-black text-[#0B1F3A]">{order.order_number}</p>
+                    <p className="text-xs font-black text-[#231814]">{order.order_number}</p>
                     <p className="text-[11px] text-slate-500">
                       Pincode {order.delivery_pincode} • ₹{order.total_amount} ({order.payment_method})
                     </p>
@@ -216,7 +219,7 @@ export default function ZebQuickOrdersPage() {
                         ? "bg-rose-100 text-rose-700"
                         : statusUpper === "DELIVERED"
                           ? "bg-[#DCFCE7] text-[#15803D]"
-                          : "bg-[#E0F2FE] text-[#1A63F5]"
+                          : "bg-[#FFF3CC] text-[#C2410C]"
                     }`}
                   >
                     <Zap className="h-3 w-3" />
@@ -248,7 +251,7 @@ export default function ZebQuickOrdersPage() {
                 )}
 
                 {!isCancelled && (order.shadowfax_rider_name || order.shadowfax_awb) && (
-                  <div className="rounded-xl bg-blue-50/70 border border-blue-100 px-3 py-1.5 text-[11px] font-semibold text-blue-900">
+                  <div className="rounded-xl bg-[#FFF6ED] border border-[#FFD6B8] px-3 py-1.5 text-[11px] font-semibold text-[#7C2D12]">
                     {order.shadowfax_rider_name && (
                       <span>
                         Delivery Partner: <strong>{order.shadowfax_rider_name}</strong>
@@ -256,7 +259,7 @@ export default function ZebQuickOrdersPage() {
                       </span>
                     )}
                     {order.shadowfax_awb && (
-                      <span className="ml-2 text-blue-700">• AWB: {order.shadowfax_awb}</span>
+                      <span className="ml-2 text-[#EA580C]">• AWB: {order.shadowfax_awb}</span>
                     )}
                   </div>
                 )}

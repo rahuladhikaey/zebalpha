@@ -25,14 +25,18 @@ export function ZebQuickFloatingCartPill() {
       <Link
         href="/zeb-quick/cart"
         data-photo-overlay="true"
-        className="pointer-events-auto flex items-center gap-2.5 rounded-full bg-[#0C831F] py-1.5 pl-1.5 pr-3 text-white shadow-[0_8px_24px_rgba(12,131,31,0.38)] ring-2 ring-white transition hover:bg-[#096b18] active:scale-95"
+        style={{
+          background: "linear-gradient(95deg, #FC5C2A 0%, #FF7A2F 75%, #FFA629 100%)",
+          color: "#FFFFFF",
+        }}
+        className="pointer-events-auto flex items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-3 text-white shadow-[0_8px_24px_rgba(252,92,42,0.38)] ring-2 ring-white transition active:scale-95"
       >
         <div className="h-8 w-8 overflow-hidden rounded-full bg-white p-0.5 shrink-0">
           <img src={latestThumb} alt="Cart item" className="h-full w-full object-cover rounded-full" />
         </div>
         <div className="leading-tight pr-1">
           <p className="text-xs font-black tracking-tight">View cart</p>
-          <p className="text-[10px] font-semibold text-emerald-100">
+          <p className="text-[10px] font-semibold text-[#FFF4CC]">
             {cartCount} {cartCount === 1 ? "item" : "items"}
           </p>
         </div>

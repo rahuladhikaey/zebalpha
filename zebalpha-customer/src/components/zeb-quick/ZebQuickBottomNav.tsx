@@ -105,11 +105,90 @@ export function ZebQuickBottomNav() {
 
   return (
     <nav
-      aria-label="ZebQuick Bottom Navigation"
+      aria-label="Zebquick Bottom Navigation"
       className="fixed bottom-0 left-0 right-0 z-50 pointer-events-none select-none px-3 pb-[max(env(safe-area-inset-bottom),10px)] pt-1"
     >
       <div className="pointer-events-auto mx-auto flex max-w-[440px] items-center justify-between gap-2.5">
-        {/* LEFT: Separate Detached Floating Circular ZebAlpha Official Logo Orb */}
+        {/* LEFT: Separate Detached Floating Frosted-White Capsule (Home · Categories · Cart · Orders) */}
+        <div
+          data-keep-dark="false"
+          className="grid h-[64px] flex-1 grid-cols-4 items-center rounded-full bg-white/[0.97] backdrop-blur-2xl border border-[#FFE0C7] px-1.5 shadow-[0_8px_28px_rgba(252,92,42,0.12),0_2px_6px_rgba(35,24,20,0.06)]"
+        >
+          {tabs.map((tab) => {
+            const active = tab.active;
+            return (
+              <Link
+                key={tab.id}
+                href={tab.href}
+                aria-current={active ? "page" : undefined}
+                className="group relative flex h-[54px] flex-col items-center justify-center rounded-full transition-transform duration-150 active:scale-95"
+              >
+                {/* Active Zebquick Warm Yellow + Light Orange Pill Highlight */}
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      background: "linear-gradient(135deg, #FFF3C4 0%, #FFE4CC 100%)",
+                    }}
+                    className="pointer-events-none absolute inset-0 rounded-full border border-[#FDBA8C]/60"
+                  />
+                )}
+
+                <div className="relative z-10 flex items-center justify-center">
+                  {tab.id === "home" ? (
+                    <FloatingHomeIcon
+                      filled={active}
+                      className={`h-[22px] w-[22px] transition-colors ${
+                        active ? "text-[#FC5C2A]" : "text-[#3B2E28]"
+                      }`}
+                    />
+                  ) : tab.id === "categories" ? (
+                    <LayoutGrid
+                      strokeWidth={active ? 2.2 : 1.85}
+                      className={`h-[21px] w-[21px] transition-colors ${
+                        active ? "text-[#FC5C2A]" : "text-[#3B2E28]"
+                      }`}
+                    />
+                  ) : tab.id === "cart" ? (
+                    <ShoppingCart
+                      strokeWidth={active ? 2.2 : 1.85}
+                      className={`h-[21px] w-[21px] transition-colors ${
+                        active ? "text-[#FC5C2A]" : "text-[#3B2E28]"
+                      }`}
+                    />
+                  ) : (
+                    <Package
+                      strokeWidth={active ? 2.2 : 1.85}
+                      className={`h-[21px] w-[21px] transition-colors ${
+                        active ? "text-[#FC5C2A]" : "text-[#3B2E28]"
+                      }`}
+                    />
+                  )}
+
+                  {tab.badge !== undefined && tab.badge > 0 && (
+                    <span
+                      data-photo-overlay="true"
+                      style={{ backgroundColor: "#FC5C2A", color: "#FFFFFF" }}
+                      className="absolute -top-1.5 -right-2.5 flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 text-[9px] font-black text-white ring-2 ring-white shadow-xs"
+                    >
+                      {tab.badge > 99 ? "99+" : tab.badge}
+                    </span>
+                  )}
+                </div>
+
+                <span
+                  className={`relative z-10 mt-1 text-[10.5px] leading-none tracking-tight transition-colors ${
+                    active ? "font-extrabold text-[#E54816]" : "font-medium text-[#3B2E28]"
+                  }`}
+                >
+                  {tab.label}
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+
+        {/* RIGHT: Separate Detached Floating Circular ZebAlpha Official Logo Orb */}
         <Link
           href="/?store=zebalpha"
           onClick={() => {
@@ -123,7 +202,7 @@ export function ZebQuickBottomNav() {
           style={{
             backgroundColor: "#38DEEC",
             boxShadow:
-              "0 8px 22px rgba(56, 222, 236, 0.42), 0 2px 6px rgba(15, 23, 42, 0.12)",
+              "0 8px 22px rgba(56, 222, 236, 0.38), 0 2px 6px rgba(35, 24, 20, 0.12)",
           }}
           className="relative flex h-[64px] w-[64px] shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-white transition-transform duration-150 active:scale-90 hover:scale-105"
         >
@@ -136,82 +215,6 @@ export function ZebQuickBottomNav() {
             draggable={false}
           />
         </Link>
-
-        {/* RIGHT: Separate Detached Floating Frosted-White Capsule (Home · Categories · Cart · Orders) */}
-        <div
-          data-keep-dark="false"
-          className="grid h-[64px] flex-1 grid-cols-4 items-center rounded-full bg-white/[0.96] backdrop-blur-2xl border border-[#DCE3EE] px-1.5 shadow-[0_8px_28px_rgba(15,23,42,0.12),0_2px_6px_rgba(15,23,42,0.06)]"
-        >
-          {tabs.map((tab) => {
-            const active = tab.active;
-            return (
-              <Link
-                key={tab.id}
-                href={tab.href}
-                aria-current={active ? "page" : undefined}
-                className="group relative flex h-[54px] flex-col items-center justify-center rounded-full transition-transform duration-150 active:scale-95"
-              >
-                {/* Active Cool-Slate Rounded Capsule Highlight (Exact Floating Nav Style) */}
-                {active && (
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 rounded-full bg-[#E5EBF5]"
-                  />
-                )}
-
-                <div className="relative z-10 flex items-center justify-center">
-                  {tab.id === "home" ? (
-                    <FloatingHomeIcon
-                      filled={active}
-                      className={`h-[22px] w-[22px] transition-colors ${
-                        active ? "text-[#1A63F5]" : "text-[#1E293B]"
-                      }`}
-                    />
-                  ) : tab.id === "categories" ? (
-                    <LayoutGrid
-                      strokeWidth={active ? 2.2 : 1.85}
-                      className={`h-[21px] w-[21px] transition-colors ${
-                        active ? "text-[#1A63F5]" : "text-[#1E293B]"
-                      }`}
-                    />
-                  ) : tab.id === "cart" ? (
-                    <ShoppingCart
-                      strokeWidth={active ? 2.2 : 1.85}
-                      className={`h-[21px] w-[21px] transition-colors ${
-                        active ? "text-[#1A63F5]" : "text-[#1E293B]"
-                      }`}
-                    />
-                  ) : (
-                    <Package
-                      strokeWidth={active ? 2.2 : 1.85}
-                      className={`h-[21px] w-[21px] transition-colors ${
-                        active ? "text-[#1A63F5]" : "text-[#1E293B]"
-                      }`}
-                    />
-                  )}
-
-                  {tab.badge !== undefined && tab.badge > 0 && (
-                    <span
-                      data-photo-overlay="true"
-                      style={{ color: "#FFFFFF" }}
-                      className="absolute -top-1.5 -right-2.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#0C831F] px-1 text-[9px] font-black text-white ring-2 ring-white shadow-xs"
-                    >
-                      {tab.badge > 99 ? "99+" : tab.badge}
-                    </span>
-                  )}
-                </div>
-
-                <span
-                  className={`relative z-10 mt-1 text-[10.5px] leading-none tracking-tight transition-colors ${
-                    active ? "font-extrabold text-[#1A63F5]" : "font-medium text-[#1E293B]"
-                  }`}
-                >
-                  {tab.label}
-                </span>
-              </Link>
-            );
-          })}
-        </div>
       </div>
     </nav>
   );

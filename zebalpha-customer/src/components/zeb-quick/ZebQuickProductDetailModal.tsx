@@ -236,7 +236,7 @@ export function ZebQuickProductDetailModal() {
               {mrp > price && (
                 <>
                   <span className="text-xs text-neutral-400 line-through">MRP ₹{mrp}</span>
-                  <span className="rounded-md bg-sky-50 px-1.5 py-0.5 text-[10px] font-black text-sky-700">
+                  <span className="rounded-md bg-[#FFF3CC] px-1.5 py-0.5 text-[10px] font-black text-[#C2410C]">
                     {discountPct}% OFF
                   </span>
                 </>
@@ -262,7 +262,7 @@ export function ZebQuickProductDetailModal() {
                 </p>
               </div>
             </div>
-            <Zap className="h-4 w-4 text-[#1A63F5]" />
+            <Zap className="h-4 w-4 text-[#FC5C2A]" />
           </div>
 
           {/* Similar Products Section */}

@@ -82,17 +82,17 @@ export function ZebQuickDrawer({
                 key={item.label}
                 href={item.href}
                 onClick={onClose}
-                className="flex items-center justify-between rounded-2xl px-3.5 py-3 text-sm font-bold text-[#0B1F3A] transition hover:bg-[#EFF8FF] hover:text-[#1A63F5]"
+                className="flex items-center justify-between rounded-2xl px-3.5 py-3 text-sm font-bold text-[#231814] transition hover:bg-[#FFF5EB] hover:text-[#FC5C2A]"
               >
                 <div className="flex items-center gap-3">
-                  <Icon className="h-4.5 w-4.5 text-[#1A63F5]" />
+                  <Icon className="h-4.5 w-4.5 text-[#FC5C2A]" />
                   <span>{item.label}</span>
                 </div>
                 {item.badge && (
                   <span
                     data-photo-overlay="true"
-                    style={{ color: "#FFFFFF" }}
-                    className="rounded-full bg-[#1A63F5] px-2 py-0.5 text-[10px] font-extrabold text-white"
+                    style={{ backgroundColor: "#FC5C2A", color: "#FFFFFF" }}
+                    className="rounded-full px-2 py-0.5 text-[10px] font-extrabold text-white"
                   >
                     {item.badge}
                   </span>

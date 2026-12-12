@@ -282,7 +282,7 @@ export default function ZebQuickCartPage() {
         {/* Centered Empty State */}
         <div className="flex-1 flex items-center justify-center px-4 py-10">
           <div className="w-full max-w-md rounded-3xl border border-neutral-200/80 bg-white p-7 text-center shadow-xs">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50 text-[#0C831F]">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#FFF3CC] text-[#FC5C2A]">
               <ShoppingBag className="h-8 w-8 stroke-[2.2]" />
             </div>
             <h2 className="mt-4 text-lg font-black text-neutral-950">Your Zebquick Cart is empty</h2>
@@ -291,8 +291,12 @@ export default function ZebQuickCartPage() {
             </p>
             <Link
               href="/zeb-quick"
-              style={{ color: "#FFFFFF" }}
-              className="mt-5 inline-flex w-full items-center justify-center rounded-2xl bg-[#0C831F] hover:bg-[#096b18] px-5 py-3 text-sm font-extrabold text-white shadow-sm active:scale-[0.99] transition"
+              data-photo-overlay="true"
+              style={{
+                background: "linear-gradient(95deg, #FC5C2A 0%, #FF7A2F 75%, #FFA629 100%)",
+                color: "#FFFFFF",
+              }}
+              className="mt-5 inline-flex w-full items-center justify-center rounded-2xl px-5 py-3 text-sm font-extrabold text-white shadow-sm active:scale-[0.99] transition"
             >
               Shop Zebquick
             </Link>
@@ -488,7 +492,7 @@ export default function ZebQuickCartPage() {
           {savedAddress && (
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E0F2FE] text-[#1A63F5] shrink-0">
+                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#FFF3CC] text-[#FC5C2A] shrink-0">
                   <MapPin className="h-4 w-4" />
                 </div>
                 <div className="min-w-0">
@@ -639,7 +643,7 @@ export default function ZebQuickCartPage() {
                 className="flex w-full items-center justify-between rounded-2xl border border-neutral-200 p-3.5 text-left hover:bg-neutral-50 cursor-pointer disabled:opacity-60"
               >
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E0F2FE] text-[#1A63F5]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF3CC] text-[#FC5C2A]">
                     <Zap className="h-5 w-5" />
                   </div>
                   <div>
