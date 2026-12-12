@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>No connection - ZebAlpha</title>
+  <title>No connection - Zebquick</title>
   <style>
     * {
       box-sizing: border-box;
@@ -261,7 +261,7 @@
 
       setTimeout(() => {
         if (navigator.onLine) {
-          window.location.href = 'https://zebalpha.shop/';
+          window.location.href = 'https://zebalpha.shop/zeb-quick';
         } else {
           btnText.style.display = 'block';
           btnSpinner.style.display = 'none';
@@ -276,7 +276,7 @@
     window.addEventListener('online', () => {
       showToast('Connection restored. Loading...');
       setTimeout(() => {
-        window.location.href = 'https://zebalpha.shop/';
+        window.location.href = 'https://zebalpha.shop/zeb-quick';
       }, 500);
     });
   </script>

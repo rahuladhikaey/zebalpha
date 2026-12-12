@@ -285,7 +285,7 @@ export default function ZebQuickCartPage() {
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50 text-[#0C831F]">
               <ShoppingBag className="h-8 w-8 stroke-[2.2]" />
             </div>
-            <h2 className="mt-4 text-lg font-black text-neutral-950">Your ZebQuick Cart is empty</h2>
+            <h2 className="mt-4 text-lg font-black text-neutral-950">Your Zebquick Cart is empty</h2>
             <p className="mt-1.5 text-xs font-medium text-neutral-500 leading-relaxed">
               Add innerwear or daily essentials for 5–6 hour delivery.
             </p>
@@ -294,7 +294,7 @@ export default function ZebQuickCartPage() {
               style={{ color: "#FFFFFF" }}
               className="mt-5 inline-flex w-full items-center justify-center rounded-2xl bg-[#0C831F] hover:bg-[#096b18] px-5 py-3 text-sm font-extrabold text-white shadow-sm active:scale-[0.99] transition"
             >
-              Shop ZebQuick
+              Shop Zebquick
             </Link>
             <div className="mt-3 grid grid-cols-2 gap-2.5">
               <Link

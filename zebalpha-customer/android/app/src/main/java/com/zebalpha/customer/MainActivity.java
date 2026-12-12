@@ -6,6 +6,7 @@ import android.animation.AnimatorListenerAdapter;
 import android.animation.ObjectAnimator;
 import android.animation.PropertyValuesHolder;
 import android.app.Activity;
+import android.app.ActivityManager;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.graphics.Bitmap;
@@ -431,6 +432,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        applyAppBrandingTaskDescription();
         configureSmoothNativeSplashExit();
         applyCreamGoldSystemBars();
 
@@ -739,7 +741,7 @@ public class MainActivity extends BridgeActivity {
             }
             boolean posted = ZebAlphaFirebaseMessagingService.showSystemNotification(
                 this,
-                "ZebAlpha Alerts Activated ✦",
+                getString(R.string.app_name) + " Alerts Activated ✦",
                 "You're all set! Order tracking, flash deals & exclusive drop updates are now active.",
                 "/notifications"
             );
@@ -1099,7 +1101,7 @@ public class MainActivity extends BridgeActivity {
         try {
             String safeTitle = (title != null && !title.trim().isEmpty())
                 ? title.trim()
-                : "ZebAlpha - Online Shopping App";
+                : getString(R.string.app_name) + " - Online Shopping App";
             String safeText = text != null ? text.trim() : "";
             String safeUrl = url != null ? url.trim() : "";
 
@@ -1769,6 +1771,26 @@ public class MainActivity extends BridgeActivity {
         timeoutHandler.removeCallbacks(timeoutWatchdog);
     }
 
+    private void applyAppBrandingTaskDescription() {
+        try {
+            String appLabel = getString(R.string.app_name);
+            setTitle(appLabel);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                setTaskDescription(
+                    new ActivityManager.TaskDescription.Builder()
+                        .setLabel(appLabel)
+                        .build()
+                );
+            } else {
+                @SuppressWarnings("deprecation")
+                ActivityManager.TaskDescription taskDesc = new ActivityManager.TaskDescription(appLabel);
+                setTaskDescription(taskDesc);
+            }
+        } catch (Exception e) {
+            Log.w(TAG, "Unable to apply app branding TaskDescription", e);
+        }
+    }
+
     private void applyCreamGoldSystemBars() {
         try {
             Window window = getWindow();
@@ -1795,6 +1817,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onResume() {
         super.onResume();
+        applyAppBrandingTaskDescription();
         applyCreamGoldSystemBars();
         ZebAlphaFirebaseMessagingService.ensureNotificationChannel(this);
         if (isNotificationEnabledInternal()) {

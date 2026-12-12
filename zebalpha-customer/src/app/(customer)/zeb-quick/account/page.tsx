@@ -34,10 +34,10 @@ export default function ZebQuickAccountPage() {
           <div className="min-w-0 flex-1">
             <div className="inline-flex items-center gap-1 rounded-full bg-[#DCFCE7] border border-[#86EFAC]/80 px-2.5 py-0.5 text-[10px] font-black text-[#15803D]">
               <Zap className="h-2.5 w-2.5 fill-[#16A34A] text-[#15803D]" />
-              ZebQuick Account
+              Zebquick Account
             </div>
             <h1 className="mt-1 text-base font-black text-[#0B1F3A] truncate">
-              {user ? user.user_metadata?.full_name || "ZebAlpha Member" : "Guest Shopper"}
+              {user ? user.user_metadata?.full_name || "Zebquick Member" : "Guest Shopper"}
             </h1>
             {user?.email && (
               <p className="flex items-center gap-1 text-xs text-slate-500 truncate">
@@ -51,7 +51,7 @@ export default function ZebQuickAccountPage() {
         {!user && (
           <div className="mt-4 rounded-2xl bg-[#F0F9FF] border border-[#DBEAFE] p-3.5 flex items-center justify-between gap-3">
             <p className="text-xs font-semibold text-slate-700">
-              Sign in once—works across both ZebQuick and ZebAlpha.
+              Sign in once—works across both Zebquick and ZebAlpha.
             </p>
             <Link
               href="/login"
@@ -101,7 +101,7 @@ export default function ZebQuickAccountPage() {
           <div className="flex items-center gap-3">
             <Package className="h-5 w-5 text-[#1A63F5]" />
             <div>
-              <p className="text-sm font-bold text-[#0B1F3A]">My ZebQuick Orders</p>
+              <p className="text-sm font-bold text-[#0B1F3A]">My Zebquick Orders</p>
               <p className="text-[11px] text-slate-500">5–6 Hr express order history & tracking</p>
             </div>
           </div>
@@ -115,7 +115,7 @@ export default function ZebQuickAccountPage() {
           <div className="flex items-center gap-3">
             <ShoppingCart className="h-5 w-5 text-[#0C831F]" />
             <div>
-              <p className="text-sm font-bold text-[#0B1F3A]">My ZebQuick Cart</p>
+              <p className="text-sm font-bold text-[#0B1F3A]">My Zebquick Cart</p>
               <p className="text-[11px] text-slate-500">{cartCount} items ready for express checkout</p>
             </div>
           </div>

@@ -518,7 +518,7 @@ export function NotificationPermissionPrompt() {
 
               {/* Title */}
               <h4 className="text-sm sm:text-base font-extrabold text-white tracking-tight">
-                Turn on ZebAlpha Alerts
+                {isAndroidUi ? "Turn on Zebquick Alerts" : "Turn on ZebAlpha Alerts"}
               </h4>
 
               {/* Description */}

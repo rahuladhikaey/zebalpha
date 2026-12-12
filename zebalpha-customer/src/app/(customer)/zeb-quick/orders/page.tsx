@@ -149,15 +149,15 @@ export default function ZebQuickOrdersPage() {
   return (
     <div className="mx-auto max-w-3xl px-3.5 py-4 space-y-4">
       <div>
-        <h1 className="text-lg font-black text-neutral-900">ZebQuick Orders</h1>
+        <h1 className="text-lg font-black text-neutral-900">Zebquick Orders</h1>
         <p className="text-xs text-neutral-500">
-          Only 5–6 hour ZebQuick orders appear here (separate from ZebAlpha orders).
+          Only 5–6 hour Zebquick orders appear here (separate from ZebAlpha orders).
         </p>
       </div>
 
       {!user ? (
         <div className="rounded-3xl border border-[#BAE6FD] bg-gradient-to-b from-[#F0F9FF] to-white p-8 text-center">
-          <p className="text-sm font-black text-[#0B1F3A]">Sign in to view your ZebQuick orders</p>
+          <p className="text-sm font-black text-[#0B1F3A]">Sign in to view your Zebquick orders</p>
           <p className="mt-1 text-xs text-slate-500">Use your existing ZebAlpha account—no extra signup needed.</p>
           <Link
             href="/login"
@@ -177,7 +177,7 @@ export default function ZebQuickOrdersPage() {
       ) : orders.length === 0 ? (
         <div className="rounded-3xl border border-[#BAE6FD] bg-gradient-to-b from-[#F0F9FF] to-white p-10 text-center">
           <Package className="mx-auto h-10 w-10 text-[#38BDF8]" />
-          <p className="mt-3 text-sm font-black text-[#0B1F3A]">No ZebQuick orders yet</p>
+          <p className="mt-3 text-sm font-black text-[#0B1F3A]">No Zebquick orders yet</p>
           <Link
             href="/zeb-quick"
             data-photo-overlay="true"

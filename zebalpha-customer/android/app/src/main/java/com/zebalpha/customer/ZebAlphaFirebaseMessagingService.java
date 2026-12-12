@@ -30,7 +30,7 @@ public class ZebAlphaFirebaseMessagingService extends FirebaseMessagingService {
     public static final String KEY_FCM_TOKEN = "fcm_token";
     public static final String ACTION_FCM_TOKEN = "com.zebalpha.customer.ACTION_FCM_TOKEN";
     public static final String NOTIFICATION_CHANNEL_ID = "zebalpha_alerts_channel";
-    public static final String NOTIFICATION_CHANNEL_NAME = "ZebAlpha Drops & Orders";
+    public static final String NOTIFICATION_CHANNEL_NAME = "Zebquick Express & Orders";
     public static final String TOPIC_ALL = "zebalpha_all";
     public static final String TOPIC_CUSTOMERS = "zebalpha_customers";
 
@@ -73,6 +73,10 @@ public class ZebAlphaFirebaseMessagingService extends FirebaseMessagingService {
                 channel.setLockscreenVisibility(android.app.Notification.VISIBILITY_PUBLIC);
                 manager.createNotificationChannel(channel);
                 Log.i(TAG, "Created notification channel: " + NOTIFICATION_CHANNEL_ID);
+            } else if (!NOTIFICATION_CHANNEL_NAME.equals(String.valueOf(existing.getName()))) {
+                existing.setName(NOTIFICATION_CHANNEL_NAME);
+                manager.createNotificationChannel(existing);
+                Log.i(TAG, "Updated notification channel label to: " + NOTIFICATION_CHANNEL_NAME);
             }
         } catch (Exception e) {
             Log.e(TAG, "Failed to ensure notification channel", e);
@@ -107,7 +111,7 @@ public class ZebAlphaFirebaseMessagingService extends FirebaseMessagingService {
 
         String title = (notif != null && notif.getTitle() != null && !notif.getTitle().isEmpty())
                 ? notif.getTitle()
-                : (data.get("title") != null ? data.get("title") : "ZebAlpha Alert");
+                : (data.get("title") != null ? data.get("title") : "Zebquick Alert");
 
         String message = (notif != null && notif.getBody() != null && !notif.getBody().isEmpty())
                 ? notif.getBody()
@@ -205,8 +209,8 @@ public class ZebAlphaFirebaseMessagingService extends FirebaseMessagingService {
 
             NotificationCompat.Builder builder = new NotificationCompat.Builder(context, NOTIFICATION_CHANNEL_ID)
                     .setSmallIcon(R.drawable.ic_stat_notification)
-                    .setColor(0xFFEAB308)
-                    .setContentTitle(title != null && !title.isEmpty() ? title : "ZebAlpha")
+                    .setColor(0xFFFC5C2A)
+                    .setContentTitle(title != null && !title.isEmpty() ? title : "Zebquick")
                     .setContentText(message != null ? message : "")
                     .setPriority(NotificationCompat.PRIORITY_HIGH)
                     .setCategory(NotificationCompat.CATEGORY_PROMO)

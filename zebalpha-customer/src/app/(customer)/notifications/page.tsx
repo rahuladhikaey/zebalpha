@@ -171,7 +171,9 @@ export default function NotificationsPage() {
           </div>
           <div>
             <h1 className="text-2xl font-black text-white tracking-tight">Notifications</h1>
-            <p className="text-sm font-semibold text-zinc-400">Latest updates from ZEBALPHA</p>
+            <p className="text-sm font-semibold text-zinc-400">
+              Latest updates from {hasNativeBridge ? "Zebquick" : "ZEBALPHA"}
+            </p>
           </div>
         </div>
 
@@ -196,7 +198,7 @@ export default function NotificationsPage() {
                   onClick={() => {
                     const native = getZebAlphaNative();
                     native?.showNotification?.(
-                      "ZebAlpha Test Alert",
+                      "Zebquick Test Alert",
                       "Your phone notification tray is working properly!",
                       "/notifications"
                     );
@@ -291,7 +293,7 @@ export default function NotificationsPage() {
             {adminMessages.length > 0 && (
               <div className="space-y-3">
                 <h2 className="text-xs font-black uppercase tracking-widest text-zinc-400">
-                  📢 Messages from ZEBALPHA
+                  📢 Messages from {hasNativeBridge ? "Zebquick" : "ZEBALPHA"}
                 </h2>
                 {adminMessages.slice(0, 5).map((msg, i) => (
                   <div

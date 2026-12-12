@@ -12,7 +12,7 @@
         <activity
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation|density"
             android:name=".MainActivity"
-            android:label="@string/title_activity_main"
+            android:label="@string/app_name"
             android:theme="@style/AppTheme.NoActionBarLaunch"
             android:launchMode="singleTask"
             android:exported="true">
@@ -34,7 +34,7 @@
                 android:resource="@xml/file_paths"></meta-data>
         </provider>
 
-        <!-- Default Notification Channel, Monochrome Icon & Gold Accent for Push Notifications -->
+        <!-- Default Notification Channel, Monochrome Icon & Brand Accent for Push Notifications -->
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_channel_id"
             android:value="zebalpha_alerts_channel" />
@@ -43,7 +43,7 @@
             android:resource="@drawable/ic_stat_notification" />
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_color"
-            android:resource="@color/zebalpha_notification_gold" />
+            android:resource="@color/zebquick_notification_accent" />
 
         <service
             android:name=".ZebAlphaFirebaseMessagingService"
